@@ -24,14 +24,14 @@ and together on the minus side. Look for directional inequalities
 that survive summation with bounded endpoint terms. Earlier work in
 Collatz/Boundaries.lean uses unsigned changes.
 
-## 2. Accumulated inverse corrections — queued
+## 2. Accumulated inverse corrections
 
 For odd predecessors 3x = 2^a y ∓ 1, sum the signed correction over
 branches of an inverse tree. Try cancelling the multiplicative part
 while controlling the remaining boundary terms. Test candidate
 inequalities on the tree of 1, including its nonperiodic branches.
 
-## 3. Recurrence without a periodic orbit — queued
+## 3. Recurrence without a periodic orbit
 
 A word of length k with a odd steps has 2^k T^k(x) = 3^a x ± C
 with C positive if a > 0. A return detects the sign through 2^k − 3^a.
@@ -74,3 +74,29 @@ requires no periodicity on either side.
 The colouring can violate equations above KM. Nothing here constructs
 a Collatz counterexample or forces the boundary to be the first one.
 Global sums and arguments exploiting minimality remain open.
+
+### Result 2a. ~~Make the normalized endpoint vanish by equal splitting~~
+
+Follow two distinct odd predecessors per vertex, with equal probability.
+Write P for the product of factors 3/2^a along the path from the root,
+initially 1. Across 2^a y = 3x+1 the normalized value Py loses P/2^a.
+The mirror gains that amount. This sign change is real, but the
+accumulated plus loss is too small for this argument.
+
+**Lean theorem** `Collatz.Correction.survives`. At every depth at least
+5/12 of the initial value survives on average. For a finite tree clear
+all powers of two with one common denominator. The Lean statement uses
+layer totals, distinct odd labels, and a cap by the scaled root M.
+`edge` checks the single-edge accounting. To apply it to a full binary
+tree, each parent occurs twice as input, outgoing values never increase,
+and labels at equal depth are distinct since each odd input determines
+its next odd value uniquely. No assumption of distinctness across
+different depths is needed.
+
+Indeed, at depth n the loss for input 2i+1 is at most M/(6i+4).
+Of 2^n distinct indices, at most 2^(n−1) are below 2^(n−1). Peeling
+the larger half recursively bounds the sum by (3+2n)M/12. The mean
+loss summed over n ≥ 1 is at most 7M/12. This covers the component
+of 1 as well. Concentrating weight on rare branches is a separate
+question. For escaping paths see also `Growth.lean` and its uniform
+correction bound.

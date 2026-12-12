@@ -1,3 +1,4 @@
+import Collatz.Correction
 import Collatz.Reflection
 import Collatz.Fence
 import Collatz.MirrorTail
@@ -116,3 +117,5 @@ import Collatz.Mirror
 #print axioms Collatz.Fence.excess
 #print axioms Collatz.Reflection.reflect
 #print axioms Collatz.Reflection.example_boundary
+#print axioms Collatz.Correction.edge
+#print axioms Collatz.Correction.survives
