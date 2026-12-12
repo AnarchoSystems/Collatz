@@ -50,11 +50,11 @@ theorem one (x a : Nat) : Merge x (x+1) a a := by
 
 theorem small (x y : Nat) (p : x+1 < y)
     (e : (x%2 = 0 ∧ y%2 = 0) ∨ (x%4 = 1 ∧ y%4 = 2) ∨ (x%4 = 2 ∧ y%4 = 1)) :
-    ∃ t, odds x t = odds y t ∧ run x t ≤ run y t ∧ run y t - run x t < y-x := by
+    ∃ t ≤ 2, odds x t = odds y t ∧ run x t ≤ run y t ∧ run y t - run x t < y-x := by
   rcases e with h|h
-  · refine ⟨1,?_⟩
+  · refine ⟨1,by decide,?_⟩
     simp only [odds,run,step]; split <;> split <;> omega
-  refine ⟨2,?_⟩
+  refine ⟨2,by decide,?_⟩
   have w (n : Nat) (l : n%4 = 1 ∨ n%4 = 2) :
       odds n 2 = 1 ∧ 3*n+1 ≤ 4*run n 2 ∧ 4*run n 2 ≤ 3*n+2 := by
     simp only [odds,run,step]
@@ -79,7 +79,7 @@ theorem parallel_le (x y a : Nat) (le : x ≤ y) : Merge x y a a := by
     · exact ⟨j,by dsimp; omega⟩
     exact ⟨k,by dsimp; omega⟩
   obtain ⟨i,g⟩ := good
-  obtain ⟨t,h,l,d⟩ := small _ _ (by omega : x+3^a*i+1 < y+3^a*i) g
+  obtain ⟨t,_,h,l,d⟩ := small _ _ (by omega : x+3^a*i+1 < y+3^a*i) g
   apply pull i t
   rw [h]
   exact parallel_le _ _ _ l

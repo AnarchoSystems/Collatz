@@ -1,3 +1,4 @@
+import Collatz.Meeting
 import Collatz.NearReturn
 import Collatz.Correction
 import Collatz.Reflection
@@ -123,3 +124,5 @@ import Collatz.Mirror
 #print axioms Collatz.NearReturn.near
 #print axioms Collatz.NearReturn.near_up
 #print axioms Collatz.NearReturn.any_pattern
+#print axioms Collatz.Coupling.rate
+#print axioms Collatz.Coupling.translates
