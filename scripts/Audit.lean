@@ -1,3 +1,4 @@
+import Collatz.Energy
 import Collatz.Distinct
 import Collatz.TopDelay
 import Collatz.TopBit
@@ -77,3 +78,6 @@ import Collatz.Mirror
 #print axioms Collatz.Distinct.row
 #print axioms Collatz.Distinct.distinct
 #print axioms Collatz.Distinct.distinct_iff
+#print axioms Collatz.Energy.propagation
+#print axioms Collatz.Energy.detection
+#print axioms Collatz.Energy.of_control

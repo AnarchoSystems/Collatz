@@ -523,3 +523,28 @@ lower endpoints. Every highest-bit pair on both levels whose lower
 endpoint is off the list must meet within T further steps. One list entry
 can excuse many starts and several different powers of three. No proof
 that such lists exist is known here.
+
+## A proof plan using squared parity imbalance
+
+`Energy.finish` states the end of the proposed proof before the estimates.
+For a start x let d(x,t) be the number of odd steps minus the number of
+even steps in the first t shortcut steps. For N = 2^k, sum over 1 ≤ x ≤ N.
+At a dyadic time t write A for the sum of d(x,t)², B for the same sum
+on the following t steps, and D for the sum of squared differences
+between those two imbalances. The proposed control is
+
+    B ≤ A + C N t
+    A ≤ D + C N t
+
+for a common constant C, arbitrarily large k and every dyadic t < N.
+The exact identity E(2t) = 2A + 2B − D then gives E(N) ≤ (3C+1) N 3^k.
+This part is proved as `Energy.propagation`.
+
+`Energy.detection` proves that if Collatz fails, E(N) eventually exceeds
+every constant multiple of N 3^k. A counterexample stays above 2, so the
+fifth power of its value gains at most a factor 2^9 before the halving
+on an odd step. For t ≥ 20k this forces d(x,t) ≥ t/18. The backward
+tree supplies enough such starts to contradict the propagated bound.
+
+`Energy.of_control` combines these proofs without an external density
+assumption. The control estimates over the full time range are open.
