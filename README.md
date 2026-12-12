@@ -4,6 +4,8 @@ The conjecture remains unproved here. Run `bash check.sh` with the pinned Lean 4
 Std to build the proof chain and print the axiom audit. Lake caches intermediate modules under `.lake`. Run `lake clean` before the check for a clean build. No Mathlib is needed.
 
 The proofs live in `Collatz/`. The original snapshot is preserved in the first Git commit. The following commits reconstruct milestones from the available files. The audit is in `scripts/Audit.lean`.
+See [the mirror research log](RESEARCH.md) for active directions and obstructions.
+
 
 ## Main result of the backward argument
 

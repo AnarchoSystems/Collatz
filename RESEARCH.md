@@ -15,7 +15,7 @@ an eventual orbit, allowing different times.
 * Reject a disguised restatement of reachability. Record a failed method
   with its obstruction so we can cross it off without losing the evidence.
 
-## 1. Invariant colourings and signed boundaries — active
+## 1. Invariant colourings and signed boundaries
 
 Colour one component avoiding 1 by 1, the rest by 0. Write g(n) =
 f(n+1) − f(n). Compare signed sums over binary and ternary blocks,
@@ -38,3 +38,39 @@ with C positive if a > 0. A return detects the sign through 2^k − 3^a.
 Try to retain this information for collections of near returns. Check
 the error against C before using a recurrence principle. A cycle-only
 argument leaves escape open.
+
+### Result 1a. ~~Eliminate reflected boundaries with a fixed enlargement~~
+
+For offset b = 1 (minus) or 2 (plus), the exact signed identities are
+
+    g(n) = g(2n) + g(2n+1)
+    g(3n+b) + g(3n+b+1) + g(3n+b+2) = g(2n+1) + g(2n+2).
+
+Both telescope. Run `python3 scripts/colourings.py` to see three mirror
+examples. Their first 65,536 differences have respectively 17,300,
+18,483 and 17,559 changes, with signed sums 0, 1 and 1.
+
+**Lean theorem** `Collatz.Reflection.reflect`. Given any window width B
+and positive integer K, all sufficiently large multiples M of a suitable
+D admit the following construction for every invariant mirror colouring f.
+There is a binary colouring h with h(1) = 0, h(x) = h(T₊ x) for every
+x ≤ KM, and h(M−y) = f(y) simultaneously for 1 ≤ y ≤ B. In particular
+one can force h(M−5) = 1 and h(M−4) = 0. No fixed linear enlargement
+of the range of equations can exclude even this particular boundary.
+
+Start a plus orbit x and a minus orbit y with x+y = M. Their sum z
+changes by factors 1/2 or 3/2 while even. After a odd steps,
+
+    a z + 6KM y ≤ 6KB z
+
+holds until and including the first exit of x above KM. Each odd step
+uses the minus correction to gain one unit of a. This bounds a and y,
+and hence the total time, since even steps strictly decrease y. Taking
+M sufficiently divisible keeps z divisible by 6KB+1 until exit. Thus
+the exit vertex alone recovers y by its negative residue. Colour each
+start by its exit label, using zero if it never exits. This argument
+requires no periodicity on either side.
+
+The colouring can violate equations above KM. Nothing here constructs
+a Collatz counterexample or forces the boundary to be the first one.
+Global sums and arguments exploiting minimality remain open.
