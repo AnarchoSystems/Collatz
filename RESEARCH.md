@@ -100,3 +100,36 @@ loss summed over n ≥ 1 is at most 7M/12. This covers the component
 of 1 as well. Concentrating weight on rare branches is a separate
 question. For escaping paths see also `Growth.lean` and its uniform
 correction bound.
+
+### Result 3a. ~~Use relative closeness and a fixed modulus to detect the sign~~
+
+**Lean theorem** `Collatz.NearReturn.any_pattern`. Fix any B ≥ 2, modulus
+q ≥ 1, factor F, lower cutoff N, and target m coprime to 3. Specify any
+finite sequence of up and down directions. A single orbit leading to m
+contains segments x → y of the specified directions in that order, with
+
+* x,y > N and x ≡ y modulo q,
+* max(x,y) ≤ (1+1/B) min(x,y),
+* 2^t y = 3^a x + c with c > 0 and |x−y| > F c.
+
+Upward segments have 3^a > 2^t, the slope sign of a mirror cycle.
+Downward segments necessarily have 3^a < 2^t. Putting m = 1 gives
+all these patterns on convergent trajectories. A hypothetical bad
+component would also admit them by taking a target after an odd step.
+The construction allows arbitrary connecting stretches. It gives
+neither infinite recurrence on one orbit nor a bound on total time.
+
+To construct a segment, approximate 1 by 3^j/2^e from the chosen side.
+Prescribe j odd steps per e-step block for q+1 blocks. Two block
+endpoints agree modulo q. The initial precision ensures that even
+the product over all intervening blocks is close to 1. Translating
+the segment start by 2^t q times an integer preserves its parity word,
+its congruence and its offset c. The miss grows without bound. Steer
+the translated endpoint to the target using the progression theorem.
+Taking modulus 3q keeps the new start coprime to 3, so we can prepend
+another segment and build the pattern backwards.
+
+The exact return identity reads (2^t−3^a)x = c − 2^t(y−x). Relative
+closeness, congruence and repeated approximate returns together still
+allow the last term to dominate. Any attempt to recover the cycle
+argument this way needs additional control of the signed errors.

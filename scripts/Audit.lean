@@ -1,3 +1,4 @@
+import Collatz.NearReturn
 import Collatz.Correction
 import Collatz.Reflection
 import Collatz.Fence
@@ -119,3 +120,6 @@ import Collatz.Mirror
 #print axioms Collatz.Reflection.example_boundary
 #print axioms Collatz.Correction.edge
 #print axioms Collatz.Correction.survives
+#print axioms Collatz.NearReturn.near
+#print axioms Collatz.NearReturn.near_up
+#print axioms Collatz.NearReturn.any_pattern
