@@ -53,7 +53,7 @@ theorem zeros (n : Nat) (w : List Bool) :
     | succ n ih => simp [List.replicate_succ,count,correction,ih]
   | cons h w ih => simp [count,correction,ih]
 
-private theorem pad (w : List Bool) (n : Nat) :
+theorem pad (w : List Bool) (n : Nat) :
     count (w ++ List.replicate n true) = count w+n := by
   induction w with
   | nil =>
@@ -63,7 +63,7 @@ private theorem pad (w : List Bool) (n : Nat) :
     | succ n ih => simp [List.replicate_succ,count,ih,Nat.add_comm]
   | cons h w ih => simp [count,ih,Nat.add_assoc]
 
-private theorem positive (w : List Bool) (h : 0<count w) : 0<correction w := by
+theorem positive (w : List Bool) (h : 0<count w) : 0<correction w := by
   induction w with
   | nil => contradiction
   | cons a w ih =>
@@ -77,7 +77,7 @@ private theorem multiple {q u : Nat} (h : EqMod q u 1) (k : Nat) :
   | zero => exact EqMod.refl _
   | succ k ih => rw [Nat.pow_succ]; simpa using ih.mul h
 
-private theorem normalize {C D : Nat} (p : 0<C) (o : D%2=1)
+theorem normalize {C D : Nat} (p : 0<C) (o : D%2=1)
     (L : Nat) (big : L*C<D) :
     ∃ b x, L<b ∧ b%2=1 ∧ b ∣ D ∧ 0<x ∧ x.Coprime b ∧ D*x=b*C := by
   let g := C.gcd D

@@ -1,3 +1,4 @@
+import Collatz.Normalized
 import Collatz.Family
 import obstructions.overlap.JointCycles
 import obstructions.overlap.Grouping
@@ -174,3 +175,7 @@ import Collatz.Mirror
 
 #print axioms Collatz.Family.realize
 #print axioms Collatz.Family.periodic
+#print axioms Collatz.Family.affine_trace
+#print axioms Collatz.Family.normalized
+#print axioms Collatz.Family.denominator
+#print axioms Collatz.Family.examples

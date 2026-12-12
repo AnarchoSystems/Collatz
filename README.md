@@ -36,3 +36,11 @@ for some b>L coprime to 6q. The entire cycle stays above L and the
 starting value is coprime to b, ruling out a scaled copy. Concatenating
 a finite list of words puts all of them on one cycle. The construction
 varies b with the request and does not yield a counterexample at b=1.
+
+[Normalized.lean](Collatz/Normalized.lean) gives a second construction.
+`Family.normalized` makes **every orbit value exceed L times b**, even
+while prescribing the beginning of the parity word. This version does
+not impose avoidance of an extra modulus. The [research note](Collatz/FAMILY.md)
+explains the two constructions, small test cycles and the unresolved
+divisibility question. [Powers.lean](Collatz/Powers.lean) collects the
+reusable near-equality estimates for powers of two and three.

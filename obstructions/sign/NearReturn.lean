@@ -44,31 +44,6 @@ theorem blocks (e j N : Nat) (l : j ≤ e) :
       rw [r,Nat.pow_add,Nat.mul_assoc,Horizon.shift_odds,h i w]
     · rw [show i=N+1 by omega,Nat.mul_succ,Nat.mul_succ,u,h N (by omega)]
 
-theorem repeat_close {A C B r : Nat} (b : 0 < B) (p : 0 < r)
-    (h : Close (2*B*r) A C) : Close B (A^r) (C^r) := by
-  let D := 2*B*r
-  have aux (i : Nat) (u : i ≤ r) : D*C^i ≤ (D+2*i)*A^i := by
-    induction i with
-    | zero => simp
-    | succ i ih =>
-      have l : 2*i ≤ D := Nat.le_trans (Nat.mul_le_mul_left _ (by omega : i ≤ r))
-        (Nat.mul_le_mul_right _ (by omega : 2 ≤ 2*B))
-      apply Nat.le_of_mul_le_mul_left _ (show 0<D by unfold D; exact Nat.mul_pos (by omega) p)
-      rw [Nat.pow_succ,Nat.pow_succ,← Nat.mul_assoc D (C^i),Nat.mul_left_comm D _ C]
-      calc
-        _ ≤ ((D+2*i)*A^i)*((D+1)*A) := Nat.mul_le_mul (ih (by omega)) h
-        _ = ((D+2*i)*(D+1))*(A^i*A) := by ac_rfl
-        _ ≤ (D*(D+2*(i+1)))*(A^i*A) := by
-          apply Nat.mul_le_mul_right
-          rw [Nat.mul_succ,Nat.mul_comm _ D,show D+2*(i+1)=D+2*i+2 by omega,
-            Nat.mul_add D (D+2*i)]
-          omega
-        _ = _ := by ac_rfl
-  have v := aux r (by omega)
-  rw [show D+2*r=2*r*(B+1) by unfold D; rw [Nat.mul_succ,Nat.mul_right_comm 2 B],
-    show D=2*r*B by unfold D; ac_rfl,Nat.mul_assoc (2*r),Nat.mul_assoc (2*r) (B+1)] at v
-  exact Nat.le_of_mul_le_mul_left v (by omega)
-
 theorem modular (q e j : Nat) (p : 0 < q) (l : j ≤ e) :
     ∃ x r, 0 < r ∧ r ≤ q+1 ∧ run x (e*r)%q=x%q ∧ odds x (e*r)=j*r := by
   obtain ⟨x,h⟩ := blocks e j (q+1) (by omega)
