@@ -1,3 +1,4 @@
+import Collatz.Family
 import obstructions.overlap.JointCycles
 import obstructions.overlap.Grouping
 import obstructions.sparse.Diophantine
@@ -170,3 +171,6 @@ import Collatz.Mirror
 #print axioms Collatz.Joint.plus_repeat
 #print axioms Collatz.Joint.minus_repeat
 #print axioms Collatz.Joint.equal_blocks
+
+#print axioms Collatz.Family.realize
+#print axioms Collatz.Family.periodic

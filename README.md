@@ -25,3 +25,14 @@ both trees and prints the axiom audit in `scripts/Audit.lean`. The
 optional density bridge requires a separate upstream checkout and Mathlib.
 The filesystem move changed module import paths. The original declaration
 names, including the `Collatz` and `Mirror` namespaces, are preserved.
+
+## Current question
+
+Which steps of a Collatz proof require the translation to equal 1?
+[Family.lean](Collatz/Family.lean) adds positive odd translations b to
+the mirror tests. For any finite parity word, cutoff L and positive q
+coprime to 6, `Family.periodic` constructs a cycle containing the word
+for some b>L coprime to 6q. The entire cycle stays above L and the
+starting value is coprime to b, ruling out a scaled copy. Concatenating
+a finite list of words puts all of them on one cycle. The construction
+varies b with the request and does not yield a counterexample at b=1.
