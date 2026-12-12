@@ -45,6 +45,9 @@ explains the two constructions, small test cycles and the unresolved
 divisibility question. [Powers.lean](Collatz/Powers.lean) collects the
 reusable near-equality estimates for powers of two and three.
 
-The [research queue](Collatz/QUEUE.md) contains independent Lean and
-computational assignments. Start with the two-insertion construction
-and run `python3 scripts/pump.py` for small examples.
+[Pump.lean](Collatz/Pump.lean) checks the two-insertion construction:
+`Pump.two_insertions` gives b ≡ 1 mod any M with a primitive cycle whose
+unique minimum per lap exceeds any L. A [reviewed paper proof](Collatz/A5.md)
+combines b ≡ r mod M, minimum above Lb and a prescribed prefix. The
+[research queue](Collatz/QUEUE.md) lists the remaining assignments,
+including results conditional on recently claimed abc and Vojta proofs.

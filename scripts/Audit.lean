@@ -1,3 +1,4 @@
+import Collatz.Pump
 import Collatz.PairSums
 import Collatz.Normalized
 import Collatz.Family
@@ -183,3 +184,8 @@ import Collatz.Mirror
 #print axioms Collatz.PairSums.one_assignment
 #print axioms Collatz.PairSums.correction_pairs
 #print axioms Collatz.PairSums.block
+#print axioms Collatz.Pump.pump
+#print axioms Collatz.Pump.increment
+#print axioms Collatz.Pump.certificate
+#print axioms Collatz.Pump.minimum
+#print axioms Collatz.Pump.two_insertions

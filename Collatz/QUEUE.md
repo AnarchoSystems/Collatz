@@ -21,6 +21,15 @@ Use signed arithmetic when comparing with it.
 
 ## A. Build a better adversary factory
 
+**Done (Lean).** A1–A3 are checked in [Pump.lean](Pump.lean): `pump`,
+`pump_coprime`, `pump_mod`, `pump_three` (A1 with supplied h), `increment`
+(arbitrarily large j and h), `certificate` and `minimum` (A2), and
+`two_insertions` (A3): for every M>0 and L there are b ≡ 1 mod M coprime
+to 6 and x>L coprime to b whose orbit has minimum x, attained exactly at
+multiples of a period T. Hence T is the least period and the whole cycle
+lies above L. A2 needs no condition j>t. The statements below are kept
+for reference.
+
 ### A1. Insert an arbitrarily long even tail while preserving b modulo M
 
 **First Lean assignment.** In a new Collatz/Pump.lean, import
@@ -274,15 +283,27 @@ are forced. Positive limsup alone gives no uniform forward rate.
 Drop a proposed contradiction if long all-odd runs reproduce all
 its finite hypotheses with growing initial height.
 
+## E. Conditional inputs from the December 2026 manuscripts
+
+The user accepts results conditional on the unrefereed claims in the
+openai/math release (explicit abc c ≤ K_ε rad(abc)^(1+ε), an effective
+Vojta height inequality) and the Claude-aided abc/Vojta announcement.
+State each as a named Lean hypothesis, never an axiom, quoting the exact
+form and constants. Then revisit [sparse](../obstructions/sparse/) and
+[overlap](../obstructions/overlap/): both already use abc and stop at a
+bound depending on the number of turns, or at a radical cost of t+o(t)
+bits. Ask first whether **effectivity** or **Vojta for higher-dimensional
+varieties** changes those exact failures. Ineffective abc is already
+in the archive. Record the dependence explicitly in the obstruction row.
+
 ## Suggested handoff order
 
 0. A5 is solved on paper and audited (see A5.md). Remaining A5 Lean work:
    prefix/suffix concatenation for corrections, rotation, and the
    arithmetic of section 1. The analytic sieve stays on paper.
-1. Run scripts/pump.py. Prove A1 with an explicit supplied increment,
-   then the period lemma and A2. Commit each checked unit.
-2. Finish A3. If blocked by list arithmetic, develop A4 or D1 before
-   trying a more complicated construction. B1 and B2 can run independently.
+1. A1–A3 are done in Pump.lean. Next A4, or the Lean side of A5
+   (concatenation, rotation, section 1 arithmetic) reusing trace_append.
+2. B1 and B2 can run independently.
 3. For direct Collatz work, try C5 as a warm-up, then C1–C2 or D1–D2.
    Keep the mirror and both primitive b=5 components in the tests.
 4. After each substantial attempt update this queue with the exact
