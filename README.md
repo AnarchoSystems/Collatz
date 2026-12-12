@@ -326,3 +326,38 @@ Long synchronized blocks and these cutoffs can coexist. The waiting
 time in the block theorem depends on the requested length. The cutoff
 theorem leaves open meetings at later times and paths through other
 cofactors.
+
+## A logarithmic neighbor criterion
+
+The positive-density work of Mazur and the
+[Axiom Math formalization](https://github.com/AxiomMath/CollatzPositiveDensity/tree/c2e1f71e5ac8f54292d633cda70d23853c4e2c42)
+suggests a weaker target for the neighbor test. Write N = 2ᵏ.
+`LogGap.Test` asks for a constant C such that for every k ≥ 4, some
+finite time T gives
+
+    k² S(N,T) ≤ C N.
+
+The theorem `LogGap.minority` shows that this would bound the less
+frequent outcome in [N,2N) by a constant times N/k. The proof first
+controls changes by binary refinement. In the two subdivision trees,
+summing the normalized errors over all deeper levels then costs O(1/k),
+using 1/j² ≤ 2/j − 2/(j+1). The alignment argument forces all cells
+with sufficiently small error in both trees to have the same color.
+
+`LogGap.log_iff` proves equivalence to Collatz **assuming** positive
+lower density of odd starts reaching each fixed target coprime to 3.
+Doubling each odd start into [N,2N) preserves distinctness and the
+outcome. Thus two targets with different outcomes would contradict
+the minority bound. The original unconditional neighbor criterion
+remains available in `Boundaries.lean`.
+
+The optional `scripts/DensityBridge.lean` checks the implication from
+the statement of Axiom Math's
+[endpoint theorem](https://github.com/AxiomMath/CollatzPositiveDensity/blob/c2e1f71e5ac8f54292d633cda70d23853c4e2c42/CollatzPosDens/Main/EndpointNotThreeDvd.lean)
+to this input. It uses their definitions, discards the clock bounds
+and handles the floor. The external proof uses Lean 4.35.0-rc2 and
+Mathlib. It was not rebuilt here. The optional check under Lean 4.36
+takes the theorem as a parameter. To reproduce it, set LEAN_PATH to
+the output of `lake env printenv LEAN_PATH` from a Lean 4.36 project
+with Mathlib and run `bash scripts/check-density.sh /path/to/CollatzPositiveDensity`
+at the linked revision. The standard build still needs only Std.
