@@ -1,4 +1,4 @@
-import Collatz.Exit
+import Collatz.Ladders
 import Collatz.Translate
 import Collatz.Mirror
 #print axioms Collatz.no_short_cycles
@@ -39,3 +39,5 @@ import Collatz.Mirror
 #print axioms Collatz.Exit.least_exists
 #print axioms Collatz.Exit.Least.single
 #print axioms Collatz.Exit.Least.exit
+#print axioms Collatz.Ladders.families
+#print axioms Collatz.Ladders.consecutive
