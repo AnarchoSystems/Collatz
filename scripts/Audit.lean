@@ -1,3 +1,4 @@
+import Collatz.Delay
 import Collatz.Compression
 import Collatz.SquareRoot
 import Collatz.LogGap
@@ -56,3 +57,4 @@ import Collatz.Mirror
 #print axioms Collatz.Compression.sparse
 #print axioms Collatz.Compression.forced
 #print axioms Collatz.Compression.packet_iff
+#print axioms Collatz.Delay.delayed

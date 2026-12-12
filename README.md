@@ -423,3 +423,13 @@ large k, each such list satisfying the regularity and repetition conditions
 (with no outcome condition) must have endpoints that meet, possibly at
 different times. The proof gives no deadline for meeting. The optional
 density bridge checks this reduction against the same external statement.
+
+### A deadline that fails
+
+`Delay.delayed` is unconditional. For every n ≥ 1 and k = 65536 n,
+there is a list satisfying `Packet` whose endpoints do not meet in
+the next n steps, even allowing unequal meeting times. The construction
+starts with the gap in odd counts between 2^d−1 and 2^d. Averaged over
+the two next bits, the positive part of the excess gap cannot decrease.
+Enough starts retain a gap of at least 4n to force a repeated pair whose
+endpoints are too far apart in size. This does not rule out a later meeting.

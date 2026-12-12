@@ -198,41 +198,42 @@ theorem bins (f : Nat → Nat) (L C : Nat) (xs : List Nat) (nd : xs.Nodup)
     omega
 
 
-def Eligible (k R x : Nat) :=
-  0 < x ∧ Regular k R x ∧ Regular k R (x+1) ∧ color x ≠ color (x+1)
+def Eligible (f : Nat → Nat) (k R x : Nat) :=
+  0 < x ∧ Regular k R x ∧ Regular k R (x+1) ∧ f x = 1
 
 open Classical in
-noncomputable def selected (k R n : Nat) :=
-  (List.range n).filter (fun x => decide (Eligible k R x))
+noncomputable def selected (f : Nat → Nat) (k R n : Nat) :=
+  (List.range n).filter (fun x => decide (Eligible f k R x))
 
-theorem mem {k R n x : Nat} : x ∈ selected k R n ↔ x < n ∧ Eligible k R x := by
+theorem mem {f : Nat → Nat} {k R n x : Nat} : x ∈ selected f k R n ↔ x < n ∧ Eligible f k R x := by
   simp [selected]
 
-theorem cover (k R n : Nat) :
-    changes n + (if n=0 then 1 else 0) ≤
-    1+total (bad k R) 0 n + total (bad k R) 1 n + (selected k R n).length := by
+theorem cover (f : Nat → Nat) (unit : ∀ x, f x ≤ 1) (k R n : Nat) :
+    total f 0 n + (if n=0 then 1 else 0) ≤
+    1+total (bad k R) 0 n + total (bad k R) 1 n + (selected f k R n).length := by
   induction n with
-  | zero => simp [changes,total]
+  | zero => simp [total]
   | succ n ih =>
     classical
-    have e : edge n ≤ (if n=0 then 1 else 0) + bad k R n + bad k R (n+1) +
-        (if Eligible k R n then 1 else 0) := by
-      unfold edge diff bad Eligible
-      split <;> split <;> split <;> split <;> split <;> first | omega | grind
-    simp only [changes,total,Nat.zero_add,Nat.add_comm 1 n,selected,List.range_succ,
+    have e : f n ≤ (if n=0 then 1 else 0) + bad k R n + bad k R (n+1) +
+        (if Eligible f k R n then 1 else 0) := by
+      have := unit n
+      unfold bad Eligible
+      split <;> split <;> split <;> split <;> first | omega | grind
+    simp only [total,Nat.zero_add,Nat.add_comm 1 n,selected,List.range_succ,
       List.filter_append,List.length_append] at ih ⊢
-    by_cases h : Eligible k R n <;> simp [h] at e ⊢ <;> omega
+    by_cases h : Eligible f k R n <;> simp [h] at e ⊢ <;> omega
 
 /-- All starts share one block, both odd counts and both endpoints. -/
-def Repeated (k R : Nat) (xs : List Nat) :=
-  xs.Nodup ∧ R^3 < xs.length ∧ (∀ x ∈ xs, x < 2^k ∧ Eligible k R x) ∧
+def Repeated (f : Nat → Nat) (k R : Nat) (xs : List Nat) :=
+  xs.Nodup ∧ R^3 < xs.length ∧ (∀ x ∈ xs, x < 2^k ∧ Eligible f k R x) ∧
   Same xs (fun x => x/R^6) ∧ Same xs (fun x => odds x k) ∧
   Same xs (fun x => odds (x+1) k) ∧ Same xs (fun x => run x k) ∧
   Same xs (fun x => run (x+1) k)
 
-theorem count {k R V : Nat} (p : 0 < R) (size : 2^k = V*R^6)
-    (none : ¬∃ xs, Repeated k R xs) :
-    (selected k R (2^k)).length ≤ V*((k+1)*((k+1)*(3*R*(3*R*R^3)))) := by
+theorem count {f : Nat → Nat} {k R V : Nat} (p : 0 < R) (size : 2^k = V*R^6)
+    (none : ¬∃ xs, Repeated f k R xs) :
+    (selected f k R (2^k)).length ≤ V*((k+1)*((k+1)*(3*R*(3*R*R^3)))) := by
   apply bins (fun x => x/R^6) V _ _ ((List.nodup_range).sublist (List.filter_sublist ..))
   · intro x hx
     exact (Nat.div_lt_iff_lt_mul (Nat.pow_pos p)).mpr (size ▸ (mem.mp hx).1)
@@ -282,8 +283,8 @@ theorem scale (k : Nat) : (k+1)^4 ≤ 1024^4*2^(k/256) := by
   exact Nat.le_trans b (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide)
     (show j*4 ≤ k/256 by unfold j; omega)))
 
-theorem sparse (k : Nat) (none : ¬∃ xs, Repeated k (2^(k/256)) xs) :
-    k^2*changes (2^k) ≤ 12*1024^4*2^k := by
+theorem rare (f : Nat → Nat) (unit : ∀ x, f x ≤ 1) (k : Nat) (none : ¬∃ xs, Repeated f k (2^(k/256)) xs) :
+    2^(k/256)*total f 0 (2^k) ≤ 12*((k+1)^2*2^k) := by
   let R := 2^(k/256)
   let N := 2^k
   let V := 2^(k-k/256*6)
@@ -292,24 +293,32 @@ theorem sparse (k : Nat) (none : ¬∃ xs, Repeated k (2^(k/256)) xs) :
     rw [← Nat.pow_mul,← Nat.pow_add,Nat.sub_add_cancel (by omega)]
   have p : 0<R := Nat.pow_pos (by decide)
   have c := Nat.mul_le_mul_left R (count p size none)
-  have h : R*(selected k R N).length ≤ 9*((k+1)^2*N) := by
+  have h : R*(selected f k R N).length ≤ 9*((k+1)^2*N) := by
     refine Nat.le_trans c ?_
     unfold N
     rw [size]
     rw [show (9:Nat) = 3*3 by decide]
     simp only [Nat.pow_succ,Nat.pow_zero,Nat.one_mul]
     exact Nat.le_of_eq (by ac_rfl)
-  have a := Nat.mul_le_mul_left R (cover k R N)
+  have a := Nat.mul_le_mul_left R (cover f unit k R N)
   simp only [Nat.mul_add,Nat.mul_one] at a
   have t := bad_sum k 0
   have u := bad_sum k 1
   have r : R ≤ N := Nat.pow_le_pow_right (by decide) (by omega)
   have b : (k+1)*N ≤ (k+1)^2*N := Nat.mul_le_mul_right _ (Nat.le_self_pow (by decide) _)
   have d : N ≤ (k+1)*N := by rw [Nat.succ_mul]; omega
-  have m : R*changes N ≤ 12*((k+1)^2*N) := by
-    change R*total (bad k R) 0 N ≤ (k+1)*N at t
-    change R*total (bad k R) 1 N ≤ (k+1)*N at u
-    omega
+  change R*total (bad k R) 0 N ≤ (k+1)*N at t
+  change R*total (bad k R) 1 N ≤ (k+1)*N at u
+  change R*total f 0 N ≤ 12*((k+1)^2*N)
+  omega
+
+theorem sparse (k : Nat) (none : ¬∃ xs, Repeated edge k (2^(k/256)) xs) :
+    k^2*changes (2^k) ≤ 12*1024^4*2^k := by
+  let R := 2^(k/256)
+  let N := 2^k
+  have p : 0<R := Nat.pow_pos (by decide)
+  have m : R*changes N ≤ 12*((k+1)^2*N) :=
+    rare edge (by intro x; unfold edge diff; split <;> decide) k none
   apply Nat.le_of_mul_le_mul_left _ p
   rw [Nat.mul_left_comm R]
   refine Nat.le_trans (Nat.mul_le_mul_left _ m) ?_
@@ -323,7 +332,7 @@ theorem sparse (k : Nat) (none : ¬∃ xs, Repeated k (2^(k/256)) xs) :
 
 
 theorem forced (density : LogGap.DensityInput) (no : ¬ Conjecture) (B : Nat) :
-    ∃ k ≥ B, ∃ xs, Repeated k (2^(k/256)) xs := by
+    ∃ k ≥ B, ∃ xs, Repeated edge k (2^(k/256)) xs := by
   apply Classical.byContradiction
   intro absent
   apply no
@@ -386,6 +395,7 @@ theorem packet_iff (density : LogGap.DensityInput) : Conjecture ↔ Test := by
     obtain ⟨x,hx,T,m⟩ := h k l xs w
     have z := join_color m
     rw [invariant,invariant] at z
-    exact (g x hx).2.2.2.2 z
+    have one := (g x hx).2.2.2.2
+    simp [edge,diff,z] at one
 
 end Collatz.Compression
