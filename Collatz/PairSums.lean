@@ -1,4 +1,4 @@
-import Collatz.Family
+import Collatz.Pump
 
 /-! The large-prime estimate in A5.md. Bits are listed in increasing
 order of their pair index. -/
@@ -97,5 +97,59 @@ theorem block {m : Int} (r : Nat → Int) (n : Nat)
     have f := ih (fun i l => small i (by omega)) (fun i l => recurrence i (by omega))
     rw [Int.pow_succ,Int.mul_assoc,e,Int.mul_left_comm, f,Int.pow_succ,Int.mul_comm _ 4,
       Int.mul_assoc]
+
+/-- The A5 word: prefix, n variable pairs, o ones, z zeros. Its weight
+does not depend on the pair choices. -/
+def word (p w : List Bool) (o z : Nat) :=
+  p ++ pairs w ++ List.replicate o true ++ List.replicate z false
+
+theorem word_count (p w : List Bool) (o z : Nat) :
+    count (word p w o z) = count p+w.length+o := by
+  unfold word
+  rw [(zeros z _).1,pad,Pump.count_append,weight]
+
+theorem word_length (p w : List Bool) (o z : Nat) :
+    (word p w o z).length = p.length+2*w.length+o+z := by
+  have l (w : List Bool) : (pairs w).length = 2*w.length := by
+    induction w with
+    | nil => rfl
+    | cons b w ih => simp [pairs,ih]; omega
+  simp [word,l]; omega
+
+/-- Section 2 of A5.md: the correction is affine in the pair choices with
+unit coefficient U = 2^|p| 3^o, the offset A independent of the choices. -/
+theorem word_correction (p : List Bool) (o z : Nat) (w : List Bool) :
+    Family.correction (word p w o z) =
+      2^p.length*3^o*value w + Family.correction (word p (List.replicate w.length false) o z) := by
+  have key (w : List Bool) : Family.correction (word p w o z)+2^p.length*3^o*3^w.length =
+      3^(w.length+o)*Family.correction p + 2^p.length*(3^o*4^w.length +
+        2^(2*w.length)*Family.correction (List.replicate o true)) + 2^p.length*3^o*value w := by
+    have l : (pairs w).length = 2*w.length := by
+      induction w with
+      | nil => rfl
+      | cons b w ih => simp [pairs,ih]; omega
+    have ones : count (List.replicate o true) = o := by
+      have := pad [] o; simpa [count] using this
+    have c := correction_pairs w
+    unfold word
+    rw [(zeros z _).2,Pump.correction_append,Pump.correction_append,ones,weight,
+      List.length_append,l,Nat.pow_add,Nat.pow_add,Nat.pow_mul]
+    have : (2:Nat)^2 = 4 := rfl
+    rw [this]
+    grind
+  have v0 : value (List.replicate w.length false) = 0 := by
+    generalize w.length = n
+    induction n with
+    | zero => rfl
+    | succ n ih => simp [List.replicate_succ,value,ih]
+  have k0 := key (List.replicate w.length false)
+  rw [List.length_replicate,v0,Nat.mul_zero,Nat.add_zero] at k0
+  have k1 := key w
+  omega
+
+/-- The pair coefficients U 4^i 3^(n-1-i) progress by exactly 4/3. -/
+theorem coefficients (U n i : Nat) (l : i+1<n) :
+    3*(U*4^(i+1)*3^(n-1-(i+1))) = 4*(U*4^i*3^(n-1-i)) := by
+  rw [show n-1-i = (n-1-(i+1))+1 by omega,Nat.pow_succ,Nat.pow_succ]; grind
 
 end Collatz.PairSums

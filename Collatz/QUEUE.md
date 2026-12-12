@@ -320,8 +320,8 @@ dimension-uniform exponent. The second is known false in general
 0. A5 is solved on paper and audited (see A5.md). Remaining A5 Lean work:
    prefix/suffix concatenation for corrections, rotation, and the
    arithmetic of section 1. The analytic sieve stays on paper.
-1. A1–A3 are done in Pump.lean. Next A4, or the Lean side of A5
-   (concatenation, rotation, section 1 arithmetic) reusing trace_append.
+1. A1–A3 are done in Pump.lean, and the word algebra of A5 in PairSums.
+   Next A4, or the section 1 arithmetic of A5.
 2. B1 and B2 can run independently.
 3. For direct Collatz work, try C5 as a warm-up, then C1–C2 or D1–D2.
    Keep the mirror and both primitive b=5 components in the tests.

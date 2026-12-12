@@ -189,3 +189,8 @@ import Collatz.Mirror
 #print axioms Collatz.Pump.certificate
 #print axioms Collatz.Pump.minimum
 #print axioms Collatz.Pump.two_insertions
+#print axioms Collatz.Pump.correction_append
+#print axioms Collatz.Pump.rotate
+#print axioms Collatz.PairSums.word_correction
+#print axioms Collatz.PairSums.word_count
+#print axioms Collatz.PairSums.coefficients

@@ -12,6 +12,27 @@ theorem trace_append {b x z : Nat} (u v : List Bool) :
   | nil => simp [trace]
   | cons h u ih => simp only [List.cons_append,trace,ih,and_assoc,exists_and_left]
 
+theorem count_append (u v : List Bool) : count (u++v) = count u+count v := by
+  induction u with
+  | nil => simp [count]
+  | cons h u ih => simp [count,ih]; omega
+
+/-- Bits of u see the later odd steps of v; bits of v shift by |u|. -/
+theorem correction_append (u v : List Bool) :
+    Family.correction (u++v) = 3^count v*Family.correction u+2^u.length*Family.correction v := by
+  induction u with
+  | nil => simp [Family.correction]
+  | cons h u ih =>
+    simp only [List.cons_append,Family.correction,ih,count_append,List.length_cons,Nat.pow_succ,
+      Nat.pow_add]
+    grind
+
+/-- Rotating a return word gives a return at the intermediate point. -/
+theorem rotate {b x : Nat} (u v : List Bool) (h : trace b x (u++v) x) :
+    ∃ y, trace b x u y ∧ trace b y (v++u) y := by
+  obtain ⟨y,p,q⟩ := (trace_append _ _).mp h
+  exact ⟨y,p,(trace_append _ _).mpr ⟨x,q,p⟩⟩
+
 theorem odd_correction (v : List Bool) : Family.correction (true::v)%2=1 := by
   have := odd_pow (count v)
   simp [Family.correction]; omega
