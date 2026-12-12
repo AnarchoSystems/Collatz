@@ -304,25 +304,31 @@ theorem charge (k T : Nat) : flips k ≤ misses k T := by
 def Test := ∀ C K : Nat, ∃ k ≥ K, ∃ T : Nat,
   C*k*(3*misses k T + misses (k+1) T) < 2^k
 
+theorem eventual (yes : Conjecture) (k : Nat) :
+    ∃ B, ∀ T ≥ B, ∀ x, 0<x → x<2^k → meet k T x = true := by
+  obtain ⟨B,h⟩ := Forest.clears yes (2^(k+1)+1)
+  refine ⟨B,fun T l x p q => ?_⟩
+  have m : x+2^k < 2^(k+1)+1 := by rw [Nat.pow_succ]; omega
+  obtain ⟨i,u,e⟩ := Routes.within_run _ _ (h T l x p (by omega))
+  obtain ⟨j,v,f⟩ := Routes.within_run _ _ (h T l (x+2^k) (by omega) (by omega))
+  have a (y s : Nat) (w : run y s=1) (r : s≤T) :
+      ∃ b ≤ T, run (run y k) b = run 1 k := by
+    exact ⟨s,r,by rw [← run_add,Nat.add_comm,run_add,w]⟩
+  obtain ⟨i,u,e⟩ := a _ _ e u
+  obtain ⟨j,v,f⟩ := a _ _ f v
+  have z := affine x 1 k
+  simp only [Nat.mul_one] at z
+  unfold meet
+  rw [← z]
+  simp only [joins,List.any_eq_true,List.mem_range,beq_iff_eq]
+  exact ⟨i,by omega,j,by omega,e.trans f.symm⟩
+
 theorem clear (yes : Conjecture) (k : Nat) :
     ∃ B, ∀ T ≥ B, misses k T ≤ 1 := by
-  obtain ⟨B,h⟩ := Forest.clears yes (2^(k+1)+1)
+  obtain ⟨B,h⟩ := eventual yes k
   refine ⟨B,fun T l => ?_⟩
   have g (x : Nat) (p : 0<x) (q : x<2^k) : miss k T x=0 := by
-    have m : x+2^k < 2^(k+1)+1 := by rw [Nat.pow_succ]; omega
-    obtain ⟨i,u,e⟩ := Routes.within_run _ _ (h T l x p (by omega))
-    obtain ⟨j,v,f⟩ := Routes.within_run _ _ (h T l (x+2^k) (by omega) (by omega))
-    have a (y s : Nat) (w : run y s=1) (r : s≤T) :
-        ∃ b ≤ T, run (run y k) b = run 1 k := by
-      exact ⟨s,r,by rw [← run_add,Nat.add_comm,run_add,w]⟩
-    obtain ⟨i,u,e⟩ := a _ _ e u
-    obtain ⟨j,v,f⟩ := a _ _ f v
-    have z := affine x 1 k
-    simp only [Nat.mul_one] at z
-    unfold miss meet
-    rw [← z,ite_eq_left]
-    simp only [joins,List.any_eq_true,List.mem_range,beq_iff_eq]
-    exact ⟨i,by omega,j,by omega,e.trans f.symm⟩
+    simp [miss,h T l x p q]
   suffices ∀ m ≤ 2^k, total (miss k T) 0 m ≤ 1 from this _ (Nat.le_refl _)
   intro m r
   induction m with

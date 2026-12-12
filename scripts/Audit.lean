@@ -1,3 +1,4 @@
+import Collatz.Distinct
 import Collatz.TopDelay
 import Collatz.TopBit
 import Collatz.Balanced
@@ -72,3 +73,7 @@ import Collatz.Mirror
 #print axioms Collatz.TopDelay.count
 #print axioms Collatz.TopDelay.few
 #print axioms Collatz.TopDelay.deadline
+#print axioms Collatz.Distinct.four
+#print axioms Collatz.Distinct.row
+#print axioms Collatz.Distinct.distinct
+#print axioms Collatz.Distinct.distinct_iff

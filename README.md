@@ -500,3 +500,26 @@ upper bound on the number of early meetings is
     (k+1) 3·2^T (T+1)² 3^(k/2).
 
 The proof gives no upper bound on the time needed for the test to pass.
+
+### Counting distinct lower endpoints without external density
+
+`Distinct.distinct` uses only this project's proofs. If Collatz fails,
+there are constants C and K such that for every n ≥ K, the following
+set has at least 2^⌊n/16⌋ / C elements. At levels k = 4n and 4n+1,
+take the pairs (x,x+2^k) with x < 2^k and different outcomes. Keep only
+the lower endpoint run(x,k), counting each value once across both levels.
+
+For each row of the independence identity, choose the opposite outcome
+in a window below 2^k using `Routes.two_basins`. This yields a lower
+bound of order 2^(3k/4) / k on the weighted count of conflicting starts.
+To control repetitions, the kernel checks all 81 target residues modulo
+3⁴ for four inverse steps. There are at most seven inputs per target.
+At k = 4n this costs at most 7^n, while the lower bound grows as 8^n / n.
+The extra step at level 4n+1 costs at most a factor of two.
+
+Thus `Distinct.distinct_iff` gives an unconditional test. At arbitrarily
+large n, find a finite time T and a list of at most 2^⌊n/32⌋ exceptional
+lower endpoints. Every highest-bit pair on both levels whose lower
+endpoint is off the list must meet within T further steps. One list entry
+can excuse many starts and several different powers of three. No proof
+that such lists exist is known here.
