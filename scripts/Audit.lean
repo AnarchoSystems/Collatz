@@ -1,3 +1,4 @@
+import Collatz.MeetingRate
 import Collatz.Meeting
 import Collatz.NearReturn
 import Collatz.Correction
@@ -126,3 +127,4 @@ import Collatz.Mirror
 #print axioms Collatz.NearReturn.any_pattern
 #print axioms Collatz.Coupling.rate
 #print axioms Collatz.Coupling.translates
+#print axioms Collatz.Coupling.sharp

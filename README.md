@@ -714,3 +714,42 @@ In particular, even a 64-step search on both sides misses more than
 the allowance at every k ≥ 388. This rules out covering the fresh
 indices by such meetings plus the allowance alone. The bound leaves
 longer searches open. It gives no violation of the proposed deadline.
+
+## Matching the square-root lower bound
+
+`Collatz.Coupling.sharp` proves that for k ≥ 3 and N ≥ 8(k+2)2^k,
+
+    N² ≤ 6912 k S(N,k+1)²     and     k S(N,k+1)² ≤ C N².
+
+Here S is the neighbour score defined above, allowing unequal clocks
+and either neighbour. The upper bound only needs the left neighbour,
+at equal times with equal odd counts. The constant C is absolute and
+far too large for numerical estimates. The lower bound comes from
+`SquareRoot.square_score`.
+
+The proof considers affine pairs x + 3^a j, y + 3^b j with a ≤ b.
+Each bit of j produces two children. Reorder if necessary and let
+d = b−a. Track an integer w with |y/3^d − x| ≤ w². Depending on the
+parity of the first input, the next w can be taken to be the floor
+of 0.71w or 1.23w, plus two. Reordering at zero gap can only improve
+this bound. The average multiplier is 0.97.
+
+* `Coupling.lean` weights w by 0.98^d. A concave term proportional to
+  1−0.99^d pays for rounding when d moves. If the parities agree,
+  the shared low-bit count from `Return.tick` supplies the decrease.
+  Everything is scaled to integers.
+* `LagCost.lean` bounds the shared-bit cap at positive gap d by twice
+  the increment of T(d) = d + floor(d/2) + floor(d/4) + … .
+  Since T(d) ≤ 2d, the total cap cost through H is linear. A second
+  concave function uses this to pay for delays at each gap, with
+  initial cost O(H) at gap one and a barrier H² at gap H.
+* `Meeting.lean` handles small w at d = 0 separately. A uniformly
+  bounded number of extra bits suffices to force a meeting on at
+  least one branch. Charging the other branches proves a bound of
+  order 1/H on the fraction missing at time H².
+* `MeetingRate.lean` sums complete blocks and bounds the remainder.
+
+This proves a meeting rate in the range where the input supplies fresh
+binary digits. The neighbour criterion needs substantially fewer misses
+and allows longer clocks. The square-root lower bound prevents bridging
+that gap by improving just the constant.

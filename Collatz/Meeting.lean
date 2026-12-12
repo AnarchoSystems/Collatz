@@ -177,7 +177,7 @@ theorem small_chance (x y a w R : Nat) (l : w ≤ R) (h : Fits x y 0 w) :
   obtain ⟨i,u,v⟩ := parallel (R^2) y x a q (by omega)
   exact ⟨i,u.symm,v.symm⟩
 
-def Q (H : Nat) := scale H * base H
+def Q (H : Nat) := H * base H
 def Bill (H C k x y a b w : Nat) :=
   k*base H*miss x y a b k ≤ 2^k*(price H (b-a) x y w+C*Q H)
 def All (H C k : Nat) :=
@@ -187,10 +187,10 @@ theorem initial {H C k : Nat} (p : 0<H) (l : k≤C) : All H C k := by
   intro x y a b w _ _
   unfold Bill
   rw [Nat.mul_comm _ (miss ..)]
-  have u : base H ≤ Q H := Nat.le_mul_of_pos_left _ (Nat.mul_pos (by omega) p)
+  have u : base H ≤ Q H := Nat.le_mul_of_pos_left _ p
   exact Nat.mul_le_mul (bounded ..) (Nat.le_trans (Nat.mul_le_mul l u) (Nat.le_add_left ..))
 
-def expense (R D : Nat) := 1000000000+2^D*(R+2)+22*D
+def expense (R D : Nat) := 1000000000+2^D*(R+2)+60*D
 
 theorem restart {H C k R D x y a w : Nat} (p : 0<H) (dh : D ≤ H)
     (budget : 2^D*(expense R D+D) ≤ C)
@@ -204,7 +204,7 @@ theorem restart {H C k R D x y a w : Nat} (p : 0<H) (dh : D ≤ H)
       k*base H*miss u v i j k ≤ L := by
     have q := upper H (j-i) u v z p (by omega)
     have r := Nat.mul_le_mul_left (2^D) (Nat.add_le_add_right l 2)
-    have m : 1000000000+z+22*(j-i) ≤ E := by unfold E expense; omega
+    have m : 1000000000+z+60*(j-i) ≤ E := by unfold E expense; omega
     apply Nat.le_trans (prev _ _ _ _ _ o g)
     unfold L
     rw [Nat.add_mul]
@@ -217,7 +217,7 @@ theorem restart {H C k R D x y a w : Nat} (p : 0<H) (dh : D ≤ H)
     · exact f _ _ _ _ _ m q (by omega) hz
     rw [symm]
     exact f _ _ _ _ _ m q (by omega) hz)).2 win
-  have u : base H ≤ Q H := Nat.le_mul_of_pos_left _ (Nat.mul_pos (by omega) p)
+  have u : base H ≤ Q H := Nat.le_mul_of_pos_left _ p
   have add' : D*base H*miss x y a a (k+D) ≤ 2^D*(2^k*(D*Q H)) := by
     rw [← Nat.mul_assoc (2^D),← Nat.pow_add,Nat.add_comm D k,Nat.mul_comm _ (miss ..)]
     exact Nat.mul_le_mul (bounded ..) (Nat.mul_le_mul_left _ u)
@@ -309,7 +309,7 @@ theorem wide {H C k x y a w : Nat} (prev : All H C k) (p : 0<H)
 
 theorem main_bound {H C R D : Nat} (big : cutoff ≤ R) (len : D=2*R^2+3)
     (dh : D ≤ H) (budget : 2^D*(expense R D+D) ≤ C)
-    (k : Nat) (time : k ≤ duration H) : All H C k := by
+    (k : Nat) (time : k ≤ H^2) : All H C k := by
   have p : 0<H := by omega
   induction k using Nat.strongRecOn with
   | ind k ih =>
@@ -342,25 +342,25 @@ theorem main_bound {H C R D : Nat} (big : cutoff ≤ R) (len : D=2*R^2+3)
 theorem rate {H C R D : Nat} (big : cutoff ≤ R) (len : D=2*R^2+3)
     (dh : D ≤ H) (budget : 2^D*(expense R D+D) ≤ C)
     (x y a b w : Nat) (l : a≤b) (u : b-a≤H) (h : Fits x y (b-a) w) :
-    H*miss x y a b (duration H) ≤ 2^(duration H)*(1000000000+w+22*(b-a)+C) := by
+    H*miss x y a b (H^2) ≤ 2^(H^2)*(1000000000+w+60*(b-a)+C) := by
   have p : 0<H := by omega
-  have q := main_bound big len dh budget (duration H) (Nat.le_refl _) x y a b w l h
+  have q := main_bound big len dh budget (H^2) (Nat.le_refl _) x y a b w l h
   have e := upper H (b-a) x y w p u
   unfold Bill at q
   have t := Nat.le_trans q (Nat.mul_le_mul_left _ (Nat.add_le_add_right e (C*Q H)))
   change _ ≤ _ * (_ * Q H + _) at t
-  rw [← Nat.add_mul,← Nat.mul_assoc (2^(duration H))] at t
+  rw [← Nat.add_mul,← Nat.mul_assoc (2^(H^2))] at t
   refine Nat.le_of_mul_le_mul_right ?_ (show 0<Q H from Nat.mul_pos
-    (Nat.mul_pos (by omega) p) (Nat.pow_pos (by decide)))
-  have g : H*miss x y a b (duration H)*Q H =
-      duration H*base H*miss x y a b (duration H) := by
-    unfold Q scale duration; rw [Nat.pow_two]; ac_rfl
+    p (Nat.pow_pos (by decide)))
+  have g : H*miss x y a b (H^2)*Q H =
+      H^2*base H*miss x y a b (H^2) := by
+    unfold Q; rw [Nat.pow_two]; ac_rfl
   rwa [g]
 
 /-- Uniform in the location of both translates and the common slope. -/
 theorem translates :
     ∃ C : Nat, ∀ H x y a w, x≤y → y≤x+w^2 →
-      H*miss x y a a (duration H) ≤ 2^(duration H)*(w+C) := by
+      H*miss x y a a (H^2) ≤ 2^(H^2)*(w+C) := by
   let R := cutoff
   let D := 2*R^2+3
   let C := 2^D*(expense R D+D)

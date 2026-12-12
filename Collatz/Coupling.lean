@@ -1,3 +1,4 @@
+import Collatz.LagCost
 import Collatz.Translate
 
 /-! Simultaneous control of the slope gap and the offset of two affine
@@ -84,11 +85,6 @@ theorem wt_bound {H d : Nat} (l : d≤H) :
   · rw [← Nat.mul_assoc,← Nat.mul_assoc 98]
     exact Nat.mul_le_mul_right _ (a d)
 
-def lag (d x y : Nat) := delay x y (Return.cap d d)
-
-theorem lag_bound (d x y : Nat) : lag d x y ≤ 2*d :=
-  Nat.le_trans (spec ..).1 (spec ..).1
-
 def base (H : Nat) := 100^H
 def pot (H d x y w : Nat) :=
   1000000000*(base H-Z H d) + W H d*(w+8*lag d x y)
@@ -135,13 +131,12 @@ theorem jump {H d : Nat} (l : d+1<H) (x y u v s t w : Nat) :
   change _ + W H (d+2)*i + (_+W H d*j) +2 ≤ _
   omega
 
-def scale (H : Nat) := (4*H+1)*H
-def pad (H d x y : Nat) := energy H d + 2*lag d x y
+def pad (H d x y : Nat) := curve H d + 2*lag d x y
 def price (H d x y w : Nat) :=
-  pot H d x y w * scale H + pad H d x y * base H
+  pot H d x y w * H + pad H d x y * base H
 
 theorem upper (H d x y w : Nat) (p : 0<H) (l : d≤H) :
-    price H d x y w ≤ (1000000000+w+22*d)*(scale H*base H) := by
+    price H d x y w ≤ (1000000000+w+60*d)*(H*base H) := by
   have f : pot H d x y w ≤ (1000000000+w+16*d)*base H := by
     obtain ⟨a,b,_⟩ := wt_bound l
     have e : W H d ≤ base H := Nat.le_trans a b
@@ -149,23 +144,17 @@ theorem upper (H d x y w : Nat) (p : 0<H) (l : d≤H) :
     rw [show 1000000000+w+16*d=1000000000+(w+16*d) by omega,Nat.add_mul,Nat.mul_comm (w+16*d)]
     exact Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.sub_le ..))
       (Nat.mul_le_mul e (by have := lag_bound d x y; omega))
-  have g : pad H d x y ≤ 6*d*scale H := by
-    have u : H^2-(H-d)^2 ≤ 2*d*H := by
-      obtain ⟨i,rfl⟩ := Nat.exists_eq_add_of_le l
-      rw [Nat.add_sub_cancel_left,Nat.pow_two,Nat.add_mul,Nat.mul_add,Nat.mul_add,
-        Nat.pow_two,Nat.mul_comm i d,Nat.mul_add,Nat.mul_assoc,Nat.mul_assoc]
-      omega
-    have a := Nat.mul_le_mul_left (4*H+1) u
-    rw [show (4*H+1)*(2*d*H)=2*d*scale H by unfold scale; ac_rfl] at a
-    have e : d ≤ d*scale H := Nat.le_mul_of_pos_right _ (Nat.mul_pos (by omega) p)
+  have g : pad H d x y ≤ 44*d*H := by
     have := lag_bound d x y
-    unfold pad energy
-    rw [Nat.mul_assoc 2] at a
-    rw [Nat.mul_assoc 6]
+    have := Nat.le_mul_of_pos_right d p
+    unfold pad
+    rw [Nat.mul_assoc 44]
+    have h := curve_top H d
+    rw [Nat.mul_assoc 40] at h
     omega
   unfold price
-  rw [show 1000000000+w+22*d=1000000000+w+16*d+6*d by omega,Nat.add_mul,
-    ← Nat.mul_assoc,← Nat.mul_assoc (6*d),Nat.mul_right_comm _ (scale H)]
+  rw [show 1000000000+w+60*d=1000000000+w+16*d+44*d by omega,Nat.add_mul,
+    ← Nat.mul_assoc,← Nat.mul_assoc (44*d),Nat.mul_right_comm _ (H)]
   exact Nat.add_le_add (Nat.mul_le_mul_right _ f) (Nat.mul_le_mul_right _ g)
 
 theorem jump_price {H d : Nat} (l : d+1<H) (x y u v s t w : Nat) :
@@ -173,13 +162,10 @@ theorem jump_price {H d : Nat} (l : d+1<H) (x y u v s t w : Nat) :
     2*price H (d+1) x y w := by
   have a := jump l x y u v s t w
   have b : pad H (d+2) u v + pad H d s t +2 ≤ 2*pad H (d+1) x y := by
-    have c := bend H (d+1) (by omega) l
-    rw [Nat.add_sub_cancel,show d+1+1=d+2 by rfl] at c
-    have := lag_bound (d+2) u v
-    have := lag_bound d s t
+    have := curvature l u v s t
     unfold pad
     omega
-  have c := Nat.mul_le_mul_right (scale H) a
+  have c := Nat.mul_le_mul_right (H) a
   have e := Nat.mul_le_mul_right (base H) b
   rw [Nat.add_mul,Nat.add_mul,Nat.mul_assoc 2] at c e
   unfold price
@@ -193,7 +179,7 @@ theorem flat_price (H d x y u v s t w : Nat)
     have := flat (H:=H) (w:=w) l
     unfold pot; omega
   have b : pad H d u v + pad H d s t +2 ≤ 2*pad H d x y := by unfold pad; omega
-  have c := Nat.mul_le_mul_right (scale H) a
+  have c := Nat.mul_le_mul_right (H) a
   have e := Nat.mul_le_mul_right (base H) b
   rw [Nat.add_mul,Nat.mul_assoc 2] at c
   rw [Nat.add_mul,Nat.add_mul,Nat.mul_assoc 2] at e
@@ -203,9 +189,9 @@ theorem flat_price (H d x y u v s t w : Nat)
 def cutoff : Nat := 100000000000
 
 theorem at_zero (H x y w : Nat) :
-    price H 0 x y w = w*(scale H*base H) := by
+    price H 0 x y w = w*(H*base H) := by
   have l : lag 0 x y = 0 := by have := lag_bound 0 x y; omega
-  simp [price,pot,pad,W,Z,wt,energy,l,base]
+  simp [price,pot,pad,W,Z,wt,curve,l,base]
   ac_rfl
 
 theorem large {H w i j d e : Nat} (p : 0 < H) (h : cutoff ≤ w)
@@ -216,18 +202,20 @@ theorem large {H w i j d e : Nat} (p : 0 < H) (h : cutoff ≤ w)
   have b := upper H e s t j p (by omega)
   have c := Nat.add_le_add a b
   rw [← Nat.add_mul] at c
-  have f : base H ≤ scale H*base H := Nat.le_mul_of_pos_left _ (Nat.mul_pos (by omega) p)
+  have f : base H ≤ H*base H := Nat.le_mul_of_pos_left _ p
   rw [at_zero,← Nat.mul_assoc 2 w]
   apply Nat.le_trans (Nat.add_le_add c (Nat.mul_le_mul_left 2 f))
   rw [← Nat.add_mul]
   exact Nat.mul_le_mul_right _ (by unfold cutoff at h; omega)
 
 theorem barrier {H d : Nat} (l : H ≤ d) (x y w : Nat) :
-    duration H * base H ≤ price H d x y w := by
-  have b : duration H ≤ pad H d x y := by
-    unfold pad energy duration
-    rw [Nat.sub_eq_zero_of_le l]
-    simp
+    H^2 * base H ≤ price H d x y w := by
+  have b : H^2 ≤ pad H d x y := by
+    have := curve_floor H d
+    rw [Nat.min_eq_right l] at this
+    unfold pad
+    rw [Nat.pow_two]
+    omega
   exact Nat.le_trans (Nat.mul_le_mul_right _ b) (Nat.le_add_left ..)
 
 end Collatz.Coupling
