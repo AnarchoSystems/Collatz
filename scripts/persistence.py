@@ -1,4 +1,4 @@
-"""Measure the finite sums in Collatz/Persistence.lean using exact integers.
+"""Measure the finite sums in obstructions/transport/Persistence.lean using exact integers.
 
 For the comparison map only, discard entire starts that hit its odd fixed
 point 1 during the observation period. Remaining starts give a lower bound.

@@ -1,4 +1,4 @@
-import Collatz.Certificate
+import obstructions.certificate.Certificate
 
 /- Optional finite check. Run after lake build with the pinned toolchain. -/
 namespace Collatz.Distribution

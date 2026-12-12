@@ -1,7 +1,11 @@
 name = "collatz"
 version = "0.1.0"
-defaultTargets = ["Collatz"]
+defaultTargets = ["Collatz", "obstructions"]
 
 [[lean_lib]]
 name = "Collatz"
 globs = ["Collatz.+"]
+
+[[lean_lib]]
+name = "obstructions"
+globs = ["obstructions.+"]

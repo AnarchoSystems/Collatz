@@ -1,0 +1,32 @@
+# What has already been tried
+
+Start with the row closest to the proposed proof. A failed bound rules out
+that bound under its stated quantifiers. Several other rows record a missing
+estimate or an equivalent reformulation, which could still be useful if
+someone supplies a genuinely new estimate. [Details](DETAILS.md) covers
+the first seven rows. The last two have separate notes.
+
+| Folder | Attempt and useful result | Where it stops |
+| --- | --- | --- |
+| [ancestors](ancestors/) | Steer inverse trees into every progression. One bad component forces at least s³ bad starts below Cs⁴ in each progression, with short interval variants. | The sieve bounds failure to **drop**. A start can drop and still fail to reach 1. No matching upper bound on the bad basin. |
+| [neighbors](neighbors/) | Count boundaries of invariant colourings via nearby orbits, synchronize translated blocks and couple equal slopes. | Short observation leaves too many pairs unresolved. The square-root scale is sharp up to constants. Improving the constant alone cannot give the required rate. Distant is exploratory and unaudited. |
+| [least](least/) | Work backward from a first bad pair or a least counterexample. Restrict its residues and force one halving after the initial rise. | Admissible pairs can touch the quarter threshold then rise arbitrarily long. Strict descent has no uniform deadline. Bounded waiting also fails to connect the sequence. |
+| [density](density/) | Compress repeated endpoint pairs, use the highest differing bit, or combine a logarithmic boundary bound with positive density. | Large odd-count gaps defeat deadlines. Early highest-bit meetings are exponentially rare. Removing extreme gaps still leaves an unproved meeting test. Check which statements assume external density. |
+| [transport](transport/) | Charge parity imbalance to a global square sum and average over extra high bits. | A short list of widths suffices but still needs control of the chosen block. Entire translated blocks can be exceptional. Transfer to the initial block is equivalent to Collatz. |
+| [certificate](certificate/) | Count fresh indices at a fixed clock. The proposed certificate rejects the mirror even at late scales. | Finite checks do not propagate through all doublings. Short orbit segments cannot cover enough fresh indices. |
+| [sign](sign/) | Exploit the sign through invariant colourings, inverse corrections or near returns. | A reflected mirror boundary survives any fixed linear enlargement. Equal inverse splitting retains at least 5/12 on average. Arbitrary finite near-return directions and congruences occur even en route to 1. |
+| [sparse](sparse/) | [abc and two rises](sparse/DIOPHANTINE.md), then [linear forms](sparse/SUBSPACE.md) for few turns or bounded mirror errors. | The conditional bounds depend on the number of turns or errors. There is no uniform bound on that number for a putative counterexample. |
+| [overlap](overlap/) | [Charge shared prime factors once](overlap/JOINT.md) across two adjacent nonzero corrections. | For slow escape the gcd is subexponential uniformly over cuts. With abc the combined radical already costs t+o(t) bits. The plane bound has genuine cycle exceptions. Fast escape can make the height cost large. |
+
+## Screening a new idea
+
+* Separate nontrivial cycles from nonrepeating escape. A return argument
+  can miss the second case entirely.
+* Try the cycle through 1 and mirror cycles through 5 and 17. Identify
+  the exact premise that fails for each relevant example.
+* Distinguish an exceptional set of density zero from an empty set,
+  finite verification from a uniform bound, and a conditional theorem
+  from verification of its input.
+* For exact hypotheses read the named Lean theorem. Module imports use
+  the path, for example `import obstructions.overlap.Ratios`. Declarations
+  retain their historical namespaces.

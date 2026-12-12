@@ -1,7 +1,7 @@
-import Collatz.TopBit
-import Collatz.Balanced
-import Collatz.Compression
-import Collatz.LogGap
+import obstructions.density.TopBit
+import obstructions.density.Balanced
+import obstructions.density.Compression
+import obstructions.density.LogGap
 import CollatzPosDens.Definitions
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
