@@ -285,16 +285,35 @@ its finite hypotheses with growing initial height.
 
 ## E. Conditional inputs from the December 2026 manuscripts
 
-The user accepts results conditional on the unrefereed claims in the
-openai/math release (explicit abc c ≤ K_ε rad(abc)^(1+ε), an effective
-Vojta height inequality) and the Claude-aided abc/Vojta announcement.
-State each as a named Lean hypothesis, never an axiom, quoting the exact
-form and constants. Then revisit [sparse](../obstructions/sparse/) and
-[overlap](../obstructions/overlap/): both already use abc and stop at a
-bound depending on the number of turns, or at a radical cost of t+o(t)
-bits. Ask first whether **effectivity** or **Vojta for higher-dimensional
-varieties** changes those exact failures. Ineffective abc is already
-in the archive. Record the dependence explicitly in the obstruction row.
+Results conditional on the unrefereed openai/math claims are acceptable,
+as explicit hypotheses, never axioms. **Most of this is already done:**
+`Diophantine.ABC q B` ([DIOPHANTINE.md](../obstructions/sparse/DIOPHANTINE.md)),
+`Plane.Vojta` ([JOINT.md](../obstructions/overlap/JOINT.md)) and
+`Sparse.cycles` (abc + Subspace give bounded period for cycles with
+boundedly many turns). Read those before adding anything.
+
+What the release actually states in Lean (lean/OAI/NumberTheory, read
+2026-12-13, manuscripts themselves not read):
+
+* `abc.variants.lt_constant_mul`: ∃ K for each ε, no formula.
+* `ABC/Effective/Main.lean`, `explicit_abc_bound`: c ≤ cutoff δ · rad^(1+δ)
+  for coprime a+b=c, with cutoff computable for rational δ.
+* `Vojta/Main.lean`, `truncated_height_inequality` (Theorem A): the
+  constant C and the proper closed exceptional set Z are existential.
+  As stated it is **not** effective. Theorem B and strong Bombieri–Lang
+  likewise have existential constants.
+
+Assessment. Effectivity of abc alone does not move any obstruction row.
+Cycles with boundedly many turns are already excluded effectively and
+unconditionally by Baker's method (Simons–de Weger m-cycles). Every row
+stops at an **unbounded** number of turns or at a radical cost t+o(t),
+and an explicit K_ε changes only constants there. A new conditional
+direction must name an inequality whose strength grows with the number
+of turns. Candidates: a higher-dimensional Vojta on a variety whose
+dimension grows with the turns (then Z and C depend on the dimension,
+so uniformity is the whole problem), or abc for n-term sums with a
+dimension-uniform exponent. The second is known false in general
+(Browkin–Brzeziński examples), so check the exact formulation first.
 
 ## Suggested handoff order
 
