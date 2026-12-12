@@ -1,3 +1,4 @@
+import Collatz.Fresh
 import Collatz.Energy
 import Collatz.Distinct
 import Collatz.TopDelay
@@ -81,3 +82,6 @@ import Collatz.Mirror
 #print axioms Collatz.Energy.propagation
 #print axioms Collatz.Energy.detection
 #print axioms Collatz.Energy.of_control
+#print axioms Collatz.Energy.fresh_both
+#print axioms Collatz.Energy.beyond
+#print axioms Collatz.Energy.of_outside

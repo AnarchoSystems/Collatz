@@ -548,3 +548,11 @@ tree supplies enough such starts to contradict the propagated bound.
 
 `Energy.of_control` combines these proofs without an external density
 assumption. The control estimates over the full time range are open.
+
+`Energy.fresh_both` in `Fresh.lean`
+gives A = B = Nt and D = 2Nt when 2t ≤ k. This uses exact parity
+pairing and the uniform low-bit transport from the highest-bit argument.
+`beyond` proves both estimates with C = 3 even when 2t > k, provided
+(2t−k)² ≤ t. The unexposed suffix may be completely biased. Its effect
+on the imbalance is at most its length. `of_outside` leaves only the
+times beyond this range as a hypothesis.
