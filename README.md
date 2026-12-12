@@ -624,3 +624,15 @@ some such m,h for which
 That would give F(0) ≤ 3+4^n, contradicting the lower bound 8^n/C
 forced by any counterexample. The exact column estimate allows
 exceptional choices of the higher bits, including all zeros.
+
+`Tilt.exceptional` proves that a translation-independent version of the
+helper is false. For every fixed n ≥ 2 and all sufficiently large m, one
+can choose h and a block inside the average where **all 16^n starts
+are flagged**. The earlier synchronization theorem makes the starts
+share an endpoint. Its remaining progression has odd stride, so further
+bits can impose a long run of odd steps. The bad block can depend on m.
+
+`Tilt.transfer_iff` checks the converse as well. If Collatz holds, every
+fixed block eventually has zero flags as m grows. Proving the comparison
+for the initial block is equivalent to the original conjecture. The
+averaging calculation by itself does not give that comparison.
