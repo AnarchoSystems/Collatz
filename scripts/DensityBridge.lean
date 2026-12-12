@@ -1,3 +1,4 @@
+import Collatz.TopBit
 import Collatz.Balanced
 import Collatz.Compression
 import Collatz.LogGap
@@ -69,6 +70,10 @@ theorem endpoint_packet_iff (h : EndpointStatement) : Conjecture ↔ Compression
 theorem endpoint_balanced_iff (h : EndpointStatement) : Conjecture ↔ Balanced.Test :=
   Balanced.balanced_iff (of_endpoint h)
 
+theorem endpoint_top_iff (h : EndpointStatement) : Conjecture ↔ TopBit.Test :=
+  TopBit.top_iff (of_endpoint h)
+
+#print axioms endpoint_top_iff
 #print axioms endpoint_balanced_iff
 #print axioms endpoint_packet_iff
 #print axioms endpoint_log_iff

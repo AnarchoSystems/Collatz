@@ -1,3 +1,4 @@
+import Collatz.TopBit
 import Collatz.Balanced
 import Collatz.Delay
 import Collatz.Compression
@@ -63,3 +64,7 @@ import Collatz.Mirror
 #print axioms Collatz.Balanced.forced
 #print axioms Collatz.Balanced.excludes_linear
 #print axioms Collatz.Balanced.balanced_iff
+#print axioms Collatz.TopBit.independent
+#print axioms Collatz.TopBit.pressure
+#print axioms Collatz.TopBit.forced
+#print axioms Collatz.TopBit.top_iff

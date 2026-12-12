@@ -452,3 +452,30 @@ used at k = 65536 n in the delay construction.
 
 The bound does not establish a meeting deadline for the remaining
 pairs, or even that they eventually meet. This is the open step.
+
+## Flipping the highest bit
+
+`TopBit.lean` compares x and x+N for 0 ≤ x < N = 2^k. Their first
+k parity bits match exactly. At step k their endpoints are u and
+u+3^a, where u = run(x,k) and a = odds(x,k). Let F(k) count pairs
+with different outcomes. For lists of distinct odd starts below N
+reaching two fixed targets with different outcomes, of respective
+lengths A and B, `TopBit.pressure` proves
+
+    2 A B ≤ k N (3 F(k) + F(k+1)).
+
+This bound is unconditional. The key is an exact independence identity.
+Take a uniform integer below N² and fix its low bits x. The endpoint
+after k steps ranges through u+3^a j for 0 ≤ j < N. Since the stride
+is odd, the low k endpoint bits are uniform for every x. Comparing
+the outcomes of the low bits before and after each step costs at most
+the discrepancies from deleting high bits. Summing these costs along
+the k steps gives the bound.
+
+Under `LogGap.DensityInput`, a counterexample therefore forces
+3 F(k) + F(k+1) ≥ N/(C k) for some C at **every sufficiently large k**.
+`TopBit.top_iff` gives a finite meeting test. Write M(k,T) for the
+number of the above endpoint pairs that fail to meet within T further
+steps, allowing unequal clocks. For any C and lower cutoff K it suffices
+to find one k ≥ K and T with C k (3 M(k,T) + M(k+1,T)) < 2^k.
+The zero start is included and may always be missed.
