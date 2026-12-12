@@ -9,8 +9,8 @@ The proofs live in `Collatz/`. The original snapshot is preserved in the first G
 
 Fix an arithmetic progression r + dj with d positive and j ranging over
 the natural numbers. If even one positive integer fails to reach 1, there
-is a positive integer C such that **for every s, at least s² distinct
-positive terms of this progression up to C s³ fail to reach 1**.
+is a positive integer C such that **for every s, at least s³ distinct
+positive terms of this progression up to C s⁴ fail to reach 1**.
 The constant can depend on the progression and the counterexample.
 
 The formal statement is `Collatz.Forest.bad_in_progression`. It applies
@@ -30,26 +30,27 @@ coprime to 3, including 1.
    The remaining powers of 3 are handled by lifting one ternary digit at a
    time. See `uniform_time`.
 2. **Counting ancestors** in `BranchTable.lean` and `Forest.lean`. For every
-   y coprime to 3, select two odd predecessors x of the form (2ᵃy−1)/3
-   with 1 ≤ a ≤ 6. The kernel checks a table of weights W modulo 243
+   y coprime to 3, select four odd predecessors x of the form (2ᵃy−1)/3
+   with 1 ≤ a ≤ 12. The kernel checks a table of weights W modulo 243
    and allocations p modulo 729. For each branch it checks
 
-       (W(y) p)³ 2²ᵃ ≤ (10000 W(x))³ 9.
+       (W(y) p)⁴ 2³ᵃ ≤ (10000 W(x))⁴ 27.
 
-   The allocations sum to 10000. A request for k nodes assigns
-   floor(k p / 10000) nodes to each child. Counting the parent pays for
-   the rounding loss. The inequality preserves the size bound in `Fits`.
-   A nonperiodic root makes the two subtrees disjoint. For a periodic
+   The first two admissible exponents lie in [1,6]. Adding 6 to each
+   gives the other two. The allocations sum to 10000. A request for k nodes assigns
+   floor(k p / 10000) nodes to each child. The four floors lose at most
+   three units, so counting three units per parent gives at least k/3 nodes. The inequality preserves the size bound in `Fits`.
+   A nonperiodic root makes the four subtrees disjoint. For a periodic
    target the proof first selects an ancestor outside the cycle.
 3. **Transport to the progression** in `progression_count`. A target y
    reached in at most T steps has a corresponding input at most 2ᵀ y.
    Each input accounts for at most T+1 different targets. These two
-   constants change C and preserve the exponent 2/3.
+   constants change C and preserve the exponent 3/4.
 4. **Finite tests** in `tests_iff`. For any fixed nonnegative integer a
    and any fixed progression, it suffices to find arbitrarily large k
-   for which fewer than k^(2a) positive terms up to k^(3a+1) remain
-   unresolved after some finite time. Taking a = 1 gives the square
-   threshold at fourth powers. A counterexample would violate the test
+   for which fewer than k^(3a) positive terms up to k^(4a+1) remain
+   unresolved after some finite time. Taking a = 1 gives the cube
+   threshold at fifth powers. A counterexample would violate the test
    for every k ≥ C, by putting s = kᵃ in the lower bound above.
 
 ## Remaining gap
@@ -65,8 +66,8 @@ never reach 1. The earlier analysis of individual orbits is in
 
 The theorem `Collatz.Routes.shell` strengthens the count above. Fix a
 target m coprime to 3, a progression r + dj with d > 0 and a positive
-integer b. There is a C > 0 such that for every s > 0 and every N ≥ Cs³,
-at least s² distinct terms in the interval [N, (1+1/b)N] reach m.
+integer b. There is a C > 0 such that for every s > 0 and every N ≥ Cs⁴,
+at least s³ distinct terms in the interval [N, (1+1/b)N] reach m.
 
 * `Windows.lean` aligns the scale. A pigeonhole argument on normalized
   powers of 3 supplies ratios 2ᵉ/3ʲ arbitrarily close to 1 from above.
@@ -97,7 +98,7 @@ Collatz is equivalent to the following statement. For every integer K > 0,
 at every sufficiently large dyadic scale N = 2ⁱ, one can choose a finite
 T such that
 
-    K (1 + S(N,T))³ < N².
+    K (1 + S(N,T))⁴ < N³.
 
 Here is why few local disagreements would suffice.
 
@@ -106,7 +107,7 @@ Here is why few local disagreements would suffice.
    has the color of n. On ternary subdivision, 3n+2 has the color of
    2n+1. Consequently differences from the parent color in both
    subdivisions are bounded in terms of D(3N).
-2. If D(N)³/N² tends to zero, the normalized cost of subdivision is
+2. If D(N)⁴/N³ tends to zero, the normalized cost of subdivision is
    summable with geometric ratio at most 7/8. The lower bound on both
    colors supplies a mostly converging binary cell and a mostly
    nonconverging ternary cell, with few mistakes at every required depth.
@@ -143,7 +144,7 @@ Write T = k+1. If N ≥ 8(k+2)2ᵏ, then
 
     N ≤ 3 T² S(N,T).
 
-When N ≥ 27 T⁶ as well, the test fails even for K = 1. This only rules
+When N ≥ 81 T⁸ as well, the test fails even for K = 1. This only rules
 out short observation times. The theorem permits later meetings.
 
 For the proof, count odd steps on each of the three trajectories. Multiply

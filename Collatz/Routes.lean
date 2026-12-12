@@ -334,8 +334,8 @@ theorem transport {P Q H N b z m : Nat} (hp : 0 < P) (hq : 0 < Q)
   omega
 
 theorem shell (m r d b : Nat) (hm : m%3 ≠ 0) (hd : 0 < d) (hb : 0 < b) :
-    ∃ C : Nat, 0 < C ∧ ∀ s N : Nat, 0 < s → C*s^3 ≤ N →
-      ∃ zs : List Nat, s^2 ≤ zs.length ∧ zs.Nodup ∧
+    ∃ C : Nat, 0 < C ∧ ∀ s N : Nat, 0 < s → C*s^4 ≤ N →
+      ∃ zs : List Nat, s^3 ≤ zs.length ∧ zs.Nodup ∧
         ∀ z ∈ zs, Inside b N z ∧ (∃ i, z = r+d*i) ∧ Anc z m := by
   classical
   obtain ⟨J,L,H,f⟩ := fixed_slope r d hd
@@ -350,8 +350,8 @@ theorem shell (m r d b : Nat) (hm : m%3 ≠ 0) (hd : 0 < d) (hb : 0 < b) :
   have margin : (2*b+1)*(P*(1+H)) ≤ N :=
     Nat.le_trans (Nat.le_add_left _ (A*P)) (Nat.le_trans
       (Nat.le_mul_of_pos_right _ (Nat.pow_pos pos)) large)
-  have l : A*s^3 ≤ base P Q H N := by
-    have q : A*s^3 ≤ Q*N/P := by
+  have l : A*s^4 ≤ base P Q H N := by
+    have q : A*s^4 ≤ Q*N/P := by
       rw [Nat.le_div_iff_mul_le hp,Nat.mul_right_comm]
       apply Nat.le_trans _ (Nat.le_mul_of_pos_left _ hq)
       exact Nat.le_trans (Nat.mul_le_mul_right _ (Nat.le_add_right ..)) large
@@ -378,8 +378,8 @@ theorem shell (m r d b : Nat) (hm : m%3 ≠ 0) (hd : 0 < d) (hb : 0 < b) :
 -- conjecture fails. In particular an arbitrary common target cannot
 -- capture the whole window, whether or not its own fate is known.
 theorem two_basins (bad : ¬ Conjecture) (r d b : Nat) (hd : 0 < d) (hb : 0 < b) :
-    ∃ C : Nat, 0 < C ∧ ∀ s N : Nat, 0 < s → C*s^3 ≤ N →
-      ∀ p : Prop, ∃ zs : List Nat, s^2 ≤ zs.length ∧ zs.Nodup ∧
+    ∃ C : Nat, 0 < C ∧ ∀ s N : Nat, 0 < s → C*s^4 ≤ N →
+      ∀ p : Prop, ∃ zs : List Nat, s^3 ≤ zs.length ∧ zs.Nodup ∧
         ∀ z ∈ zs, Inside b N z ∧ (∃ i, z = r+d*i) ∧ (ReachesOne z ↔ p) := by
   obtain ⟨j,_,no⟩ := (mixed bad 1 3 0 (by decide)).2
   obtain ⟨A,a,f⟩ := shell 1 r d b (by decide) hd hb
@@ -402,8 +402,8 @@ def misses (r d b N y T : Nat) : List Nat :=
       !((List.range (T+1)).any fun t => run z t == y)
 
 theorem lower_misses (bad : ¬ Conjecture) (r d b : Nat) (hd : 0 < d) (hb : 0 < b) :
-    ∃ C : Nat, 0 < C ∧ ∀ s N : Nat, 0 < s → C*s^3 ≤ N →
-      ∀ y T, s^2 ≤ (misses r d b N y T).length := by
+    ∃ C : Nat, 0 < C ∧ ∀ s N : Nat, 0 < s → C*s^4 ≤ N →
+      ∀ y T, s^3 ≤ (misses r d b N y T).length := by
   obtain ⟨C,c,f⟩ := two_basins bad r d b hd hb
   refine ⟨C,c,fun s N hs h y T => ?_⟩
   obtain ⟨xs,l,n,w⟩ := f s N hs h (¬ ReachesOne y)
@@ -434,19 +434,19 @@ theorem within_run (x T : Nat) (h : hitsWithin x T = true) :
     · obtain ⟨i,l,f⟩ := ih _ e
       exact ⟨i+1,by omega,f⟩
 
-/-- At arbitrarily large fourth powers, test only a fixed progression
+/-- At arbitrarily large fifth powers, test only a fixed progression
     in the following window. The common target and time limit may vary.
     The positive direction takes y = 1. -/
 theorem coalescence (r d b : Nat) (hd : 0 < d) (hb : 0 < b) :
     Conjecture ↔ ∀ B : Nat, ∃ k ≥ B, ∃ y T,
-      (misses r d b (k^4) y T).length < k^2 := by
+      (misses r d b (k^5) y T).length < k^3 := by
   constructor
   · intro yes B
     let k := B+1
-    have p : 0 < k^4 := Nat.pow_pos (by unfold k; omega)
-    obtain ⟨t,f⟩ := clears yes ((b+1)*k^4)
+    have p : 0 < k^5 := Nat.pow_pos (by unfold k; omega)
+    obtain ⟨t,f⟩ := clears yes ((b+1)*k^5)
     refine ⟨k,by unfold k; omega,1,t,?_⟩
-    have e : misses r d b (k^4) 1 t = [] := by
+    have e : misses r d b (k^5) 1 t = [] := by
       apply List.eq_nil_iff_forall_not_mem.mpr
       intro z hz
       obtain ⟨l,h⟩ := List.mem_filter.mp hz
@@ -464,8 +464,8 @@ theorem coalescence (r d b : Nat) (hd : 0 < d) (hb : 0 < b) :
     intro bad
     obtain ⟨C,c,f⟩ := lower_misses bad r d b hd hb
     obtain ⟨k,l,y,T,w⟩ := tests C
-    have h : C*k^3 ≤ k^4 := by
-      rw [Nat.pow_succ k 3,Nat.mul_comm C]
+    have h : C*k^4 ≤ k^5 := by
+      rw [Nat.pow_succ k 4,Nat.mul_comm C]
       exact Nat.mul_le_mul_left _ l
     exact Nat.not_lt_of_ge (f k _ (by omega) h y T) w
 

@@ -140,10 +140,10 @@ theorem cost_sum (b t N : Nat) :
   rw [e,sum_plus,sum_scale,sum_blocks]
 
 -- A geometric series with common ratio 7/8 bounds the accumulated
--- error, since b^2 ≤ (7b/8)^3 for b = 2 or 3.
+-- error, since b^3 ≤ (7b/8)^4 for b = 2 or 3.
 theorem cost_bound (b : Nat) (base : b = 2 ∨ b = 3) (K : Nat) (hk : 0 < K)
-    (t N u v : Nat) (budget : (3*N)^2*v^3 ≤ u^3*K)
-    (rare : ∀ M ≥ N, (changes (3*M))^3*K ≤ (3*M)^2) :
+    (t N u v : Nat) (budget : (3*N)^3*v^4 ≤ u^4*K)
+    (rare : ∀ M ≥ N, (changes (3*M))^4*K ≤ (3*M)^3) :
     total (cost b t) 0 N * v ≤ 48*u*b^t := by
   induction t generalizing N u v with
   | zero =>
@@ -151,15 +151,15 @@ theorem cost_bound (b : Nat) (base : b = 2 ∨ b = 3) (K : Nat) (hk : 0 < K)
     simp [e,sum_constant]
   | succ t ih =>
     have l : N ≤ b*N := Nat.le_mul_of_pos_left N (by omega)
-    have quota : (3*(b*N))^2*(8*v)^3 ≤ (7*b*u)^3*K := by
-      have h : b^2 * 8^3 ≤ (7*b)^3 := by rcases base with rfl|rfl <;> decide
+    have quota : (3*(b*N))^3*(8*v)^4 ≤ (7*b*u)^4*K := by
+      have h : b^3 * 8^4 ≤ (7*b)^4 := by rcases base with rfl|rfl <;> decide
       have r := Nat.mul_le_mul budget h
       rw [Nat.mul_left_comm 3 b,Nat.mul_pow b,Nat.mul_pow 8,Nat.mul_pow (7*b)]
       simp only [Nat.mul_comm,Nat.mul_assoc,Nat.mul_left_comm] at r ⊢
       exact r
     have d := ih _ _ _ quota (fun M m => rare M (Nat.le_trans l m))
     have cap : changes (3*N)*v ≤ u := by
-      apply (Nat.pow_le_pow_iff_left (by decide : 3 ≠ 0)).mp
+      apply (Nat.pow_le_pow_iff_left (by decide : 4 ≠ 0)).mp
       apply Nat.le_of_mul_le_mul_right _ hk
       rw [Nat.mul_pow,Nat.mul_right_comm]
       exact Nat.le_trans (Nat.mul_le_mul_right _ (rare N (Nat.le_refl _))) budget
@@ -181,9 +181,9 @@ theorem cost_bound (b : Nat) (base : b = 2 ∨ b = 3) (K : Nat) (hk : 0 < K)
             exact Nat.le_trans r (Nat.le_of_eq (by ac_rfl)))
       _ = _ := by ac_rfl
 
-theorem clean (b t N s : Nat) (xs : List Nat) (nd : xs.Nodup) (len : s^2 ≤ xs.length)
+theorem clean (b t N s : Nat) (xs : List Nat) (nd : xs.Nodup) (len : s^3 ≤ xs.length)
     (lt : ∀ x ∈ xs, x < N)
-    (small : total (cost b t) 0 N * 512 ≤ 48*s^2*b^t)
+    (small : total (cost b t) 0 N * 512 ≤ 48*s^3*b^t)
     (hs : 0 < s) (hb : 0 < b) :
     ∃ x ∈ xs, ∀ i ≤ t, 8*mistakes b i x < b^i := by
   have some : ∃ x ∈ xs, 8*cost b t x < b^t := by
@@ -201,7 +201,7 @@ theorem clean (b t N s : Nat) (xs : List Nat) (nd : xs.Nodup) (len : s^2 ≤ xs.
     have l := Nat.le_trans (Nat.mul_le_mul_right (b^t) len)
       (Nat.le_trans (low xs (fun _ h => h)) (Nat.mul_le_mul_left 8
         (sum_total xs _ N nd lt)))
-    have p : 0 < s^2*b^t := Nat.mul_pos (Nat.pow_pos hs) (Nat.pow_pos hb)
+    have p : 0 < s^3*b^t := Nat.mul_pos (Nat.pow_pos hs) (Nat.pow_pos hb)
     rw [Nat.mul_assoc 48] at small
     omega
   obtain ⟨x,hx,c⟩ := some
@@ -275,30 +275,30 @@ theorem align (N : Nat) (hn : 0 < N) :
   exact ⟨a,f,w,g⟩
 
 -- If Collatz fails, infinitely often the number of neighboring starts
--- with different outcomes is at least a constant times N^(2/3).
+-- with different outcomes is at least a constant times N^(3/4).
 theorem many_changes (bad : ¬ Conjecture) :
-    ∃ K : Nat, 0 < K ∧ ∀ B : Nat, ∃ n ≥ B, n^2 ≤ (changes n)^3*K := by
+    ∃ K : Nat, 0 < K ∧ ∀ B : Nat, ∃ n ≥ B, n^3 ≤ (changes n)^4*K := by
   obtain ⟨C,c,f⟩ := Routes.two_basins bad 0 1 3 (by decide) (by decide)
-  let K := (3*(6*C))^2*512^3
+  let K := (3*(6*C))^3*512^4
   have hk : 0 < K := Nat.mul_pos
     (Nat.pow_pos (Nat.mul_pos (by decide) (Nat.mul_pos (by decide) c))) (by decide)
   refine ⟨K,hk,fun B => ?_⟩
   apply Classical.byContradiction
   intro no
   let s := B+1
-  let D := C*s^3
+  let D := C*s^4
   let N := 6*D
   have hs : 0 < s := by unfold s; omega
-  have dl : s ≤ D := Nat.le_trans (by simpa using Nat.pow_le_pow_right hs (by decide : 1 ≤ 3))
+  have dl : s ≤ D := Nat.le_trans (by simpa using Nat.pow_le_pow_right hs (by decide : 1 ≤ 4))
     (Nat.le_mul_of_pos_left _ c)
   have hn : 0 < N := by unfold N; omega
-  have rare (M : Nat) (l : M ≥ N) : (changes (3*M))^3*K ≤ (3*M)^2 := by
+  have rare (M : Nat) (l : M ≥ N) : (changes (3*M))^4*K ≤ (3*M)^3 := by
     exact Nat.le_of_not_gt (fun h => no ⟨3*M,by unfold N at l; unfold s at dl; omega,
       Nat.le_of_lt h⟩)
-  have budget : (3*N)^2*512^3 ≤ (s^2)^3*K := by
+  have budget : (3*N)^3*512^4 ≤ (s^3)^4*K := by
     unfold K N D
-    rw [← Nat.mul_assoc 6,← Nat.mul_assoc 3,Nat.mul_pow,← Nat.pow_mul s 3 2,
-      ← Nat.pow_mul s 2 3,Nat.mul_comm 3 2]
+    rw [← Nat.mul_assoc 6,← Nat.mul_assoc 3,Nat.mul_pow,← Nat.pow_mul s 4 3,
+      ← Nat.pow_mul s 3 4,Nat.mul_comm 4 3]
     exact Nat.le_of_eq (by ac_rfl)
   obtain ⟨T,scale⟩ := align N hn
   obtain ⟨xs,lx,nx,px⟩ := f s (3*D) hs (by unfold D; omega) True
@@ -332,19 +332,19 @@ theorem refinement (N : Nat) : changes (2*N) = changes N + 2*islands N := by
   rw [← sum_blocks,← sum_scale,← sum_plus]
   simp only [local_step]
 
-theorem cubic (x y : Nat) : (x+2*y)^3 ≤ 2*x^3 + 1000*y^3 := by
-  by_cases h : 8*y ≤ x
-  · have l := Nat.pow_le_pow_left (show 4*(x+2*y) ≤ 5*x by omega) 3
-    rw [Nat.mul_pow,Nat.mul_pow 5] at l
+theorem quartic (x y : Nat) : (x+2*y)^4 ≤ 2*x^4 + 104976*y^4 := by
+  by_cases h : 16*y ≤ x
+  · have l := Nat.pow_le_pow_left (show 8*(x+2*y) ≤ 9*x by omega) 4
+    rw [Nat.mul_pow,Nat.mul_pow 9] at l
     omega
-  · have l := Nat.pow_le_pow_left (show x+2*y ≤ 10*y by omega) 3
-    rw [Nat.mul_pow 10] at l
+  · have l := Nat.pow_le_pow_left (show x+2*y ≤ 18*y by omega) 4
+    rw [Nat.mul_pow 18] at l
     omega
 
 theorem propagate (K B : Nat)
-    (small : ∀ i ≥ B, (islands (2^i))^3*(1000*K) ≤ (2^i)^2) :
-    ∃ C : Nat, ∀ i ≥ B, (changes (2^i))^3*K ≤ C*2^i + (2^i)^2 := by
-  let C := (changes (2^B))^3*K
+    (small : ∀ i ≥ B, (islands (2^i))^4*(104976*K) ≤ (2^i)^3) :
+    ∃ C : Nat, ∀ i ≥ B, (changes (2^i))^4*K ≤ C*2^i + (2^i)^3 := by
+  let C := (changes (2^B))^4*K
   refine ⟨C,fun i hi => ?_⟩
   obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le hi
   induction j with
@@ -354,17 +354,17 @@ theorem propagate (K B : Nat)
   | succ j ih =>
     specialize ih (by omega)
     rw [← Nat.add_assoc,Nat.pow_succ 2 (B+j),Nat.mul_comm _ 2,refinement]
-    have h := Nat.mul_le_mul_right K (cubic (changes (2^(B+j))) (islands (2^(B+j))))
-    rw [Nat.right_distrib,Nat.mul_assoc 2,Nat.mul_comm 1000,Nat.mul_assoc _ 1000] at h
+    have h := Nat.mul_le_mul_right K (quartic (changes (2^(B+j))) (islands (2^(B+j))))
+    rw [Nat.right_distrib,Nat.mul_assoc 2,Nat.mul_comm 104976,Nat.mul_assoc _ 104976] at h
     have := small (B+j) (by omega)
     rw [Nat.mul_left_comm C 2,Nat.mul_pow 2]
     omega
 
 theorem frequent_islands (bad : ¬ Conjecture) :
-    ∃ K : Nat, 0 < K ∧ ∀ B, ∃ i ≥ B, (2^i)^2 ≤ (islands (2^i))^3*K := by
+    ∃ K : Nat, 0 < K ∧ ∀ B, ∃ i ≥ B, (2^i)^3 ≤ (islands (2^i))^4*K := by
   obtain ⟨k,hk,h⟩ := many_changes bad
-  let K := k*9
-  refine ⟨1000*K,by unfold K; omega,fun B => ?_⟩
+  let K := k*17
+  refine ⟨104976*K,by unfold K; omega,fun B => ?_⟩
   apply Classical.byContradiction
   intro no
   obtain ⟨C,g⟩ := propagate K B (fun i l =>
@@ -385,14 +385,17 @@ theorem frequent_islands (bad : ¬ Conjecture) :
     have s := split_total edge 0 n (2^i-n)
     rw [Nat.add_sub_of_le (Nat.le_of_lt up)] at s
     unfold changes; omega
-  have f := Nat.le_trans a (Nat.mul_le_mul_right k (Nat.pow_le_pow_left e 3))
-  have p := Nat.pow_le_pow_left down 2
-  have q := Nat.mul_le_mul_right (2^i) (show C ≤ 2^i by omega)
+  have f := Nat.le_trans a (Nat.mul_le_mul_right k (Nat.pow_le_pow_left e 4))
+  have p := Nat.pow_le_pow_left down 3
+  have self : 2^i ≤ (2^i)^2 := by
+    simpa using Nat.pow_le_pow_right (Nat.pow_pos (by decide : 0 < 2) (n:=i)) (by decide : 1 ≤ 2)
+  have q := Nat.mul_le_mul_right (2^i) (show C ≤ (2^i)^2 by omega)
   rw [Nat.mul_pow 2] at p
   unfold K at c
   rw [← Nat.mul_assoc] at c
-  rw [← Nat.pow_two] at q
-  have z : 0 < n^2 := Nat.pow_pos (by omega)
+  rw [← Nat.pow_succ (2^i) 2] at q
+  change C*2^i ≤ (2^i)^3 at q
+  have z : 0 < n^3 := Nat.pow_pos (by omega)
   omega
 
 -- A finite test compares the odd start to its two neighbors. Either
@@ -438,7 +441,7 @@ theorem island_bound (N T : Nat) : islands N ≤ 1 + score N T := by
     all odd starts meet either neighbor. The time bound may vary with
     the scale, and meeting does not have to take place at 1. -/
 theorem neighbors_iff : Conjecture ↔
-    ∀ K : Nat, ∃ B, ∀ i ≥ B, ∃ T, (1+score (2^i) T)^3*K < (2^i)^2 := by
+    ∀ K : Nat, ∃ B, ∀ i ≥ B, ∃ T, (1+score (2^i) T)^4*K < (2^i)^3 := by
   constructor
   · intro yes K
     refine ⟨K,fun i l => ?_⟩
@@ -457,8 +460,10 @@ theorem neighbors_iff : Conjecture ↔
       | succ n ih => rw [total,ih (by omega),meet _ (by omega) (by omega)]
     have h : K < 2^i := Nat.lt_of_le_of_lt l Nat.lt_two_pow_self
     refine ⟨T,?_⟩
-    rw [zero _ (Nat.le_refl _),Nat.pow_two (2^i)]
-    simpa using Nat.lt_of_lt_of_le h (Nat.le_mul_of_pos_left (2^i) (Nat.pow_pos (by decide)))
+    rw [zero _ (Nat.le_refl _)]
+    have q : 2^i ≤ (2^i)^3 := by
+      simpa using Nat.pow_le_pow_right (Nat.pow_pos (by decide : 0 < 2) (n:=i)) (by decide : 1 ≤ 3)
+    simpa using Nat.lt_of_lt_of_le h q
   · intro tests
     apply Classical.byContradiction
     intro bad
@@ -467,6 +472,6 @@ theorem neighbors_iff : Conjecture ↔
     obtain ⟨i,l,w⟩ := f B
     obtain ⟨T,e⟩ := h i l
     exact Nat.not_lt_of_ge (Nat.le_trans w
-      (Nat.mul_le_mul_right K (Nat.pow_le_pow_left (island_bound _ T) 3))) e
+      (Nat.mul_le_mul_right K (Nat.pow_le_pow_left (island_bound _ T) 4))) e
 
 end Collatz.Boundaries

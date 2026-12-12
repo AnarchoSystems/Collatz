@@ -260,8 +260,8 @@ theorem short_score (N k : Nat) (big : 2^k*(8*(k+2)) ≤ N) :
   exact Nat.le_trans high (Nat.mul_le_mul_left _ (Nat.le_trans h (Nat.mul_le_mul_left _ mono)))
 
 theorem cutoff (N k : Nat) (big : 2^k*(8*(k+2)) ≤ N)
-    (poly : 27*(k+1)^6 ≤ N) : N^2 ≤ (score N (k+1))^3 := by
-  have l := Nat.pow_le_pow_left (short_score N k big) 3
+    (poly : 81*(k+1)^8 ≤ N) : N^3 ≤ (score N (k+1))^4 := by
+  have l := Nat.pow_le_pow_left (short_score N k big) 4
   rw [Nat.mul_pow,Nat.mul_pow,← Nat.pow_mul] at l
   have p : 0 < N := Nat.lt_of_lt_of_le
     (Nat.mul_pos (by decide) (Nat.pow_pos (by omega))) poly

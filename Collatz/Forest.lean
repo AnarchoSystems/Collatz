@@ -7,7 +7,7 @@ variable {x y z a b p k B : Nat}
 
 def Branch (y x a p : Nat) :=
   0 < a ∧ 0 < p ∧ p < 10000 ∧ 2^a*y = 3*x+1 ∧ x%3 ≠ 0 ∧
-  (W y*p)^3 * (2^a)^2 ≤ (10000*W x)^3 * 9
+  (W y*p)^4 * (2^a)^3 ≤ (10000*W x)^4 * 27
 
 theorem lift_check (h : check (y%729) a p) : ∃ x, Branch y x a p := by
   obtain ⟨ha,hp,lt,e,unit,c⟩ := h
@@ -26,19 +26,24 @@ theorem lift_check (h : check (y%729) a p) : ∃ x, Branch y x a p := by
     omega
   · rw [v,← w]; exact c
 
-theorem branch_pair (u : y%3 ≠ 0) :
+theorem branches (u : y%3 ≠ 0) :
     0 < W y ∧ W y ≤ 100000 ∧
-    ∃ x z a b p, a < b ∧ Branch y x a p ∧ Branch y z b (10000-p) := by
+    ∃ x z v w a b p q s u, a < b ∧ b < a+6 ∧ p+q+s+u = 10000 ∧
+      Branch y x a p ∧ Branch y z b q ∧ Branch y v (a+6) s ∧ Branch y w (b+6) u := by
   have h := table ⟨y%729,by omega⟩ (by
     change y%729%3 ≠ 0
     rw [Nat.mod_mod_of_dvd _ (by decide : 3 ∣ 729)]
     exact u)
-  obtain ⟨n,l,ab,c,d⟩ := h
+  obtain ⟨n,l,ab,ba,c,d,e,f⟩ := h
   obtain ⟨x,hx⟩ := lift_check (y := y) c
   obtain ⟨z,hz⟩ := lift_check (y := y) d
-  have w : W (y%729) = W y := by unfold W; rw [Nat.mod_mod_of_dvd _ (by decide : 243 ∣ 729)]
-  rw [← w]
-  exact ⟨n,l,x,z,_,_,_,ab,hx,hz⟩
+  obtain ⟨v,hv⟩ := lift_check (y := y) e
+  obtain ⟨w,hw⟩ := lift_check (y := y) f
+  have eq : W (y%729) = W y := by unfold W; rw [Nat.mod_mod_of_dvd _ (by decide : 243 ∣ 729)]
+  rw [← eq]
+  refine ⟨n,l,x,z,v,w,_,_,_,_,_,_,ab,ba,?_,hx,hz,hv,hw⟩
+  have := hw.2.1
+  omega
 
 theorem Branch.odd (h : Branch y x a p) : x%2 = 1 := by
   obtain ⟨l,_,_,e,_⟩ := h
@@ -108,37 +113,37 @@ theorem disjoint {w u v : Nat} (ap : Aperiodic y) (l : a < b)
   rw [← f,← run_add,Nat.add_sub_of_le (by omega : j ≤ i),e,h.odd] at even
   contradiction
 
--- The budget k at y allows k distinct starting values bounded by B.
-def Fits (y k B : Nat) := 100000^3 * k^3 * y^2 ≤ B^2 * (W y)^3
+-- The budget k at y allows at least k/3 distinct starting values bounded by B.
+def Fits (y k B : Nat) := 100000^4 * k^4 * y^3 ≤ B^3 * (W y)^4
 
 theorem allocation (h : Branch y x a p) (k : Nat) :
-    (W y)^3 * (k*p/10000)^3 * x^2 ≤ k^3 * y^2 * (W x)^3 := by
+    (W y)^4 * (k*p/10000)^4 * x^3 ≤ k^4 * y^3 * (W x)^4 := by
   have estimate := h.2.2.2.2.2
   have e := h.2.2.2.1
-  have r := Nat.pow_le_pow_left (show 3*x ≤ 2^a*y by omega) 2
-  have s := Nat.pow_le_pow_left (Nat.div_mul_le_self (k*p) 10000) 3
+  have r := Nat.pow_le_pow_left (show 3*x ≤ 2^a*y by omega) 3
+  have s := Nat.pow_le_pow_left (Nat.div_mul_le_self (k*p) 10000) 4
   have t := Nat.mul_le_mul (Nat.mul_le_mul r s) estimate
-  apply Nat.le_of_mul_le_mul_right _ (show 0 < 9*10000^3*p^3*(2^a)^2 from
+  apply Nat.le_of_mul_le_mul_right _ (show 0 < 27*10000^4*p^4*(2^a)^3 from
     Nat.mul_pos (Nat.mul_pos (by decide) (Nat.pow_pos h.2.1)) (Nat.pow_pos (Nat.pow_pos (by decide))))
-  simp only [Nat.mul_pow,show 3^2 = 9 by decide,Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] at t ⊢
+  simp only [Nat.mul_pow,show 3^3 = 27 by decide,Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] at t ⊢
   exact t
 
 theorem Fits.child (fit : Fits y k B) (h : Branch y x a p) (wy : 0 < W y) :
     Fits x (k*p/10000) B := by
   unfold Fits at *
-  apply Nat.le_of_mul_le_mul_right _ (Nat.pow_pos wy (n:=3))
-  have s := Nat.mul_le_mul_left (100000^3) (allocation h k)
-  have t := Nat.mul_le_mul_right ((W x)^3) fit
+  apply Nat.le_of_mul_le_mul_right _ (Nat.pow_pos wy (n:=4))
+  have s := Nat.mul_le_mul_left (100000^4) (allocation h k)
+  have t := Nat.mul_le_mul_right ((W x)^4) fit
   simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] at s t ⊢
   exact Nat.le_trans s t
 
 theorem Fits.bound (fit : Fits y k B) (h : 0 < k) (w : W y ≤ 100000) : y ≤ B := by
-  apply (Nat.pow_le_pow_iff_left (by decide : 2 ≠ 0)).mp
-  apply Nat.le_of_mul_le_mul_left _ (show 0 < 100000^3 by decide)
-  have a := Nat.mul_le_mul_right (y^2) (Nat.le_mul_of_pos_right (100000^3)
-    (Nat.pow_pos h (n:=3)))
-  have b := Nat.mul_le_mul_left (B^2) (Nat.pow_le_pow_left w 3)
-  rw [Nat.mul_comm (B^2) (100000^3)] at b
+  apply (Nat.pow_le_pow_iff_left (by decide : 3 ≠ 0)).mp
+  apply Nat.le_of_mul_le_mul_left _ (show 0 < 100000^4 by decide)
+  have a := Nat.mul_le_mul_right (y^3) (Nat.le_mul_of_pos_right (100000^4)
+    (Nat.pow_pos h (n:=4)))
+  have b := Nat.mul_le_mul_left (B^3) (Nat.pow_le_pow_left w 4)
+  rw [Nat.mul_comm (B^3) (100000^4)] at b
   exact Nat.le_trans a (Nat.le_trans fit b)
 
 theorem split_lt (hk : 0 < k) (hp : p < 10000) : k*p/10000 < k :=
@@ -147,42 +152,57 @@ theorem split_lt (hk : 0 < k) (hp : p < 10000) : k*p/10000 < k :=
 def Nodes (xs : List Nat) (y B : Nat) :=
   xs.Nodup ∧ ∀ x ∈ xs, x%3 ≠ 0 ∧ x ≤ B ∧ Anc x y
 
+-- The allocations lose at most three units to rounding. Counting the
+-- parent pays for these losses at the rate of three units per node.
 theorem many (k y B : Nat) (u : y%3 ≠ 0) (ap : Aperiodic y) (fit : Fits y k B) :
-    ∃ xs : List Nat, k ≤ xs.length ∧ Nodes xs y B := by
+    ∃ xs : List Nat, k ≤ 3*xs.length ∧ Nodes xs y B := by
   induction k using Nat.strongRecOn generalizing y with
   | ind k ih =>
     by_cases zero : k = 0
     · exact ⟨[],by simp [zero],by simp [Nodes]⟩
-    obtain ⟨wy,w,x,z,a,b,p,l,h,g⟩ := branch_pair u
-    have left := split_lt (by omega : 0 < k) h.2.2.1
-    have right := split_lt (by omega : 0 < k) g.2.2.1
-    have ax : Anc x y := ⟨_,h.path.1⟩
-    have az : Anc z y := ⟨_,g.path.1⟩
-    obtain ⟨xs,lx,nx,sx⟩ := ih _ left x h.2.2.2.2.1 (ap.back ax) (fit.child h wy)
-    obtain ⟨zs,lz,nz,sz⟩ := ih _ right z g.2.2.2.2.1 (ap.back az) (fit.child g wy)
-    refine ⟨y :: (xs ++ zs),?_,List.nodup_cons.mpr ⟨?_,?_⟩,?_⟩
-    · have hp := h.2.2.1
-      have e : k*(10000-p)+k*p = 10000*k := by
-        rw [← Nat.left_distrib,Nat.sub_add_cancel (by omega),Nat.mul_comm]
-      rw [List.length_cons,List.length_append]
+    obtain ⟨wy,w,x,z,v,t,a,b,p,q,s,r,ab,ba,sum,h,g,f,d⟩ := branches u
+    have grow {m e j : Nat} (c : Branch y m e j) :=
+      ih _ (split_lt (by omega : 0 < k) c.2.2.1) m c.2.2.2.2.1
+        (ap.back ⟨_,c.path.1⟩) (fit.child c wy)
+    obtain ⟨xs,lx,nx,sx⟩ := grow h
+    obtain ⟨zs,lz,nz,sz⟩ := grow g
+    obtain ⟨vs,lv,nv,sv⟩ := grow f
+    obtain ⟨ts,lt,nt,st⟩ := grow d
+    refine ⟨y :: (xs ++ (zs ++ (vs ++ ts))),?_,List.nodup_cons.mpr ⟨?_,?_⟩,?_⟩
+    · have eq := congrArg (k * ·) sum
+      simp only [Nat.left_distrib] at eq
+      simp only [List.length_cons,List.length_append]
       omega
-    · intro r
-      rcases List.mem_append.mp r with a|b
+    · intro a
+      simp only [List.mem_append] at a
+      rcases a with a|a|a|a
       · exact h.excludes ap (sx _ a).2.2 rfl
-      · exact g.excludes ap (sz _ b).2.2 rfl
-    · apply List.nodup_append.mpr
-      refine ⟨nx,nz,?_⟩
-      intro i hi j hj eq
-      subst j
-      exact disjoint ap l h g (sx _ hi).2.2 (sz _ hj).2.2
+      · exact g.excludes ap (sz _ a).2.2 rfl
+      · exact f.excludes ap (sv _ a).2.2 rfl
+      · exact d.excludes ap (st _ a).2.2 rfl
+    · simp only [List.nodup_append,List.mem_append]
+      refine ⟨nx,⟨nz,⟨nv,nt,?_⟩,?_⟩,?_⟩
+      · rintro i hi j hj rfl
+        exact disjoint ap (by omega) f d (sv _ hi).2.2 (st _ hj).2.2
+      · rintro i hi j (hj|hj) rfl
+        · exact disjoint ap ba g f (sz _ hi).2.2 (sv _ hj).2.2
+        · exact disjoint ap (by omega) g d (sz _ hi).2.2 (st _ hj).2.2
+      · rintro i hi j (hj|hj|hj) rfl
+        · exact disjoint ap ab h g (sx _ hi).2.2 (sz _ hj).2.2
+        · exact disjoint ap (by omega) h f (sx _ hi).2.2 (sv _ hj).2.2
+        · exact disjoint ap (by omega) h d (sx _ hi).2.2 (st _ hj).2.2
     · intro i hi
-      rcases List.mem_cons.mp hi with rfl|e
-      · exact ⟨by omega,fit.bound (by omega) w,0,rfl⟩
-      rcases List.mem_append.mp e with r|r
-      · obtain ⟨v,c,d⟩ := sx _ r
-        exact ⟨v,c,d.trans ax⟩
-      · obtain ⟨v,c,d⟩ := sz _ r
-        exact ⟨v,c,d.trans az⟩
+      simp only [List.mem_cons,List.mem_append] at hi
+      rcases hi with rfl|e|e|e|e
+      · exact ⟨u,fit.bound (by omega) w,0,rfl⟩
+      · obtain ⟨a,b,c⟩ := sx _ e
+        exact ⟨a,b,c.trans ⟨_,h.path.1⟩⟩
+      · obtain ⟨a,b,c⟩ := sz _ e
+        exact ⟨a,b,c.trans ⟨_,g.path.1⟩⟩
+      · obtain ⟨a,b,c⟩ := sv _ e
+        exact ⟨a,b,c.trans ⟨_,f.path.1⟩⟩
+      · obtain ⟨a,b,c⟩ := st _ e
+        exact ⟨a,b,c.trans ⟨_,d.path.1⟩⟩
 
 -- Even a periodic target has a nonperiodic ancestor coprime to 3.
 -- Choose a point above the whole cycle and send it into that cycle.
@@ -204,20 +224,21 @@ theorem root (m : Nat) (hm : m%3 ≠ 0) : ∃ y, y%3 ≠ 0 ∧ Aperiodic y ∧ A
   have := hB (k*i-i)
   omega
 
-theorem square_count (m : Nat) (hm : m%3 ≠ 0) :
+theorem cube_count (m : Nat) (hm : m%3 ≠ 0) :
     ∃ C : Nat, 0 < C ∧ ∀ s : Nat, ∃ xs : List Nat,
-      s^2 ≤ xs.length ∧ Nodes xs m (C*s^3) := by
+      s^3 ≤ xs.length ∧ Nodes xs m (C*s^4) := by
   obtain ⟨y,u,a,r⟩ := root m hm
-  refine ⟨100000^2*y,Nat.mul_pos (by decide) (by omega),fun s => ?_⟩
-  have fit : Fits y (s^2) (100000^2*y*s^3) := by
-    have wy := (branch_pair u).1
+  refine ⟨300000^2*y,Nat.mul_pos (by decide) (by omega),fun s => ?_⟩
+  have fit : Fits y (3*s^3) (300000^2*y*s^4) := by
+    have wy := (branches u).1
     unfold Fits
     apply Nat.le_trans _ (Nat.le_mul_of_pos_right _ (Nat.pow_pos wy))
-    rw [Nat.mul_pow,Nat.mul_pow,← Nat.pow_mul,← Nat.pow_mul,← Nat.pow_mul,
-        Nat.mul_right_comm (100000^(2*2)),Nat.mul_comm 3 2]
+    rw [Nat.mul_pow 3,Nat.mul_pow _ (s^4),Nat.mul_pow _ y,
+      ← Nat.pow_mul s 3 4,← Nat.pow_mul s 4 3,Nat.mul_comm 4 3,
+      Nat.mul_right_comm ((300000^2)^3),← Nat.mul_assoc]
     exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide))
   obtain ⟨xs,l,d,f⟩ := many _ _ _ u a fit
-  refine ⟨xs,l,d,fun x hx => ?_⟩
+  refine ⟨xs,by omega,d,fun x hx => ?_⟩
   obtain ⟨p,b,c⟩ := f x hx
   exact ⟨p,b,c.trans r⟩
 
@@ -226,14 +247,14 @@ def exceptions (N : Nat) (xs : List Nat) :=
 
 theorem exceptions_if_false (bad : ¬ Conjecture) :
     ∃ C : Nat, 0 < C ∧ ∀ s : Nat, ∃ xs : List Nat,
-      s^2 ≤ xs.length ∧ exceptions (C*s^3) xs := by
+      s^3 ≤ xs.length ∧ exceptions (C*s^4) xs := by
   have witness : ∃ n, 0 < n ∧ ¬ ReachesOne n := by
     apply Classical.byContradiction
     intro no
     exact bad (fun n p => Classical.byContradiction (fun h => no ⟨n,p,h⟩))
   obtain ⟨n,p,h⟩ := witness
   obtain ⟨i,u⟩ := reaches_unit n p
-  obtain ⟨C,c,r⟩ := square_count _ u
+  obtain ⟨C,c,r⟩ := cube_count _ u
   refine ⟨C,c,fun s => ?_⟩
   obtain ⟨xs,l,d,f⟩ := r s
   refine ⟨xs,l,d,fun x hx => ?_⟩
@@ -260,21 +281,21 @@ theorem images_length (xs : List Nat) (T : Nat) :
     rw [List.flatMap_cons,List.length_append,List.length_map,List.length_range,
       ih,List.length_cons,Nat.mul_succ,Nat.add_comm]
 
-/-- At least s² distinct positive members up to C*s³ of any arithmetic
+/-- At least s³ distinct positive members up to C*s⁴ of any arithmetic
     progression reach any fixed target not divisible by three. -/
 theorem progression_count (r d m : Nat) (hd : 0 < d) (hm : m%3 ≠ 0) :
-    ∃ C : Nat, 0 < C ∧ ∀ s : Nat, ∃ xs : List Nat, s^2 ≤ xs.length ∧ xs.Nodup ∧
-      ∀ x ∈ xs, 0 < x ∧ x ≤ C*s^3 ∧ (∃ j, x = r+d*j) ∧ Anc x m := by
+    ∃ C : Nat, 0 < C ∧ ∀ s : Nat, ∃ xs : List Nat, s^3 ≤ xs.length ∧ xs.Nodup ∧
+      ∀ x ∈ xs, 0 < x ∧ x ≤ C*s^4 ∧ (∃ j, x = r+d*j) ∧ Anc x m := by
   classical
   obtain ⟨T,uniform⟩ := Progressions.uniform_time r d hd
-  obtain ⟨A,pos,h⟩ := square_count m hm
-  let C := 2^T*A*(T+1)^3
+  obtain ⟨A,pos,h⟩ := cube_count m hm
+  let C := 2^T*A*(T+1)^4
   have hc : 0 < C := Nat.mul_pos (Nat.mul_pos (Nat.pow_pos (by decide)) pos)
     (Nat.pow_pos (by omega))
   refine ⟨C,hc,fun s => ?_⟩
   obtain ⟨ys,l,nd,f⟩ := h ((T+1)*s)
   let valid := fun x => 0 < x ∧ (∃ j, x = r+d*j) ∧ Anc x m
-  let xs := (List.range (C*s^3+1)).filter (fun x => decide (valid x))
+  let xs := (List.range (C*s^4+1)).filter (fun x => decide (valid x))
   have sub : ys ⊆ images xs T := by
     intro y hy
     obtain ⟨u,b,g⟩ := f y hy
@@ -293,7 +314,7 @@ theorem progression_count (r d m : Nat) (hd : 0 < d) (hm : m%3 ≠ 0) :
         rw [h0] at p
         omega
       · omega
-    have bound : x ≤ C*s^3 := by
+    have bound : x ≤ C*s^4 := by
       have a := input_bound (r+d*j) t
       rw [e] at a
       apply Nat.le_trans a
@@ -307,10 +328,10 @@ theorem progression_count (r d m : Nat) (hd : 0 < d) (hm : m%3 ≠ 0) :
       List.mem_map.mpr ⟨t,List.mem_range.mpr (by omega),e⟩⟩
     exact decide_eq_true (show valid x from ⟨v,⟨j,rfl⟩,ax⟩)
   have size := Nat.le_trans l (nd.length_le_of_subset sub)
-  rw [images_length,Nat.mul_pow,Nat.pow_two (T+1),Nat.mul_assoc] at size
+  rw [images_length,Nat.mul_pow,Nat.pow_succ (T+1) 2,Nat.mul_comm _ (T+1),Nat.mul_assoc] at size
   refine ⟨xs,?_,List.filter_sublist.nodup List.nodup_range,?_⟩
   · have a := Nat.le_of_mul_le_mul_left size (by omega)
-    exact Nat.le_trans (Nat.le_mul_of_pos_left _ (by omega : 0 < T+1)) a
+    exact Nat.le_trans (Nat.le_mul_of_pos_left _ (Nat.pow_pos (by omega : 0 < T+1) (n:=2))) a
   intro x hx
   obtain ⟨a,b⟩ := List.mem_filter.mp hx
   obtain ⟨p,j,w⟩ := (of_decide_eq_true b : valid x)
@@ -318,7 +339,7 @@ theorem progression_count (r d m : Nat) (hd : 0 < d) (hm : m%3 ≠ 0) :
 
 theorem bad_in_progression (bad : ¬ Conjecture) (r d : Nat) (hd : 0 < d) :
     ∃ C : Nat, 0 < C ∧ ∀ s : Nat, ∃ xs : List Nat,
-      s^2 ≤ xs.length ∧ exceptions (C*s^3) xs ∧ ∀ x ∈ xs, ∃ j, x = r+d*j := by
+      s^3 ≤ xs.length ∧ exceptions (C*s^4) xs ∧ ∀ x ∈ xs, ∃ j, x = r+d*j := by
   obtain ⟨j,_,no⟩ := (Progressions.mixed bad 1 3 0 (by decide)).2
   obtain ⟨C,c,h⟩ := progression_count r d (1+3*j) hd (by omega)
   refine ⟨C,c,fun s => ?_⟩
@@ -359,8 +380,8 @@ theorem clears (yes : Conjecture) (N : Nat) :
     · exact f T (by omega) x p (by omega)
 
 theorem unavoidable (no : ¬ Conjecture) (r d : Nat) (hd : 0 < d) :
-    ∃ C : Nat, 0 < C ∧ ∀ s N T : Nat, C*s^3 ≤ N →
-      s^2 ≤ (unresolved r d N T).length := by
+    ∃ C : Nat, 0 < C ∧ ∀ s N T : Nat, C*s^4 ≤ N →
+      s^3 ≤ (unresolved r d N T).length := by
   obtain ⟨C,c,f⟩ := bad_in_progression no r d hd
   refine ⟨C,c,fun s N T bound => ?_⟩
   obtain ⟨xs,l,⟨nd,w⟩,sub⟩ := f s
@@ -377,16 +398,16 @@ theorem unavoidable (no : ¬ Conjecture) (r d : Nat) (hd : 0 < d) :
   simp [p,show r ≤ x by omega,rem,late]
 
 /-- For any one fixed progression, it suffices to pass tests at arbitrarily
-    large scales k. For a = 1, fewer than k² members up to k⁴ may be
+    large scales k. For a = 1, fewer than k³ members up to k⁵ may be
     unresolved. The time limit T is free to depend on k. -/
 theorem tests_iff (r d a : Nat) (hd : 0 < d) :
     Conjecture ↔ ∀ B : Nat, ∃ k ≥ B, ∃ T : Nat,
-      (unresolved r d (k^(3*a+1)) T).length < k^(2*a) := by
+      (unresolved r d (k^(4*a+1)) T).length < k^(3*a) := by
   constructor
   · intro yes B
-    obtain ⟨t,f⟩ := clears yes ((B+1)^(3*a+1))
+    obtain ⟨t,f⟩ := clears yes ((B+1)^(4*a+1))
     refine ⟨B+1,by omega,t,?_⟩
-    have e : unresolved r d ((B+1)^(3*a+1)) t = [] := by
+    have e : unresolved r d ((B+1)^(4*a+1)) t = [] := by
       apply List.eq_nil_iff_forall_not_mem.mpr
       intro x hx
       obtain ⟨b,h⟩ := List.mem_filter.mp hx
@@ -400,11 +421,11 @@ theorem tests_iff (r d a : Nat) (hd : 0 < d) :
     intro no
     obtain ⟨C,_,h⟩ := unavoidable no r d hd
     obtain ⟨k,l,T,f⟩ := tests C
-    have b : C*(k^a)^3 ≤ k^(3*a+1) := by
-      rw [← Nat.pow_mul,Nat.mul_comm a 3,Nat.pow_succ,Nat.mul_comm C]
+    have b : C*(k^a)^4 ≤ k^(4*a+1) := by
+      rw [← Nat.pow_mul,Nat.mul_comm a 4,Nat.pow_succ,Nat.mul_comm C]
       exact Nat.mul_le_mul_left _ l
     have c := h (k^a) _ T b
-    rw [← Nat.pow_mul,Nat.mul_comm a 2] at c
+    rw [← Nat.pow_mul,Nat.mul_comm a 3] at c
     exact Nat.not_lt_of_ge c f
 
 end Collatz.Forest

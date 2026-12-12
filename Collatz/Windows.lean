@@ -142,7 +142,7 @@ theorem ratio (B : Nat) : ∃ e j, 3^j < 2^e ∧ Close B (3^j) (2^e) := by
 theorem predecessor (x : Nat) (u : x%3 ≠ 0) :
     ∃ a y, 2 ≤ a ∧ a ≤ 6 ∧ y%3 ≠ 0 ∧ run y a = x ∧ odds y a = 1 ∧
       2^a*(x-1) ≤ 3*(y-1) ∧ 3*y ≤ 2^a*x := by
-  obtain ⟨_,_,_,_,c⟩ := table ⟨x%729,by omega⟩ (by
+  obtain ⟨_,_,_,_,_,c,_⟩ := table ⟨x%729,by omega⟩ (by
     change x%729%3 ≠ 0
     rw [Nat.mod_mod_of_dvd _ (by decide : 3 ∣ 729)]
     exact u)
@@ -303,14 +303,14 @@ def Inside (b N z : Nat) := N ≤ z ∧ b*z ≤ (b+1)*N
 /-- Uniform in the location of the interval. The constant C depends
     on the relative width 1/b and target m. -/
 theorem local_count (b m : Nat) (hb : 0 < b) (hm : m%3 ≠ 0) :
-    ∃ C : Nat, 0 < C ∧ ∀ s N : Nat, C*s^3 ≤ N →
-      ∃ zs : List Nat, s^2 ≤ zs.length ∧ zs.Nodup ∧
+    ∃ C : Nat, 0 < C ∧ ∀ s N : Nat, C*s^4 ≤ N →
+      ∃ zs : List Nat, s^3 ≤ zs.length ∧ zs.Nodup ∧
         ∀ z ∈ zs, Inside b N z ∧ z%3 ≠ 0 ∧ Anc z m := by
   classical
   obtain ⟨e,j,lt,c⟩ := ratio (3*b)
   let J := j*3^j
   obtain ⟨A,ha,f⟩ := progression_count (6*b+1) 6 m (by decide) hm
-  let C := 2^(6*J)*A*(J+1)^3
+  let C := 2^(6*J)*A*(J+1)^4
   have hc : 0 < C := Nat.mul_pos (Nat.mul_pos (Nat.pow_pos (by decide)) ha)
     (Nat.pow_pos (by omega))
   refine ⟨C,hc,fun s N bound => ?_⟩
@@ -335,9 +335,9 @@ theorem local_count (b m : Nat) (hb : 0 < b) (hm : m%3 ≠ 0) :
       ⟨odds z t,List.mem_range.mpr (Nat.lt_succ_of_le o),
         (target_eq z t (by omega)).trans w⟩⟩
   have size := Nat.le_trans l (nd.length_le_of_subset sub)
-  rw [pool_length,Nat.mul_pow,Nat.pow_two (J+1),Nat.mul_assoc] at size
+  rw [pool_length,Nat.mul_pow,Nat.pow_succ (J+1) 2,Nat.mul_comm ((J+1)^2) (J+1),Nat.mul_assoc] at size
   have a := Nat.le_of_mul_le_mul_left size (by omega)
-  exact ⟨zs,Nat.le_trans (Nat.le_mul_of_pos_left _ (by omega : 0 < J+1)) a,
+  exact ⟨zs,Nat.le_trans (Nat.le_mul_of_pos_left _ (Nat.pow_pos (by omega : 0 < J+1) (n:=2))) a,
     List.filter_sublist.nodup List.nodup_range,
     fun _ h => of_decide_eq_true (List.mem_filter.mp h).2⟩
 
