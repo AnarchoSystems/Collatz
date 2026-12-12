@@ -1,3 +1,4 @@
+import Collatz.MirrorTail
 import Collatz.Certificate
 import Collatz.TiltBlocks
 import Collatz.Tilt
@@ -107,3 +108,6 @@ import Collatz.Mirror
 #print axioms Collatz.Distribution.amplify
 #print axioms Collatz.Distribution.logarithmic
 #print axioms Collatz.Distribution.finish
+#print axioms Mirror.Tail.table
+#print axioms Mirror.Tail.lower
+#print axioms Mirror.Tail.eventually_fails

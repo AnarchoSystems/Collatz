@@ -674,3 +674,21 @@ ancestors coprime to 3.
 
 After the standard build, run `lake env lean scripts/CheckCertificate.lean`
 for the optional finite kernel check of the first eleven extensions.
+
+### The mirror failure persists at all large scales
+
+`Mirror.Tail.eventually_fails` proves that at every level k ≥ 312, the
+minus map exceeds the allowance in the three new residue classes for
+**every deadline**. Raising the base case or waiting longer cannot repair
+this failure.
+
+The proof grows two odd predecessor branches from 13, which enters
+the cycle of 5 after six steps. It uses weights modulo 27 and splits
+modulo 81. The kernel checks the integer inequalities for each residue.
+For an odd target y ≥ 5 and predecessor x with 3x = 2^a y + 1, the
+bound 15x ≤ (5·2^a + 1)y pays for the plus one in this inverse formula.
+The allocation proves there are at least 2^(4m) distinct odd ancestors
+of 13, coprime to 3, below or equal to 2^(7m+32). Each supplies a
+distinct index in the three new classes, since either x or 2x is 1
+modulo 3 and neither is divisible by 4. The exponent 4/7 beats the
+certificate's 1/2.
