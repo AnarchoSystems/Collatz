@@ -361,3 +361,37 @@ takes the theorem as a parameter. To reproduce it, set LEAN_PATH to
 the output of `lake env printenv LEAN_PATH` from a Lean 4.36 project
 with Mathlib and run `bash scripts/check-density.sh /path/to/CollatzPositiveDensity`
 at the linked revision. The standard build still needs only Std.
+
+## Short observation times and the square-root rate
+
+The [November 2026 preprint by Petojević and Tamura](https://arxiv.org/abs/2611.39424)
+discusses the square-root tail of balanced pair meetings. Balanced
+meetings use equal times and equal odd counts. The local score allows
+different times and either neighbor. The following lower bound for
+this score is independent of the preprint.
+
+`SquareRoot.square_score` proves that for k ≥ 3 and N ≥ 8(k+2)2ᵏ,
+
+    N² ≤ 6912 k S(N,k+1)².
+
+After four steps, the two outside starts 8 and 10 coincide with one
+odd step each. The middle start 9 has taken three odd steps. The
+outside pair remains together on the corresponding binary lifts.
+When the middle count leads by d, exposing another bit either keeps
+the lead fixed or gives d−1 and d+1 on opposite lifts.
+
+With h bits left, assign the nonnegative weight
+
+    max(0, R²d − d³ − 3hd)
+
+to a positive lead and zero otherwise. The cubic identity for d−1
+and d+1 shows that its average cannot decrease when h drops by one.
+Taking R slightly larger than √(6k) gives initial weight at least R²
+and weight at most R³ per residue. This forces a fraction of order
+at least 1/√k to retain unequal slopes. The affine argument from
+`Horizon.lean` handles possible meetings at unequal times.
+
+At N = 2ⁱ, any witness to the logarithmic test with T = k+1 in the
+range above must satisfy i³ ≤ 6912 C² (`SquareRoot.deadline`).
+This says nothing about later meetings. The missing upper bound
+requires controlling the actual trajectories beyond that range.

@@ -1,3 +1,4 @@
+import Collatz.SquareRoot
 import Collatz.LogGap
 import Collatz.Cut
 import Collatz.Translate
@@ -48,3 +49,5 @@ import Collatz.Mirror
 #print axioms Collatz.LogGap.minority
 #print axioms Collatz.LogGap.same_outcome
 #print axioms Collatz.LogGap.log_iff
+#print axioms Collatz.SquareRoot.square_score
+#print axioms Collatz.SquareRoot.deadline

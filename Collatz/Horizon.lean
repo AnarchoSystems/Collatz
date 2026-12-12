@@ -188,14 +188,10 @@ theorem covered (f : Nat → Nat) (xs : List Nat) (h : ∀ i, f i = 0 → i ∈ 
     · simp [p,e] at *; omega
     · omega
 
-theorem column (i k n : Nat) :
-    n * massAt i (k+1) ≤ (k+1)^2 * total
-      (fun j => separated (i+2^k*j) (k+1)) 0 (n+4*(k+2)) := by
-  by_cases z : massAt i (k+1) = 0
-  · rw [z,Nat.mul_zero]; exact Nat.zero_le _
-  have aux (x y w : Nat) (h : lead x y w ≠ 0) : y ≠ x ∧ y ≠ w := by
-    constructor <;> intro e <;> simp [lead,e] at h
-  obtain ⟨l,r⟩ := aux _ _ _ (show lead _ _ _ ≠ 0 from z)
+theorem column_count (i k n : Nat)
+    (l : odds (2*i+1) (k+1) ≠ odds (2*i) (k+1))
+    (r : odds (2*i+1) (k+1) ≠ odds (2*i+2) (k+1)) :
+    n ≤ total (fun j => separated (i+2^k*j) (k+1)) 0 (n+4*(k+2)) := by
   obtain ⟨a,u,f⟩ := excluded _ _ _ l
   obtain ⟨b,v,g⟩ := excluded _ _ _ r
   have h (j : Nat) (e : separated (i+2^k*j) (k+1) = 0) : j ∈ a++b := by
@@ -209,8 +205,18 @@ theorem column (i k n : Nat) :
     · contradiction
   have c := covered _ _ h (n+4*(k+2))
   rw [List.length_append] at c
+  omega
+
+theorem column (i k n : Nat) :
+    n * massAt i (k+1) ≤ (k+1)^2 * total
+      (fun j => separated (i+2^k*j) (k+1)) 0 (n+4*(k+2)) := by
+  by_cases z : massAt i (k+1) = 0
+  · rw [z,Nat.mul_zero]; exact Nat.zero_le _
+  have aux (x y w : Nat) (h : lead x y w ≠ 0) : y ≠ x ∧ y ≠ w := by
+    constructor <;> intro e <;> simp [lead,e] at h
+  obtain ⟨l,r⟩ := aux _ _ _ (show lead _ _ _ ≠ 0 from z)
   rw [Nat.mul_comm n]
-  apply Nat.mul_le_mul _ (by omega)
+  apply Nat.mul_le_mul _ (column_count i k n l r)
   have b := odds_le (2*i+1) (k+1)
   unfold massAt lead
   rw [Nat.pow_two]
@@ -238,8 +244,9 @@ theorem horizon (k n : Nat) :
   rw [sum_scale,sum_scale,rectangle (fun i => separated i (k+1))] at h
   exact Nat.le_trans (Nat.mul_le_mul_left n (abundance k)) h
 
-theorem short_score (N k : Nat) (big : 2^k*(8*(k+2)) ≤ N) :
-    N ≤ 3*(k+1)^2*score N (k+1) := by
+theorem extend_score (N k C : Nat) (big : 2^k*(8*(k+2)) ≤ N)
+    (bound : ∀ n, n*2^k ≤ C*score (2^k*(n+4*(k+2))) (k+1)) :
+    N ≤ 3*C*score N (k+1) := by
   let m := N/2^k
   let n := m-4*(k+2)
   have p := Nat.pow_pos (by decide : 0 < 2) (n:=k)
@@ -248,7 +255,7 @@ theorem short_score (N k : Nat) (big : 2^k*(8*(k+2)) ≤ N) :
   have high := Nat.le_trans (Nat.le_of_lt (Nat.lt_mul_div_succ N p))
     (Nat.mul_le_mul_left (2^k) a)
   have low := Nat.mul_div_le N (2^k)
-  have h := horizon k n
+  have h := bound n
   rw [show n+4*(k+2) = m by unfold n; omega] at h
   have mono : score (2^k*m) (k+1) ≤ score N (k+1) := by
     obtain ⟨j,e⟩ := Nat.exists_eq_add_of_le low
@@ -258,6 +265,10 @@ theorem short_score (N k : Nat) (big : 2^k*(8*(k+2)) ≤ N) :
   rw [Nat.mul_left_comm,Nat.mul_comm (2^k)] at high
   rw [Nat.mul_assoc]
   exact Nat.le_trans high (Nat.mul_le_mul_left _ (Nat.le_trans h (Nat.mul_le_mul_left _ mono)))
+
+theorem short_score (N k : Nat) (big : 2^k*(8*(k+2)) ≤ N) :
+    N ≤ 3*(k+1)^2*score N (k+1) := by
+  exact extend_score N k _ big (horizon k)
 
 theorem cutoff (N k : Nat) (big : 2^k*(8*(k+2)) ≤ N)
     (poly : 81*(k+1)^8 ≤ N) : N^3 ≤ (score N (k+1))^4 := by
