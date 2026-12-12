@@ -1,4 +1,4 @@
-import Collatz.Boundaries
+import Collatz.Horizon
 import Collatz.Mirror
 #print axioms Collatz.no_short_cycles
 #print axioms Mirror.mirror_conjecture_false
@@ -17,3 +17,5 @@ import Collatz.Mirror
 #print axioms Collatz.Boundaries.many_changes
 #print axioms Collatz.Boundaries.frequent_islands
 #print axioms Collatz.Boundaries.neighbors_iff
+#print axioms Collatz.Horizon.horizon
+#print axioms Collatz.Horizon.cutoff

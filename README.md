@@ -135,3 +135,22 @@ The unresolved step is a uniform upper bound for the neighbor test.
 Increasing T at finitely many scales cannot establish the quantifiers in
 `neighbors_iff`. A fixed nontrivial proportion of successful meetings
 would also fall short of the required bound.
+
+## How long the neighbor test must run
+
+`Horizon.lean` proves a limitation on the time T in the neighbor test.
+Write T = k+1. If N ≥ 8(k+2)2ᵏ, then
+
+    N ≤ 3 T² S(N,T).
+
+When N ≥ 27 T⁶ as well, the test fails even for K = 1. This only rules
+out short observation times. The theorem permits later meetings.
+
+For the proof, count odd steps on each of the three trajectories. Multiply
+the two nonnegative leads of the middle count over its neighbors, taking
+a negative lead as zero. Passing from a residue modulo 2ᵏ to its two lifts
+flips all three next parity bits. The two leads therefore move together
+or stay fixed, and their product cannot decrease on average. Where both
+leads are positive, the affine trajectories have unequal slopes. For each
+neighbor and each relative time offset, at most one input along a lifted
+progression can give a meeting. Summing these bounds gives the result.
