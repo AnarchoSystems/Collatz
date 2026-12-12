@@ -100,8 +100,11 @@ ordinary cycle assumes the very object under investigation.
 
 ### A5. The ambitious combined target
 
-**Update.** A [candidate paper proof](A5.md) now gives the combined target
-and a stronger simultaneous version. Audit it before starting a new search.
+**Update.** A [paper proof](A5.md) gives the combined target and a stronger
+simultaneous version. A second review found no error, and sampled exact
+cycles from `scripts/a5check.py` pass every assertion. Lean covers only
+the lemmas in PairSums.lean. On paper this implies A3, so A1–A3 are now
+the route to a fully checked statement rather than new mathematics.
 
 Can b ≡ 1 mod M, min x > Lb, and a prescribed parity subword all
 be achieved together? Family.normalized gives the last two. A3
@@ -273,6 +276,9 @@ its finite hypotheses with growing initial height.
 
 ## Suggested handoff order
 
+0. A5 is solved on paper and audited (see A5.md). Remaining A5 Lean work:
+   prefix/suffix concatenation for corrections, rotation, and the
+   arithmetic of section 1. The analytic sieve stays on paper.
 1. Run scripts/pump.py. Prove A1 with an explicit supplied increment,
    then the period lemma and A2. Commit each checked unit.
 2. Finish A3. If blocked by list arithmetic, develop A4 or D1 before
