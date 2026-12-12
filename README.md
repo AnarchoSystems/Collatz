@@ -647,3 +647,30 @@ shorter predecessor at an even interior point of the longer path.
 The branching table supplies two exponents at most six. Combining this
 with `Forest.cube_at` makes the size constant in the inverse-tree count
 explicit even if a target lies on a cycle.
+
+## A fixed-clock distribution certificate
+
+`Collatz/Certificate.lean` indexes odd starts by 2i+1. The clock begins
+after their first step, at 3i+2 for the plus sign and 3i+1 for the minus
+sign. At level k, among 0 ≤ i < 2^k, allow at most 2^⌊k/2⌋ targets that
+have not hit 1 in 32(k+1) further shortcut steps. The clock and budget
+are choices for this attempt. A certificate carries two successive levels.
+
+For the plus sign, index 4i+2 has target 4(3i+2). For the minus sign,
+index 4i+1 has target 4(3i+1). These targets copy the old count after
+two halvings. To extend a certificate it suffices to bound the number
+of unresolved targets in the other three residue classes at level k+2
+by the level-k budget. This is the open estimate `Distribution.Estimate`.
+`Distribution.mirror_rejects` proves that the minus sign fails it at k=1.
+
+The quantitative consequence is `Distribution.logarithmic`. If the
+estimate holds, every positive x ≤ 2^d reaches 1 in at most 97d+4449
+shortcut steps. Eventual convergence alone gives no such time estimate.
+In fact `amplify` needs only one count at level 3d+138 with any positive
+deadline T to give the bound T+d+1. The proof uses the bounded inverse
+root above. Ancestors of a target above 2 cannot visit 1 before the
+target, and each unresolved index can account for at most two of the
+ancestors coprime to 3.
+
+After the standard build, run `lake env lean scripts/CheckCertificate.lean`
+for the optional finite kernel check of the first eleven extensions.

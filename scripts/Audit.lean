@@ -1,3 +1,4 @@
+import Collatz.Certificate
 import Collatz.TiltBlocks
 import Collatz.Tilt
 import Collatz.ThreeWindows
@@ -99,3 +100,10 @@ import Collatz.Mirror
 #print axioms Collatz.Tilt.of_transfer
 #print axioms Collatz.Tilt.exceptional
 #print axioms Collatz.Tilt.transfer_iff
+#print axioms Collatz.Forest.bounded_root
+#print axioms Collatz.Distribution.mirror_rejects
+#print axioms Collatz.Distribution.double
+#print axioms Collatz.Distribution.fast_of_count
+#print axioms Collatz.Distribution.amplify
+#print axioms Collatz.Distribution.logarithmic
+#print axioms Collatz.Distribution.finish
