@@ -1,3 +1,4 @@
+import Collatz.Gaps
 import Collatz.Translate
 import Collatz.Mirror
 #print axioms Collatz.no_short_cycles
@@ -28,3 +29,6 @@ import Collatz.Mirror
 #print axioms Collatz.Translate.block_count
 #print axioms Collatz.Translate.bad_blocks
 #print axioms Collatz.Translate.bounded_gaps_iff
+#print axioms Collatz.Gaps.no_early_pair
+#print axioms Collatz.Gaps.two_extra_iff
+#print axioms Collatz.Gaps.three_extra
