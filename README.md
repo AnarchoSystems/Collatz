@@ -271,3 +271,58 @@ three steps and then has at least T consecutive odd steps. The left
 member touches the threshold at step two. This explains why the strict
 inequality matters. An argument for unbounded observation times is
 still missing.
+
+## After a long rise
+
+Write n = 2ᵃm−1 with a positive and m odd. After a odd shortcut steps
+the trajectory reaches 3ᵃm−1. The next step is a halving.
+
+### A necessary condition on the least counterexample
+
+`Exit.Least.single` proves that a least counterexample must have exactly
+one halving before the next odd step. Set z = 3^(a−1)m. The smaller
+start (n−1)/2 reaches z−1 after a−1 steps. If 3z−1 is divisible by 4,
+then z is 3 modulo 4. In two further steps both 3z−1 and z−1 reach
+(3z−1)/4. Minimality would then imply convergence of n.
+
+The remaining case is z = 1 modulo 4. Some of these starts also admit
+a shortcut. For instance, for z = 185 modulo 256 the two paths agree
+after eight further steps. See `Exit.Least.exit`.
+
+### Consecutive rise lengths with a common outcome
+
+Fix a block length n+1. The theorem `Ladders.consecutive` gives a
+single D such that for every odd m and every starting exponent B,
+some a between B and B+3D satisfies
+
+    run (2^(a+i)m − 1) (a+i+D) = run (2ᵃm − 1) (a+D)    for 0 ≤ i ≤ n.
+
+Thus the starts all have the same outcome. This does not identify that
+outcome. The proof first synchronizes finitely many affine families
+with slopes that are powers of 3 by choosing more bits of a common
+parameter. It then uses powers of 9 to steer 3ᵃm to the required residue
+while preserving its low three bits.
+
+### Why bounded waiting cannot connect the whole sequence
+
+Fix any m equal to 5 or 7 modulo 8, including m = 5. For any time
+budget T and any B > 4T, `Cut.frequent` gives a cutoff a between B and
+B + 2·2ᵀ such that
+
+    run (3ⁱm − 1) s ≠ run (3ʲm − 1) t    for i < a ≤ j and s,t ≤ T.
+
+The budget starts separately at the end of each rise. Even a chain of
+such meetings at this fixed m cannot cross the cutoff.
+
+The arithmetic reason is that one can choose 3ᵃm + 1 divisible by 2ᵀ.
+For indices j ≥ a the value after adding 1 stays on or below the
+corresponding linear trajectory starting at 3ʲ⁻ᵃ(3ᵃm + 1). For i < a
+the first halving puts it strictly above the analogous trajectory, and
+the inequality persists through step T. The proof bounds the rounding
+error to show a meeting would require identical linear coefficients.
+`Cut.across` handles even small m by treating the lowest indices separately.
+
+Long synchronized blocks and these cutoffs can coexist. The waiting
+time in the block theorem depends on the requested length. The cutoff
+theorem leaves open meetings at later times and paths through other
+cofactors.
