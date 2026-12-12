@@ -1,3 +1,4 @@
+import Collatz.LogGap
 import Collatz.Cut
 import Collatz.Translate
 import Collatz.Mirror
@@ -44,3 +45,6 @@ import Collatz.Mirror
 #print axioms Collatz.Cut.barrier
 #print axioms Collatz.Cut.across
 #print axioms Collatz.Cut.frequent
+#print axioms Collatz.LogGap.minority
+#print axioms Collatz.LogGap.same_outcome
+#print axioms Collatz.LogGap.log_iff

@@ -181,6 +181,21 @@ theorem cost_bound (b : Nat) (base : b = 2 ∨ b = 3) (K : Nat) (hk : 0 < K)
             exact Nat.le_trans r (Nat.le_of_eq (by ac_rfl)))
       _ = _ := by ac_rfl
 
+theorem low_cost {b t x : Nat} (_hb : 0 < b) (c : 8*cost b t x < b^t)
+    (i : Nat) (l : i ≤ t) : 8*mistakes b i x < b^i := by
+  apply Nat.lt_of_le_of_lt (Nat.mul_le_mul_left 8 (mistake_bound b i x))
+  induction t with
+  | zero =>
+    have e : i = 0 := by omega
+    subst i; exact c
+  | succ t ih =>
+    by_cases h : i = t+1
+    · subst i; exact c
+    apply ih _ (by omega)
+    apply Nat.lt_of_mul_lt_mul_left (a := b)
+    rw [Nat.mul_left_comm b 8,Nat.mul_comm b (b^t),← Nat.pow_succ]
+    exact Nat.lt_of_le_of_lt (Nat.mul_le_mul_left _ (cost_mono b t x)) c
+
 theorem clean (b t N s : Nat) (xs : List Nat) (nd : xs.Nodup) (len : s^3 ≤ xs.length)
     (lt : ∀ x ∈ xs, x < N)
     (small : total (cost b t) 0 N * 512 ≤ 48*s^3*b^t)
@@ -205,20 +220,7 @@ theorem clean (b t N s : Nat) (xs : List Nat) (nd : xs.Nodup) (len : s^3 ≤ xs.
     rw [Nat.mul_assoc 48] at small
     omega
   obtain ⟨x,hx,c⟩ := some
-  refine ⟨x,hx,fun i l => ?_⟩
-  apply Nat.lt_of_le_of_lt (Nat.mul_le_mul_left 8 (mistake_bound b i x))
-  clear small
-  induction t with
-  | zero =>
-    have e : i = 0 := by omega
-    subst i; exact c
-  | succ t ih =>
-    by_cases h : i = t+1
-    · subst i; exact c
-    apply ih _ (by omega)
-    apply Nat.lt_of_mul_lt_mul_left (a := b)
-    rw [Nat.mul_left_comm b 8,Nat.mul_comm b (b^t),← Nat.pow_succ]
-    exact Nat.lt_of_le_of_lt (Nat.mul_le_mul_left _ (cost_mono b t x)) c
+  exact ⟨x,hx,low_cost hb c⟩
 
 theorem overlap {P Q x y : Nat} (a : Q*y ≤ P*x) (l : 4*(P*x) ≤ 4*(Q*y)+Q)
     (p : Q ≤ P) (r : P ≤ 3*Q) (ne : color x ≠ color y)
@@ -437,6 +439,22 @@ theorem island_bound (N T : Nat) : islands N ≤ 1 + score N T := by
   unfold score islands
   omega
 
+theorem zero_score (yes : Conjecture) (i : Nat) : ∃ T, score (2^i) T = 0 := by
+  obtain ⟨T,f⟩ := Forest.clears yes (2*(2^i+1)+2)
+  have meet (j : Nat) (lo : 1 ≤ j) (hi : j ≤ 2^i+1) : separated j T = 0 := by
+    obtain ⟨t,lt,e⟩ := Routes.within_run _ _ (f T (Nat.le_refl _) (2*j+1) (by omega) (by omega))
+    obtain ⟨u,lu,h⟩ := Routes.within_run _ _ (f T (Nat.le_refl _) (2*j) (by omega) (by omega))
+    have c : joins (2*j+1) (2*j) T = true := by
+      simp only [joins,List.any_eq_true,List.mem_range,beq_iff_eq]
+      exact ⟨t,by omega,u,by omega,e.trans h.symm⟩
+    simp [separated,c]
+  have zero (n : Nat) (le : n ≤ 2^i) : score n T = 0 := by
+    unfold score
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [total,ih (by omega),meet _ (by omega) (by omega)]
+  exact ⟨T,zero _ (Nat.le_refl _)⟩
+
 /-- It suffices that, at each sufficiently large dyadic scale, nearly
     all odd starts meet either neighbor. The time bound may vary with
     the scale, and meeting does not have to take place at 1. -/
@@ -445,22 +463,10 @@ theorem neighbors_iff : Conjecture ↔
   constructor
   · intro yes K
     refine ⟨K,fun i l => ?_⟩
-    obtain ⟨T,f⟩ := Forest.clears yes (2*(2^i+1)+2)
-    have meet (j : Nat) (lo : 1 ≤ j) (hi : j ≤ 2^i+1) : separated j T = 0 := by
-      obtain ⟨t,lt,e⟩ := Routes.within_run _ _ (f T (Nat.le_refl _) (2*j+1) (by omega) (by omega))
-      obtain ⟨u,lu,h⟩ := Routes.within_run _ _ (f T (Nat.le_refl _) (2*j) (by omega) (by omega))
-      have c : joins (2*j+1) (2*j) T = true := by
-        simp only [joins,List.any_eq_true,List.mem_range,beq_iff_eq]
-        exact ⟨t,by omega,u,by omega,e.trans h.symm⟩
-      simp [separated,c]
-    have zero (n : Nat) (le : n ≤ 2^i) : score n T = 0 := by
-      unfold score
-      induction n with
-      | zero => rfl
-      | succ n ih => rw [total,ih (by omega),meet _ (by omega) (by omega)]
+    obtain ⟨T,zero⟩ := zero_score yes i
     have h : K < 2^i := Nat.lt_of_le_of_lt l Nat.lt_two_pow_self
     refine ⟨T,?_⟩
-    rw [zero _ (Nat.le_refl _)]
+    rw [zero]
     have q : 2^i ≤ (2^i)^3 := by
       simpa using Nat.pow_le_pow_right (Nat.pow_pos (by decide : 0 < 2) (n:=i)) (by decide : 1 ≤ 3)
     simpa using Nat.lt_of_lt_of_le h q
