@@ -1,3 +1,4 @@
+import Collatz.ThreeWindows
 import Collatz.Persistence
 import Collatz.Fresh
 import Collatz.Energy
@@ -88,3 +89,6 @@ import Collatz.Mirror
 #print axioms Collatz.Energy.of_outside
 #print axioms Collatz.Persistence.level
 #print axioms Collatz.Persistence.of_test
+#print axioms Collatz.ThreeWindows.witness
+#print axioms Collatz.ThreeWindows.forced
+#print axioms Collatz.ThreeWindows.three_iff

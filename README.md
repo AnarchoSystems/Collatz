@@ -579,3 +579,20 @@ corresponding value exceeds 281519 even when discarding all starts that
 visit its fixed point 1 during the observation. The script reuses shared
 orbit segments and counts odd steps with exact integers. These finite
 observations do not establish an asymptotic bound.
+
+### Only three widths are necessary
+
+`ThreeWindows.three_iff` further reduces the task. Use N = 2^(4n) and
+choose t ≥ 48n. For each start from 1 to N, take only the first window
+of each width 2t, 4t and 8t. Flag the start if the three charges sum to
+at least t². It suffices to make the number of flags smaller than 8^n / C
+for any positive C at arbitrarily large n, allowing t to depend on n.
+
+The key is a stronger estimate along a bad orbit. For x ≤ 2^k, a
+counterexample must have 5 odds(x,s) ≥ 3s − 3k at every time s, since
+its odd inputs stay above 7 and (25/8)³ < 2⁵. When t ≥ 12k, the first
+half of each tested window has excess at least t. If every second half
+had excess below t, adding their odd counts to the first t steps would
+contradict the estimate at 8t. Thus every counterexample is flagged.
+The inverse-tree theorem supplies the required lower bound on flags
+if there is even one counterexample.
