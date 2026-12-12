@@ -1,0 +1,137 @@
+# Collatz in Lean 4
+
+The conjecture remains unproved here. Run `bash check.sh` with the pinned Lean 4.36 toolchain and
+Std to build the proof chain and print the axiom audit. Lake caches intermediate modules under `.lake`. Run `lake clean` before the check for a clean build. No Mathlib is needed.
+
+The proofs live in `Collatz/`. The original snapshot is preserved in the first Git commit. The following commits reconstruct milestones from the available files. The audit is in `scripts/Audit.lean`.
+
+## Main result of the backward argument
+
+Fix an arithmetic progression r + dj with d positive and j ranging over
+the natural numbers. If even one positive integer fails to reach 1, there
+is a positive integer C such that **for every s, at least s² distinct
+positive terms of this progression up to C s³ fail to reach 1**.
+The constant can depend on the progression and the counterexample.
+
+The formal statement is `Collatz.Forest.bad_in_progression`. It applies
+both to a divergent trajectory and to a nontrivial cycle. The construction
+also works unconditionally for the set of starts reaching any fixed target
+coprime to 3, including 1.
+
+## Proof outline
+
+1. **Steering residues** in `Progressions.lean`. For a given progression,
+   a single time bound T works for every target m coprime to 3. There
+   is some member of the progression that reaches m in at most T shortcut
+   steps. Both the member and the time may depend on m. The proof removes
+   powers of 2 from the modulus using the affine iterate formula. On the
+   factor coprime to 6, two available maps act as 3x+1 and 3x+2. Iterating
+   the first around a period and changing the last step translates by one.
+   The remaining powers of 3 are handled by lifting one ternary digit at a
+   time. See `uniform_time`.
+2. **Counting ancestors** in `BranchTable.lean` and `Forest.lean`. For every
+   y coprime to 3, select two odd predecessors x of the form (2ᵃy−1)/3
+   with 1 ≤ a ≤ 6. The kernel checks a table of weights W modulo 243
+   and allocations p modulo 729. For each branch it checks
+
+       (W(y) p)³ 2²ᵃ ≤ (10000 W(x))³ 9.
+
+   The allocations sum to 10000. A request for k nodes assigns
+   floor(k p / 10000) nodes to each child. Counting the parent pays for
+   the rounding loss. The inequality preserves the size bound in `Fits`.
+   A nonperiodic root makes the two subtrees disjoint. For a periodic
+   target the proof first selects an ancestor outside the cycle.
+3. **Transport to the progression** in `progression_count`. A target y
+   reached in at most T steps has a corresponding input at most 2ᵀ y.
+   Each input accounts for at most T+1 different targets. These two
+   constants change C and preserve the exponent 2/3.
+4. **Finite tests** in `tests_iff`. For any fixed nonnegative integer a
+   and any fixed progression, it suffices to find arbitrarily large k
+   for which fewer than k^(2a) positive terms up to k^(3a+1) remain
+   unresolved after some finite time. Taking a = 1 gives the square
+   threshold at fourth powers. A counterexample would violate the test
+   for every k ≥ C, by putting s = kᵃ in the lower bound above.
+
+## Remaining gap
+
+There is no proof here that the finite tests pass for arbitrarily large k.
+The earlier estimate in `Core.lean` counts starts that have yet to drop
+below themselves. A start can drop and still join a hypothetical bad orbit.
+That estimate gives no upper bound of the required size on starts that
+never reach 1. The earlier analysis of individual orbits is in
+`Growth.lean`, particularly `multiplier_diverges` and `obstruction`.
+
+## Localizing the lower bound
+
+The theorem `Collatz.Routes.shell` strengthens the count above. Fix a
+target m coprime to 3, a progression r + dj with d > 0 and a positive
+integer b. There is a C > 0 such that for every s > 0 and every N ≥ Cs³,
+at least s² distinct terms in the interval [N, (1+1/b)N] reach m.
+
+* `Windows.lean` aligns the scale. A pigeonhole argument on normalized
+  powers of 3 supplies ratios 2ᵉ/3ʲ arbitrarily close to 1 from above.
+  The proof makes an inverse path with the chosen slope. It controls
+  collisions by counting how many odd inputs precede an odd target.
+* `Routes.lean` handles the progression without losing control of scale.
+  For each progression there are constants J, L and H. For any time T ≥ L
+  and any target m ≥ H coprime to 3, some term z reaches m in exactly T
+  steps, with exactly J odd steps. The inequalities
+
+      2^T (m − H) ≤ 3^J z ≤ 2^T m
+
+  let the proof map a narrower interval into the desired interval.
+  At a fixed time each start has only one endpoint.
+* If Collatz fails, apply this result separately to 1 and to a target
+  that never reaches 1. The theorem `two_basins` gives the same lower
+  bound for both outcomes. The theorem `coalescence` allows a common
+  target chosen separately for each test in a distant interval.
+
+## Neighbor test
+
+The main equivalence is `Collatz.Boundaries.neighbors_iff`. Let S(N,T)
+count indices 1 ≤ j ≤ N for which the trajectory of 2j+1 has no point in
+common with either neighboring trajectory (2j or 2j+2) in their first T
+steps, including the starting points. Step numbers may differ.
+
+Collatz is equivalent to the following statement. For every integer K > 0,
+at every sufficiently large dyadic scale N = 2ⁱ, one can choose a finite
+T such that
+
+    K (1 + S(N,T))³ < N².
+
+Here is why few local disagreements would suffice.
+
+1. Color each start according to whether it reaches 1. Let D(N) count
+   changes between n and n+1 for 0 ≤ n < N. On binary subdivision, 2n
+   has the color of n. On ternary subdivision, 3n+2 has the color of
+   2n+1. Consequently differences from the parent color in both
+   subdivisions are bounded in terms of D(3N).
+2. If D(N)³/N² tends to zero, the normalized cost of subdivision is
+   summable with geometric ratio at most 7/8. The lower bound on both
+   colors supplies a mostly converging binary cell and a mostly
+   nonconverging ternary cell, with few mistakes at every required depth.
+3. Choose powers of 2 and 3 that align their left endpoints to within
+   a quarter of the smaller cell width. The overlap cannot have both
+   colors in the required proportions. This proves `many_changes`.
+4. The exact identity D(2N) = D(N) + 2I(N) counts the middle points of
+   triples (2j, 2j+1, 2j+2) whose color differs from both neighbors.
+   Such a point cannot meet either neighbor. The one extra index at
+   zero accounts for the additive 1 in the score bound.
+
+### Numerical check and gap
+
+A separate numerical experiment for N = 32,768 gave the following counts.
+These observations do not enter any Lean proof.
+
+| T | Met neither neighbor | Odd starts still missing 1 |
+|---:|---:|---:|
+| 15 | 13,778 | 32,719 |
+| 45 | 9,751 | 25,131 |
+| 90 | 2,881 | 9,879 |
+| 135 | 236 | 917 |
+| 180 | 14 | 35 |
+
+The unresolved step is a uniform upper bound for the neighbor test.
+Increasing T at finitely many scales cannot establish the quantifiers in
+`neighbors_iff`. A fixed nontrivial proportion of successful meetings
+would also fall short of the required bound.
