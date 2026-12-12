@@ -216,6 +216,9 @@ the same congruence t times.
 
 ### C5. Look at the easiest missing denominator
 
+**D=1 done (Lean).** `Invariants.unit_denominator`: 2^t = 3^a+1 with a>0
+forces t=2, a=1. Fixed D>1 is open.
+
 D=1 means 2^t−3^a=1. For a>0, t≥3 is impossible modulo 8.
 Check t≤2 by hand and formalize. Then treat fixed D>1 by bounding
 t using the order of 3 modulo increasing powers of two, or by
@@ -226,6 +229,9 @@ dependence on D printed explicitly.
 ## D. What would a counterexample let us construct?
 
 ### D1. A basin that hits every progression yet avoids every scaled trap
+
+**Invariance done (Lean).** `Invariants.gcd_run`: for b coprime to 6,
+gcd(T_b^k x, b) = gcd(x, b). The comparison with uniform_time is open.
 
 For any prime p dividing b, divisibility by p persists under T_b.
 In fact gcd(x,b) is invariant when gcd(b,6)=1. Prove this once.

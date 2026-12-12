@@ -1,3 +1,4 @@
+import Collatz.Invariants
 import Collatz.Pump
 import Collatz.PairSums
 import Collatz.Normalized
@@ -194,3 +195,5 @@ import Collatz.Mirror
 #print axioms Collatz.PairSums.word_correction
 #print axioms Collatz.PairSums.word_count
 #print axioms Collatz.PairSums.coefficients
+#print axioms Collatz.Invariants.gcd_run
+#print axioms Collatz.Invariants.unit_denominator
