@@ -25,3 +25,6 @@ import Collatz.Mirror
 #print axioms Collatz.Translate.parallel
 #print axioms Collatz.Translate.merge
 #print axioms Collatz.Translate.block
+#print axioms Collatz.Translate.block_count
+#print axioms Collatz.Translate.bad_blocks
+#print axioms Collatz.Translate.bounded_gaps_iff

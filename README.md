@@ -184,3 +184,44 @@ can still differ. The kernel checks in `offset_example` that 48 and 49
 balance by step six, when their values are 8 and 7, and 49 has met neither
 neighbor by that time. Even a meeting bound of order 2/H at these block
 sizes would decay too slowly to give the required power saving.
+
+## Synchronizing translated blocks
+
+`Translate.lean` handles the offset left at a return to equal slopes by
+choosing additional binary digits of the input. For any r, d > 0 and
+block length n+1, `block` produces u, l, t, z and c > 0 such that
+
+    run (r + d(u + 2ˡj) + i) t = z + cj     for all j ≥ 0 and 0 ≤ i ≤ n.
+
+The theorem also allows r = 0. For every j, the entire block reaches
+the same number at the same time. Neither t nor the spacing depends on j.
+
+* For equal slopes, the two states have a fixed gap D. Choosing the
+  parameter modulo 8 lets the smaller state take any residue modulo 8.
+  When D is even and positive, make both states even to halve it. For
+  odd D > 1, use residues 1 and 2 modulo 4 in the appropriate order.
+  Two steps use one odd input on each side and give gap (3D ± 1)/4.
+  At D = 1, residues 4 and 5 modulo 8 merge in three steps.
+* For unequal slopes, the drift inequality in `Return.lean` gives at least
+  one choice of the next bit that decreases the potential. Choosing its
+  upper barrier strictly above the initial potential forces equal slopes
+  in finite time. This gives `merge`.
+* Each merge persists on a finer progression. Refine repeatedly to add
+  one point at a time to the block. The odd part of d is invertible
+  modulo powers of two, so the construction works in any progression.
+
+Combining this with `progression_count`, the theorem `block_count` gives
+at least s³ distinct block starts up to Cs⁴ in the prescribed progression
+for which the entire block hits a chosen target coprime to 3 at a common
+time. That time may depend on the block. C may depend on its length,
+the progression and the target. Counts refer to starts and allow overlaps.
+
+In particular, arbitrarily long blocks reach 1 unconditionally. If Collatz
+fails, `bad_blocks` gives the same lower count for blocks in which every
+member fails. By `bounded_gaps_iff`, it would suffice to find one fixed
+length and one progression of positive starting positions for which
+every such block has at least one member reaching 1.
+
+The synchronization proof selects a subprogression. It gives no bound
+on the remaining proportion strong enough for the neighbor test, and it
+cannot prescribe all the bits of a particular starting value.

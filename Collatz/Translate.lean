@@ -182,4 +182,74 @@ theorem block (r d n : Nat) (hd : 0 < d) :
   rw [Nat.mul_assoc (2^k),Nat.mul_add m,eq,Nat.mul_left_comm m (2^l),
     Nat.add_assoc u,← Nat.mul_add,f _ _ hi,Nat.mul_add,Nat.add_assoc, Nat.mul_assoc]
 
+
+open Forest
+
+/-- Count starting positions of blocks whose members all hit m at
+the same time. That time may vary from one block to the next. -/
+theorem block_count (r d n m : Nat) (hd : 0 < d) (hm : m%3 ≠ 0) :
+    ∃ C : Nat, 0 < C ∧ ∀ s : Nat, ∃ xs : List Nat, s^3 ≤ xs.length ∧ xs.Nodup ∧
+      ∀ x ∈ xs, 0 < x ∧ x ≤ C*s^4 ∧ (∃ j, x = r+d*j) ∧
+        ∃ v, ∀ i ≤ n, run (x+i) v = m := by
+  classical
+  obtain ⟨u,l,t,z,c,hc,f⟩ := block (r+d) d n hd
+  obtain ⟨A,p,g⟩ := progression_count z c m hc hm
+  let C := 2^t*A
+  refine ⟨C,Nat.mul_pos (Nat.pow_pos (by decide)) p,fun s => ?_⟩
+  obtain ⟨ys,b,nd,w⟩ := g s
+  let valid := fun x => 0 < x ∧ (∃ j, x = r+d*j) ∧ ∃ v, ∀ i ≤ n, run (x+i) v = m
+  let xs := (List.range (C*s^4+1)).filter (fun x => decide (valid x))
+  have sub : ys ⊆ xs.map (fun x => run x t) := by
+    intro y hy
+    obtain ⟨_,bound,⟨j,e⟩,v,h⟩ := w y hy
+    let x := r+d+d*(u+2^l*j)
+    have eq (i : Nat) (hi : i ≤ n) : run (x+i) t = y := (f j i hi).trans e.symm
+    have base : run x t = y := eq 0 (Nat.zero_le _)
+    have lim := input_bound x t
+    rw [base] at lim
+    have size : x ≤ C*s^4 := by
+      unfold C
+      rw [Nat.mul_assoc]
+      exact Nat.le_trans lim (Nat.mul_le_mul_left _ bound)
+    have ok : valid x := by
+      refine ⟨by unfold x; omega,⟨u+2^l*j+1,by unfold x; rw [Nat.mul_succ]; omega⟩,
+        t+v,fun i hi => ?_⟩
+      rw [run_add,eq i hi,h]
+    exact List.mem_map.mpr ⟨x,List.mem_filter.mpr
+      ⟨List.mem_range.mpr (by omega),decide_eq_true ok⟩,base⟩
+  have num := Nat.le_trans b (nd.length_le_of_subset sub)
+  rw [List.length_map] at num
+  refine ⟨xs,num,List.filter_sublist.nodup List.nodup_range,fun x hx => ?_⟩
+  obtain ⟨a,h⟩ := List.mem_filter.mp hx
+  obtain ⟨v,q⟩ := of_decide_eq_true h
+  exact ⟨v,Nat.le_of_lt_succ (List.mem_range.mp a),q⟩
+
+theorem bad_blocks (bad : ¬ Conjecture) (r d n : Nat) (hd : 0 < d) :
+    ∃ C : Nat, 0 < C ∧ ∀ s : Nat, ∃ xs : List Nat, s^3 ≤ xs.length ∧ xs.Nodup ∧
+      ∀ x ∈ xs, 0 < x ∧ x ≤ C*s^4 ∧ (∃ j, x = r+d*j) ∧
+        ∀ i ≤ n, ¬ ReachesOne (x+i) := by
+  obtain ⟨j,_,no⟩ := (mixed bad 1 3 0 (by decide)).2
+  obtain ⟨C,c,h⟩ := block_count r d n (1+3*j) hd (by omega)
+  refine ⟨C,c,fun s => ?_⟩
+  obtain ⟨xs,l,nd,f⟩ := h s
+  refine ⟨xs,l,nd,fun x hx => ?_⟩
+  obtain ⟨p,b,e,t,g⟩ := f x hx
+  exact ⟨p,b,e,fun i hi win => no (g i hi ▸ forward _ t win)⟩
+
+theorem bounded_gaps_iff : Conjecture ↔
+    ∃ r d n : Nat, 0 < d ∧ ∀ j : Nat, 0 < r+d*j → ∃ i ≤ n, ReachesOne (r+d*j+i) := by
+  constructor
+  · intro yes
+    exact ⟨1,1,0,by decide,fun j p => ⟨0,Nat.le_refl _,yes _ p⟩⟩
+  · rintro ⟨r,d,n,hd,g⟩
+    apply Classical.byContradiction
+    intro bad
+    obtain ⟨C,_,f⟩ := bad_blocks bad r d n hd
+    obtain ⟨xs,l,_,w⟩ := f 1
+    have ne : xs ≠ [] := by intro e; simp [e] at l
+    obtain ⟨p,_,⟨j,e⟩,no⟩ := w _ (List.head_mem ne)
+    rw [e] at p no
+    obtain ⟨i,h,win⟩ := g j p
+    exact no i h win
+
 end Collatz.Translate
