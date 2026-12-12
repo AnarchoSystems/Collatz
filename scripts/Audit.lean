@@ -1,3 +1,4 @@
+import Collatz.Grouping
 import Collatz.Diophantine
 import Collatz.MeetingRate
 import Collatz.Meeting
@@ -143,3 +144,16 @@ import Collatz.Mirror
 #print axioms Collatz.Diophantine.rare
 #print axioms Collatz.Diophantine.shadow_bound
 #print axioms Collatz.Diophantine.both
+#print axioms Collatz.Sparse.sparse
+#print axioms Collatz.Sparse.beyond
+#print axioms Collatz.Sparse.shadowing
+#print axioms Collatz.Sparse.rises
+#print axioms Collatz.Sparse.five
+#print axioms Collatz.Sparse.sharp
+#print axioms Collatz.Sparse.cycles
+#print axioms Collatz.Sparse.late
+#print axioms Collatz.Sparse.late_turns
+#print axioms Collatz.Sparse.mirror_late_fails
+#print axioms Collatz.Grouping.stripped
+#print axioms Collatz.Grouping.obstruction
+#print axioms Collatz.Grouping.radical
