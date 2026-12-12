@@ -312,13 +312,13 @@ theorem rare (f : Nat → Nat) (unit : ∀ x, f x ≤ 1) (k : Nat) (none : ¬∃
   change R*total f 0 N ≤ 12*((k+1)^2*N)
   omega
 
-theorem sparse (k : Nat) (none : ¬∃ xs, Repeated edge k (2^(k/256)) xs) :
-    k^2*changes (2^k) ≤ 12*1024^4*2^k := by
+theorem sparse_count (f : Nat → Nat) (unit : ∀ x, f x ≤ 1) (k : Nat) (none : ¬∃ xs, Repeated f k (2^(k/256)) xs) :
+    k^2*total f 0 (2^k) ≤ 12*1024^4*2^k := by
   let R := 2^(k/256)
   let N := 2^k
   have p : 0<R := Nat.pow_pos (by decide)
-  have m : R*changes N ≤ 12*((k+1)^2*N) :=
-    rare edge (by intro x; unfold edge diff; split <;> decide) k none
+  have m : R*total f 0 N ≤ 12*((k+1)^2*N) :=
+    rare f unit k none
   apply Nat.le_of_mul_le_mul_left _ p
   rw [Nat.mul_left_comm R]
   refine Nat.le_trans (Nat.mul_le_mul_left _ m) ?_
@@ -331,16 +331,20 @@ theorem sparse (k : Nat) (none : ¬∃ xs, Repeated edge k (2^(k/256)) xs) :
   exact z
 
 
-theorem forced (density : LogGap.DensityInput) (no : ¬ Conjecture) (B : Nat) :
-    ∃ k ≥ B, ∃ xs, Repeated edge k (2^(k/256)) xs := by
+theorem sparse (k : Nat) (none : ¬∃ xs, Repeated edge k (2^(k/256)) xs) :
+    k^2*changes (2^k) ≤ 12*1024^4*2^k :=
+  sparse_count edge (by intro x; unfold edge diff; split <;> decide) k none
+
+theorem force_many (C : Nat) (density : LogGap.DensityInput) (no : ¬ Conjecture) (B : Nat) :
+    ∃ k ≥ B, C*2^k < k^2*changes (2^k) := by
   apply Classical.byContradiction
   intro absent
   apply no
   apply LogGap.of_dyadic density
-  refine ⟨12*1024^4+B^2,fun k _ => ?_⟩
+  refine ⟨C+B^2,fun k _ => ?_⟩
   rw [Nat.add_mul]
   by_cases h : B ≤ k
-  · exact Nat.le_add_right_of_le (sparse k (fun e => absent ⟨k,h,e⟩))
+  · exact Nat.le_add_right_of_le (Nat.le_of_not_gt (fun e => absent ⟨k,h,e⟩))
   · have u (n : Nat) : changes n ≤ n := by
       unfold changes
       induction n with
@@ -350,6 +354,11 @@ theorem forced (density : LogGap.DensityInput) (no : ¬ Conjecture) (B : Nat) :
         have e : edge (0+n) ≤ 1 := by unfold edge diff; split <;> decide
         omega
     exact Nat.le_add_left_of_le (Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) _) (u _))
+
+theorem forced (density : LogGap.DensityInput) (no : ¬ Conjecture) (B : Nat) :
+    ∃ k ≥ B, ∃ xs, Repeated edge k (2^(k/256)) xs := by
+  obtain ⟨k,h,w⟩ := force_many (12*1024^4) density no B
+  exact ⟨k,h,Classical.byContradiction fun e => Nat.not_lt_of_ge (sparse k e) w⟩
 
 /-- This condition on a list can be checked without knowing any outcomes. -/
 def Packet (k R : Nat) (xs : List Nat) :=

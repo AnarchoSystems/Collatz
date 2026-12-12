@@ -1,3 +1,4 @@
+import Collatz.Balanced
 import Collatz.Compression
 import Collatz.LogGap
 import CollatzPosDens.Definitions
@@ -65,6 +66,10 @@ theorem endpoint_log_iff (h : EndpointStatement) : Conjecture ↔ Test :=
 theorem endpoint_packet_iff (h : EndpointStatement) : Conjecture ↔ Compression.Test :=
   Compression.packet_iff (of_endpoint h)
 
+theorem endpoint_balanced_iff (h : EndpointStatement) : Conjecture ↔ Balanced.Test :=
+  Balanced.balanced_iff (of_endpoint h)
+
+#print axioms endpoint_balanced_iff
 #print axioms endpoint_packet_iff
 #print axioms endpoint_log_iff
 end Collatz.LogGap

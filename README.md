@@ -433,3 +433,22 @@ starts with the gap in odd counts between 2^d−1 and 2^d. Averaged over
 the two next bits, the positive part of the excess gap cannot decrease.
 Enough starts retain a gap of at least 4n to force a repeated pair whose
 endpoints are too far apart in size. This does not rule out a later meeting.
+
+### Removing the large-gap examples
+
+`Balanced.balanced_iff` narrows the meeting test further, still under
+`LogGap.DensityInput`. It suffices to treat the lists above for which
+the absolute difference d between the two odd counts satisfies d⁸ ≤ k⁶.
+
+The unconditional estimate `Balanced.moment` at t = 0 bounds the sum
+of d⁸ over the N starts by N (7k)⁴. To prove it, attach the value
+(d² + 7t)⁴ to each start with t bits left to expose. Appending a bit
+either preserves both gaps or moves the signed difference by opposite
+unit steps. The average of the two new values cannot exceed the old
+value. Consequently the starts discarded by the new condition number
+at most 7⁴ N / k² for k positive, within the allowance of the density
+argument. For n > 2^40 this condition excludes the gap of at least 4n
+used at k = 65536 n in the delay construction.
+
+The bound does not establish a meeting deadline for the remaining
+pairs, or even that they eventually meet. This is the open step.

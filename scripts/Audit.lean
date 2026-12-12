@@ -1,3 +1,4 @@
+import Collatz.Balanced
 import Collatz.Delay
 import Collatz.Compression
 import Collatz.SquareRoot
@@ -58,3 +59,7 @@ import Collatz.Mirror
 #print axioms Collatz.Compression.forced
 #print axioms Collatz.Compression.packet_iff
 #print axioms Collatz.Delay.delayed
+#print axioms Collatz.Balanced.moment
+#print axioms Collatz.Balanced.forced
+#print axioms Collatz.Balanced.excludes_linear
+#print axioms Collatz.Balanced.balanced_iff
