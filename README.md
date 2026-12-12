@@ -44,3 +44,7 @@ not impose avoidance of an extra modulus. The [research note](Collatz/FAMILY.md)
 explains the two constructions, small test cycles and the unresolved
 divisibility question. [Powers.lean](Collatz/Powers.lean) collects the
 reusable near-equality estimates for powers of two and three.
+
+The [research queue](Collatz/QUEUE.md) contains independent Lean and
+computational assignments. Start with the two-insertion construction
+and run `python3 scripts/pump.py` for small examples.

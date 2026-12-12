@@ -1,0 +1,282 @@
+# Research queue for the next several sessions
+
+Read [FAMILY.md](FAMILY.md), the [obstruction index](../obstructions/README.md)
+and [AGENTS.md](../AGENTS.md). Work from the repository root. Start at A1
+for Lean, B1 for computation, C1 for a direct attack on ordinary cycles,
+or D1 for escape. Each section can be pursued independently. Save checked
+milestones locally. Record counterexamples just as carefully as successes.
+
+**Status at handoff.** The theorems in Family.lean and Normalized.lean are
+checked. A1–A3 below are new paper arguments with small executable examples.
+The rest are proposed experiments, questions and deductions to check. No
+claim of novelty. The conjecture is open here.
+
+Use T_b on positive integers, halving evens and sending odds to (3x+b)/2.
+Unless stated otherwise b is positive and coprime to 6. For a return word
+w of t bits and a odd steps let C be its correction and D = 2^t − 3^a.
+For a primitive return at x we have D x = b C, gcd(x,b)=1, and
+(C,D)=(g x,g b) with g=gcd(C,D). Primitive here concerns scaling.
+Check the least period separately. The mirror has negative translation.
+Use signed arithmetic when comparing with it.
+
+## A. Build a better adversary factory
+
+### A1. Insert an arbitrarily long even tail while preserving b modulo M
+
+**First Lean assignment.** In a new Collatz/Pump.lean, import
+Collatz.Normalized. Assume a primitive return at odd x, positive D,
+M>0 and enough twos in 2^t to absorb the power of two in M.
+In particular 2^t ≥ M suffices. For any requested lower bound choose
+a positive j above it with
+
+    C M ∣ Δ,     Δ = 2^t (2^j − 1).
+
+C is odd by the first bit. Strip the twos from M and use
+Progressions.period for 2 modulo C times the odd part. Any sufficiently
+large multiple of the period works. Avoid subtraction in Lean by
+writing 2^(t+j) = 2^t + C M h.
+
+Append j even bits. Family.zeros preserves C and a. The new D is
+D+Δ, so the **same x** returns under
+
+    b' = b + x M h.
+
+Check the affine identity directly with Family.realize. The formula
+preserves gcd(x,b')=1 and b' ≡ b mod M. Oddness follows from the
+return equation with x,C odd, and 3 cannot divide b' since a>0
+and 3 does not divide the new D. First prove this with h supplied.
+Then construct j,h arbitrarily large. This avoids computing enormous
+gcds. Keep the extra factor x in the congruence, it may be useful.
+
+### A2. Turn the inserted tail into a certificate of the minimum
+
+Choose j>t and b' > 2^t x. During the first t steps the first odd
+update gives at least b'/2. No subsequent step loses more than a
+factor two. Thus all positions 1 through t are strictly above x.
+The last j halvings descend from 2^j x exactly to x. The minimum
+occurs only once per lap, so t+j is the least period. Formalize the
+minimum first, then least period, then all future times by repeating.
+Reuse the induction ideas of Family.floor_bound, which is private.
+Prove a public general trace lemma if another module needs it.
+Test with `python3 scripts/pump.py`. Do not evaluate the general
+construction by expanding huge powers.
+
+### A3. Two insertions give genuine counterexamples to local tests for b=1
+
+**Highest priority payoff.** For every M>0 and L, construct b>L
+congruent to 1 modulo M with a primitive cycle entirely above L.
+This is stronger in a different direction from Family.periodic, which
+only guarantees coprimality with a chosen modulus.
+
+1. Repeat the ordinary 1 → 2 → 1 word k≥2 times, with 4^k≥M.
+   Its C=D=4^k−3^k. Apply A1 at x=1 with modulus 4M. If needed
+   enlarge k so 4^k≥4M. Take b₁ arbitrarily large.
+2. On that new orbit the first two bits are 10, and the next bit
+   is 1. Rotate by two steps. The new start x=(3+b₁)/4 is odd,
+   can exceed L, and is coprime to b₁ since any common divisor
+   divides 3. Prove rotation by splitting and rejoining traces.
+3. Apply A1 and A2 at x with modulus M. This second insertion
+   makes x the minimum. The new b still agrees with 1 modulo M.
+
+For a concrete check M=8 works already with k=2 and first increment
+j=3 using modulus 8. This gives b₁=17, x=5. The second increment
+12 gives b₂=74897 and least period 19. A separate small seed is
+b=2521, x=31, period 50, with 23 odds. It agrees with 1 modulo
+every number from 2 through 10 and has minimum 31.
+
+This would defeat proofs using only finitely many fixed congruences
+of b, positivity and a large absolute minimum. The new b is enormous
+relative to the minimum. A proof using x/b can survive this test.
+
+### A4. Preserve a whole finite computation modulo m
+
+If two translations agree modulo 2^k m, and starts do too, then
+the states at step i≤k agree modulo 2^(k−i)m. Prove by induction.
+Use A1 with modulus enlarged by 2^k m after repeating the seed word
+enough times. This lets a specified positive cycle imitate its old
+local residue data through k steps. Mind the seed. Starting from 1
+only gives the old alternating pattern. Starting from an unknown
+ordinary cycle assumes the very object under investigation.
+
+### A5. The ambitious combined target
+
+Can b ≡ 1 mod M, min x > Lb, and a prescribed parity subword all
+be achieved together? Family.normalized gives the last two. A3
+would give the first and an absolute floor. Simple insertion ruins
+the ratio. First try M=8, then 24 and 120. Search reduced fractions
+C/D, recording g modulo M as well as b. For t≥3 the odd D is
+5 or 7 mod 8, so b ≡ 1 mod 8 forces g ≡ D mod 8. Searching only
+g=1 misses every success. A counterexample to the combined target
+would be interesting if supported by an arithmetic obstruction.
+
+## B. Computational work with reusable outputs
+
+### B1. Enumerate primitive necklaces exactly
+
+Build a small Python tool. Enumerate binary necklaces up to length
+18 initially, reject proper powers and D≤0, compute C by scanning
+bits forward, then reduce C/D. Cross-check every row by running the
+map and verifying the word, return, minimum, and gcd. Include all
+rotations when comparing local features. Save small witnesses and
+commands, not a bulk dump. Regression cases are Family.examples.
+Report separately the number of words, rotation classes and maps.
+
+### B2. Search near the boundary efficiently
+
+For each t choose the largest a with 3^a<2^t by integer arithmetic.
+Try mechanical words with bits floor((i+1)a/t)−floor(ia/t), then
+perturb by one or several adjacent swaps. Track min x/b as an exact
+fraction. For large t use sparse samples with fixed random seeds.
+Ask which examples pass A5, and how the best floor changes when
+bounding b. Keep the denominator bound and the period bound separate.
+A search failure has no force outside the sampled set.
+
+### B3. Compare several basins at fixed b
+
+For b=5,13,17,25,121,2521 and the mirror, label small starts by
+eventual cycle, leaving timed-out starts unknown. Separate gcd(x,b)
+classes before comparing basins. The trivial scaled cycle through b
+is a poor control. At b=5 the cycles through 1 and 23 are both
+primitive. Ask which proposed boundary or transport certificates
+reject both of these components coexisting. Replay the same statistic
+on b=1 with exactly the same observation budget.
+
+### B4. Produce a small adversarial regression suite
+
+For each new proposed lemma record its quantifiers, map assumptions,
+the first violated premise on each example, and the smallest witness
+if the claim itself fails. Include the ordinary 1 cycle, mirror 5 and
+17, positive b=5 with two primitive basins, b=13 with minimum 319,
+the 2521 residue mimic and the two-insertion example. Check short
+laps by Lean kernel reduction. Keep large searches outside the audit.
+Do not classify an orbit as divergent after a timeout.
+
+## C. Use the exact denominator against an ordinary cycle
+
+### C1. A local exclusion lemma for two returns
+
+Take equal-length, equal-weight return words with the same b.
+If they differ only in a contiguous block of length k with equal
+odd count, their corrections differ by 2^i 3^j times the difference
+of the block corrections. Since gcd(D,6)=1, D/gcd(D,b) divides
+that block difference. In particular for b=1 distinct corrections
+must be separated by at least D. Formalize a concatenation formula,
+then this divisibility lemma, then the adjacent-swap case. Handle
+D=1 explicitly. The existing private swap proof in Normalized.lean
+only treats a terminal swap. Distinct equal-weight words have distinct
+corrections by recovering the first bit modulo two and recursing.
+
+### C2. Try to force a forbidden pair from rotations
+
+Every rotation of a hypothetical b=1 cycle is another integral
+return. Find the longest common cyclic substring of distinct
+rotations. Rotate the common part into a prefix, apply C1 to the
+complement, and bound its correction using its actual odd positions.
+Compare the resulting inequality with the simpler observation that
+equal parity prefixes of length h force the starts to agree mod 2^h.
+Drop this route if the new estimate is always weaker. Random words
+need only logarithmic common prefixes, so a long-repeat premise must
+come from dynamics. Do not silently assume it.
+
+### C3. Use two modular filters simultaneously
+
+For primes dividing D, C must vanish modulo the full prime powers
+at b=1. Build a finite-state dynamic program over position, odd
+count and C modulo a selected divisor of D. Add a prefix condition
+for a cycle starting at its minimum, derived from the exact affine
+identity. Benchmark rejected words against each filter alone.
+If the modulus is tiny relative to the candidate count, predict
+the surviving count before scaling up. This is a finite sieve unless
+someone proves uniform savings. D prime and D=1 are separate tests.
+
+### C4. Count repeated divisibility across rotations honestly
+
+If D divides C for one rotation, the condition propagates to all
+rotations. Prove the one-step relation and identify the dependent
+congruences before multiplying probabilities. Then ask whether
+**partial** corrections for overlapping blocks provide independent
+constraints using positivity and a known minimum. Test on b=5
+with D replaced by D/gcd(D,b). Discard any argument that counts
+the same congruence t times.
+
+### C5. Look at the easiest missing denominator
+
+D=1 means 2^t−3^a=1. For a>0, t≥3 is impossible modulo 8.
+Check t≤2 by hand and formalize. Then treat fixed D>1 by bounding
+t using the order of 3 modulo increasing powers of two, or by
+conditional abc as in the sparse archive. A bound for fixed D
+does not bound D itself. Aim for a uniform statement with the
+dependence on D printed explicitly.
+
+## D. What would a counterexample let us construct?
+
+### D1. A basin that hits every progression yet avoids every scaled trap
+
+For any prime p dividing b, divisibility by p persists under T_b.
+In fact gcd(x,b) is invariant when gcd(b,6)=1. Prove this once.
+A primitive b>1 cycle's basin therefore misses 0 mod p. For b=1,
+Progressions.uniform_time puts an ancestor of every target coprime
+to 3 in **every** progression. Thus a bad ordinary component would
+have a property absent from every primitive factory example with
+b>1. This also applies to an escaping component after an odd step.
+The mirror can still pass this test. Any contradiction needs a
+second ingredient sensitive to the sign.
+
+### D2. Quantify steering in a growing modulus
+
+Fix a target m coprime to 3. Define the first time a multiple of q
+can reach m. Extract an explicit upper bound from uniform_time
+and compare with reverse breadth-first search for small q. Keep
+the maximum ancestor size as a second cost. Try steering one bad
+ancestor and one known good ancestor into the same short interval.
+Reaching the same residue is insufficient. A useful collision must
+force the same integer or a proved merger before the budget expires.
+The neighbors archive explains the time obstruction.
+
+### D3. Exploit the least bad start with a normalized inverse tree
+
+Assume a least bad n. Every positive ancestor of every forward
+iterate is at least n. Generate odd predecessors (2^a y−1)/3
+and prune branches divisible by 3 if further odd predecessors
+are needed. Track the smallest ancestor relative to n across
+several successive forward points, sharing congruence information.
+First recover known exclusions in obstructions/least. Then require
+a genuinely new infinite residue family or a growing depth bound.
+Test on the smallest primitive component disjoint from 1 at b=5.
+Using a finite fixed depth alone is unlikely to suffice.
+
+### D4. Escape-specific test using fresh suffixes
+
+Growth.multiplier_diverges and expanding_suffix give a nonrepeating
+suffix with every prefix multiplier above one. The cycle factory
+cannot maintain this around a full lap. Measure the longest such
+prefix in adversarial cycles versus their length and height. Try
+to bound the length using **absence of repeats and a small fixed b**
+together. The normalized factory realizes arbitrary finite words,
+so a bound independent of starting height needs exceptional care.
+Compare any proposed bound to the all-odd starts 2^k−1.
+
+### D5. Separate fast escape from slow escape before using Diophantine tools
+
+Read the [overlap note](../obstructions/overlap/JOINT.md). If
+log x_t=o(t), the shared gcd is already subexponential. For a
+positive limsup of log x_t/t, choose record times of log x_t−ct
+for a smaller positive c. Every backward suffix ending at such a
+record grows at least exponentially over its length. Formalize
+with integer powers, then test whether sparse or dense patterns
+are forced. Positive limsup alone gives no uniform forward rate.
+Drop a proposed contradiction if long all-odd runs reproduce all
+its finite hypotheses with growing initial height.
+
+## Suggested handoff order
+
+1. Run scripts/pump.py. Prove A1 with an explicit supplied increment,
+   then the period lemma and A2. Commit each checked unit.
+2. Finish A3. If blocked by list arithmetic, develop A4 or D1 before
+   trying a more complicated construction. B1 and B2 can run independently.
+3. For direct Collatz work, try C5 as a warm-up, then C1–C2 or D1–D2.
+   Keep the mirror and both primitive b=5 components in the tests.
+4. After each substantial attempt update this queue with the exact
+   theorem, counterexample or missing inequality. Move exhausted lines
+   to the obstruction index. A successful adversary theorem is useful
+   even when it closes the attempted proof route.
