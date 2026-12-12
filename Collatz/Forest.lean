@@ -28,7 +28,7 @@ theorem lift_check (h : check (y%729) a p) : ∃ x, Branch y x a p := by
 
 theorem branches (u : y%3 ≠ 0) :
     0 < W y ∧ W y ≤ 100000 ∧
-    ∃ x z v w a b p q s u, a < b ∧ b < a+6 ∧ p+q+s+u = 10000 ∧
+    ∃ x z v w a b p q s u, a < b ∧ b < a+6 ∧ b ≤ 6 ∧ p+q+s+u = 10000 ∧
       Branch y x a p ∧ Branch y z b q ∧ Branch y v (a+6) s ∧ Branch y w (b+6) u := by
   have h := table ⟨y%729,by omega⟩ (by
     change y%729%3 ≠ 0
@@ -41,7 +41,9 @@ theorem branches (u : y%3 ≠ 0) :
   obtain ⟨w,hw⟩ := lift_check (y := y) f
   have eq : W (y%729) = W y := by unfold W; rw [Nat.mod_mod_of_dvd _ (by decide : 243 ∣ 729)]
   rw [← eq]
-  refine ⟨n,l,x,z,v,w,_,_,_,_,_,_,ab,ba,?_,hx,hz,hv,hw⟩
+  refine ⟨n,l,x,z,v,w,_,_,_,_,_,_,ab,ba,?_,?_,hx,hz,hv,hw⟩
+  · have bound : ∀ i : Fin 9, #[0,4,3,0,6,5,0,6,5][i.val]?.getD 0 ≤ (6:Nat) := by decide
+    exact bound ⟨(y%729)%9,by omega⟩
   have := hw.2.1
   omega
 
@@ -160,7 +162,7 @@ theorem many (k y B : Nat) (u : y%3 ≠ 0) (ap : Aperiodic y) (fit : Fits y k B)
   | ind k ih =>
     by_cases zero : k = 0
     · exact ⟨[],by simp [zero],by simp [Nodes]⟩
-    obtain ⟨wy,w,x,z,v,t,a,b,p,q,s,r,ab,ba,sum,h,g,f,d⟩ := branches u
+    obtain ⟨wy,w,x,z,v,t,a,b,p,q,s,r,ab,ba,_,sum,h,g,f,d⟩ := branches u
     have grow {m e j : Nat} (c : Branch y m e j) :=
       ih _ (split_lt (by omega : 0 < k) c.2.2.1) m c.2.2.2.2.1
         (ap.back ⟨_,c.path.1⟩) (fit.child c wy)
@@ -204,31 +206,48 @@ theorem many (k y B : Nat) (u : y%3 ≠ 0) (ap : Aperiodic y) (fit : Fits y k B)
       · obtain ⟨a,b,c⟩ := st _ e
         exact ⟨a,b,c.trans ⟨_,d.path.1⟩⟩
 
--- Even a periodic target has a nonperiodic ancestor coprime to 3.
--- Choose a point above the whole cycle and send it into that cycle.
-theorem root (m : Nat) (hm : m%3 ≠ 0) : ∃ y, y%3 ≠ 0 ∧ Aperiodic y ∧ Anc y m := by
-  by_cases a : Aperiodic m
-  · exact ⟨m,hm,a,0,rfl⟩
-  have cycle : ∃ t, 0 < t ∧ run m t = m := by
+-- Two periodic odd predecessors would have the same predecessor history
+-- on their common cycle. The longer path instead has an even interior.
+theorem one_free {p q : Nat} (l : a < b) (h : Branch y x a p) (g : Branch y z b q) :
+    Aperiodic x ∨ Aperiodic z := by
+  by_cases u : Aperiodic x
+  · exact .inl u
+  obtain ⟨i,hi,e⟩ : ∃ i, 0<i ∧ run x i=x := by
     apply Classical.byContradiction
-    intro no
-    exact a (fun i l f => no ⟨i,l,f⟩)
-  obtain ⟨t,l,e⟩ := cycle
-  obtain ⟨B,hB⟩ := repeat_bound m 0 t l e.symm
-  obtain ⟨j,hj,i,r⟩ := Progressions.reaches_target_late 1 3 m B (by decide) hm
-  refine ⟨_,by show (1+3*j)%3 ≠ 0; omega,?_,i,r⟩
-  intro k hk g
-  have f := run_cycle _ _ i g
-  have le : i ≤ k*i := Nat.le_mul_of_pos_left i hk
-  rw [← Nat.add_sub_of_le le,run_add,r] at f
-  have := hB (k*i-i)
-  omega
+    exact fun no => u fun i p w => no ⟨i,p,w⟩
+  right
+  intro j hj f
+  let L := i*j*a
+  have ha := h.1
+  have la : a ≤ L := Nat.le_mul_of_pos_left _ (Nat.mul_pos hi hj)
+  have ex : run x L=x := by unfold L; rw [Nat.mul_assoc]; exact run_cycle _ _ _ e
+  have ez : run z L=z := by unfold L; rw [Nat.mul_comm i,Nat.mul_assoc]; exact run_cycle _ _ _ f
+  have w : run (run z (b-a)) a = run x a := by
+    rw [← run_add,Nat.sub_add_cancel (by omega),g.path.1,h.path.1]
+  have r := congrArg (fun m => run m (L-a)) w
+  rw [← run_add (run z _),← run_add x,Nat.add_sub_of_le la,ex,
+    ← run_add z,Nat.add_comm,run_add,ez] at r
+  have v := g.path.2 (b-a) (by omega) (by omega)
+  rw [r,h.odd] at v
+  contradiction
 
-theorem cube_count (m : Nat) (hm : m%3 ≠ 0) :
-    ∃ C : Nat, 0 < C ∧ ∀ s : Nat, ∃ xs : List Nat,
-      s^3 ≤ xs.length ∧ Nodes xs m (C*s^4) := by
-  obtain ⟨y,u,a,r⟩ := root m hm
-  refine ⟨300000^2*y,Nat.mul_pos (by decide) (by omega),fun s => ?_⟩
+theorem bounded_root (m : Nat) (hm : m%3 ≠ 0) :
+    ∃ y, y%3 ≠ 0 ∧ Aperiodic y ∧ Anc y m ∧ 3*y < 64*m := by
+  obtain ⟨_,_,x,z,v,w,a,b,p,q,s,r,ab,_,le,_,h,g,_,_⟩ := branches hm
+  have bound {y i j : Nat} (u : Branch m y i j) (l : i≤6) : 3*y < 64*m := by
+    have := Nat.mul_le_mul_right m (Nat.pow_le_pow_right (by decide : 0<2) l)
+    have := u.2.2.2.1
+    omega
+  rcases one_free ab h g with u|u
+  · exact ⟨x,h.2.2.2.2.1,u,⟨a,h.path.1⟩,bound h (by omega)⟩
+  · exact ⟨z,g.2.2.2.2.1,u,⟨b,g.path.1⟩,bound g le⟩
+
+theorem root (m : Nat) (hm : m%3 ≠ 0) : ∃ y, y%3 ≠ 0 ∧ Aperiodic y ∧ Anc y m := by
+  obtain ⟨y,u,a,r,_⟩ := bounded_root m hm
+  exact ⟨y,u,a,r⟩
+
+theorem cube_at (y : Nat) (u : y%3 ≠ 0) (a : Aperiodic y) (s : Nat) :
+    ∃ xs : List Nat, s^3 ≤ xs.length ∧ Nodes xs y (300000^2*y*s^4) := by
   have fit : Fits y (3*s^3) (300000^2*y*s^4) := by
     have wy := (branches u).1
     unfold Fits
@@ -238,6 +257,14 @@ theorem cube_count (m : Nat) (hm : m%3 ≠ 0) :
       Nat.mul_right_comm ((300000^2)^3),← Nat.mul_assoc]
     exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (by decide))
   obtain ⟨xs,l,d,f⟩ := many _ _ _ u a fit
+  exact ⟨xs,by omega,d,f⟩
+
+theorem cube_count (m : Nat) (hm : m%3 ≠ 0) :
+    ∃ C : Nat, 0 < C ∧ ∀ s : Nat, ∃ xs : List Nat,
+      s^3 ≤ xs.length ∧ Nodes xs m (C*s^4) := by
+  obtain ⟨y,u,a,r⟩ := root m hm
+  refine ⟨300000^2*y,Nat.mul_pos (by decide) (by omega),fun s => ?_⟩
+  obtain ⟨xs,l,d,f⟩ := cube_at y u a s
   refine ⟨xs,by omega,d,fun x hx => ?_⟩
   obtain ⟨p,b,c⟩ := f x hx
   exact ⟨p,b,c.trans r⟩

@@ -636,3 +636,14 @@ bits can impose a long run of odd steps. The bad block can depend on m.
 fixed block eventually has zero flags as m grows. Proving the comparison
 for the initial block is equivalent to the original conjecture. The
 averaging calculation by itself does not give that comparison.
+
+## A bounded inverse-tree root
+
+`Forest.bounded_root` gives any target x coprime to 3 an aperiodic
+ancestor y coprime to 3 with 3y < 64x. Of two odd predecessors reaching
+the same x by a single odd step and then halvings, at most one can be
+periodic. Otherwise a common multiple of their periods would put the
+shorter predecessor at an even interior point of the longer path.
+The branching table supplies two exponents at most six. Combining this
+with `Forest.cube_at` makes the size constant in the inverse-tree count
+explicit even if a target lies on a cycle.
