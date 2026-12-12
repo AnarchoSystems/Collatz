@@ -1,3 +1,4 @@
+import Collatz.Diophantine
 import Collatz.MeetingRate
 import Collatz.Meeting
 import Collatz.NearReturn
@@ -128,3 +129,17 @@ import Collatz.Mirror
 #print axioms Collatz.Coupling.rate
 #print axioms Collatz.Coupling.translates
 #print axioms Collatz.Coupling.sharp
+#print axioms Collatz.Diophantine.first_two
+#print axioms Collatz.Diophantine.second_rise
+#print axioms Collatz.Diophantine.limit
+#print axioms Collatz.Diophantine.mirror_breaks
+#print axioms Collatz.Diophantine.sharp
+#print axioms Collatz.Diophantine.five_limit
+#print axioms Collatz.Diophantine.match_iff
+#print axioms Collatz.Diophantine.transfer
+#print axioms Collatz.Diophantine.same_length
+#print axioms Collatz.Diophantine.two_cycles
+#print axioms Collatz.Diophantine.short
+#print axioms Collatz.Diophantine.rare
+#print axioms Collatz.Diophantine.shadow_bound
+#print axioms Collatz.Diophantine.both
