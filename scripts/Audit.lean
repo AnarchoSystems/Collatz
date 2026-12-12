@@ -1,3 +1,4 @@
+import Collatz.Persistence
 import Collatz.Fresh
 import Collatz.Energy
 import Collatz.Distinct
@@ -85,3 +86,5 @@ import Collatz.Mirror
 #print axioms Collatz.Energy.fresh_both
 #print axioms Collatz.Energy.beyond
 #print axioms Collatz.Energy.of_outside
+#print axioms Collatz.Persistence.level
+#print axioms Collatz.Persistence.of_test

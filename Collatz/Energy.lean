@@ -118,20 +118,27 @@ theorem price (x t : Nat) (p : 0<x) (bad : ¬ReachesOne x) :
     exact Nat.le_trans (Nat.mul_le_mul_left _ u)
       (Nat.le_trans (Nat.le_of_eq (Nat.mul_left_comm ..)) (Nat.mul_le_mul_left _ v))
 
-theorem individual {x k t : Nat} (p : 0<x) (q : x ≤ 2^k) (bad : ¬ReachesOne x)
-    (long : 20*k ≤ t) : t^2 ≤ 324*cost t x := by
+theorem bias {x k t : Nat} (p : 0<x) (q : x ≤ 2^k) (bad : ¬ReachesOne x) : 5*t ≤ 9*odds x t + 5*k := by
   have a := Nat.le_trans (Nat.le_mul_of_pos_right _ (Nat.pow_pos (run_pos x t p) (n:=5)))
     (Nat.le_trans (price x t p bad) (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left q 5)))
   rw [← Nat.pow_mul,← Nat.pow_add] at a
   have b := Nat.le_of_not_gt (fun h => Nat.not_lt_of_ge a (Nat.pow_lt_pow_right (by decide) h))
+  omega
+
+theorem individual {x k t : Nat} (p : 0<x) (q : x ≤ 2^k) (bad : ¬ReachesOne x)
+    (long : 20*k ≤ t) : t^2 ≤ 324*cost t x := by
+  have := bias (t:=t) p q bad
   have w := Nat.pow_le_pow_left (show t ≤ 18*(2*odds x t-t) by omega) 2
   rw [Nat.mul_pow] at w
   unfold cost sq
   omega
 
 
-theorem aggregate {xs : List Nat} {k t : Nat} (h : Forest.exceptions (2^k) xs)
-    (long : 20*k ≤ t) : xs.length*t^2 ≤ 324*energy k t := by
+def Signal (f : Nat → Nat → Nat) := ∀ {x k t : Nat}, 0<x → x ≤ 2^k → ¬ReachesOne x →
+  20*k ≤ t → t^2 ≤ 324*f t x
+
+theorem aggregate (cost : Nat → Nat → Nat) (hit : Signal cost) {xs : List Nat} {k t : Nat} (h : Forest.exceptions (2^k) xs)
+    (long : 20*k ≤ t) : xs.length*t^2 ≤ 324*total (cost t) 1 (2^k) := by
   let f (x : Nat) := if x=0 then 0 else cost t x
   have a (ys : List Nat) (sub : ys ⊆ xs) : ys.length*t^2 ≤ 324*(ys.map f).sum := by
     induction ys with
@@ -141,7 +148,7 @@ theorem aggregate {xs : List Nat} {k t : Nat} (h : Forest.exceptions (2^k) xs)
       rw [List.length_cons,Nat.succ_mul,List.map_cons,List.sum_cons,Nat.mul_add,Nat.add_comm]
       have e : f x = cost t x := ite_eq_right (by omega)
       rw [e]
-      exact Nat.add_le_add (individual p q bad long) (ih (fun _ z => sub (List.mem_cons_of_mem _ z)))
+      exact Nat.add_le_add (hit p q bad long) (ih (fun _ z => sub (List.mem_cons_of_mem _ z)))
   have b := sum_total xs f (1+2^k) h.1 (fun x hx => by have := (h.2 x hx).2.1; omega)
   rw [split_total,show total f 0 1 = 0 by rfl,Nat.zero_add,Nat.zero_add] at b
   have u (x) : f x ≤ cost t x := by unfold f; split <;> omega
@@ -167,7 +174,8 @@ theorem room (C A : Nat) : ∃ L, ∀ k ≥ L, ∃ s : Nat,
   rw [← Nat.pow_mul] at w
   exact Nat.le_trans w (Nat.pow_le_pow_right (by decide) (by omega))
 
-theorem detection : Detection := by
+theorem detect_signal (f : Nat → Nat → Nat) (hit : Signal f) :
+    ¬Conjecture → ∀ A : Nat, ∃ L, ∀ k ≥ L, A*2^k*3^k < total (f (2^k)) 1 (2^k) := by
   intro no A
   obtain ⟨C,_,f⟩ := Forest.exceptions_if_false no
   obtain ⟨L,h⟩ := room C A
@@ -186,10 +194,12 @@ theorem detection : Detection := by
     exact ⟨p,Nat.le_trans q a,r⟩
   have u := Nat.lt_of_lt_of_le b (Nat.mul_le_mul_right _ n)
   have z := Nat.lt_of_lt_of_le (Nat.mul_lt_mul_of_pos_right u (Nat.pow_pos (by decide : 0<2) (n:=k)))
-    (by rw [Nat.mul_assoc xs.length,← Nat.pow_two]; exact aggregate e long)
+    (by rw [Nat.mul_assoc xs.length,← Nat.pow_two]; exact aggregate _ hit e long)
   apply Nat.lt_of_mul_lt_mul_left (a:=324)
   exact Nat.lt_of_le_of_lt (Nat.le_of_eq (by ac_rfl)) z
 
+
+theorem detection : Detection := detect_signal cost (fun p q b l => individual p q b l)
 
 theorem of_control (control : Control) : Conjecture :=
   finish detection propagation control

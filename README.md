@@ -556,3 +556,26 @@ pairing and the uniform low-bit transport from the highest-bit argument.
 (2t−k)² ≤ t. The unexposed suffix may be completely biased. Its effect
 on the imbalance is at most its length. `of_outside` leaves only the
 times beyond this range as a hypothesis.
+
+## Removing the transport hypothesis
+
+`Persistence.of_test` uses only one averaged estimate. On each orbit
+cut the first N = 2^k steps into aligned windows of a given power-of-two
+width 2t. If the halves have a and b odd steps, charge the window
+
+    max(0, 40 min(a,b) − 21t)².
+
+Only windows where **both** halves have an odd fraction above 21/40
+can contribute. For arbitrarily large k it would suffice to bound the
+total charge by C N² at each width, summing over all the windows for
+each of the starts 1 through N. Pairing the windows accounts for both
+halves at once. The proof uses the one-sided score max(0, 40a − 21t)².
+Twice the parent score is at most three times the sum of the two child
+scores plus three times the charge.
+
+Run `python3 scripts/persistence.py` for a finite comparison. At k = 16
+the maximum charge divided by N² is about 0.047502. On the 3x−1 map the
+corresponding value exceeds 281519 even when discarding all starts that
+visit its fixed point 1 during the observation. The script reuses shared
+orbit segments and counts odd steps with exact integers. These finite
+observations do not establish an asymptotic bound.
