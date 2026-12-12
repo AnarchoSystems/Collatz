@@ -225,3 +225,49 @@ every such block has at least one member reaching 1.
 The synchronization proof selects a subprogression. It gives no bound
 on the remaining proportion strong enough for the neighbor test, and it
 cannot prescribe all the bits of a particular starting value.
+
+## Descent from the first bad pair
+
+Write the pair as X−2, X−1. If Collatz fails, a first pair of consecutive
+counterexamples exists. In fact, for any odd counterexample n, both 4n
+and 4n+1 reach the same value as the first step of n after three steps.
+Even counterexamples can be halved until odd. Thus every counterexample
+m satisfies X ≤ 4m+2 for the first pair. This also applies to every
+iterate of either member.
+
+### Earlier pairs through meetings
+
+`Gaps.lean` tests whether a pair starting at some positive y < X−2
+can be proved bad by meetings alone. For each of y and y+1, allow a
+separate meeting with either member of the original pair at respective
+times s and t. The rule is t ≤ K and s ≤ t + budget.
+
+For X ≥ 64 divisible by 2ᴷ, K ≥ 1, the following statements hold.
+
+* At budget zero any meeting from below X−2 must start at X/3−1,
+  X/2−1 or 3X/4−1, using only integral values. The proof compares
+  the two rising paths with the maximum possible value after s steps.
+* At budget two, an earlier pair exists exactly when 3 divides X.
+  In that case the pair starting at 2X/3−2 works already at budget one.
+  For the exclusion, two consecutive inverse doublings would exceed
+  the available growth. This forces the final steps to agree, reducing
+  the proof to a few initial steps.
+* Budget three also works when K ≥ 3 and X is 1 modulo 9. These
+  results do not settle larger budgets or meetings past step K.
+
+### A quarter of the starting value
+
+`FirstPair.lean` proves that a first bad pair requires X ≥ 65538,
+X nonzero modulo 6 and X different from 64 modulo 72. If X = 4n+2,
+then n must be the least positive counterexample and must be odd and
+divisible by 3, giving X = 14 modulo 24 in this case.
+
+By `quarter_iff`, it suffices to show that for every X passing these
+tests, at least one of the two trajectories eventually falls strictly
+below (X−2)/4. There is no uniform time limit for this test. For any
+T take q = 4ᵀr with r arbitrarily large and r = 2 modulo 3. The pair
+with X = 8q−2 passes the residue tests, lands together at 3q−1 after
+three steps and then has at least T consecutive odd steps. The left
+member touches the threshold at step two. This explains why the strict
+inequality matters. An argument for unbounded observation times is
+still missing.
