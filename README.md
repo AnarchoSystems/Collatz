@@ -1,11 +1,88 @@
 # Collatz in Lean 4
 
-The conjecture remains unproved here. Run `bash check.sh` with the pinned Lean 4.36 toolchain and
-Std to build the proof chain and print the axiom audit. Lake caches intermediate modules under `.lake`. Run `lake clean` before the check for a clean build. No Mathlib is needed.
+**The conjecture is not proved here, and this project is no longer active.**
 
-The proofs live in `Collatz/`. The original snapshot is preserved in the first Git commit. The following commits reconstruct milestones from the available files. The audit is in `scripts/Audit.lean`.
-See [the mirror research log](RESEARCH.md) for active directions and obstructions.
+## Status
 
+This started as an experiment: seeing how far a long collaboration with
+an AI model (Astra 6.3, with reviews by Claude) could push the Collatz
+conjecture in Lean. It was fun. The result is a sizeable body of
+machine-checked characterization work. It does not prove the conjecture,
+and it does not contain a credible route to a proof.
+
+The author's view is that the sensible strategy now is to wait.
+Frontier models have reportedly produced major results in number theory
+recently, and stronger systems are presumably not far off. It seems
+better to let one of those try, or simply laugh at the problem, than to
+keep grinding here. The work stays public in case someone finds it useful.
+
+## What is here
+
+Run `bash check.sh` with the pinned Lean 4.36 toolchain and Std to build
+everything and print the axiom audit (`scripts/Audit.lean`). No Mathlib
+is needed. Every audited theorem uses at most `propext`,
+`Classical.choice` and `Quot.sound`. There is no `sorry`. The original
+snapshot is the first Git commit.
+
+The results fall into four groups. Details for each are in the sections below.
+
+1. **Unconditional structure.** If one counterexample exists, there are
+   many. Every arithmetic progression contains at least s³ of them up to
+   Cs⁴ (`Forest.bad_in_progression`), and they also turn up in short
+   intervals (`Routes.shell`). Arbitrarily long blocks of consecutive
+   starts can be made to merge (`Translate.block`). Other results bound
+   the first return to equal slopes (`Return`), constrain the least
+   counterexample and the first bad pair (`Exit`, `FirstPair`, `Gaps`),
+   and give an inverse-tree root of bounded size (`Forest.bounded_root`).
+2. **Reductions to an open step.** Each of these proves that Collatz
+   follows from some statement X, and most also prove the converse. In
+   every case X has turned out to be essentially as hard as Collatz
+   itself:
+   `Boundaries.neighbors_iff`, `Forest.tests_iff`, `bounded_gaps_iff`,
+   `FirstPair.quarter_iff`, `Distinct.distinct_iff`, `ThreeWindows.three_iff`,
+   `Energy.of_control`/`of_outside`, `Tilt.transfer_iff` and
+   `Distribution.logarithmic`. Some of them also assume a density
+   hypothesis: `LogGap.log_iff`, `Compression.packet_iff`,
+   `Balanced.balanced_iff` and `TopBit.top_iff`.
+3. **Obstructions.** These show why particular strategies cannot finish
+   the proof:
+   - The neighbour test cannot succeed with short observation times
+     (`Horizon`, `SquareRoot`). The square-root rate is sharp up to
+     constants (`Coupling.sharp`).
+   - Meeting deadlines fail (`Delay.delayed`), and early meetings are
+     exponentially rare (`TopDelay`).
+   - Fully flagged translated blocks exist (`Tilt.exceptional`).
+   - Bounded waiting cannot connect the whole sequence (`Cut.frequent`),
+     and short orbit segments cannot cover the fresh indices
+     (`Fence.excess`).
+4. **Comparisons with the 3n−1 map.** `Mirror.lean` copies several
+   arguments with only the map changed, and they still compile for 3n−1,
+   which has nontrivial cycles. `Mirror.Tail.eventually_fails` and
+   `Distribution.mirror_rejects` show that a proposed certificate
+   correctly fails for 3n−1. Three approaches aimed at the sign that
+   separates the two maps were each closed by a Lean counterexample
+   (`Reflection.reflect`, `Correction.survives`,
+   `NearReturn.any_pattern`). See the section on those attempts at the
+   end of this file.
+
+### Lessons for anyone continuing
+
+* Every averaging argument over higher binary digits gives an
+  "almost all starts" statement, at about the strength of Tao's 2019
+  result. Collatz needs a statement about every start, and nothing here
+  closes that gap.
+* Under 3n−1, about two thirds of the starts below 2^18 end in one of
+  its two nontrivial cycles, the ones through 5 and 17. This was found
+  in a short computation during review. `python3 scripts/colourings.py`
+  prints related samples. Many statistical arguments, including the higher-bit
+  averaging bound `Tilt.average`, appear to apply to that map equally.
+  Before formalizing a new reduction, check what it says about 3n−1 and
+  find the step where the sign matters.
+* Do not count a new "Collatz holds if and only if X" result as progress
+  unless X comes with a real estimate. The repository contains many
+  reformulations of this kind and none of them got closer to a proof.
+* `Collatz/Distant.lean` is an unfinished variant of the coupling
+  argument from the last session. It compiles, but it is not in the audit.
 
 ## Main result of the backward argument
 
@@ -753,3 +830,145 @@ This proves a meeting rate in the range where the input supplies fresh
 binary digits. The neighbour criterion needs substantially fewer misses
 and allows longer clocks. The square-root lower bound prevents bridging
 that gap by improving just the constant.
+
+The sharp rate is a tidy result, but it is not progress toward Collatz.
+The argument does not depend on the sign of the map, and the README
+already notes that constants alone cannot close the gap.
+
+## Attempts targeting the sign of the correction
+
+The shortcut maps are T±(2n) = n and T±(2n+1) = 3n+2 or 3n+1.
+Negation exchanges their actions on opposite halves of the integers.
+We want a consequence of a component avoiding 1 that is impossible
+on the positive side. A component means all positive starts sharing
+an eventual orbit, allowing different times.
+
+### Tests before accepting a new reduction
+
+* Exhibit the object on the minus side. Prove that the proposed open
+  bound fails there and identify the step sensitive to the sign.
+* Explain what excludes the component of 1.
+* Cover both cycling and escaping trajectories, or label a partial result.
+* Reject a disguised restatement of reachability. Record a failed method
+  with its obstruction so we can cross it off without losing the evidence.
+
+### 1. Invariant colourings and signed boundaries
+
+Colour one component avoiding 1 by 1, the rest by 0. Write g(n) =
+f(n+1) − f(n). Compare signed sums over binary and ternary blocks,
+retaining their orientation. Test the basins of 5 and 17 separately
+and together on the minus side. Look for directional inequalities
+that survive summation with bounded endpoint terms. Earlier work in
+Collatz/Boundaries.lean uses unsigned changes.
+
+### 2. Accumulated inverse corrections
+
+For odd predecessors 3x = 2^a y ∓ 1, sum the signed correction over
+branches of an inverse tree. Try cancelling the multiplicative part
+while controlling the remaining boundary terms. Test candidate
+inequalities on the tree of 1, including its nonperiodic branches.
+
+### 3. Recurrence without a periodic orbit
+
+A word of length k with a odd steps has 2^k T^k(x) = 3^a x ± C
+with C positive if a > 0. A return detects the sign through 2^k − 3^a.
+Try to retain this information for collections of near returns. Check
+the error against C before using a recurrence principle. A cycle-only
+argument leaves escape open.
+
+The three results below close the three directions above, in order.
+
+#### Result 1a. ~~Eliminate reflected boundaries with a fixed enlargement~~
+
+For offset b = 1 (minus) or 2 (plus), the exact signed identities are
+
+    g(n) = g(2n) + g(2n+1)
+    g(3n+b) + g(3n+b+1) + g(3n+b+2) = g(2n+1) + g(2n+2).
+
+Both telescope. Run `python3 scripts/colourings.py` to see three mirror
+examples. Their first 65,536 differences have respectively 17,300,
+18,483 and 17,559 changes, with signed sums 0, 1 and 1.
+
+**Lean theorem** `Collatz.Reflection.reflect`. Given any window width B
+and positive integer K, all sufficiently large multiples M of a suitable
+D admit the following construction for every invariant mirror colouring f.
+There is a binary colouring h with h(1) = 0, h(x) = h(T₊ x) for every
+x ≤ KM, and h(M−y) = f(y) simultaneously for 1 ≤ y ≤ B. In particular
+one can force h(M−5) = 1 and h(M−4) = 0. No fixed linear enlargement
+of the range of equations can exclude even this particular boundary.
+
+Start a plus orbit x and a minus orbit y with x+y = M. Their sum z
+changes by factors 1/2 or 3/2 while even. After a odd steps,
+
+    a z + 6KM y ≤ 6KB z
+
+holds until and including the first exit of x above KM. Each odd step
+uses the minus correction to gain one unit of a. This bounds a and y,
+and hence the total time, since even steps strictly decrease y. Taking
+M sufficiently divisible keeps z divisible by 6KB+1 until exit. Thus
+the exit vertex alone recovers y by its negative residue. Colour each
+start by its exit label, using zero if it never exits. This argument
+requires no periodicity on either side.
+
+The colouring can violate equations above KM. Nothing here constructs
+a Collatz counterexample or forces the boundary to be the first one.
+Global sums and arguments exploiting minimality remain open.
+
+#### Result 2a. ~~Make the normalized endpoint vanish by equal splitting~~
+
+Follow two distinct odd predecessors per vertex, with equal probability.
+Write P for the product of factors 3/2^a along the path from the root,
+initially 1. Across 2^a y = 3x+1 the normalized value Py loses P/2^a.
+The mirror gains that amount. This sign change is real, but the
+accumulated plus loss is too small for this argument.
+
+**Lean theorem** `Collatz.Correction.survives`. At every depth at least
+5/12 of the initial value survives on average. For a finite tree clear
+all powers of two with one common denominator. The Lean statement uses
+layer totals, distinct odd labels, and a cap by the scaled root M.
+`edge` checks the single-edge accounting. To apply it to a full binary
+tree, each parent occurs twice as input, outgoing values never increase,
+and labels at equal depth are distinct since each odd input determines
+its next odd value uniquely. No assumption of distinctness across
+different depths is needed.
+
+Indeed, at depth n the loss for input 2i+1 is at most M/(6i+4).
+Of 2^n distinct indices, at most 2^(n−1) are below 2^(n−1). Peeling
+the larger half recursively bounds the sum by (3+2n)M/12. The mean
+loss summed over n ≥ 1 is at most 7M/12. This covers the component
+of 1 as well. Concentrating weight on rare branches is a separate
+question. For escaping paths see also `Growth.lean` and its uniform
+correction bound.
+
+#### Result 3a. ~~Use relative closeness and a fixed modulus to detect the sign~~
+
+**Lean theorem** `Collatz.NearReturn.any_pattern`. Fix any B ≥ 2, modulus
+q ≥ 1, factor F, lower cutoff N, and target m coprime to 3. Specify any
+finite sequence of up and down directions. A single orbit leading to m
+contains segments x → y of the specified directions in that order, with
+
+* x,y > N and x ≡ y modulo q,
+* max(x,y) ≤ (1+1/B) min(x,y),
+* 2^t y = 3^a x + c with c > 0 and |x−y| > F c.
+
+Upward segments have 3^a > 2^t, the slope sign of a mirror cycle.
+Downward segments necessarily have 3^a < 2^t. Putting m = 1 gives
+all these patterns on convergent trajectories. A hypothetical bad
+component would also admit them by taking a target after an odd step.
+The construction allows arbitrary connecting stretches. It gives
+neither infinite recurrence on one orbit nor a bound on total time.
+
+To construct a segment, approximate 1 by 3^j/2^e from the chosen side.
+Prescribe j odd steps per e-step block for q+1 blocks. Two block
+endpoints agree modulo q. The initial precision ensures that even
+the product over all intervening blocks is close to 1. Translating
+the segment start by 2^t q times an integer preserves its parity word,
+its congruence and its offset c. The miss grows without bound. Steer
+the translated endpoint to the target using the progression theorem.
+Taking modulus 3q keeps the new start coprime to 3, so we can prepend
+another segment and build the pattern backwards.
+
+The exact return identity reads (2^t−3^a)x = c − 2^t(y−x). Relative
+closeness, congruence and repeated approximate returns together still
+allow the last term to dominate. Any attempt to recover the cycle
+argument this way needs additional control of the signed errors.
