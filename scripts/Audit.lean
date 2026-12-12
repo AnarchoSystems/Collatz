@@ -1,3 +1,4 @@
+import Collatz.TopDelay
 import Collatz.TopBit
 import Collatz.Balanced
 import Collatz.Delay
@@ -68,3 +69,6 @@ import Collatz.Mirror
 #print axioms Collatz.TopBit.pressure
 #print axioms Collatz.TopBit.forced
 #print axioms Collatz.TopBit.top_iff
+#print axioms Collatz.TopDelay.count
+#print axioms Collatz.TopDelay.few
+#print axioms Collatz.TopDelay.deadline

@@ -479,3 +479,24 @@ number of the above endpoint pairs that fail to meet within T further
 steps, allowing unequal clocks. For any C and lower cutoff K it suffices
 to find one k ≥ K and T with C k (3 M(k,T) + M(k+1,T)) < 2^k.
 The zero start is included and may always be missed.
+
+### How many highest-bit pairs meet early?
+
+The answer is exponentially few. For even k ≥ 1024, `TopDelay.few`
+bounds the fraction that meet within T ≤ k/8 additional steps by
+2^−⌊k/128⌋. This holds without a density hypothesis. Since one of k
+and k+1 is even, `TopDelay.deadline` proves that every successful
+highest-bit test at k ≥ 1024 with C positive needs T > k/8.
+
+For k = 2n a fixed endpoint has at most 3^n possible inputs, since
+each two-step inverse has at most three branches. Specify the odd
+count a, the endpoint u modulo 3·2^T, and two meeting times. If
+3^a ≤ 2^T, then u < 3·3^a already determines u from the residue.
+Otherwise two distinct solutions in that residue would force identical
+affine slopes. That would require equal times and equal odd counts,
+which cannot erase a starting difference greater than 2^T. The resulting
+upper bound on the number of early meetings is
+
+    (k+1) 3·2^T (T+1)² 3^(k/2).
+
+The proof gives no upper bound on the time needed for the test to pass.
