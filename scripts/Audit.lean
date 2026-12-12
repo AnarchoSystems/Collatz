@@ -1,3 +1,4 @@
+import Collatz.Ratios
 import Collatz.Grouping
 import Collatz.Diophantine
 import Collatz.MeetingRate
@@ -157,3 +158,10 @@ import Collatz.Mirror
 #print axioms Collatz.Grouping.stripped
 #print axioms Collatz.Grouping.obstruction
 #print axioms Collatz.Grouping.radical
+#print axioms Collatz.Plane.resonance
+#print axioms Collatz.Joint.union_bound
+#print axioms Collatz.Joint.cover
+#print axioms Collatz.Joint.cuts_length
+#print axioms Collatz.Joint.shared
+#print axioms Collatz.Joint.late_shared
+#print axioms Collatz.Joint.dichotomy
