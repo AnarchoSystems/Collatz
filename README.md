@@ -155,3 +155,32 @@ or stay fixed, and their product cannot decrease on average. Where both
 leads are positive, the affine trajectories have unequal slopes. For each
 neighbor and each relative time offset, at most one input along a lifted
 progression can give a meeting. Summing these bounds gives the result.
+
+## The first return to equal slopes
+
+For a positive integer H put k = (4H+1)H². In **every block of 2ᵏ consecutive
+indices i**, at most a fraction 2/H have no time t between 1 and k+1
+at which 2i and 2i+1 have accumulated the same number of odd steps.
+See `Collatz.Return.return_bound`, `unbalanced_bit` and `balance_time`.
+The fraction tends to zero as H grows.
+
+To see why, track a pair of affine families x+3ᵃj and y+3ᵇj, starting
+after the first shortcut step with a = 0 and b = 1. Splitting j into
+even and odd parts flips both parity bits. If the parities differ, the
+gap d = b−a goes up on one branch and down on the other. The quadratic
+d(2H−d) then drops by one on average for 0 < d < H.
+
+When the parities agree, the gap stays fixed. Count the low binary digits
+shared by x and y, capped at the number shared by 1 and 3ᵈ, up to 2H
+digits. Both branches lose a shared digit unless the cap hides some
+agreement. Even at the cap, at least one branch loses a digit because the
+two slopes differ at the next bit. The proof in `tick` makes this precise.
+Weighting the quadratic by 4H+1 and the digit count by 2 pays for any
+increase of the digit count when the gap changes. At gap H the quadratic
+term alone covers the full time budget. Induction on time gives the bound.
+
+Equal counts give equal slopes in the affine formula. The constant terms
+can still differ. The kernel checks in `offset_example` that 48 and 49
+balance by step six, when their values are 8 and 7, and 49 has met neither
+neighbor by that time. Even a meeting bound of order 2/H at these block
+sizes would decay too slowly to give the required power saving.
