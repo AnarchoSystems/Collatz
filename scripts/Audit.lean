@@ -1,4 +1,4 @@
-import Collatz.FirstPair
+import Collatz.Exit
 import Collatz.Translate
 import Collatz.Mirror
 #print axioms Collatz.no_short_cycles
@@ -36,3 +36,6 @@ import Collatz.Mirror
 #print axioms Collatz.Gaps.quarter_iff
 #print axioms Collatz.Gaps.no_uniform_quarter
 #print axioms Collatz.Gaps.First.quadruple
+#print axioms Collatz.Exit.least_exists
+#print axioms Collatz.Exit.Least.single
+#print axioms Collatz.Exit.Least.exit
