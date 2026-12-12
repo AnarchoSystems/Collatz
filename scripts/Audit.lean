@@ -1,4 +1,4 @@
-import Collatz.Return
+import Collatz.Translate
 import Collatz.Mirror
 #print axioms Collatz.no_short_cycles
 #print axioms Mirror.mirror_conjecture_false
@@ -22,3 +22,6 @@ import Collatz.Mirror
 #print axioms Collatz.Return.balance_time
 #print axioms Collatz.Return.return_bound
 #print axioms Collatz.Return.offset_example
+#print axioms Collatz.Translate.parallel
+#print axioms Collatz.Translate.merge
+#print axioms Collatz.Translate.block
