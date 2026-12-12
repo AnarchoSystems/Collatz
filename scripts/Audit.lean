@@ -1,3 +1,4 @@
+import Collatz.PairSums
 import Collatz.Normalized
 import Collatz.Family
 import obstructions.overlap.JointCycles
@@ -179,3 +180,6 @@ import Collatz.Mirror
 #print axioms Collatz.Family.normalized
 #print axioms Collatz.Family.denominator
 #print axioms Collatz.Family.examples
+#print axioms Collatz.PairSums.one_assignment
+#print axioms Collatz.PairSums.correction_pairs
+#print axioms Collatz.PairSums.block
