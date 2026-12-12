@@ -1,3 +1,4 @@
+import Collatz.Tilt
 import Collatz.ThreeWindows
 import Collatz.Persistence
 import Collatz.Fresh
@@ -92,3 +93,6 @@ import Collatz.Mirror
 #print axioms Collatz.ThreeWindows.witness
 #print axioms Collatz.ThreeWindows.forced
 #print axioms Collatz.ThreeWindows.three_iff
+#print axioms Collatz.Tilt.column
+#print axioms Collatz.Tilt.average
+#print axioms Collatz.Tilt.of_transfer

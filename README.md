@@ -596,3 +596,31 @@ had excess below t, adding their odd counts to the first t steps would
 contradict the estimate at 8t. Thus every counterexample is flagged.
 The inverse-tree theorem supplies the required lower bound on flags
 if there is even one counterexample.
+
+## Extending the input with higher bits
+
+`Tilt.of_transfer` is the proposed final proof with one outstanding
+helper. There is no external density hypothesis. Use a block size
+N = 16^n, a base window t = 2560m with m ≥ n ≥ 1 and h ≥ 10240m.
+Let F(j) count flags among jN+1 through (j+1)N with the three widths
+above. The verified estimate is
+
+    average of F(j) over 0 ≤ j < 2^h ≤ 3.
+
+More precisely, for each fixed x, at most a fraction 3/16^n of the
+starts x+Nj are flagged. The proof weights an even step by 19 and
+an odd step by 21. Over a complete block each fresh step multiplies
+the mean weight by 20. The low 4n bits can be arbitrary. After them,
+the odd stride in the affine iterate permutes the new bits. A first
+half with at least 21 odd steps per 40 earns a factor of at least
+20^m over the mean at length 2560m, enough to offset even the most
+expensive fixed prefix. The union bound uses three first halves.
+
+The open helper `Tilt.Transfer` asks for arbitrarily large n with
+some such m,h for which
+
+    F(0) ≤ average of F(j) + 4^n.
+
+That would give F(0) ≤ 3+4^n, contradicting the lower bound 8^n/C
+forced by any counterexample. The exact column estimate allows
+exceptional choices of the higher bits, including all zeros.
