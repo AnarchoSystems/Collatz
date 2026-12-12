@@ -1,3 +1,4 @@
+import Collatz.Fence
 import Collatz.MirrorTail
 import Collatz.Certificate
 import Collatz.TiltBlocks
@@ -111,3 +112,4 @@ import Collatz.Mirror
 #print axioms Mirror.Tail.table
 #print axioms Mirror.Tail.lower
 #print axioms Mirror.Tail.eventually_fails
+#print axioms Collatz.Fence.excess

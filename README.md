@@ -692,3 +692,23 @@ of 13, coprime to 3, below or equal to 2^(7m+32). Each supplies a
 distinct index in the three new classes, since either x or 2x is 1
 modulo 3 and neither is divisible by 4. The exponent 4/7 beats the
 certificate's 1/2.
+
+### A limit on reusing short orbit segments
+
+`Collatz.Fence.excess` proves that for T ≥ 2 and k ≥ 6T+4, with N = 2^k,
+there is an arithmetic progression of **budget k + 1** fresh indices
+in [3N,4N), with stride 6^T. For every such index i, the first T steps
+from 3i+2, including time zero, avoid the first T steps from **every**
+y ≤ 6N. The two times can be different. This includes y = 1 and every
+target at level k+1.
+
+The indices satisfy 2^T ∣ i+1 and 3^T ∣ i. The binary condition forces
+the new target x = 3i+2 to rise for T steps. If an old orbit meets it
+at a later time, the ternary condition lets us subtract a multiple of
+a binary period from the old input. Bounding the growth of the residual
+orbit gives 3y > 2(x−2), impossible in this range.
+
+In particular, even a 64-step search on both sides misses more than
+the allowance at every k ≥ 388. This rules out covering the fresh
+indices by such meetings plus the allowance alone. The bound leaves
+longer searches open. It gives no violation of the proposed deadline.
