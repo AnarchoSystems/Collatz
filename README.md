@@ -395,3 +395,31 @@ At N = 2ⁱ, any witness to the logarithmic test with T = k+1 in the
 range above must satisfy i³ ≤ 6912 C² (`SquareRoot.deadline`).
 This says nothing about later meetings. The missing upper bound
 requires controlling the actual trajectories beyond that range.
+
+## Repeated endpoint pairs
+
+`Compression.packet_iff` gives a second reduction under the same explicit
+fixed-target density hypothesis as `LogGap.log_iff`. Put N = 2^k and
+R = 2^⌊k/256⌋. If Collatz fails, then at arbitrarily large k there are
+more than R³ distinct x in one aligned interval of length R⁶, all between
+1 and N−1, such that
+
+* all x have one common odd-step count after k steps, and all x+1 have
+  another common count (possibly equal to the first)
+* every pair (x,x+1) lands on the very same ordered pair (u,v) at step k
+* exactly one of u and v reaches 1.
+
+The proof also controls how much these trajectories shrink. Write
+N (run(x,k)+1) = 3^odds(x,k) (x+1) + E(x,k). Over any N consecutive
+starts, the sum of E is exactly k 4^k / 4. Bounding both E and the
+multiplicative weight discards few starts. On those retained, E ≤ NR
+and 3^odds R⁶ ≤ N. Within a single interval, knowing the odd count
+and the endpoint modulo 3R then determines the exact endpoint.
+Counting these possibilities bounds the number of changes of outcome
+unless one pair repeats many times.
+
+The remaining test only mentions finite orbits. For every sufficiently
+large k, each such list satisfying the regularity and repetition conditions
+(with no outcome condition) must have endpoints that meet, possibly at
+different times. The proof gives no deadline for meeting. The optional
+density bridge checks this reduction against the same external statement.

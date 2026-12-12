@@ -1,3 +1,4 @@
+import Collatz.Compression
 import Collatz.SquareRoot
 import Collatz.LogGap
 import Collatz.Cut
@@ -51,3 +52,7 @@ import Collatz.Mirror
 #print axioms Collatz.LogGap.log_iff
 #print axioms Collatz.SquareRoot.square_score
 #print axioms Collatz.SquareRoot.deadline
+#print axioms Collatz.Compression.err_sum
+#print axioms Collatz.Compression.sparse
+#print axioms Collatz.Compression.forced
+#print axioms Collatz.Compression.packet_iff

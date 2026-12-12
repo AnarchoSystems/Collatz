@@ -1,3 +1,4 @@
+import Collatz.Compression
 import Collatz.LogGap
 import CollatzPosDens.Definitions
 import Mathlib.Tactic.Linarith
@@ -61,5 +62,9 @@ theorem of_endpoint (h : EndpointStatement) : DensityInput := by
 theorem endpoint_log_iff (h : EndpointStatement) : Conjecture ↔ Test :=
   log_iff (of_endpoint h)
 
+theorem endpoint_packet_iff (h : EndpointStatement) : Conjecture ↔ Compression.Test :=
+  Compression.packet_iff (of_endpoint h)
+
+#print axioms endpoint_packet_iff
 #print axioms endpoint_log_iff
 end Collatz.LogGap

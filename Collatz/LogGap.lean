@@ -24,8 +24,9 @@ theorem square (k : Nat) (l : 4 ≤ k) : k^2 ≤ 2^k := by
     rw [Nat.succ_eq_add_one,show 2^(k+1) = 2*2^k from Nat.pow_succ']
     omega
 
-theorem dyadic (test : Test) :
-    ∃ C : Nat, ∀ k ≥ 4, k^2*changes (2^k) ≤ C*2^k := by
+def Dyadic := ∃ C : Nat, ∀ k ≥ 4, k^2*changes (2^k) ≤ C*2^k
+
+theorem dyadic (test : Test) : Dyadic := by
   obtain ⟨A,f⟩ := test
   let C := 16*(A+1+changes (2^4))
   refine ⟨C,fun k l => ?_⟩
@@ -45,9 +46,9 @@ theorem dyadic (test : Test) :
     rw [Nat.succ_eq_add_one,show 2^(k+1) = 2*2^k from Nat.pow_succ',refinement,Nat.mul_left_comm C 2]
     omega
 
-theorem uniform (test : Test) :
+theorem uniform_of_dyadic (test : Dyadic) :
     ∃ C : Nat, ∀ k ≥ 4, ∀ N ≥ 2^k, k^2*changes (3*N) ≤ C*N := by
-  obtain ⟨A,f⟩ := dyadic test
+  obtain ⟨A,f⟩ := test
   refine ⟨A*6,fun k l N h => ?_⟩
   let i := (3*N).log2
   have p := Nat.pow_pos (by decide : 0 < 2) (n:=k)
@@ -63,6 +64,10 @@ theorem uniform (test : Test) :
   apply Nat.le_trans (f _ (by omega))
   rw [Nat.mul_assoc,Nat.pow_succ]
   exact Nat.mul_le_mul_left _ (by omega)
+
+theorem uniform (test : Test) :
+    ∃ C : Nat, ∀ k ≥ 4, ∀ N ≥ 2^k, k^2*changes (3*N) ≤ C*N :=
+  uniform_of_dyadic (dyadic test)
 
 -- The normalized error at scale k is O(1/k²). Its entire tail
 -- costs O(1/k), via 1/k² ≤ 2/k - 2/(k+1).
@@ -149,11 +154,11 @@ theorem cheap {C k N : Nat} (l : 4 ≤ k) (p : 2^k ≤ N)
 def Group (xs : List Nat) (N : Nat) (v : Bool) :=
   xs.Nodup ∧ ∀ x ∈ xs, N ≤ x ∧ x < 2*N ∧ color x = v
 
-theorem minority (test : Test) :
+theorem minority_of_dyadic (test : Dyadic) :
     ∃ C : Nat, ∀ k ≥ 4, ∀ N ≥ 2^k, ∀ xs ys,
       Group xs N true → Group ys N false →
       k*xs.length ≤ C*N ∨ k*ys.length ≤ C*N := by
-  obtain ⟨C,f⟩ := uniform test
+  obtain ⟨C,f⟩ := uniform_of_dyadic test
   refine ⟨192*C*2,fun k l N p xs ys ⟨d,h⟩ ⟨e,g⟩ => ?_⟩
   have pos : 0 < N := Nat.lt_of_lt_of_le (Nat.pow_pos (by decide)) p
   obtain ⟨t,scale⟩ := align (2*N) (by omega)
@@ -175,6 +180,12 @@ theorem minority (test : Test) :
   obtain ⟨i,u,j,v,r,s,w,z⟩ := scale y x (by omega) q (by omega) lx
   exact overlap r s w z (by rw [cy,cx]; decide)
     (low_cost (by decide) y2 i u) (low_cost (by decide) x3 j v)
+
+theorem minority (test : Test) :
+    ∃ C : Nat, ∀ k ≥ 4, ∀ N ≥ 2^k, ∀ xs ys,
+      Group xs N true → Group ys N false →
+      k*xs.length ≤ C*N ∨ k*ys.length ≤ C*N :=
+  minority_of_dyadic (dyadic test)
 
 -- Doubling odd starts into a single band preserves distinctness.
 theorem lift_exists (N x : Nat) (p : 0 < x) (q : x < N) :
@@ -248,11 +259,11 @@ def Dense (m : Nat) := ∃ D : Nat, ∀ N ≥ D, ∃ xs : List Nat,
 -- into the constant D. No axioms or external libraries are imported.
 def DensityInput := ∀ m : Nat, m%3 ≠ 0 → Dense m
 
-theorem same_outcome (test : Test) {x y : Nat} (a : Dense x) (b : Dense y)
+theorem same_outcome_of_dyadic (test : Dyadic) {x y : Nat} (a : Dense x) (b : Dense y)
     (win : ReachesOne x) : ReachesOne y := by
   apply Classical.byContradiction
   intro no
-  obtain ⟨C,f⟩ := minority test
+  obtain ⟨C,f⟩ := minority_of_dyadic test
   obtain ⟨A,u⟩ := a
   obtain ⟨B,v⟩ := b
   let k := 4+A+B+C*A+C*B
@@ -273,16 +284,22 @@ theorem same_outcome (test : Test) {x y : Nat} (a : Dense x) (b : Dense y)
   exact w.elim (Nat.not_le_of_lt (bad A _ (by unfold k; omega) sx))
     (Nat.not_le_of_lt (bad B _ (by unfold k; omega) sy))
 
+theorem same_outcome (test : Test) {x y : Nat} (a : Dense x) (b : Dense y)
+    (win : ReachesOne x) : ReachesOne y :=
+  same_outcome_of_dyadic (dyadic test) a b win
+
+theorem of_dyadic (density : DensityInput) (test : Dyadic) : Conjecture := by
+  apply Classical.byContradiction
+  intro no
+  obtain ⟨j,_,bad⟩ := (Progressions.mixed no 1 3 0 (by decide)).2
+  exact bad (same_outcome_of_dyadic test (density 1 (by decide)) (density _ (by omega)) .one)
+
 theorem log_iff (density : DensityInput) : Conjecture ↔ Test := by
   constructor
   · intro yes
     refine ⟨0,fun k _ => ?_⟩
     obtain ⟨t,h⟩ := zero_score yes k
     exact ⟨t,by simp [h]⟩
-  intro test
-  apply Classical.byContradiction
-  intro no
-  obtain ⟨j,_,bad⟩ := (Progressions.mixed no 1 3 0 (by decide)).2
-  exact bad (same_outcome test (density 1 (by decide)) (density _ (by omega)) .one)
+  exact fun test => of_dyadic density (dyadic test)
 
 end Collatz.LogGap
