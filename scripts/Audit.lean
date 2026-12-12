@@ -1,4 +1,4 @@
-import Collatz.Ratios
+import Collatz.JointCycles
 import Collatz.Grouping
 import Collatz.Diophantine
 import Collatz.MeetingRate
@@ -165,3 +165,8 @@ import Collatz.Mirror
 #print axioms Collatz.Joint.shared
 #print axioms Collatz.Joint.late_shared
 #print axioms Collatz.Joint.dichotomy
+#print axioms Collatz.Joint.approximate
+#print axioms Collatz.Joint.all_cuts
+#print axioms Collatz.Joint.plus_repeat
+#print axioms Collatz.Joint.minus_repeat
+#print axioms Collatz.Joint.equal_blocks
