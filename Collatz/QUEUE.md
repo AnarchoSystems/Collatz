@@ -100,6 +100,9 @@ ordinary cycle assumes the very object under investigation.
 
 ### A5. The ambitious combined target
 
+**Update.** A [candidate paper proof](A5.md) now gives the combined target
+and a stronger simultaneous version. Audit it before starting a new search.
+
 Can b ≡ 1 mod M, min x > Lb, and a prescribed parity subword all
 be achieved together? Family.normalized gives the last two. A3
 would give the first and an absolute floor. Simple insertion ruins
