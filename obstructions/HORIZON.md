@@ -1,0 +1,208 @@
+# Broadening the horizon: machinery from other fields
+
+Written 2026-12-13 by Claude (Opus 5.5) in answer to the human prompt
+`2026-12-13-broaden-horizon`. This is a list of leads, not a set of
+results. Each entry gives the source, what it actually proves, how it
+touches this repository and the first obstruction. "Read" means the
+statement was checked in the source, either the full text or the part
+named. "Abstract" means only the abstract or a secondary summary was
+seen. Nothing here is used as a hypothesis in Lean.
+
+## Verdict in one paragraph
+
+Most of the foreign machinery is an equivalent reformulation in new
+clothing: cellular automata, (p,q)-adic Fourier analysis, logic. These
+inherit dead ends 1, 6 and 10 of [LITERATURE.md](LITERATURE.md).
+Two sources are close prior art for rows we already have, and two
+connections give something concrete:
+
+* **H1, sum-product steering (checked numerically).** Cauchy–Davenport,
+  and for small subgroups Bourgain–Glibichuk–Konyagin, give an explicit
+  constructive steering time O(q) for prime q. This bears on open
+  statement 3 (explicit T in `uniform_time`). It is not a separator,
+  and it passes the mirror and the +5 factory as expected.
+* **H2, Verger-Gaugry's S-unit approach to divergence.** A conditional
+  link between bounded all-odd runs on a divergent orbit and infinitely
+  many primes. It is the closest published relative of the active
+  [Moving](../Collatz/MOVING.md) lead.
+
+## H1. Steering by sumsets of a multiplicative subgroup
+
+*Sources:* Cauchy–Davenport (classical; Mathlib `ZMod.cauchy_davenport`
+in Mathlib/Combinatorics/Additive/CauchyDavenport.lean). Bourgain,
+Glibichuk, Konyagin, *Estimates for the number of sums and products and
+for exponential sums in fields of prime order*, J. London Math. Soc. 73
+(2006) (*known result, not reread here*). Chung–Diaconis–Graham (1987),
+Hildebrand (2006), Eberhard–Varjú, [arXiv:2003.08117](https://arxiv.org/abs/2003.08117)
+(PTRF 2021), and Breuillard–Varjú, [arXiv:1909.09053](https://arxiv.org/abs/1909.09053)
+(PTRF 2022): mixing of x ↦ ax + b_n mod q in time about log q (*abstract*).
+
+*Observation (paper proof, Claude).* For the map with translation b
+(b = 1 ordinary, −1 mirror, 5 factory), call y ready if y ≡ 2b (mod 3).
+A steered inverse step from a ready y is
+
+    y ↦ z_e = (2·4^e·y − b)/3      (e halvings undone, then one odd step).
+
+Since 4^e mod 9 runs through 1, 4, 7, exactly one class e₀ mod 3 makes
+z_e ready again, and then **every** e = e₀ + 3s works, because 64 ≡ 1
+(mod 9). Modulo a prime q > 3 the factor 4^e ranges over the coset
+4^{e₀}·H with H = ⟨64⟩. If 3 ∤ ord_q(4), then H = ⟨4⟩ and the coset does
+not depend on e₀. Unrolling k steps,
+
+    y_k = (2/3)^k h₁⋯h_k · m − (b/3) Σ_{i<k} (2/3)^i h_{k−i+1}⋯h_k,
+
+and the substitution g_i = h_{k−i+1}⋯h_k makes the g_i independent and
+free in H. So the reached residues contain a translate of a sum of k
+dilates of H. Cauchy–Davenport gives at least min(q, k(|H|−1)+1)
+residues after k steered steps. Each step costs at most 3|H| shortcut
+steps. Hence **every residue class mod q contains an ancestor of every
+ready m within 3|H|·⌈(q−1)/(|H|−1)⌉ ≤ 6q steps**, constructively.
+Larger ancestors in the same class are obtained by raising s by
+ord_q(64), which handles the requirement j ≥ 0 in `uniform_time`.
+
+*Check.* [scripts/steer_cd.py](../scripts/steer_cd.py) verifies the
+Cauchy–Davenport count at every level and the time bound for all primes
+5 ≤ q < 200 with 3 ∤ ord_q(4), for b = 1, −1 and 5 (about a minute).
+
+*Use.* This is the first explicit, constructive bound of the
+`uniform_time` type that we know of here. Compare QUEUE.md D2, where the
+computed optimum is about log_{4/3} q. With |H| ≥ q^δ, BGK replaces the
+linear count by O_δ(1) steps of cost O(|H|), but the cost per step stays
+at the order of the subgroup. Mixing results of the CDG type would give
+log q, but only for i.i.d. random multipliers, whereas here the 3-adic
+readiness constraint couples the choices.
+
+*Obstructions.* (1) The bound is O(q), not O(log q). (2) It needs q
+prime and 3 ∤ ord_q(4). For 3 | ord_q(4) the coset depends on y mod 9,
+and the unrolled set is not a plain sumset. The data still cover all
+residues (q = 7, 13, 19, …). Composite q needs Kneser's theorem, and
+the 2- and 3-parts of d need the existing `strip`/`strip3` handling.
+(3) It is **not a separator**. The identical argument works for the
+mirror and for +5, consistent with D1 (basin classes). Its value is
+only for open statement 3 and for a Lean rewrite of `no_block` that
+avoids contradiction.
+
+## H2. Divergence and S-unit equations (Verger-Gaugry)
+
+*Source (read in full by proxy; preprint):* J.-L. Verger-Gaugry,
+*Divergent trajectories in the 3x+1 problem and a S-units equation*,
+[arXiv:2611.14569](https://arxiv.org/abs/2611.14569) (Nov 2026). Assume a
+divergent orbit and split it into "waves". A wave starts at a minimum μ
+and runs k = v₂(μ+1) odd steps, T^k(μ) = −1 + (μ+1)(3/2)^k. Theorem
+1.2(iii): if all wave heights are bounded by some M, the set of primes
+generated by the wave minima is infinite. The proof uses the finiteness
+of solutions of x + y = w·2^n in S-units (Bennett–Billerey, Math. Comp.
+86 (2017)). Conjecture 3.2 (open) says no divergent orbit has a finite
+prime set.
+
+*Use.* Our [Moving](../Collatz/MOVING.md) lead bounds states with
+cheap radicals under `MovingBound`. Verger-Gaugry gives the
+**unconditional** other half in a special regime: bounded all-odd runs
+force unboundedly many primes. The open question in MOVING.md ("force a
+counterexample to produce many highly repeated prime factors") is
+exactly the complementary regime. *Obstruction:* the hypothesis that
+wave heights are bounded is not known for a divergent orbit. With
+unbounded heights the S-unit set S grows, and finiteness gives nothing.
+This is the sparse-row dependence on an unbounded count again. Next
+step for Astra: compare the wave decomposition with `Moving.escape` and
+check whether its prime-set conclusion holds for the +5 factory. It
+should fail only through the bounded-height premise, since b = 5 adds
+the prime 5 to S.
+
+## Close prior art for existing rows (literature labels)
+
+* **Rozier–Terracol, *Paradoxical behavior in Collatz sequences*,**
+  [arXiv:2502.00948](https://arxiv.org/abs/2502.00948) v4 (2026), read
+  for Definition 1.1, Lemma 3.1, Theorem 3.2 and Corollary 3.3. A
+  sequence n,…,T^j(n) is paradoxical if 3^q/2^j < 1 yet T^j(n) ≥ n.
+  Theorem 3.2: an infinite stopping time gives infinitely many paradoxical
+  sequences from starts 2^k·n. The proof uses 1−ε < 3^a/2^b < 1 from
+  convergents, the same device as `Ceiling.detect`. Corollary 3.3:
+  finitely many paradoxical sequences implies Collatz. Their search
+  gives j ≥ 1539, q ≥ 971, the same pair as our record list
+  (971,1539) in [OBSERVATIONS.md](observations/OBSERVATIONS.md).
+  **Label for the observations row: the record and ceiling
+  reformulations are close relatives of published work.** Our
+  thresholds are dyadic (2^J > 2·3^d), theirs are T^j(n) ≥ n. Neither
+  implies the other directly.
+* **Fernández–Ibáñez, *Christoffel words as extremal structures in
+  Collatz dynamics*,** [arXiv:2607.24844](https://arxiv.org/abs/2607.24844)
+  (read by proxy). Theorem 7.3: among words of length N with r ones, the
+  minimum over rotations of C(d) is maximized exactly by the Christoffel
+  word. Corollary 8.3, min ≤ 1/(2^{N/r₀}−3), is Eliahou's inequality
+  rearranged. No max/min ratio appears, so `Range` (M ≥ 3m+5) stays
+  "not found". The extremality theorem could sharpen `Capacity` counts
+  for words near the Christoffel word.
+* **Petojević–Tamura** [arXiv:2611.39424](https://arxiv.org/abs/2611.39424)
+  (abstract): non-merging probability of two nearby orbits of order
+  n^{−1/2} for coprime-base Collatz-type maps. Same √ scale as the
+  [neighbors](neighbors/) row, which therefore is **known in spirit,
+  now with a 2026 preprint**.
+* **Tao 2011 blog post** (read in part): Conjecture 3 is the
+  Böhm–Sontacchi divisibility. The heuristic expected count is
+  Σ binom(a−1,k−1)/(2^a−3^k) ≈ Σ 0.9659^a, which is summable but not
+  proved. This is our [concentration](concentration/) barrier: the main
+  term is below 1. The Littlewood–Offord section itself was not read
+  verbatim.
+
+## Reformulations (no new leverage found)
+
+* **Cellular automata in base 6.** Cloney–Goles–Vichniac (Complex
+  Systems 1987) and J. Kari, *Cellular automata, the Collatz conjecture
+  and powers of 3/2*, DLT 2012, LNCS 7410, 40–49 (slides read). In base 6
+  multiplication by 3 is a reversible one-sided CA, because carries do
+  not propagate. Collatz is that CA plus a marker that moves one cell per
+  step and injects +1. Rudolph's ×2×3 rigidity concerns the same CA.
+  *Relation:* this is the cleanest form of our binary/ternary
+  [digit transport](digits/DIGITS.md), since in base 6 both 2 and 3 act
+  locally. *Obstruction:* positive integers are finite configurations
+  and negatives have a left tail of 5s. This sign distinction is already
+  present in Z₂ (dead end 6). Measure rigidity (Rudolph, Host) cannot
+  see the countable set of finite configurations.
+* **(p,q)-adic analysis.** M. C. Siegel, Part I, p-Adic Numbers
+  Ultrametric Anal. Appl. 16 (2024), [arXiv:2007.15936](https://arxiv.org/abs/2007.15936);
+  Part II, Ultrametric Anal. Appl. 17 (2025), [arXiv:2208.11082](https://arxiv.org/abs/2208.11082);
+  thesis [arXiv:2412.02902](https://arxiv.org/abs/2412.02902) (abstracts
+  and Part II in part). The numen χ₃: Z₂ → Z₃ encodes x = C(w)/(2^t−3^a).
+  The Correspondence Principle (periodic points are the integer values of
+  χ₃ off N) is Böhm–Sontacchi. A (p,q)-adic Wiener Tauberian theorem
+  turns periodicity into density of translates. No new 3x+1 result is
+  claimed. This is dead end 10.
+* **Mahler's 3/2 problem and rational base numeration.**
+  Akiyama–Frougny–Sakarovitch, Israel J. Math. 168 (2008); Flatto–
+  Lagarias–Pollington, Acta Arith. 70 (1995); Vasilyev,
+  [arXiv:2611.20344](https://arxiv.org/abs/2611.20344) (abstract), which
+  derives Mahler's question from a question about a Collatz-type map.
+  The bbchallenge "Antihydra" machine (BB(6)) halts iff a 3/2-type
+  Collatz-like conjecture fails ([arXiv:2509.12337](https://arxiv.org/abs/2509.12337)).
+  These share the pseudorandomness of (3/2)^n mod 1 (dead end 3) and
+  supply no tools. *Positive use:* Vasilyev's maps with residue classes
+  removed **provably** converge. They are friendly controls: a proposed
+  barrier should not also apply to them.
+* **Logic.** Hieronymi–Schulz, [arXiv:2110.11858](https://arxiv.org/abs/2110.11858):
+  the theory of (N,+,2^N,3^N) is undecidable. Karimov–Luca–Nieuwveld–
+  Ouaknine–Worrell, [arXiv:2407.05191](https://arxiv.org/abs/2407.05191):
+  the existential fragment over Z is decidable (abstract). The cycle
+  equation needs x·2^t with variable x, which these structures cannot
+  express, so neither result applies. It is a logical shadow of dead
+  end 1.
+* **Digits of powers.** Lagarias, *Ternary expansions of powers of 2*,
+  J. LMS (2009), [arXiv:math/0512006](https://arxiv.org/abs/math/0512006):
+  3-adic exceptional sets have Hausdorff dimension 0. Dupuy–Weirich, JNT
+  158 (2016). Same 2–3 digit interaction, with dimension tools that are
+  blind to single integers.
+* **Special 3-smooth representations.** Blecksmith–McCallum–Selfridge,
+  Amer. Math. Monthly 105 (1998); Goodwin, [arXiv:1504.03040](https://arxiv.org/abs/1504.03040)
+  (read in part). C(w) is a "special representation", unique per level
+  (Lagarias). Folklore restatement of the return equation.
+* **RCWA groups.** S. Kohl, J. Symbolic Comput. (2008) and dissertation
+  (2005): tame vs wild residue-class-wise affine maps, GAP package
+  RCWA. Collatz is wild and not injective. No transferable invariant was
+  found.
+
+## Not pursued
+
+Transfer-operator spectral-gap preprints (Hateley, Preprints.org 2025),
+Chang's reduction to mod-32 mixing ([arXiv:2603.25753](https://arxiv.org/abs/2603.25753))
+and the algorithmic-randomness reframings are unrefereed. They restate
+dead end 3 or claim spectral gaps we could not check.

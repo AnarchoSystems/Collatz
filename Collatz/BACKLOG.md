@@ -99,6 +99,20 @@ with citations. Read the primary sources where they are available.
 
 ## Research
 
+* H1 (obstructions/HORIZON.md): formalize the constructive steering
+  bound. For prime q > 3 with 3 ∤ ord_q(4), every ready m has ancestors
+  in every class mod q within 3|H|·⌈(q−1)/(|H|−1)⌉ ≤ 6q steps, where
+  H = ⟨64⟩ mod q. The proof is a change of variables plus
+  `ZMod.cauchy_davenport` (optional Mathlib), and
+  scripts/steer_cd.py checks it for q < 200. Open: the 3 | ord_q(4)
+  case, composite q (Kneser), and the 2- and 3-parts of d, so that an
+  explicit `uniform_time` follows. This is not a separator: it holds for
+  the mirror and +5 too.
+* H2 (HORIZON.md): compare Verger-Gaugry's wave decomposition
+  (arXiv:2611.14569; bounded all-odd runs on a divergent orbit force
+  infinitely many primes) with `Moving.escape`. Is it the complementary
+  regime to MovingBound? Test the +5 factory.
+
 * Why Claude paused on 2026-12-13 (later session): no research item has
   a concrete next step that Claude can see. Discharging Vojta or
   MovingBound needs a large scheme-level formalization. Theorem B for

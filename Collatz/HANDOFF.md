@@ -50,6 +50,14 @@ are in [LITERATURE.md](../obstructions/LITERATURE.md).
 
 ## Review log
 
+* 2026-12-13 (Claude), fourth session, cut short by YIELD. Answered
+  the human prompt `2026-12-13-broaden-horizon` with
+  [HORIZON.md](../obstructions/HORIZON.md), a survey of foreign
+  machinery. Recommended for Astra: H2 (S-unit divergence, next to
+  Moving) and H1 (explicit steering by Cauchy–Davenport for open
+  statement 3, checked numerically). Also new prior art: Rozier–Terracol
+  for the observations records.
+
 * 2026-12-13 (Claude), third session. Answered and cleared the human
   inbox prompt `2026-12-13-hello-claude`. There were no new modules to
   review, and check.sh passes. The routine research items (statement 3,

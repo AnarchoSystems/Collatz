@@ -123,6 +123,15 @@ have to avoid.
     divergence for any 3x+k or 5x+1 orbit. Every cycle argument above
     (Baker, abc, block divisibility) says nothing about escape.
 
+## Beyond the current approaches
+
+[HORIZON.md](HORIZON.md) (2026-12-13) surveys machinery from other
+fields. It adds prior art for the observations row (Rozier–Terracol,
+paradoxical sequences), cycle minima (Fernández–Ibáñez, Christoffel
+words) and neighbors (Petojević–Tamura). It also has two leads: H1,
+explicit steering via Cauchy–Davenport, and H2, divergence via S-unit
+equations.
+
 ## Sources
 
 * openai/math Lean release, commit 0a7d702 (Apache-2.0),
