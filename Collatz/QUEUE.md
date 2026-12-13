@@ -296,7 +296,9 @@ second ingredient sensitive to the sign.
 
 **Explicit partial bounds.** See [H1](../obstructions/HORIZON.md#composite-steering)
 for checked prime and composite cases, including the obstruction for
-two fixed affine maps. The general Std theorem remains nonconstructive.
+two fixed affine maps. [R2](../obstructions/HORIZON.md#exceptional-primes)
+handles prime moduli with ord_q(4) a power of three. The general Std
+theorem remains nonconstructive.
 
 **Partial (computational).** [steer.py](../scripts/steer.py) computes
 τ(q,m), the first t at which some multiple of q has T^t = m, by exact

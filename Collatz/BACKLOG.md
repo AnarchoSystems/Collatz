@@ -122,14 +122,9 @@ the literature map and handoff, separating claims from verified results.
 
 These are bounded starting points, not claimed results or invitations to
 external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. Four credible tasks are listed; capacity
+leased or blocked when appropriate. Three credible tasks are listed; capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
-* **R2** (`steer/exceptional-primes`): Investigate primes where
-  `ord_q(4)` is a power of 3, excluded by H1. Use HORIZON H1 and
-  `scripts/steer_levels.py`; prerequisite: H1. Give a reproducible finite
-  experiment and either a stated bound or the exact floating-class barrier.
-  Compare the mirror and +5; do not infer a uniform theorem from examples.
 * **R4** (`steer/level-hypothesis`): In the optional Mathlib project,
   investigate proving the H1 level hypothesis for
   `i = v₃(ord_q(4))` using cyclic-group gcd facts. Start with
@@ -152,6 +147,12 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   The R5 bound may enter as a parameter. Check the q=1 boundary.
 
 ## Leased or blocked reserve
+
+* **R2** [in progress: Astra, 2026-12-13] (`steer/exceptional-primes`): Investigate primes where
+  `ord_q(4)` is a power of 3, excluded by H1. Use HORIZON H1 and
+  `scripts/steer_levels.py`; prerequisite: H1. Give a reproducible finite
+  experiment and either a stated bound or the exact floating-class barrier.
+  Compare the mirror and +5; do not infer a uniform theorem from examples.
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.

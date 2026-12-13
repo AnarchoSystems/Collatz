@@ -61,7 +61,8 @@ on the accumulated digit sums for one fixed positive start?
 
 [Composite steering](obstructions/HORIZON.md#composite-steering) gives
 an explicit time bound for reaching a target from a progression under
-a unit condition. Can a different inverse move handle exceptional factors?
+a unit condition. [Restoring a ternary digit](obstructions/HORIZON.md#exceptional-primes)
+covers exceptional primes. Can the moves be combined for mixed orders?
 
 [Tracking ternary bands](Collatz/RANGE.md#changes-of-ternary-band) records when an orbit changes scale. For [histories within a factor three](Collatz/RANGE.md#a-factor-of-three-preserves-almost-all-parity-information), just one more integer from 0 to k determines the entire k-step parity word.
 A simple cycle requires [at least order √t upward crossings](Collatz/RANGE.md#counting-upward-crossings) over all ternary boundaries, using the same external logarithm bound as the range estimate.

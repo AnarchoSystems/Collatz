@@ -18,7 +18,8 @@ connections give something concrete:
 
 * **H1, steering.** Cauchy–Davenport gives explicit bounds at eligible
   primes. [Two affine maps](#composite-steering) give a separate bound
-  for composite moduli under a unit condition.
+  for composite moduli under a unit condition. [R2](#exceptional-primes)
+  handles the exceptional primes by restoring one ternary digit.
 * **H2, wave primes.** [The first pair](../Collatz/MOVING.md#wave-primes)
   excludes finite support on escape under abc at arbitrary wave heights.
 
@@ -99,7 +100,7 @@ described above.
   count, the cost and the cover at level v₃(ord_q 4) for all primes
   5 ≤ q < 200, in seconds. It also passed for q < 400. The theorem
   does not cover 7, 19, 73 and 163 (ord_q(4) is a power of 3, so K is
-  trivial). `uniform_time` still holds there, non-constructively.
+  trivial). [R2](#exceptional-primes) now covers these cases.
 
 *Use.* This is the first explicit, constructive bound of the
 `uniform_time` type that we know of here. Compare QUEUE.md D2, where the
@@ -167,6 +168,50 @@ concern residues only. Neither for cycles nor for escape does reaching
 a progression force two ancestors to be the same integer. The missing
 collision in [D2](../Collatz/QUEUE.md#d2-quantify-steering-in-a-growing-modulus)
 remains.
+
+### Exceptional primes
+
+R2, Astra, 2026-12-13. [Floating.lean](../optional/sieve/Sieve/Floating.lean)
+checks a way around the invariant class in R1. Let d = 3^i, q coprime
+to 6, G = 4^d modulo q. Assume G³ = 1 and 1−G a unit. In particular
+`uniform_time_exceptional` applies to every prime q ≥ 5 with
+ord_q(4) = 3^(i+1). The old maps with multiplier G³ coincide.
+
+Keep y ≡ −1 modulo 9d. First take Y = 4^(3dr)y ≡ −1 modulo 27d
+using the lift digit r < 3. This preserves y modulo q. Choose j = 0 or 1
+and set
+
+    z = (2·4^(3dj)Y − 1)/3,     a = 4^(dj)z.
+
+Then a reaches y in 2d j + 1 + 6d(j+r) ≤ 20d+1 steps. Both choices
+return a ≡ −1 modulo 9d. For j = 0 this follows directly by division.
+For j = 1 use 4^(3d) = 1+9dv and 4^d = 1+3dw with v,w ≡ 1 modulo 3.
+Then z+1 ≡ −6d modulo 9d. Multiplying z by 4^d adds −3d modulo 9d
+and restores the missing digit (`restore`). Allowing z to leave the
+ready class is the step that escapes the R1 trap.
+
+Modulo q use the coordinate V(y) = 2y−1. Now
+
+    V(a) = (2/3) G^j V(y) − 1.
+
+The two maps have a common intercept and unit swap difference. The
+R1 growth lemma applies in this coordinate, giving every class in at
+most q−1 rounds. Preparing an arbitrary target m prime to 3 and lifting
+the final ancestor above x gives `uniform_time_floating`
+
+    T = 6d x + (q−1)(20d+1) + 6d.
+
+The [finite checks](../scripts/steer_floating.py) use translations
+B = 1, −1, 5 and V(y) = 2y−B. They check actual inverse moves on one
+positive representative per compatible class modulo 27dq and compute
+the directed diameter in rounds of the two residue maps. For each B
+these are 4, 8, 9, 11, 15 at q = 7, 19, 73, 163, 1387 respectively.
+The Lean instances at all five moduli use B = 1 and the proved q−1
+round bound. The other maps and smaller diameters are computational
+controls. Mirror and +5 calculations have the same swap argument
+when B is a unit. No cycle or escape contradiction follows. The
+integer collision in D2 remains open, as does combining factors of
+different exceptional orders in one explicit time bound.
 
 ## H2. Divergence and S-unit equations (Verger-Gaugry)
 

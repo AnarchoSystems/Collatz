@@ -42,3 +42,13 @@ import Sieve
 #print axioms Collatz.Steer.twentyFive
 #print axioms Collatz.Steer.sixtyFive
 #print axioms Collatz.Steer.affine_trap
+#print axioms Collatz.Steer.restore
+#print axioms Collatz.Steer.floating_step
+#print axioms Collatz.Steer.floating_ready
+#print axioms Collatz.Steer.uniform_time_floating
+#print axioms Collatz.Steer.uniform_time_exceptional
+#print axioms Collatz.Steer.floating7
+#print axioms Collatz.Steer.floating19
+#print axioms Collatz.Steer.floating73
+#print axioms Collatz.Steer.floating163
+#print axioms Collatz.Steer.floating1387
