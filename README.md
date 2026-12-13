@@ -36,6 +36,10 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[Observation quotients](Collatz/OBSERVATIONS.md) identify precisely what
+binary magnitude histories and residue classes have in common. What
+survives when the initial absolute scale is forgotten?
+
 [Binary and ternary digits](Collatz/DIGITS.md) obey an exact transport
 identity at every cut of the orbit. An [averaging argument](Collatz/DIGITS.md#a-barrier-for-nonnegative-prefix-weights) rules out bounded nonnegative prefix weights for pointwise descent. Can we impose a sign restriction
 on the accumulated digit sums for one fixed positive start?

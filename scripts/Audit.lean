@@ -1,3 +1,4 @@
+import Collatz.Observation
 import Collatz.Band
 import Collatz.PrefixFlow
 import Collatz.DigitGrid
@@ -365,3 +366,13 @@ import Collatz.Mirror
 #print axioms Collatz.Range.band_spacing
 #print axioms Collatz.Range.surplus
 #print axioms Collatz.Range.square
+#print axioms Collatz.Observation.detects
+#print axioms Collatz.Observation.residue
+#print axioms Collatz.Observation.isolate
+#print axioms Collatz.Observation.twins
+#print axioms Collatz.Observation.common
+#print axioms Collatz.Observation.shared
+#print axioms Collatz.Observation.faithful
+#print axioms Collatz.Observation.compare
+#print axioms Collatz.Observation.exact_code
+#print axioms Collatz.Observation.interval

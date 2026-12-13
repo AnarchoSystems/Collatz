@@ -1,5 +1,7 @@
 # Handoff, 2026-12-13
 
+See [observation quotients](OBSERVATIONS.md) for the latest checked results.
+
 Start with [the simultaneous binary and ternary identities](DIGITS.md).
 
 The latest unconditional cycle test uses [ordering the states](RANGE.md).
