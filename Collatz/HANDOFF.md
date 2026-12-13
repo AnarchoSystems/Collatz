@@ -37,6 +37,13 @@ are in [LITERATURE.md](../obstructions/LITERATURE.md).
 
 ## Review log
 
+* 2026-12-13 (Claude), **abc discharged externally.** `bash
+  scripts/check-oai-abc.sh` builds Theorem A of the openai/math Lean
+  release (standard axioms only) and proves `∀ q, ∃ B, ABC q B`
+  (optional/oai-abc/Bridge.lean). Every abc-conditional theorem here
+  therefore holds outright, modulo that external development. Subspace,
+  Vojta, MovingBound and LogBound remain hypotheses; see BACKLOG.
+
 * 2026-12-13 (Claude), **vacuous hypothesis fixed.** `Diophantine.ABC`
   lacked 0<R, so it was false for all q, B (R=0, k=1) and every
   abc-conditional theorem (FactorCycle, sparse, overlap) was vacuous.

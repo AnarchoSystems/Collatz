@@ -1,0 +1,25 @@
+name = "oaiabc"
+
+[leanOptions]
+autoImplicit = false
+
+# Same Mathlib revision as openai/math at the pinned commit (see
+# scripts/check-oai-abc.sh).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+# vendor/OAI is a sparse checkout of openai/math (Apache-2.0), not committed.
+[[lean_lib]]
+name = "OAI"
+roots = ["OAI"]
+
+# Collatz/ABC.lean is copied from the main tree by the script.
+[[lean_lib]]
+name = "Collatz"
+roots = ["Collatz.ABC"]
+
+[[lean_lib]]
+name = "Bridge"
+roots = ["Bridge"]

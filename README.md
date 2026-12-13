@@ -138,6 +138,11 @@ the exponent approaches the per-prefix maximum ≈ 0.747 (informal
 asymptotics, QUEUE F2). The
 [research queue](Collatz/QUEUE.md) lists the remaining assignments,
 including results conditional on recently claimed abc and Vojta proofs.
+The abc hypothesis `Diophantine.ABC q B` is derived for every q in the
+separate check [optional/oai-abc](optional/oai-abc)
+(`bash scripts/check-oai-abc.sh`) from Theorem A of the openai/math Lean
+release, using only the standard axioms; the main Std build still takes
+it as a hypothesis.
 
 ## License
 

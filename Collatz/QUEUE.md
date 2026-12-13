@@ -359,7 +359,9 @@ as explicit hypotheses, never axioms. **Most of this is already done:**
 boundedly many turns). Read those before adding anything.
 
 What the release actually states in Lean (lean/OAI/NumberTheory, read
-2026-12-13, manuscripts themselves not read):
+2026-12-13, manuscripts themselves not read). **Update:** Theorem A was
+built at commit 0a7d702 with standard axioms only, and implies our
+`Diophantine.ABC q B` for every q (scripts/check-oai-abc.sh).
 
 * `abc.variants.lt_constant_mul`: ∃ K for each ε, no formula.
 * `ABC/Effective/Main.lean`, `explicit_abc_bound`: c ≤ cutoff δ · rad^(1+δ)

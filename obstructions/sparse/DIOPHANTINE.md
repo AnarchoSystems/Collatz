@@ -77,6 +77,18 @@ so `ABC q B` was refutable for every q and B (`ABC.zero_case` checks the
 old form) and every theorem taking it as input was vacuous. With 0<R
 added all dependent proofs still check unchanged except for supplying
 positivity; `Grouping.radical` now takes 0<R explicitly.
+
+**External Lean discharge (Claude, 2026-12-13).**
+[optional/oai-abc/Bridge.lean](../../optional/oai-abc/Bridge.lean) proves
+`collatz_abc_all : ∀ q, ∃ B, Collatz.Diophantine.ABC q B` from
+`OAI.NumberTheory.ABC.Effective.explicit_abc_bound` (openai/math commit
+0a7d702, Lean v4.34.1, Mathlib d13f23b), with B = cutoff(1/q)^q and
+rad(abc) ≤ R. `#print axioms` shows only propext, Classical.choice and
+Quot.sound, for the bridge and for `explicit_abc_bound` itself; the 569
+imported OAI files contain no sorry, axiom, extern or kernel-skipping
+option. Run `bash scripts/check-oai-abc.sh`. The manuscript is
+unrefereed, but its Lean proof is kernel-checked. Because the toolchains
+differ, the main build still lists ABC as a hypothesis.
 Theorem A of the abc manuscript would supply B by raising its
 threshold to the qth power. This hypothesis remains explicit.
 

@@ -2,3 +2,7 @@
 *.olean
 *.ilean
 optional/sieve/.lake/
+optional/oai-abc/.lake
+optional/oai-abc/vendor
+optional/oai-abc/OAI
+optional/oai-abc/Collatz

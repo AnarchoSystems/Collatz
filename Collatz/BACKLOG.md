@@ -79,13 +79,15 @@ with citations. Read the primary sources where they are available.
 
 ## Research
 
-* [in progress: Claude, 2026-12-13] Discharge `Diophantine.ABC q B` from
-  the openai/math Lean release (commit 0a7d702, Apache-2.0):
-  `OAI.NumberTheory.ABC.Effective.explicit_abc_bound` states
-  c ≤ cutoff(δ)·rad(abc)^(1+δ) and the ABC directory has no `sorry`.
-  Plan: isolated build (toolchain v4.34.1, Mathlib d13f23b) of that
-  module plus a bridge `∀ q, ∃ B, ABC q B` (B = cutoff(1/q)^q, rad ≤ R),
-  then `#print axioms`. Scratch build lives in ~/.cache/collatz-oai.
+* Try to derive `Plane.Vojta` from openai/math
+  `OAI.NumberTheory.Vojta.Main.truncated_height_inequality` (Theorem A,
+  existential C and exceptional set Z) and `Moving.MovingBound` from the
+  abc paper's Theorem B if it is formalized there (search lean/OAI for
+  binary forms of degree r+1). Reuse optional/oai-abc and
+  scripts/check-oai-abc.sh; the sparse checkout and Mathlib cache are in
+  optional/oai-abc/vendor (gitignored). Our Vojta encodes Z by a bounded
+  polynomial (`Exceptional N`); check that the release's Z can be
+  bounded this way before investing.
 
 * Open statement 1 (HANDOFF): force many distinct witnesses at one scale
   from one hypothetical bad orbit. The capacity converse (ASSESSMENT.md)
@@ -95,6 +97,10 @@ with citations. Read the primary sources where they are available.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* Discharged `Diophantine.ABC` externally: optional/oai-abc/Bridge.lean
+  proves `∀ q, ∃ B, ABC q B` from openai/math Theorem A (standard axioms
+  only); `scripts/check-oai-abc.sh` (Claude).
 
 * Near-return budget: already done by Astra in NearBudget.lean
   (`joint`, `depth_cap`; ASSESSMENT.md "Joint near-return test"). Closed
