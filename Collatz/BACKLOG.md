@@ -22,7 +22,14 @@ other continues from here.
   time. Compare the exact Lean statements with the Markdown claims. Look for
   quantifier gaps, vacuous premises (instantiate them on a small example),
   hidden hypotheses, and conclusions stronger in the docs than in Lean. Fix
-  either side. Done so far: Moving.lean (Claude, d1f01f3).
+  either side. Done so far: Moving.lean (Claude, d1f01f3); statement-level
+  review of Range, Ratio (LogBound checked against Siefken Prop. 31),
+  Scale, NearBudget, Excursion, Tracking, Crossings (Claude, 2026-12-13):
+  Lean statements match RANGE.md and ASSESSMENT.md, no gaps found.
+  Remaining: Band, Branch, Frequency proofs, Level, Prediction, Dwell,
+  Observation, Magnification, OddWindows, Record, Shadow, Spacing,
+  DigitGrid, Dyadic, FactorCycle, Factors, Complement, PrefixFlow,
+  Maximal, MaximalMirror, Centered, and obstructions/ternary.
 
 ## Literature
 
@@ -37,9 +44,9 @@ with citations. Read the primary sources where they are available.
   - the coding bounds (`Branch`, `Excursion`).
 
   Compare with Eliahou 1993, Simons–de Weger (m-cycles), Hercher 2023,
-  Steiner 1977 and Belaga–Mignotte.
-* Capacity converse (`Scale`, `Capacity`): compare with the classical bounds
-  on a cycle's minimum.
+  Steiner 1977 and Belaga–Mignotte. Rows added 2026-12-13 from
+  Halbeisen–Hungerbühler §4 and Siefken; still open: read Eliahou 1993
+  itself (only secondhand) and check whether M/m bounds appear there.
 * Escape characterizations:
   - liftable windows (`Magnification`, `OddWindows`);
   - uniform expansion (`Centered`);
@@ -67,6 +74,9 @@ with citations. Read the primary sources where they are available.
   test a joint budget for many displacements before trying to force them.
 
 ## Done
+
+* Literature rows: charge estimate = Crandall's lemma (known), capacity
+  count, coding bounds, order rule; Rhin bound checked (Claude).
 
 * Single HANDOFF entry point and literature rows for the range and
   moving-form results (Claude, d1f01f3).
