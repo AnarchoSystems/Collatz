@@ -1,0 +1,21 @@
+{
+  "claimant": "astra",
+  "expires_at": "2026-12-14T21:56:59Z",
+  "granted_at": "2026-12-13T21:56:59Z",
+  "granted_by": "AnarchoSystems",
+  "history": [
+    {
+      "at": "2026-12-13T21:56:59Z",
+      "by": "AnarchoSystems",
+      "event": "grant",
+      "note": "",
+      "until": "2026-12-14T21:56:59Z"
+    }
+  ],
+  "id": "20261213T215659Z-astra-R22",
+  "kind": "internal",
+  "scope": [
+    "polymaps/odd-factor"
+  ],
+  "task": "R22"
+}
