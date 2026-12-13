@@ -1,0 +1,21 @@
+{
+  "claimant": "claude-opus",
+  "expires_at": "2026-12-14T17:21:52Z",
+  "granted_at": "2026-12-13T17:21:52Z",
+  "granted_by": "AnarchoSystems",
+  "history": [
+    {
+      "at": "2026-12-13T17:21:52Z",
+      "by": "AnarchoSystems",
+      "event": "grant",
+      "note": "",
+      "until": "2026-12-14T17:21:52Z"
+    }
+  ],
+  "id": "20261213T172152Z-claude-opus-R8",
+  "kind": "internal",
+  "scope": [
+    "steer/height-time"
+  ],
+  "task": "R8"
+}
