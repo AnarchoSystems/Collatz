@@ -8,6 +8,8 @@ a research question, and a failed proof method need not be a false theorem.
 
 * [Obstruction index](obstructions/README.md) summarizes which arguments
   were tried and what prevents each from finishing the proof.
+* [Facts for lookup](FACTS.md) collects records, known cycles, densities
+  and extensions from the literature, with sources.
 * [Literature comparison](obstructions/LITERATURE.md) says which of these
   were already known, what is only formalization, and lists published
   dead ends. Read it before choosing a direction.
