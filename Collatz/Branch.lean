@@ -13,7 +13,7 @@ structure Strip (n m M : Nat) : Prop extends Lap n m M where
 def Hot (m x : Nat) := 19889*m ≤ 10000*x ∧ 10000*x ≤ 20145*m
 
 set_option maxHeartbeats 6000000 in
-private theorem gaps : ∀ s a : Fin 65, 0<s.val →
+theorem gaps : ∀ s a : Fin 65, 0<s.val →
     20145*2^s.val < 19889*3^a.val ∨ 20145000*3^a.val < 19869111*2^s.val := by
   decide +kernel
 

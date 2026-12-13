@@ -1,3 +1,4 @@
+import Collatz.Prediction
 import Collatz.Frequency
 import Collatz.Excursion
 import Collatz.Ratio
@@ -449,3 +450,8 @@ import Collatz.Mirror
 #print axioms Collatz.Range.finite_frequency
 #print axioms Collatz.Range.long_frequency
 #print axioms Collatz.Range.frequency
+#print axioms Collatz.Range.Level.shift
+#print axioms Collatz.Range.Level.once
+#print axioms Collatz.Range.Level.decode_block
+#print axioms Collatz.Range.Level.size
+#print axioms Collatz.Range.Level.recover

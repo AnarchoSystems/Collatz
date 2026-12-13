@@ -49,6 +49,8 @@ on the accumulated digit sums for one fixed positive start?
 
 ## Other active tests
 
+[Tracking ternary bands](Collatz/RANGE.md#changes-of-ternary-band) records when an orbit changes scale. How much parity information survives?
+
 [Ordering the cycle states](Collatz/RANGE.md) forces M ≥ 3m+5 on any
 nontrivial ordinary cycle. The [surplus estimate](Collatz/RANGE.md#the-surplus-has-a-large-power-of-two-in-its-predecessor) gives m ≤ R(R−1) for R=M−3m.
 A [parity encoding](Collatz/RANGE.md#one-bit-per-65-steps) and an explicit logarithm bound give [M > 3.005m](Collatz/RANGE.md#the-range-exceeds-3005-times-the-minimum). The logarithm bound is an external hypothesis in Lean.

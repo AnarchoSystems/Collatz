@@ -220,3 +220,30 @@ The remaining issue is that frequent large excursions are compatible
 with the cycle equation. A sharper argument would need to control
 the joint distribution of state sizes and positions of odd inputs,
 or restrict trajectories that spend most of their lap well above m.
+
+## Changes of ternary band
+
+[Level.lean](Level.lean) and [Prediction.lean](Prediction.lean) use
+all bands [b·3^j,b·3^(j+1)) for a fixed floor b≥65536. The change bit
+records whether the next state leaves its band, omitting direction.
+Given the current parity, an exit goes up for odd and down for even.
+No upper bound on the trajectory is needed.
+
+For two starts in the same band within a factor 181/180, knowing
+the change bits and one mark per 65 steps determines every parity
+in those blocks. The mark records an odd visit near twice the lower
+endpoint of **any** band. There is at most one such boundary visit
+per block even with the band free to change, since powers of three
+from the two endpoints simply shift the exponent in the gap test.
+At a first disagreement with equal change bits both states must be
+near that boundary. The mark resolves it.
+
+More generally fix any Boolean function predicting the change bit
+from the current band. Store the positions of the mistakes instead
+of the change bits. The decoder learns successive band numbers as
+it learns parities. The checked bound for q blocks with r mistakes
+is 2q+8r bits in addition to the initial band and bin. This applies
+both to cycles and to escaping tails staying above the floor.
+The sign matters in the relative distance estimate for odd steps.
+The bound does not itself force errors when the initial band is
+unrestricted.
