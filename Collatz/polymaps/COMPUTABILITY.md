@@ -376,12 +376,17 @@ triangular map.
 
 **Computational.** For each m only v = ⌈2^(m/(n+1))⌉ can satisfy
 0 < v^(n+1) − 2^m < v^n, so scanning m covers all v up to a power of
-two (`scripts/polymaps_powers.py`). With m < 6000 there is no solution
-for 2 ≤ n ≤ 10. That covers v < 2^1999 for n = 2 (previously v < 10⁹)
-and v < 2^545 for n = 10.
+two (`scripts/polymaps_powers.py`). With m < 40000 there is no solution
+for 2 ≤ n ≤ 10. That covers v < 2^13333 for n = 2 (previously v < 10⁹)
+and v < 2^3636 for n = 10.
 
-**Wieferich reduction (informal, new as far as we found; Claude,
-2026-12-13).** Let n ≥ 2 and suppose (W, v, N) is a solution. The
+**Wieferich reduction (new as far as we found; Claude, 2026-12-13).
+Optional Mathlib, `optional/sieve/Sieve/PowerChains.lean`:
+`wieferich_of_sol`.** For n ≥ 2, every solution has a prime factor p | v
+with p² | 2^(p−1) − 1 (checked; standard axioms). `powPre_of_wieferich`
+restates this as a reduction of `PowPre n`. `n_one_needed` shows the bound
+n ≥ 2 is necessary. The exclusion of the known Wieferich primes below is
+informal plus a script check (`scripts/polymaps_wieferich.py`). Let n ≥ 2 and suppose (W, v, N) is a solution. The
 equation says 2^N − 1 = v^n·d with d = 2^W·v − 1, and d is prime to v.
 So for every prime p | v with e = v_p(v), v_p(2^N − 1) = n·e exactly.
 Let o_p be the order of 2 mod p, so o_p | N, and let
@@ -410,9 +415,9 @@ here). Moreover o_p ≤ N < (2n+1)·log₂ v, and 2^(o_p) > p², since p²
 divides 2^(o_p) − 1. So p must be a square factor of a Mersenne number
 2^o − 1 with o < (2n+1)·log₂ v. Square factors of 2^o − 1 come only from
 Wieferich primes. The remaining open input is therefore a statement about
-Wieferich primes, not a uniform-in-W Diophantine finiteness. Formalizing
-it needs lifting the exponent (Mathlib has `padicValNat.pow_sub_pow`),
-so it belongs in optional Mathlib if done.
+Wieferich primes, not a uniform-in-W Diophantine finiteness. The Lean
+proof avoids multiplicative orders: it applies lifting the exponent
+(`Nat.emultiplicity_pow_sub_pow`) to x = 2^(p−1), using Fermat for p | x − 1.
 
 ### One odd letter (folklore)
 

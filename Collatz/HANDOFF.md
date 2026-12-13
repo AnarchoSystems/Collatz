@@ -56,8 +56,10 @@ at the finitely many special w (2^(w+3) ≤ c² + 23).
 R16: h = ((y+1)/2)² classified under `SquarePre` (no odd v ≥ 3 with
 v³ − oddPart(v² − 1) a power of two; none below 2^1999).
 R18: all exponents ((y+1)/2)^n via `pow_classification` under `PowPre n`.
-For n ≥ 2, lifting the exponent reduces `PowPre n` to Wieferich primes
-other than 1093 and 3511, which exceed 6.7·10^15 (informal).
+For n ≥ 2, any counterexample has a Wieferich prime factor (optional
+Mathlib `wieferich_of_sol`, by lifting the exponent). The known ones,
+1093 and 3511, do not suffice (informal plus script), and others exceed
+6.7·10^15.
 (`lin_generic`, `lin3/5/7_classification`, `tri_classification`).
 R13 (done): `OnePrime.decidable_mulMap` decides PER and DIV for
 multiplicative maps x ↦ a_r·x/p^(j_r) with one contraction prime, via

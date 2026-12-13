@@ -35,6 +35,9 @@ import Sieve
 #print axioms Collatz.Steer.uniform_time_level
 #print axioms Collatz.Steer.thirteen
 #print axioms Collatz.Steer.level_mem
+#print axioms Collatz.Polymaps.lte_step
+#print axioms Collatz.Polymaps.wieferich_of_sol
+#print axioms Collatz.Polymaps.powPre_of_wieferich
 #print axioms Collatz.Steer.uniform_time_v3
 #print axioms Collatz.Steer.thirteen_v3
 #print axioms Collatz.Steer.affine_full

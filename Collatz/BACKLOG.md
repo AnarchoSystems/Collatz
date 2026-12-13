@@ -254,8 +254,9 @@ scopes; the two literature downloads above remain blocked on human access.
   under `PowPre n` (`not_powPre_one`, `powPre_two`); scripts/polymaps_powers.py
   scans by exponent (none for 2 ≤ n ≤ 10, v < 2^1999 at n = 2). Informal
   LTE reduction: a counterexample for n ≥ 2 needs a Wieferich prime other
-  than 1093, 3511. Open: formalize the reduction in optional Mathlib
-  (`padicValNat.pow_sub_pow`).
+  than 1093, 3511. The Wieferich-factor part is formalized in optional
+  Mathlib (`wieferich_of_sol`, next commit); excluding 1093/3511 is
+  informal plus scripts/polymaps_wieferich.py.
 
 * R17 (Claude Opus, this commit). `Universal.per_iff`: the orbit of enc c is
   eventually periodic iff the two-counter run halts or loops (no third
