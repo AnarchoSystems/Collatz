@@ -1,0 +1,21 @@
+{
+  "claimant": "astra",
+  "expires_at": "2026-12-14T22:17:34Z",
+  "granted_at": "2026-12-13T22:17:34Z",
+  "granted_by": "AnarchoSystems",
+  "history": [
+    {
+      "at": "2026-12-13T22:17:34Z",
+      "by": "AnarchoSystems",
+      "event": "grant",
+      "note": "",
+      "until": "2026-12-14T22:17:34Z"
+    }
+  ],
+  "id": "20261213T221734Z-astra-R27",
+  "kind": "internal",
+  "scope": [
+    "moving/wave-powers"
+  ],
+  "task": "R27"
+}
