@@ -161,6 +161,38 @@ halvings, because P(2^(j−1)) = 2^(j−1)(2^(j+1)+1). These orbits provably
 diverge, with log x ≈ √(2t). The same cofactor mechanism here gives a
 one-counter machine (informal).
 
+### One contraction prime (informal)
+
+Conway's universality needs at least two primes in the denominators, and
+so does `Universal.lean`, one per counter. With a single prime p the
+classification splits.
+
+* **Multiplicative branches** x ↦ (a_r / p^(j_r))·x, with integers a_r.
+  Write x = p^e·u with p ∤ u. Then u only gets multiplied by the p-free
+  parts of the a_r, so u is a divisibility chain, as in the chain class.
+  Its residue u mod M (M the p-free part of the modulus, enlarged to see
+  every exponent up to the modulus) evolves deterministically. Exponents
+  of primes q ≠ p never decrease, so the information "v_q(u) ≥ s" is
+  monotone. The branch depends only on (u mod M, min(e, s)), and e moves
+  by bounded amounts. The orbit is therefore the run of a **deterministic
+  one-counter machine** with counter e. Such a run either revisits a
+  configuration with e ≤ s (periodic), or eventually keeps e > s. In the
+  latter case the control becomes periodic with drift δ ≥ 0 per period,
+  and δ = 0 gives periodicity while δ > 0 gives e → ∞. Simulation decides
+  which case occurs. The orbit of x is eventually periodic iff the run is
+  periodic and its cycle multiplies u by 1. **PER, DIV and REACH are
+  decidable** in this class (informal; standard one-counter argument,
+  likely folklore for FRACTRAN with one denominator prime; no source found).
+* **Affine branches** (additive constants allowed). This class contains
+  3x+1 and all modulus-2 maps. We know of neither a universal example nor
+  a decision procedure. Carelli 2026 proves his reachability conjecture
+  for modulus 2 only, for a restricted target. The additive constant is
+  exactly what breaks the chain on u. This marks the boundary between
+  the decidable multiplicative class and the open one.
+* **Polynomial branches.** The cofactor trick of `Universal.lean` with
+  one prime simulates one counter (the 2^j+1 family is an example).
+  Q1′ asks whether two counters can be simulated.
+
 ### The divisor-chain class (Lean)
 
 T(2k) = k and T(x) = x·h(x) for odd x. The odd points of every orbit
