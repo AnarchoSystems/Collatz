@@ -149,9 +149,10 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   structural statements (for example the chain class as a decidable class).
   Progress (Claude, 2026-12-13): COMPUTABILITY.md and Decide.lean done
   (`periodic_iff_chain`, `decide_correct`, `rn_decidable`,
-  `halting_reduction`). Open: its "Proposed bounded investigations" 1–4;
-  Q1 (does superlinear expansion destroy universality?) is the most
-  interesting.
+  `halting_reduction`). Q1 answered: Universal.lean simulates two-counter
+  machines with only quadratic expanding branches (`halts_iff_fixed`).
+  Open: COMPUTABILITY.md "Proposed bounded investigations" 1–4, notably
+  Q1′ (a single contraction prime).
 
 ## Leased or blocked reserve
 

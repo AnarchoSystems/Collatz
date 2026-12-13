@@ -74,6 +74,7 @@ import obstructions.neighbors.Translate
 import Collatz.Mirror
 import Collatz.polymaps.Polymaps
 import Collatz.polymaps.Decide
+import Collatz.polymaps.Universal
 #print axioms Collatz.no_short_cycles
 #print axioms Mirror.mirror_conjecture_false
 #print axioms Collatz.obstruction
@@ -509,3 +510,6 @@ import Collatz.polymaps.Decide
 #print axioms Collatz.Polymaps.decide_correct
 #print axioms Collatz.Polymaps.rn_decidable
 #print axioms Collatz.Polymaps.halting_reduction
+#print axioms Collatz.Polymaps.Universal.simulate
+#print axioms Collatz.Polymaps.Universal.halts_iff_fixed
+#print axioms Collatz.Polymaps.Universal.k_affine

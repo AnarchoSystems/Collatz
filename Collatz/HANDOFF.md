@@ -42,8 +42,9 @@ Affine hardness (Conway, Kurtz–Simon Π₂) transfers and degree adds no
 arithmetical complexity. In the chain class the dichotomy holds for every
 h, yet `halting_reduction` encodes halting with a computable h, while
 `decide_correct` decides when the power-of-two values of h are bounded.
-Open question Q1: can maps whose expanding branches are all superlinear
-be universal?
+`Universal.halts_iff_fixed` answers Q1: maps whose expanding branches are
+all quadratic, with contractions x/2 and x/3, simulate two-counter machines.
+Open: Q1′ (a single contraction prime).
 
 ## External inputs, status 2026-12-13
 

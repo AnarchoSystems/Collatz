@@ -2,7 +2,7 @@
 
 R11 (Claude Opus, 2026-12-13), prompt `2026-12-13-computability-perspective`.
 Companion to [POLYMAPS.md](POLYMAPS.md). Lean: [Polymaps.lean](Polymaps.lean),
-[Decide.lean](Decide.lean) (Std only, audited).
+[Decide.lean](Decide.lean), [Universal.lean](Universal.lean) (Std only, audited).
 
 Labels: **known** (with source), **folklore** (standard, no single source),
 **new** (not found in the sources below), **informal** (paper argument
@@ -115,24 +115,51 @@ holds for every map on ℕ. The content lies in the effective part.
 2. **Eventually contracting.** If T(x) < x for x > N, every orbit enters
    [0, N]: ALLPER holds and every question is a finite computation.
 3. **Mixed growth.** Already undecidable for affine branches (Conway's
-   maps mix multiplication and division).
+   maps mix multiplication and division). Conway's encoding uses
+   *linear* expansion (multiplication by a prime raises one exponent by 1).
+   This raises question Q1: does requiring every expanding branch to be
+   superlinear restore decidability?
 
-The boundary inside class 3 is open. Conway's encoding needs *linear*
-expanding branches (multiplication by a prime raises one exponent by 1).
-If every expanding branch has degree ≥ 2, the affine contractions only
-subtract constants from exponents, and squaring doubles all exponents at
-once. **Question Q1 (new formulation):** is PER decidable for every map
-whose expanding branches all have degree ≥ 2? No construction of a
-universal map of this kind, and no decision procedure, is known to us.
-Evidence from the quadratic sweep in POLYMAPS.md (computational): in
-119 maps with T(2k) = k and quadratic T(2k+1), at least 97% of starts
-below 3000 exceed 10⁸⁰ within 4000 steps. The slowest orbits are exactly
-analyzable. In a = (4,1,0), i.e. T(2k+1) = k(4k+1), the odd points
-2^j + 1 map to 2^(j+1) + 1 after j − 1 halvings, because
-P(2^(j−1)) = 2^(j−1)(2^(j+1)+1). These orbits provably diverge, but only
-with log x ≈ √(2t). This is an infinite family of divergent orbits
-outside the chain class, each certified by a one-line identity (informal,
-new as an example).
+**Superlinear expansion does not prevent universality (Lean, new as far as
+we found).** Q1 asked whether PER or REACH become decidable once every
+expanding branch has degree ≥ 2. The answer is no. [Universal.lean](Universal.lean)
+simulates any two-counter machine with states q < Q by a residue map modulo
+36Q. Every expanding branch is quadratic, and the remaining branches are
+x ↦ x/2 (even x), x ↦ x/3 (odd multiples of 3) and the identity (halt
+instructions and unused classes). A configuration is encoded as
+
+    enc(q, a, b) = 6q + 1 + 6Q·2^a·3^b,
+
+which is coprime to 6. With k = x/6Q = 2^a 3^b, an increment of a is the
+branch x ↦ k·(12Q·k + 6q'+1) = 2^a3^b·enc(q', a+1, b). A decrement
+uses 3Q·k = 6Q·2^(a−1)3^b. The contraction branches then remove exactly
+the cofactor 2^a3^b, because the new encoding is coprime to 6. The
+instruction (x mod 6Q)/6 and the zero tests k mod 2 and k mod 3 depend
+only on x mod 36Q, and on each class k is affine in the class index
+(`k_affine`, `class_data`). Checked: `simulate` (the orbit of enc(c)
+passes through enc(run n c) for every n) and `halts_iff_fixed` (the
+machine reaches `halt` iff the orbit reaches a fixed point of T, with no
+self-jumps on zero tests). Two-counter machines are universal (Minsky
+1967), so REACH to the fixed-point set is Σ₁-complete for a fixed map
+of this form.
+
+The quadratic branch is an affine expansion multiplied by a cofactor that
+the contractions can strip. So degree ≥ 2 changes growth heuristics, not
+computational power. The heuristic "almost all orbits escape" (sweep
+below) holds for the generic start. Universality lives on the thin set
+of encodings.
+
+**Refined open question Q1′.** Does universality survive if all
+contractions divide by a *single* prime p (as in T(2k) = k), or if there
+is a single expanding polynomial? The construction above needs two
+independent contraction primes, one per counter. With one prime it
+yields only one-counter machines. Evidence (computational): in 119 maps with T(2k) = k and quadratic T(2k+1),
+at least 97% of starts below 3000 exceed 10⁸⁰ within 4000 steps. The
+slowest orbits are exactly analyzable. In a = (4,1,0), i.e.
+T(2k+1) = k(4k+1), the odd points 2^j + 1 map to 2^(j+1) + 1 after j − 1
+halvings, because P(2^(j−1)) = 2^(j−1)(2^(j+1)+1). These orbits provably
+diverge, with log x ≈ √(2t). The same cofactor mechanism here gives a
+one-counter machine (informal).
 
 ### The divisor-chain class (Lean)
 
@@ -168,13 +195,13 @@ number and computable when F(0) ≠ 0. For 3x+1 this gives y ∣ 1.
 
 ## Proposed bounded investigations
 
-1. **Q1, superlinear expansion.** Try to embed a 2-counter machine in a
-   map whose expanding branches are quadratic. Candidate encodings are
-   exponent vectors under squaring, or base-2 digit strings read by
-   halving and written by P. Otherwise find an invariant (a growth
-   or valuation potential) that forces eventual monotonicity. Start
-   with T(2k) = k, T(2k+1) = P(k). Test: the 2^j+1 family above and the
-   sweep's slowest orbits.
+1. **Q1′, one contraction prime.** Can a map with T(pk) = k as its only
+   contraction and polynomial branches elsewhere be universal? The
+   cofactor trick with one prime simulates one counter. Two counters would
+   need, e.g., a = 2^u 3^v in k = p^a, and decrementing u would need a
+   square root. Either find another encoding or an invariant that forces
+   decidability. Test cases: the 2^j+1 family and the sweep's slowest
+   orbits.
 2. **Single-root chain maps.** For linear h and h = c(y−a)^n/N, state
    the preimage equations and decide which instances follow from
    Bugeaud–Shorey or Ljunggren–Nagell type theorems. Each solved family is
@@ -183,7 +210,7 @@ number and computable when F(0) ≠ 0. For 3x+1 this gives y ∣ 1.
    The same chain on p-free parts, and Decide.lean generalizes. Locate
    where Conway's undecidability enters, namely contractions by primes
    other than the modulus.
-4. **Fixed-map hardness in Lean.** Formalize the counter-register
-   argument to obtain a fixed residue-affine map whose PER encodes a
-   given machine, at least for Minsky machines given as data. Long, but
-   it would make the hardness side of the table checked.
+4. **Fixed-map hardness in Lean.** Done for REACH by `halts_iff_fixed`,
+   with quadratic expansions. Open in Lean: the PER version (add a step
+   counter, which needs a third prime 5) and a formal residue-class
+   presentation of T (now the definition plus `k_affine`, `class_data`).
