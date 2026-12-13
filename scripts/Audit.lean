@@ -1,3 +1,4 @@
+import Collatz.Tracking
 import Collatz.Prediction
 import Collatz.Frequency
 import Collatz.Excursion
@@ -455,3 +456,9 @@ import Collatz.Mirror
 #print axioms Collatz.Range.Level.decode_block
 #print axioms Collatz.Range.Level.size
 #print axioms Collatz.Range.Level.recover
+#print axioms Collatz.Range.Track.order
+#print axioms Collatz.Range.Track.bounds
+#print axioms Collatz.Range.Track.parity
+#print axioms Collatz.Range.separation
+#print axioms Collatz.Range.short_stay
+#print axioms Collatz.Range.sharp

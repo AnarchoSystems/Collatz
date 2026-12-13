@@ -247,3 +247,44 @@ both to cycles and to escaping tails staying above the floor.
 The sign matters in the relative distance estimate for odd steps.
 The bound does not itself force errors when the initial band is
 unrestricted.
+
+## A factor of three preserves almost all parity information
+
+[Tracking.lean](Tracking.lean) gives a stronger theorem when the
+direction of band changes is known. There is no lower size hypothesis.
+Let x≤y and suppose that at every time from 0 through k the two
+states are within a factor three of each other. The factor is inclusive,
+and the common interval is allowed to move arbitrarily with time.
+
+At every cut i, subtract the cumulative odd count from y from the
+one from x. The answer is exactly **one if T^i x > T^i y, zero
+otherwise**. To see the induction, equal parity preserves order.
+A smaller even and larger odd would produce outputs farther apart
+than a factor three. A smaller odd and larger even reverse their
+order, and the extra odd input pays for exactly that reversal.
+
+Sum the cumulative odd counts at times 1 through k. For the two
+starts these sums differ by at most k, with the smaller start
+giving the larger or equal sum. Hence knowing just the sum modulo
+k+1 distinguishes all different parity words inside any such
+observation. Equal residues force equality of every cumulative
+count. In particular at most k+1 parity words can fit the same
+moving intervals. The example 2d and 2d+1 shows that **the order
+rule** fails at any larger fixed factor for sufficiently large d.
+It says nothing about optimality of the word count.
+
+For any k+2 distinct starts in a common interval of width less
+than 2^k, some pair must therefore separate by a factor strictly
+greater than three within k steps. Indeed equal words would force
+congruence modulo 2^k. Applying this to consecutive states gives
+`short_stay`. If 2m<2^k, no 2k+2 consecutive states can lie in
+[m,3m] when the first k+2 are distinct. This applies to every
+escape and to sufficiently long simple cycles.
+
+The mirror can merge the pair 1 and 2, breaking the strict order
+identity. Its 5 cycle can stay in [5,15] forever because it repeats.
+The order proof also works on paper with any positive odd translation.
+The +5 cycle through 23 likewise repeats too soon for short_stay.
+This test controls finite pieces and does not settle either kind of
+counterexample. The earlier unsigned change code still has a distinct
+use because a change alone does not specify which direction was taken.
