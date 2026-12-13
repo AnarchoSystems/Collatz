@@ -2,7 +2,7 @@
 
 R11 (Claude Opus, 2026-12-13), prompt `2026-12-13-computability-perspective`.
 Companion to [POLYMAPS.md](POLYMAPS.md). Lean: [Polymaps.lean](Polymaps.lean),
-[Decide.lean](Decide.lean), [Universal.lean](Universal.lean) (Std only, audited).
+[Decide.lean](Decide.lean), [Universal.lean](Universal.lean), [Linear.lean](Linear.lean) (Std only, audited).
 
 Labels: **known** (with source), **folklore** (standard, no single source),
 **new** (not found in the sources below), **informal** (paper argument
@@ -222,6 +222,38 @@ have two distinct roots. In this class the set of bounded starts is
 resulting reachability sets are therefore decidable, unlike those of
 universal maps (informal).
 
+### Linear expanding factors h(x) = (x+c)/2
+
+Here S = {y : y + c = 2^e} is infinite. The first time a chain hits S,
+it comes from a d ∉ S with g(d) = d·oddPart(d+c) ∈ S. With d + c = 2^v·u
+(v ≥ 1, u odd ≥ 3) this is equivalent to
+
+    (2d + c)² + c(2^(v+2) − c) = 2^(E+v+2).
+
+The trivial solution u = 1 (d ∈ S) always exists, so by Bugeaud–Shorey
+(at most one solution of x² + D = 2^n for odd D ∉ {7, 23, 2^k − 1}) a
+non-trivial preimage needs D_v = c(2^(v+2) − c) exceptional or negative.
+For fixed c, only finitely many v qualify, and they are computable. The
+start must divide such a preimage, so **every map (x+c)/2 has a finite,
+effectively computable exceptional set F_c with basin
+{x : oddPart(x) ∈ S ∪ F_c}** (informal; the negative-D cases need
+x² − D' = 2^n, which is effective by Baker-type bounds and has at most
+4 solutions by Beukers 1980, cited secondhand). Exhaustive search over
+odd d < 4·10⁶ (computational) gives the one-step preimages:
+
+| c | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 15 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| preimages | 5 | none | 1 | 87 | 11 | 3 | none | none |
+
+Their origins: c = 1 and c = 7 come from D = 7 (11² + 7 = 2^7 and
+181² + 7 = 2^15); c = 5 from D = 15; c = 9 from D = 63 (31² + 63 = 2^10);
+c = 11 from the negative case D = −33 (17² − 33 = 2^8). Checked in Lean:
+`tri_classification` (c = 1) and `lin7_classification` (c = 7, under
+`RamanujanNagell`, `BugeaudShorey` and the uniqueness statement
+`BugeaudShoreyUnique`, numerically confirmed for odd D < 20000). For
+c = 7 the orbit of x is bounded iff oddPart(x) + 7 is a power of 2 or
+oddPart(x) = 87, since 87 + 7 = 2·47 and 87·47 + 7 = 2^12.
+
 ### One odd letter (folklore)
 
 For any polynomial odd branch F with N·F ∈ ℤ[x], a cycle with one odd
@@ -237,7 +269,9 @@ number and computable when F(0) ≠ 0. For 3x+1 this gives y ∣ 1.
    square root. Either find another encoding or an invariant that forces
    decidability. Test cases: the 2^j+1 family and the sweep's slowest
    orbits.
-2. **Single-root chain maps.** For linear h and h = c(y−a)^n/N, state
+2. **Single-root chain maps.** Linear h = (x+c)/2 is done above (finite
+   exceptional sets, Lean for c = 1, 7). Remaining: h = c(y−a)^n/N with
+   n ≥ 2, and a uniform Lean statement for all c with D_v > 0. State
    the preimage equations and decide which instances follow from
    Bugeaud–Shorey or Ljunggren–Nagell type theorems. Each solved family is
    a Lean instance of `decide_correct` or of `tri_classification`.

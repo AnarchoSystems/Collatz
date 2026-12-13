@@ -151,8 +151,10 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   (`periodic_iff_chain`, `decide_correct`, `rn_decidable`,
   `halting_reduction`). Q1 answered: Universal.lean simulates two-counter
   machines with only quadratic expanding branches (`halts_iff_fixed`).
-  Open: COMPUTABILITY.md "Proposed bounded investigations" 1–4, notably
-  Q1′ (a single contraction prime).
+  Linear chain maps (x+c)/2: finite exceptional sets; Lean for c = 7
+  (`lin7_classification`, basin odd part in S ∪ {87}). Open:
+  COMPUTABILITY.md "Proposed bounded investigations", notably Q1′ (a
+  single contraction prime).
 
 ## Leased or blocked reserve
 
