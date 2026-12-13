@@ -18,6 +18,7 @@ the first seven rows. The later rows have separate notes.
 | [sparse](sparse/) | [abc and two rises](sparse/DIOPHANTINE.md), then [linear forms](sparse/SUBSPACE.md) for few turns or bounded mirror errors. | The conditional bounds depend on the number of turns or errors. There is no uniform bound on that number for a putative counterexample. |
 | [overlap](overlap/) | [Charge shared prime factors once](overlap/JOINT.md) across two adjacent nonzero corrections. | For slow escape the gcd is subexponential uniformly over cuts. With abc the combined radical already costs t+o(t) bits. The plane bound has genuine cycle exceptions. Fast escape can make the height cost large. |
 | [rotations](rotations/) | Rotate a common part of two cycle rotations into a prefix and apply C1 to the differing blocks. Lean: `prefix_equiv`. | C1's divisibility, and its size estimate, are equivalent to the congruence of starts mod 2^prefix. Nothing new without a dynamical long-repeat premise. |
+| [concentration](concentration/) | Bound #{w : D ∣ C(w)} by numerator concentration (Lagarias 4.1–4.2, equidistribution). | Every such bound is ≥ 1 in the cycle range (D < 2^t < 3^t). Only partial cancellation is controlled. Complete cancellation needs an exact input. |
 
 [LITERATURE.md](LITERATURE.md) maps each row to prior work. Most rows
 rediscover known barriers, and ancestors is weaker than Krasikov–Lagarias.

@@ -40,7 +40,16 @@ in the [obstruction index](../obstructions/README.md).
 | --- | --- | --- | --- |
 | D = 1 only for the cycle 1 → 2 → 1 | — (b = 1 means D ∣ C) | — | `Invariants.unit_denominator` |
 | Every progression contains ancestors of every target prime to 3 | Primitive b > 1 basins miss 0 mod p for p ∣ b (gcd invariance) | passes | `Progressions.uniform_time`, `Invariants.gcd_run` |
-| An adjacent 10 ↔ 01 swap between two returns forces t=2, a=1 | Pairs of returns one swap apart | passes | `Exclusion.ordinary_swap` |
+| ~~An adjacent 10 ↔ 01 swap between two returns forces t=2, a=1~~ **not a separator**: `Exclusion.swap` gives D ∣ b, so every fiber with b < D is swap-independent | — | passes | `Exclusion.swap` |
+
+**Fiber view (2026-12-13).** For fixed t, a, the words split into fibers
+by b = D/gcd(D,C). The b = 1 fiber is the set of words with D ∣ C. A
+property of the b = 1 fiber is a separator only if it fails for some
+other fiber b ∣ D, b < D. Closure under rotation (C4) and
+swap-independence hold for **every** fiber b < D. So does the floor
+x ≥ 3^(a−1)/(3D) up to the factor b. `SieveProof.fiber_count` shows that
+some fiber has at least #W/τ(D) words. So size alone does not separate
+the fibers either, as far as upper bounds go.
 
 Rows that turned out to carry no new information go to the obstruction
 index (for example C2 in [rotations](../obstructions/rotations/)).
