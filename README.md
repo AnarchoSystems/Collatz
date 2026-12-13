@@ -36,13 +36,21 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[Uniform expansion](Collatz/CENTERED.md) is equivalent to bounded
+backward values for a mirror recurrence driven by the ordinary parity
+sequence. Can this happen for a fixed positive integer? This is one
+escape case. The [obstruction index](obstructions/README.md) records
+the remaining cycle and escape barriers.
+
+## Previous experiments
+
 [Unequal competitors](obstructions/ternary/TERNARY.md) gives a checked obstruction
 to finding smaller starts. Repeated successes within a fixed excess
 of the odd-step budget would imply escape. The [checked window bound](obstructions/ternary/TERNARY.md#fixed-windows-checked-in-lean)
 and the [counting argument](obstructions/ternary/TERNARY.md#successful-thresholds-have-upper-banach-density-zero)
 limit how often this can happen. [Fixed precision](obstructions/ternary/TERNARY.md#fixed-precision-does-not-force-the-meeting)
-would give frequent near misses on every escape. Can an escaping orbit
-supply the required complementary paths to mirror 5?
+would give frequent near misses on every escape. Forcing exact
+complementary paths to mirror 5 remains open.
 
 [The ternary maximum test](Collatz/MAXIMAL.md) gives a necessary
 condition on every prefix of a least counterexample. A primitive

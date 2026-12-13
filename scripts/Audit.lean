@@ -1,3 +1,4 @@
+import Collatz.Centered
 import obstructions.ternary.Approach
 import obstructions.ternary.Spacing
 import obstructions.ternary.Excess
@@ -300,3 +301,11 @@ import Collatz.Mirror
 #print axioms Collatz.Maximal.approach
 #print axioms Collatz.Maximal.syndetic
 #print axioms Collatz.Maximal.missed
+#print axioms Collatz.Centered.plus
+#print axioms Collatz.Centered.minus
+#print axioms Collatz.Centered.balance
+#print axioms Collatz.Centered.doubles_of_bounded
+#print axioms Collatz.Centered.bounded_of_doubles
+#print axioms Collatz.Centered.equivalence
+#print axioms Collatz.Centered.escape
+#print axioms Collatz.Centered.controls
