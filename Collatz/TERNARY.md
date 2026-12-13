@@ -168,3 +168,26 @@ L=floor(N^δ) for sufficiently small fixed δ>0 gives a power saving.
 Even that allows infinitely many isolated successes. No existence of
 a shortcut follows from the estimate. A missing ingredient is a way
 to turn one escape into a cluster of meetings for the same seed.
+
+## Fixed windows checked in Lean
+
+[Spacing.lean](Spacing.lean) proves the qualitative fixed-window
+conclusion independently of the quantitative counting argument.
+`Maximal.window` takes arbitrary fixed H and L. Beyond some B every
+[N,N+L] contains at most floor((5·3^H−1)/2^H) distinct successful D.
+Partition into long fixed windows to recover upper Banach density zero
+for fixed H on paper. The quantitative rate above remains informal.
+
+The key is `tight_gap`. With A=3^L, call x tight if x+u=5·2^r and
+(A+1)(u+A)<5·2^r for some natural u,r. Two tight states on the same
+orbit cannot be separated by d odd steps with 1≤d≤L. For t total
+steps, `affine_error` bounds 2^t T^t(x) between 3^d x and 3^d x+2^t 3^d.
+Replacing the endpoints by the two nearby dyadic multiples would now
+violate `dyadic_gap`, since 2^(t+s) and 3^d·2^r differ by at least 2^r.
+
+On an escape, `revisit` forces m to tend to infinity as D increases.
+Thus every late observation is tight at any fixed precision. On a
+bounded orbit `bounded_seed` disposes of successes regardless of m.
+The mirror supplies the factor 49/50. Positivity of the ordinary
+correction enters both the affine lower bound and the bounded seed
+argument. The proof gives no rule forcing any mirror return.

@@ -1,3 +1,4 @@
+import Collatz.Spacing
 import Collatz.Excess
 import Collatz.Ternary
 import Collatz.Competitors
@@ -285,3 +286,11 @@ import Collatz.Mirror
 #print axioms Collatz.Maximal.complement_run
 #print axioms Collatz.Maximal.complement_odds
 #print axioms Collatz.Maximal.revisit
+#print axioms Collatz.Maximal.affine_error
+#print axioms Collatz.Maximal.dyadic_gap
+#print axioms Collatz.Maximal.tight_gap
+#print axioms Collatz.Maximal.eventually_tight
+#print axioms Collatz.Maximal.spaced
+#print axioms Collatz.Maximal.support
+#print axioms Collatz.Maximal.uniform_spacing
+#print axioms Collatz.Maximal.window

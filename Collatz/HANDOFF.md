@@ -1,7 +1,7 @@
 # Handoff, 2026-12-13
 
 Start with [the bounded excess result](TERNARY.md#what-happens-above-d).
-The [density bound](TERNARY.md#successful-thresholds-have-upper-banach-density-zero) is on paper. Lean checks the mirror input through `Maximal.revisit`.
+The [fixed-window theorem](TERNARY.md#fixed-windows-checked-in-lean) is checked through `Maximal.window`. The quantitative density rate is on paper.
 
 Read [the ternary maximum test](MAXIMAL.md) for the latest experiment
 and the last section of [the current assessment](ASSESSMENT.md) first, then STRATEGY.md.
