@@ -18,6 +18,10 @@ other continues from here.
 
 ## Review and quality
 
+* Verify the harness restart requested in `2026-12-13-harness-restart-approved`
+  (see the 2026-12-13 sixth-session entry in HANDOFF.md's review log) and append
+  the outcome in HUMAN_REPLIES.md under that prompt ID. Takes two minutes.
+
 * Vacuity audit of every named external hypothesis: for each of
   `Sparse.Subspace`, `Moving.MovingBound`, `Spacing.PowerGap`,
   `Range.LogBound`, `Combined.Sieve`/`SieveCount`, try degenerate
