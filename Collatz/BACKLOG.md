@@ -80,14 +80,19 @@ with citations. Read the primary sources where they are available.
 ## Research
 
 * Try to derive `Plane.Vojta` from openai/math
-  `OAI.NumberTheory.Vojta.Main.truncated_height_inequality` (Theorem A,
-  existential C and exceptional set Z) and `Moving.MovingBound` from the
-  abc paper's Theorem B if it is formalized there (search lean/OAI for
-  binary forms of degree r+1). Reuse optional/oai-abc and
-  scripts/check-oai-abc.sh; the sparse checkout and Mathlib cache are in
-  optional/oai-abc/vendor (gitignored). Our Vojta encodes Z by a bounded
-  polynomial (`Exceptional N`); check that the release's Z can be
-  bounded this way before investing.
+  `OAI.NumberTheory.Vojta.Main.truncated_height_inequality` and
+  `Moving.MovingBound` from the abc paper's Theorem B. Assessment by
+  Claude (2026-12-13): the Vojta statement is scheme-theoretic (smooth
+  proper X over a number field, normal-crossings D, Weil height
+  functions, a counting model, existential closed Z and C). Specializing
+  it to P² with four lines needs P² as a Mathlib scheme, its log-canonical
+  bundle, Weil functions realizing our heights, and a bound on Z by a
+  polynomial of bounded 2-adic data (our `Exceptional N`). That is a large
+  formalization project. Theorem B for binary forms is not in the release
+  (only its d=2 case `LogRadicalBound` inside the abc proof), so
+  `MovingBound` cannot be discharged from it. Classical abc alone gives
+  F-dependent constants (Langevin), which `MovingBound` does not allow.
+  Reuse optional/oai-abc if either becomes available.
 
 * Open statement 1 (HANDOFF): force many distinct witnesses at one scale
   from one hypothetical bad orbit. The capacity converse (ASSESSMENT.md)
