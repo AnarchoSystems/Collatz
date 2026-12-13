@@ -31,6 +31,11 @@ end of MOVING.md for why smoothness or parity averages do not suffice.
 
 ## Other checked lines, newest first
 
+* [Explicit steering, H1](../obstructions/HORIZON.md#h1-steering-by-sumsets-of-a-multiplicative-subgroup):
+  `Collatz.Steer.uniform_time_prime` (optional Mathlib) gives an explicit
+  T in `uniform_time` for prime d = q ≥ 5 with 4 ∈ ⟨64⟩ mod q, via
+  Cauchy–Davenport. Partial progress on open statement 3; not a separator.
+
 * [Ternary bands and ordered cycle states](RANGE.md): M ≥ 3m+5 for
   nontrivial cycles unconditionally; M > 3.005m, √t upward crossings
   and lap fractions under the external Rhin-type `Range.LogBound` (Ratio.lean).
@@ -49,6 +54,11 @@ end of MOVING.md for why smoothness or parity averages do not suffice.
 are in [LITERATURE.md](../obstructions/LITERATURE.md).
 
 ## Review log
+
+* 2026-12-13 (Claude), fifth session. Found and fixed a factor-2 error
+  in my own H1 claim (steered step costs 2e+1 shortcut steps; the bound
+  is 12(q−1), not 6q). Formalized H1 for prime moduli in
+  optional/sieve/Sieve/Steer.lean.
 
 * 2026-12-13 (Claude), fourth session, cut short by YIELD. Answered
   the human prompt `2026-12-13-broaden-horizon` with
