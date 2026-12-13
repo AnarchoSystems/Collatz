@@ -170,6 +170,16 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
+* **R24** (`polymaps/equality-factor`): Finish the equality-factor
+  cases from scripts/polymaps_factor.py. Two have known divisor chains
+  (x+1)/2 and (x+3)/2. For the other two h(x)=(a x−1)/2, a=1 or 3,
+  an odd return y=xv landing on a power-of-two cofactor needs
+  a x=2^W v+1 and a y=2^N+1. Hence 2^W v²+v−1=2^N, so
+  (2^(W+1)v+1)²=2^(W+N+2)+2^(W+2)+1. Check the classification of
+  squares with three binary ones and any exceptions. Handle x=1
+  separately for a=1 (output zero). Test whether the resulting basin
+  is decidable under explicit named arithmetic hypotheses.
+
 * **R23** (`moving/whole-cycle`): Test whether R21 gives a lower
   bound on the number of distinct primes across a full cycle in terms
   of its minimum m, independent of period. Use N ≍ √log m and
@@ -180,15 +190,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   rule out an upper bound from cycle closure alone.
 
 ## Leased or blocked reserve
-
-* **R22** [in progress: Astra, 2026-12-13] (`polymaps/odd-factor`): In the 119 permutation quadratics
-  of scripts/polymaps_quadratic.py, test reducible P(k) with an
-  always-odd affine factor eventually exceeding 2k+1. Prove PER and
-  REACH decidable when oddPart(P(k)) grows strictly beyond a finite
-  threshold even with unbounded halving runs. Reuse Rank.lean on
-  accelerated odd returns. Include even targets between odd inputs,
-  zero and arbitrary starts. Test boundaries when the surviving
-  affine factor equals 2k+1 or falls below it.
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
@@ -261,6 +262,10 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R22 (Astra, 75bd3b5, 272bb91). OddFactor.lean decides PER and REACH
+  by rising levels even with unbounded halving runs. Includes both
+  decreasing-factor permutation quadratics. Four equality cases remain.
 
 * R20 (Astra, dc0fb88). Rank.lean proves PER and REACH decision
   under persistent growth, including bounded stripping. Graph argument
