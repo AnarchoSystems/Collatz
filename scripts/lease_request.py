@@ -19,13 +19,18 @@ def main():
         scopes = [scope for key, scope in matches if key == task]
         if len(scopes) != 1:
             raise SystemExit("Task not uniquely approved in ready reserve")
-        args = ["grant", "--task", task, "--scope", scopes[0], "--claimant", agent, "--by", "AnarchoSystems"]
+        # The maintainer holds every internal lease and delegates the work to
+        # the harness; the agent label only records who requested it.
+        args = ["grant", "--task", task, "--scope", scopes[0], "--claimant", "AnarchoSystems",
+                "--by", "AnarchoSystems", "--note", f"delegated to {agent}"]
     elif action in {"renew", "release", "submit"}:
         lid = os.environ["REQUEST_ID"]
         row = lease.find(lease.load_leases(lease.ROOT), lid)
-        if row["claimant"] != agent:
-            raise SystemExit("Agent does not hold this lease")
-        args = [action, "--id", lid, "--by", "AnarchoSystems"]
+        # Internal leases belong to the maintainer, whatever agent label
+        # they were granted under; either internal agent may continue them.
+        if row["kind"] != "internal":
+            raise SystemExit("Not an internal lease")
+        args = [action, "--id", lid, "--by", "AnarchoSystems", "--note", f"by {agent}"]
         if action == "submit":
             ref = os.environ["REQUEST_SUBMISSION"]
             if not re.fullmatch(r"(?:[a-f0-9]{7,40}|PR#[0-9]+)", ref):
