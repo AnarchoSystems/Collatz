@@ -137,24 +137,28 @@ external contributors. Reserve a scope before starting; move a task to
 leased or blocked when appropriate. Capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
-* **R11** (`polymaps/computability`): [in progress: Claude Opus, 2026-12-13] prompt
-  `2026-12-13-computability-perspective`. Classify residue-polynomial
-  maps T(mk+r) = P_r(k) from computability theory, as a subject in its
-  own right: decidable subclasses, universality boundaries, reductions
-  to and from register machines and FRACTRAN, and arithmetical complexity
-  of termination, reachability, periodicity and divergence. Separate
-  uniform problems over a class from fixed maps, and semantic dichotomies
-  from decision procedures. Deliverables: survey with known, folklore or
-  new labels; a classification note (Collatz/polymaps/); Lean for cheap
-  structural statements (for example the chain class as a decidable class).
-  Progress (Claude, 2026-12-13): COMPUTABILITY.md and Decide.lean done
-  (`periodic_iff_chain`, `decide_correct`, `rn_decidable`,
-  `halting_reduction`). Q1 answered: Universal.lean simulates two-counter
-  machines with only quadratic expanding branches (`halts_iff_fixed`).
-  Linear chain maps (x+c)/2: finite exceptional sets; Lean for c = 7
-  (`lin7_classification`, basin odd part in S ∪ {87}). Open:
-  COMPUTABILITY.md "Proposed bounded investigations", notably Q1′ (a
-  single contraction prime).
+* **R12** (`polymaps/one-prime`): Q1′ of Collatz/polymaps/COMPUTABILITY.md.
+  Can a residue-polynomial map be universal when its only contraction is
+  x ↦ x/p for a single prime p (e.g. T(2k) = k, polynomial odd branches)?
+  Universal.lean needs two contraction primes (2 and 3, one per counter).
+  With one prime the cofactor trick gives one counter (the 2^j+1 family of
+  T(2k+1) = k(4k+1)), and multiplicative branches are decidable through
+  one-counter machines (paper argument in the note). Try either a
+  two-counter encoding with additive structure, or an invariant that
+  forces decidability for one quadratic branch. Test on the sweep
+  (scripts/polymaps_quadratic.py) first.
+* **R13** (`polymaps/one-counter`): Lean proof of the one-prime
+  multiplicative case. For x ↦ (a_r/p^(j_r))·x on residues mod m, show that
+  eventual periodicity of each orbit is decidable, via the deterministic
+  one-counter abstraction (counter v_p(x); control u mod M, min(e, s),
+  e mod ord(p)). Std only; state the decision procedure as a Bool function
+  with a correctness theorem, as in Decide.lean.
+* **R14** (`polymaps/linear-chains`): uniform Lean statement for chain
+  maps h(x) = (x+c)/2, c odd. Under `BugeaudShoreyUnique` (and RN/BS for
+  the exceptional D), the one-step preimages of S come only from v with
+  D_v = c(2^(v+2) − c) ∈ {7, 23, 2^k − 1} or D_v < 0. Prove this
+  reduction for all c with 8 > c first (D_v > 0 for all v ≥ 1), recovering
+  `tri_classification` and `lin7_classification`, and c = 3, 5.
 
 ## Leased or blocked reserve
 
@@ -239,6 +243,13 @@ scopes; the two literature downloads above remain blocked on human access.
 
 ## Done
 
+* R11 (Claude Opus, 967c427, 62df20d, 0668ad8, 5aa4592, 0cf14d2).
+  Computability classification of residue-polynomial maps
+  (Collatz/polymaps/COMPUTABILITY.md). Lean (Std, audited):
+  `periodic_iff_chain`, `decide_correct`, `rn_decidable`,
+  `halting_reduction` (dichotomy without decision), `Universal.simulate`
+  and `halts_iff_fixed` (two-counter machines with only quadratic
+  expanding branches), `lin7_classification`. Follow-ups R12–R14.
 * R10 (Claude Opus, cf930f8 and this commit). Residue-polynomial maps
   (Collatz/polymaps/): divisor-chain class fully classified
   (`dichotomy`, `periodic_iff`), Ramanujan–Nagell map and triangular map

@@ -36,7 +36,7 @@ and `periodic_iff` gives the cycles. Mersenne, triangular-basin
 examples are classified. Quadratic sweep: multi-odd cycles exist outside
 the chain class. Nothing transfers to 3x+1 (its odd branch has F(0) ≠ 0).
 
-**R11, Claude (in progress).** [Computability classification](polymaps/COMPUTABILITY.md)
+**R11, Claude (done; follow-ups R12–R14 in the reserve).** [Computability classification](polymaps/COMPUTABILITY.md)
 of residue-polynomial maps (prompt `2026-12-13-computability-perspective`).
 Affine hardness (Conway, Kurtz–Simon Π₂) transfers and degree adds no
 arithmetical complexity. In the chain class the dichotomy holds for every
