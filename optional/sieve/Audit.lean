@@ -11,3 +11,5 @@ import Sieve
 #print axioms Collatz.SieveProof.uniform
 #print axioms Collatz.SieveProof.census
 #print axioms Collatz.SieveProof.fiber_count
+#print axioms Collatz.SieveProof.chain_large
+#print axioms Collatz.SieveProof.norm_one_add_char_K

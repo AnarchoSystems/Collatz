@@ -405,6 +405,15 @@ primitive T_b cycles of length t above L·b. Proof plan:
    centered residues force 3^e r' = 2^d r exactly, then growth by
    ≥ (4/3)-ish factors over H steps. This gives a cosine constant
    κ_B < 1. This is the real work. Compare Tao 2011 Prop. 7.
+   **Checked (Mathlib, `SieveProof.chain_large` in Sieve/Chain.lean):**
+   if 3^(e_i) c_(i+1) = 2^(d_i) c_i, 2^(d_i)+3^(e_i) ≤ K, c_0 is a unit
+   mod q (q prime to 3), f ≠ 0 and q < 3^(Σe), then some f·c_i with
+   i ≤ H is K-large, so by `norm_one_add_char_K` its character factor
+   is ≤ 2cos(π/K). For B-bounded gaps K = 2^B+3^B, and H ≈ log₃ q
+   steps suffice. This is shorter than the log_(4/3) q in `block_large`.
+   Still open: the per-class product bound that replaces
+   `no_block`/`hits_close` (disjoint chains of length H across the
+   mixed slots), then step 4.
 4. Sieve as in `core`, uniformly over classes. Sum over classes.
 The residue, prefix and minimum guarantees are inherited from `frame`.
 Do **not** replace A5 by the pigeonhole count, which loses the residue.

@@ -31,7 +31,9 @@ minimum above L·b, and one b serving all prefixes with a count.
 
 * **F2, entropy A5 (frontier).** Classes of mixed 2-slots with bounded
   gaps plus a generalized `block_large` would raise A5's exponent from
-  1/8 to H₂(φ) while keeping its quantifiers.
+  1/8 to H₂(φ) while keeping its quantifiers. The chain lemma of step 3
+  (`SieveProof.chain_large`) is checked. The per-class product bound is
+  next.
 * **F1 (routine).** The asymptotic form of `fiber_count`.
 * **Separators.** Use the fiber view in STRATEGY.md. A b = 1 property
   counts only if some fiber b < D lacks it. The open target is a
@@ -63,5 +65,6 @@ minimum above L·b, and one b serving all prefixes with a count.
 
 * **Weaker models:** F1, bridging to the Merle statements, B-section
   scripts, doc maintenance, the constructive rewrite of `no_block`.
-* **Frontier reasoning:** F2 step 3 (generalized Fourier decay), and
+* **Frontier reasoning:** F2 step 3, the per-class product bound on top of
+  `chain_large`, and
   separator search (open statement 2).
