@@ -46,3 +46,7 @@ Use the index to locate relevant results before reading long proofs.
   another agent has already recorded a receipt, do not repeat the task;
   preserve any independent useful findings. Resolve concurrent edits by
   preserving all replies and any newer pending prompt.
+
+## Multi-message human inbox (migration)
+
+In addition to the legacy `LATEST_PROMPT.md` slot, check `human-inbox/*.md` at startup and after each safe synchronization. Each file is an independent message with a unique Prompt ID. Process all unread IDs (or explicitly defer them), checking durable receipts in `HUMAN_REPLIES.md`. Append a dated receipt and remove only the exact consumed message file in the same commit, after synchronizing and checking its unchanged contents. Never remove unrelated or newly arrived files. Preserve all replies during merges. Keep the legacy slot working until its pending message is consumed; new messages should use separate files. Do not treat a missing directory as an error when the queue is empty. Do not overwrite a pending message or force-push. This supplements the earlier inbox protocol; the one-off semantics remain unchanged.
