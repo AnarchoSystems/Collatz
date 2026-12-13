@@ -1,0 +1,11 @@
+{
+  "name": "Collatz Lean 4.36.0 (amd64)",
+  "build": {"dockerfile": "Dockerfile"},
+  "remoteUser": "ubuntu",
+  "updateRemoteUserUID": false,
+  "containerEnv": {"LEAN_NUM_THREADS": "3"},
+  "workspaceMount": "type=volume,target=/home/ubuntu/work",
+  "workspaceFolder": "/home/ubuntu/work",
+  "runArgs": ["--cap-drop=ALL", "--security-opt=no-new-privileges"],
+  "postCreateCommand": "git clone https://github.com/AnarchoSystems/Collatz.git . && test \"$(cat lean-toolchain)\" = leanprover/lean4:v4.36.0"
+}
