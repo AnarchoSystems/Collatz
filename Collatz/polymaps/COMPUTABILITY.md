@@ -260,11 +260,42 @@ monomial M, and with one prime p every monomial is p raised to one linear
 form in the exponents. **Uniform transitions of any length through
 nonlinear squarefree branches therefore carry one counter.** Escapes from
 the argument: affine branches (d_i = 1, where the degree can drop, as in
-3x+1 itself), repeated roots (P = (K − θ)^e·Q), stripping amounts that
+3x+1 itself), repeated roots (P = (K − θ)^e·Q; closed for single steps
+below, open inside multi-step transitions), stripping amounts that
 are not monomials in the X_j (v_p of a value that depends on the counters
 non-linearly), branch choices that depend on the counters inside the
 transition, and encodings that are not polynomial in powers (e.g.
 iterated polynomial values). Q1′ stays open through these escapes.
+
+**Repeated roots, single step (informal, Claude, R12, 2026-12-13).** The
+single-step no-go also holds when P has repeated roots. Write
+P(K) = c·∏ (K − θ_i)^(e_i) with distinct θ_i, F_i = K − θ_i, and
+P(K) = c·M·f∘σ identically. Distinct F_i still differ by nonzero
+constants, so all variables of M divide a single factor, say F_1. Write
+F_1 = M_1·g_1, where M_1 is a monomial and no variable divides g_1. Then
+M | M_1^(e_1), and
+
+    f∘σ = c'·(F_1^(e_1)/M)·∏_(i≥2) F_i^(e_i).
+
+The product has degree (d − e_1)·n while f∘σ has degree n, so d − e_1 ≤ 1.
+* **One other simple factor (d = e_1 + 1).** Then F_1^(e_1)/M is constant,
+  so F_1 = const·M_1 and K = θ_1 + const·M_1.
+* **A pure power (P = c(K − θ)^e).** With A = r + m·θ we get
+  A + m·μ·M_1·(g_1∘σ) = λ·(M_1^e/M)·g_1^e. If M_1^e/M is nonconstant, the
+  right side has no constant term, so A = 0. Then g_1² divides g_1∘σ up
+  to a monomial, which forces g_1 to be constant. If M = M_1^e, then
+  λ·g_1^e − A = m·μ·M_1·(g_1∘σ). Its factors λ^(1/e)·g_1 − ζ^i·A^(1/e)
+  differ by constants, so M_1 divides one of them. Comparing degrees
+  gives e·deg g_1 = deg M_1 + deg g_1 ≤ 2·deg g_1. Hence e ≤ 2, and for
+  e = 2 the cofactor is constant: g_1 = (α + h·M_1)/√λ.
+
+In every case K, and hence the state f, is a polynomial in the single
+monomial M_1. With one prime that monomial is p raised to one linear
+form in the exponents, so again there is one counter. This removes
+"repeated roots" from the escapes for single-step transitions.
+
+For multi-step transitions the degree can drop at a repeated-root step,
+so the monotonicity argument above does not extend. That case stays open.
 
 Computational check: `scripts/polymaps_slow.py` scans 512 maps
 T(2k) = k, T(2k+1) = a₂k² + a₁k + a₀ for starts below 1500 that neither

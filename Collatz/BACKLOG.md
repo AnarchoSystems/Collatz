@@ -163,9 +163,12 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   slow families in 512 modulus-2 maps. Multi-step extension (Claude,
   2026-12-13, COMPUTABILITY.md): uniform transitions of any length through
   nonlinear squarefree branches carry one counter (degrees never drop, so
-  every step is quadratic with a monomial root). Open escapes: affine
-  steps, repeated roots, non-monomial stripping, counter-dependent branch
-  choices inside a transition, non-polynomial encodings.
+  every step is quadratic with a monomial root). Repeated roots are closed
+  for single steps (Claude, 2026-12-13, COMPUTABILITY.md). Open escapes:
+  affine steps, repeated roots inside multi-step transitions, non-monomial
+  stripping, counter-dependent branch choices inside a transition,
+  non-polynomial encodings. Affine one-prime literature: no source found
+  (2026-12-13).
 
 ## Leased or blocked reserve
 
