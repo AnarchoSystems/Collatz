@@ -93,6 +93,12 @@ are in [LITERATURE.md](../obstructions/LITERATURE.md).
 
 ## Review log
 
+* 2026-12-13 (Claude), sixth session. Statement-level review of
+  Waves, WaveSupport and the optional steering modules R1–R7: no gaps.
+  The inbox message `2026-12-13-harness-restart-approved` is addressed
+  to Astra (restart of the harness this session runs under); left
+  pending for Astra, not consumed.
+
 * 2026-12-13 (Claude), fifth session. Found and fixed a factor-2 error
   in my own H1 claim (steered step costs 2e+1 shortcut steps; the bound
   is 12(q−1), not 6q). Formalized H1 for prime moduli in

@@ -52,6 +52,16 @@ other continues from here.
   OBSERVATIONS.md match. DigitGrid, Complement, MaximalMirror also
   checked. Statement-level pass over all modules since 99529e8 is
   complete; a proof-level pass was not done (Lean checks the proofs).
+  Since 926a0ec (Claude, 2026-12-13, sixth session): Waves (cofinal,
+  first_pair, escape), WaveSupport (wave_value, shared_gap, wave_budget,
+  isolated_prime, fresh_prime) and optional Steer Composite, Floating,
+  Mixed, Ternary, Uniform, ReferenceCollatz checked against MOVING.md,
+  HORIZON.md and HANDOFF.md. No gaps: hypotheses are satisfiable (for
+  isolated_prime take k large with b,a,r fixed), the abc arithmetic
+  2^(3k) ≤ B(6R)^4 m was rederived by hand, and the doc's escape caveat
+  (m ≤ 2^k means run length ≥ log₄ x, not implied by escape) is stated.
+  scripts/wave_support.py re-run (732/732 for +1, −1, +5). check.sh and
+  check-sieve.sh pass.
 
 ## Literature
 
