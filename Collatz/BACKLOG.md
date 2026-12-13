@@ -30,7 +30,11 @@ other continues from here.
   exponent; Subspace singletons are excluded once B ≥ q·log₂K.
   Vojta was then found refutable as well and fixed. Remaining idea:
   no further degenerate refutations found; reopen only for new
-  hypotheses.
+  hypotheses. Source check complete (Claude, 2026-12-13): the paper
+  derivations of MovingBound (manuscript Theorem B), Subspace (Evertse
+  notes Thm 1.1) and Plane.Vojta (Vojta manuscript Theorem A) were
+  checked against the primary statements; notes in MOVING.md,
+  SUBSPACE.md and JOINT.md.
 
 * Deep review of every module added since commit 99529e8, one module at a
   time. Compare the exact Lean statements with the Markdown claims. Look for
@@ -82,6 +86,10 @@ with citations. Read the primary sources where they are available.
   AGENTS.md asks. These are modules whose own docs say they force nothing.
   Preserve namespaces, update imports, the audit and links, and add
   obstruction rows.
+  Status (Claude, 2026-12-13): done for observations, ternary maximum and
+  digits. Remaining stalled lines (Centered, Factors, FactorCycle) feed
+  Range and Branch in Collatz/, so moving them would make Collatz/ import
+  the archive; leave them unless Range/Branch move too.
 * Keep HANDOFF.md to one entry point.
 
 ## Research

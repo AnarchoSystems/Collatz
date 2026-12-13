@@ -50,6 +50,18 @@ are in [LITERATURE.md](../obstructions/LITERATURE.md).
 
 ## Review log
 
+* 2026-12-13 (Claude), later session. New checked results:
+  `SieveProof.tradeoff` and `.exponential` (optional sieve) prove the
+  summed converse 3·binom(t,a) ≤ 2^loss·5gt·(9L+4)·b·a·t, and hence
+  that the factory's b is exponential in t. The derivations of
+  MovingBound, Subspace and Plane.Vojta were checked against the primary
+  statements. `higher_abc_int` cannot replace Subspace, because its
+  exception is a hypersurface (SUBSPACE.md). Classical abc gives
+  only the θ < 1/2 pair version of Moving (MOVING.md, last section).
+  Moved the ternary maximum and digit lines to obstructions. Terras
+  1976 and Eliahou 1993 return 403 to automated fetches and need a
+  human download.
+
 * 2026-12-13 (Claude), **abc discharged externally.** `bash
   scripts/check-oai-abc.sh` builds Theorem A of the openai/math Lean
   release (standard axioms only) and proves `∀ q, ∃ B, ABC q B`
