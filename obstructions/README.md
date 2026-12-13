@@ -8,6 +8,7 @@ the first seven rows. The later rows have separate notes.
 
 | Folder | Attempt and useful result | Where it stops |
 | --- | --- | --- |
+| [Composite steering](HORIZON.md#composite-steering) | Two affine moves cover all residues in at most q−1 rounds when their swap difference is a unit. | Otherwise an invariant class can trap the pair. Even full residue coverage leaves integer collision open. |
 | [Wave primes](../Collatz/MOVING.md#wave-primes) | Under abc, every sufficiently late wave on escape exceeds any fixed prime support already at the first pair. | No bound on available primes. Mirror and +5 share the S-unit argument. |
 | [Arithmetic tensors](tensors/README.md) | Compare affine segment matrices at all places under the manuscript tensor functional. | Integral changes of basis remove every correction locally at finite places. At infinity singular-value spread only weakens the product obstruction. No cheap competing realization of a shared label is known. |
 | [Observation quotients](observations/OBSERVATIONS.md) | Characterize escape by liftable height histories: `eventually_liftable_iff`, `odd_window_iff`, minimal violations (`Record`), Full orbits (`Ceiling`), mirror shadows under uniform expansion (`Shadow`), sparse crossing origins (`Spacing`, needs the Rhin-type `PowerGap`). | Each is an exact reformulation or a sparsity statement. Excluding escape needs a frequent source of late crossings or window failures, and no such source is known; the mirror and positive translations do not supply one. |

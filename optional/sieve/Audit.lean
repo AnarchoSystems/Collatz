@@ -34,3 +34,11 @@ import Sieve
 #print axioms Collatz.Steer.lift_all
 #print axioms Collatz.Steer.uniform_time_level
 #print axioms Collatz.Steer.thirteen
+#print axioms Collatz.Steer.affine_full
+#print axioms Collatz.Steer.affine_cover
+#print axioms Collatz.Steer.choose_step
+#print axioms Collatz.Steer.composite_ready
+#print axioms Collatz.Steer.uniform_time_composite
+#print axioms Collatz.Steer.twentyFive
+#print axioms Collatz.Steer.sixtyFive
+#print axioms Collatz.Steer.affine_trap

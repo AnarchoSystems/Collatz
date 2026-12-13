@@ -122,15 +122,9 @@ the literature map and handoff, separating claims from verified results.
 
 These are bounded starting points, not claimed results or invitations to
 external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. Three credible tasks are listed; capacity
+leased or blocked when appropriate. Two credible tasks are listed; capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
-* **R1** (`steer/composite`): Check whether Mathlib supplies a usable
-  Kneser theorem, or develop a CRT steering estimate for composite moduli.
-  Start with `obstructions/HORIZON.md` H1 and
-  `optional/sieve/Sieve/Steer.lean`; prerequisite: H1 at prime moduli.
-  Identify the shared-time and stabilizer obstruction. A documented failure
-  or a checked bound with exact hypotheses is useful; test mirror and +5.
 * **R2** (`steer/exceptional-primes`): Investigate primes where
   `ord_q(4)` is a power of 3, excluded by H1. Use HORIZON H1 and
   `scripts/steer_levels.py`; prerequisite: H1. Give a reproducible finite
@@ -145,6 +139,13 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   premise, not a cycle or escape separator.
 
 ## Leased or blocked reserve
+
+* **R1** [in progress: Astra, 2026-12-13] (`steer/composite`): Check whether Mathlib supplies a usable
+  Kneser theorem, or develop a CRT steering estimate for composite moduli.
+  Start with `obstructions/HORIZON.md` H1 and
+  `optional/sieve/Sieve/Steer.lean`; prerequisite: H1 at prime moduli.
+  Identify the shared-time and stabilizer obstruction. A documented failure
+  or a checked bound with exact hypotheses is useful; test mirror and +5.
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.

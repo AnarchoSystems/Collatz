@@ -294,6 +294,10 @@ second ingredient sensitive to the sign.
 
 ### D2. Quantify steering in a growing modulus
 
+**Explicit partial bounds.** See [H1](../obstructions/HORIZON.md#composite-steering)
+for checked prime and composite cases, including the obstruction for
+two fixed affine maps. The general Std theorem remains nonconstructive.
+
 **Partial (computational).** [steer.py](../scripts/steer.py) computes
 τ(q,m), the first t at which some multiple of q has T^t = m, by exact
 reverse BFS. Results for 5 ≤ q < 3000 coprime to 6 and m ∈ {1,5,7}:

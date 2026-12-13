@@ -38,6 +38,12 @@ many distinct primes give no positive density bound.
 
 ## Other checked lines, newest first
 
+* [Composite steering](../obstructions/HORIZON.md#composite-steering)
+  (R1, Astra). Optional Mathlib `Steer.uniform_time_composite` uses two
+  affine maps with a unit swap difference. `affine_trap` explains why
+  these moves can stall at exceptional factors. Open statement 3 still
+  needs those factors and the 2- and 3-parts. D2 still needs a collision.
+
 * [Explicit steering, H1](../obstructions/HORIZON.md#h1-steering-by-sumsets-of-a-multiplicative-subgroup):
   `Collatz.Steer.uniform_time_level` (optional Mathlib) gives an explicit
   T in `uniform_time` for prime d = q ≥ 5, unless ord_q(4) is a power

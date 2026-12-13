@@ -17,4 +17,5 @@ import Sieve.Binom
 import Sieve.Fraction
 import Sieve.Tradeoff
 import Sieve.Steer
+import Sieve.Composite
 import Sieve.ReferenceCollatz
