@@ -75,6 +75,8 @@ optional Mathlib file.
   - R22 (Astra), [surviving odd factors](polymaps/COMPUTABILITY.md#unbounded-stripping-with-a-surviving-odd-factor):
     OddFactor.lean decides PER and REACH under eventual strict odd
     return growth. The script certifies 14 of the 119 permutation maps.
+    Growing levels add two more despite arbitrarily late drops by two
+    (`drop_cert`). Four reducible cases have a surviving factor equal to x.
   - Open, Q1′: one contraction prime with nonlinear branches. Single
     polynomial steps carry one counter, including repeated roots;
     multi-step transitions do too through squarefree branches. The

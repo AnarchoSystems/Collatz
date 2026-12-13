@@ -620,3 +620,28 @@ The four equality cases have a divisor chain above the low region,
 but a power-of-two cofactor can return to the same odd input. In the
 last two reducible cases, P(k)=(2k−1)(k−a) with a=0 or 1. Whenever
 k−a is a large power of two, the next odd input is smaller by two.
+
+### Allowing occasional decreases
+
+Std, R22. `by_level` replaces growth of the odd input itself by growth
+of any computable level L(x)≥x on sufficiently high odd returns. Apply
+the budget construction to the running maximum of F and index it by L.
+Then increasing from L(x) to any larger level supplies room for 2F(x)
+because the running maximum at L(x) includes F(x). `lift_certificate`
+isolates this argument from the particular budget.
+
+Both remaining decreasing-factor quadratics have certificates
+(`drop_cert`). Set L(x)=x when oddPart(k−a)=1, and L(x)=x+3 otherwise,
+where k=floor(x/2). At odd x>11, a drop leads to y=x−2. The current
+cofactor k−a is then even and greater than two. The next cofactor is
+one less, odd and greater than one. Thus L(y)=x+1. Without a drop the
+new odd input is at least 2(x−2)>x+3. This brings coverage to 16 of
+the 20 reducible examples in the permutation sweep. The count combines
+the exact script for 14 with the checked two-case family.
+
+This kind of level cannot prove ordinary convergence. A start above
+every level in the exceptional finite set can never return there if
+the level keeps increasing. For ordinary, mirror and +5 there are
+arbitrarily large odd inputs whose next odd value is fixed. Indeed
+take x=(2^(j+1)−b)/3, choosing the parity of j so 2^(j+1) ≡ b
+modulo 3 (b=1,−1,5). The next odd return is 1.

@@ -551,3 +551,6 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.OddFactor.by_factor
 #print axioms Collatz.Polymaps.OddFactor.example_cert
 #print axioms Collatz.Polymaps.OddFactor.decide_correct
+#print axioms Collatz.Polymaps.OddFactor.lift_certificate
+#print axioms Collatz.Polymaps.OddFactor.by_level
+#print axioms Collatz.Polymaps.OddFactor.drop_cert
