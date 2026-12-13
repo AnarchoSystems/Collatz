@@ -265,6 +265,7 @@ import Collatz.Mirror
 #print axioms Collatz.Capacity.capacity
 #print axioms Collatz.Capacity.budget
 #print axioms Collatz.Capacity.small_translation
+#print axioms Collatz.Capacity.abc_translation
 #print axioms Collatz.Capacity.relative_gap
 #print axioms Collatz.Capacity.demand
 #print axioms Collatz.NearBudget.hit

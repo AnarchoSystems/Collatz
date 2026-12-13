@@ -71,7 +71,10 @@ from abc on 3^a+D=2^t since the radical divides 6D. It gives
     (3|X|)^(q+1) ≤ K (bat)^(q+1) 2^t.
 
 With arbitrarily large fixed q, this excludes exponential counts
-at subexponential b. It still permits one ordinary cycle. The same
+at subexponential b. `Capacity.abc_translation` supplies the gap from
+`Diophantine.ABC q B` with K = B·6^(q+1), and optional/oai-abc derives
+that hypothesis for every q from the openai/math Lean proof of abc, so
+this exclusion no longer rests on an unchecked input. It still permits one ordinary cycle. The same
 count estimate allows the two primitive components at b=5. The
 positive charge uses the plus sign and positive D. Mirror cycles
 have negative signed gap and do not satisfy those premises.

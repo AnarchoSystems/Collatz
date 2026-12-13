@@ -1,4 +1,5 @@
 import Collatz.Fiber
+import Collatz.ABC
 
 /-! A scale restriction on the factory. A return must visit a small
 state. Counting the possible states and return times bounds the number
@@ -114,6 +115,23 @@ theorem small_translation {b t a D q K : Nat} (o : b%2=1)
   apply Nat.le_trans (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ gap))
   exact Nat.le_of_eq (by ac_rfl)
 
+/-- The gap input supplied by `Diophantine.ABC q B` applied to
+3^a + D = 2^t. With the external discharge in optional/oai-abc this
+holds for every q with some B. -/
+theorem abc_gap {t a D q B : Nat} (abc : Diophantine.ABC q B)
+    (eq : 2^t=3^a+D) (pd : 0<D) : (2^t)^q ≤ (B*6^(q+1))*D^(q+1) := by
+  have h := Diophantine.powers (a:=a) (t:=t) (M:=1) (K:=D) (U:=1) abc
+    (by decide) pd (by rw [eq]; omega)
+  rw [Nat.mul_one,Nat.mul_one,Nat.mul_one] at h
+  rw [Nat.mul_assoc,← Nat.mul_pow]
+  exact h
+
+/-- Under abc the count of return starts needs no separate gap input. -/
+theorem abc_translation {b t a D q B : Nat} (abc : Diophantine.ABC q B) (o : b%2=1)
+    (eq : 2^t=3^a+D) (pd : 0<D) (X : List Nat) (nd : X.Nodup)
+    (all : ∀ x ∈ X, 0<x ∧ ∃ w, trace b x w x ∧ w.length=t ∧ count w=a) :
+    (3*X.length)^(q+1) ≤ (B*6^(q+1))*(b*a*t)^(q+1)*2^t :=
+  small_translation o eq pd X nd all (abc_gap abc eq pd)
 
 /-- Applies to any return set in the stated gap range, with no
 assumption about how the translation was selected. -/
