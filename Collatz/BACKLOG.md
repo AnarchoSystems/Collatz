@@ -122,7 +122,7 @@ the literature map and handoff, separating claims from verified results.
 
 These are bounded starting points, not claimed results or invitations to
 external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. Two credible tasks are listed; capacity
+leased or blocked when appropriate. Four credible tasks are listed; capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 * **R2** (`steer/exceptional-primes`): Investigate primes where
@@ -138,14 +138,20 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   entry, or record the precise missing library lemma. This formalizes a
   premise, not a cycle or escape separator.
 
-## Leased or blocked reserve
+* **R5** (`steer/ternary-extension`): Extend R1 to progressions of
+  modulus q·3^k with starting class prime to 3. Raise the ready level
+  to at least k, then prepend a prescribed number of doublings to match
+  the unit class modulo 3^k, compensating modulo q before steering.
+  Use `composite_ready` and `lift_all`. Bound time including the lift
+  above x and verify the period and unit assumptions at the raised level.
+* **R6** (`steer/prefix-extension`): Given a time bound for unit
+  starting classes modulo q·3^k as in R5, reduce general progressions
+  2^a·3^k·q to these by a fixed forward prefix. Use `Core.lean` affine
+  transport through a steps, then force an odd input if the class is
+  divisible by 3. Track the resulting exponent and offset explicitly.
+  The R5 bound may enter as a parameter. Check the q=1 boundary.
 
-* **R1** [in progress: Astra, 2026-12-13] (`steer/composite`): Check whether Mathlib supplies a usable
-  Kneser theorem, or develop a CRT steering estimate for composite moduli.
-  Start with `obstructions/HORIZON.md` H1 and
-  `optional/sieve/Sieve/Steer.lean`; prerequisite: H1 at prime moduli.
-  Identify the shared-time and stabilizer obstruction. A documented failure
-  or a checked bound with exact hypotheses is useful; test mirror and +5.
+## Leased or blocked reserve
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
@@ -156,14 +162,9 @@ scopes; the two literature downloads above remain blocked on human access.
   Done for prime q ≥ 5 unless ord_q(4) is a power of 3:
   `Collatz.Steer.uniform_time_level` (optional/sieve/Sieve/Steer.lean).
   Open, in order of value:
-  - composite d. One option is Kneser's theorem in ℤ/d, if Mathlib has
-    it; check first. Another is CRT, with one step budget shared across
-    the prime factors. The sumset is then a sum of dilates of a subgroup
-    of (ℤ/d)ˣ, and the gain per step can stall on a coset of a
-    stabilizer.
-  - the 2- and 3-parts of d (`strip`/`strip3` in Progressions.lean).
-    These two items together give an explicit `uniform_time` for every d
-    (open statement 3).
+  - R1 handles composite q when 1−4^(3^i) is a unit and a period
+    prime to 3 exists at that level. R5 and R6 address extra powers of
+    2 and 3. Exceptional prime factors still need another argument.
   - the primes with ord_q(4) a power of 3 (7, 19, 73, 163, …): the
     3-adic class must float, so no plain sumset. A finite check per q
     is possible.
@@ -224,6 +225,9 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R1 (Astra, 1388d19). [Composite steering](../obstructions/HORIZON.md#composite-steering)
+  via `uniform_time_composite` and the matching two-map `affine_trap`.
 
 * R3 / H2 (Astra, 2b8e248). [Wave primes](MOVING.md#wave-primes)
   exclude fixed finite support at arbitrary wave heights under abc.
