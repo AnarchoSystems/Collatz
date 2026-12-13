@@ -422,6 +422,13 @@ natural target. Proof plan:
 1. Classes. Fix disjoint 2-slots after the prefix. A class fixes all bits
    outside the mixed slots (10 or 01). Swapping inside a slot changes C
    by ±2^pos·3^(ones after), a unit times a coefficient.
+   **Checked (Std, `Collatz/Slots.lean`):** `correction_fill` gives
+   C(fill bs cs) = C(fill bs []) + Σ c_j 2^(p_j) 3^(s_j). `count_fill`
+   and `length_fill` show that weight and length do not depend on the
+   choices. `slots_chain` gives consecutive slots p' ≥ p+2, s' < s and
+   s − s' < p' − p, which is exactly `chain_large`'s `rel` with
+   d = p'−p, e = s−s'. Next: connect to `hitsZ` (class hit bound with
+   m = number of disjoint runs of H+1 slots with gaps ≤ B).
 2. Most words of density ≈ φ have ≥ ct mixed slots with gaps ≤ B
    (large deviations). The leftover classes are negligible.
 3. Fourier in a class. Consecutive coefficient ratios are 2^d/3^e with

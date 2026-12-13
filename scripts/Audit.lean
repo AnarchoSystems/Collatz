@@ -1,6 +1,7 @@
 import Collatz.Combined
 import Collatz.Census
 import Collatz.Fiber
+import Collatz.Slots
 import Collatz.Exclusion
 import Collatz.Invariants
 import Collatz.Pump
@@ -203,6 +204,8 @@ import Collatz.Mirror
 #print axioms Collatz.PairSums.coefficients
 #print axioms Collatz.Invariants.gcd_run
 #print axioms Collatz.Invariants.class_run
+#print axioms Collatz.Slots.correction_fill
+#print axioms Collatz.Slots.slots_chain
 #print axioms Collatz.Invariants.unit_denominator
 #print axioms Collatz.Exclusion.divides
 #print axioms Collatz.Exclusion.swap
