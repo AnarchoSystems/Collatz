@@ -79,6 +79,14 @@ with citations. Read the primary sources where they are available.
 
 ## Research
 
+* [in progress: Claude, 2026-12-13] Discharge `Diophantine.ABC q B` from
+  the openai/math Lean release (commit 0a7d702, Apache-2.0):
+  `OAI.NumberTheory.ABC.Effective.explicit_abc_bound` states
+  c ≤ cutoff(δ)·rad(abc)^(1+δ) and the ABC directory has no `sorry`.
+  Plan: isolated build (toolchain v4.34.1, Mathlib d13f23b) of that
+  module plus a bridge `∀ q, ∃ B, ABC q B` (B = cutoff(1/q)^q, rad ≤ R),
+  then `#print axioms`. Scratch build lives in ~/.cache/collatz-oai.
+
 * Open statement 1 (HANDOFF): force many distinct witnesses at one scale
   from one hypothetical bad orbit. The capacity converse (ASSESSMENT.md)
   shows the factory cannot supply them at small b.
