@@ -1,3 +1,4 @@
+import Collatz.DigitGrid
 import Collatz.Range
 import Collatz.FactorCycle
 import Collatz.Factors
@@ -336,3 +337,14 @@ import Collatz.Mirror
 #print axioms Collatz.Range.wide
 #print axioms Collatz.Range.cycle_range
 #print axioms Collatz.Range.mirror_test
+#print axioms Collatz.DigitGrid.quotient
+#print axioms Collatz.DigitGrid.mirror_quotient
+#print axioms Collatz.DigitGrid.binary
+#print axioms Collatz.DigitGrid.ternary
+#print axioms Collatz.DigitGrid.plus
+#print axioms Collatz.DigitGrid.minus
+#print axioms Collatz.DigitGrid.ledger
+#print axioms Collatz.DigitGrid.mirror_ledger
+#print axioms Collatz.DigitGrid.cycle
+#print axioms Collatz.DigitGrid.mirror_cycle
+#print axioms Collatz.DigitGrid.lower

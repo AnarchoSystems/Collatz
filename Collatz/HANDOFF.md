@@ -1,5 +1,7 @@
 # Handoff, 2026-12-13
 
+Start with [the simultaneous binary and ternary identities](DIGITS.md).
+
 The latest unconditional cycle test uses [ordering the states](RANGE.md).
 
 See [parity block counts](FACTORS.md) for the latest growth restriction.

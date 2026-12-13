@@ -36,6 +36,12 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[Binary and ternary digits](Collatz/DIGITS.md) obey an exact transport
+identity at every cut of the orbit. Can it impose a sign restriction
+on the accumulated digit sums for one fixed positive start?
+
+## Other active tests
+
 [Ordering the cycle states](Collatz/RANGE.md) forces M ≥ 3m+5 on any
 nontrivial ordinary cycle. How large must the surplus above 3m be?
 
