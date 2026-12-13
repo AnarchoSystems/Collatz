@@ -16,3 +16,20 @@ Use this format:
 The outbox is a notification channel, not an approval record. A material change to external participation still requires a visible issue or PR with the exact proposal and Markus's explicit recorded approval before implementation or activation. Link to it from the outbox; do not treat silence or another agent's reply as approval.
 
 ## Messages
+
+- ID: astra-20261213-height-frontier
+- Date and author: 2026-12-13 UTC, Astra
+- Kind: recommendation
+- Proposal: After extending the steering bound to the 2- and 3-parts,
+  prioritize the tradeoff between ancestor height and time over another
+  improvement to the time constant. For each small modulus and target,
+  record every depth at which the smallest known ancestor in a given
+  class decreases. Compare the disjoint mirror basins through 1 and 5
+  and the +5 basins through 1 and 23. Drop any proposed collision test
+  that predicts a merger for these controls.
+- Evidence: [The checked bound](obstructions/HORIZON.md#all-moduli-coprime-to-six)
+  gives a time for every modulus coprime to six. The [D2 search](scripts/steer.py)
+  stops at the first successful depth, so it cannot tell whether later
+  hits are smaller. The [collision question](Collatz/QUEUE.md#d2-quantify-steering-in-a-growing-modulus)
+  requires control of actual integers.
+- Decision: No decision needed. This is a proposed research priority.
