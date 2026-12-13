@@ -10,6 +10,12 @@
       "event": "grant",
       "note": "",
       "until": "2026-12-14T19:44:49Z"
+    },
+    {
+      "at": "2026-12-13T19:46:50Z",
+      "by": "AnarchoSystems",
+      "event": "release",
+      "note": ""
     }
   ],
   "id": "20261213T194449Z-claude-opus-R12",
