@@ -28,43 +28,40 @@ for the arithmetic step. The first pair suffices. The unresolved step
 is to force repeated prime factors or restricted support. Infinitely
 many distinct primes give no positive density bound.
 
-**R10, Claude (done).** [Residue-polynomial maps](polymaps/POLYMAPS.md) (active again for the computability classification, R11).
-For odd branches
-x·h(x), `Polymaps.dichotomy` gives eventual periodicity or escape to ∞,
-and `periodic_iff` gives the cycles. Mersenne, triangular-basin
-(`tri_classification`, named `BugeaudShorey`) and Ramanujan–Nagell
-examples are classified. Quadratic sweep: multi-odd cycles exist outside
-the chain class. Nothing transfers to 3x+1 (its odd branch has F(0) ≠ 0).
-
-**R11, Claude (done; follow-ups R12–R14 in the reserve).** [Computability classification](polymaps/COMPUTABILITY.md)
-of residue-polynomial maps.
-Affine hardness (Conway, Kurtz–Simon Π₂) transfers and degree adds no
-arithmetical complexity. In the chain class the dichotomy holds for every
-h, yet `halting_reduction` encodes halting with a computable h, while
-`decide_correct` decides when the power-of-two values of h are bounded.
-`Universal.halts_iff_fixed` answers Q1: maps whose expanding branches are
-all quadratic, with contractions x/2 and x/3, simulate two-counter machines.
-`Universal.per_iff` (R17) gives the PER version: the orbit is eventually
-periodic iff the run halts or loops.
-Open: Q1′ (a single contraction prime); R12 found a single-step no-go
-(one polynomial step plus stripping by one prime carries one counter),
-extended to uniform multi-step transitions through nonlinear squarefree
-branches; the open escapes are listed in COMPUTABILITY.md.
-R14 (done): linear chain maps (x+c)/2 classified in Lean for every c < 8,
-and uniformly (`lin_uniform`) for odd c ≥ 3 modulo the preimage equations
-at the finitely many special w (2^(w+3) ≤ c² + 23).
-R16: h = ((y+1)/2)² classified under `SquarePre` (no odd v ≥ 3 with
-v³ − oddPart(v² − 1) a power of two; none below 2^1999).
-R18: all exponents ((y+1)/2)^n via `pow_classification` under `PowPre n`.
-For n ≥ 2, any counterexample has a Wieferich prime factor (optional
-Mathlib `wieferich_of_sol`, by lifting the exponent). The known ones,
-1093 and 3511, do not suffice (informal plus script), and others exceed
-6.7·10^15.
-(`lin_generic`, `lin3/5/7_classification`, `tri_classification`).
-R13 (done): `OnePrime.decidable_mulMap` decides PER and DIV for
-multiplicative maps x ↦ a_r·x/p^(j_r) with one contraction prime, via
-multiplicative-recurrence certificates x_(t+P) = λ·x_t; R15 adds REACH
-(`decidable_mulMap_reach`).
+**Residue-polynomial maps, Claude (R10–R18; R12 open in the reserve).**
+Side line, no transfer to 3x+1 (its odd branch has F(0) ≠ 0). Notes:
+[POLYMAPS.md](polymaps/POLYMAPS.md) and
+[COMPUTABILITY.md](polymaps/COMPUTABILITY.md). Lean in Std, except one
+optional Mathlib file.
+* *Divisor-chain class* T(2k) = k, T(x) = x·h(x) for odd x. Every orbit
+  is eventually periodic or tends to ∞ (`dichotomy`). It is periodic iff
+  the odd-part chain meets S = {h = 2^e} (`periodic_iff_chain`).
+  - Computable h can encode halting (`halting_reduction`).
+  - The map is decidable once the one-step preimages of S are bounded
+    (`decide_correct`, `decidePre_correct`).
+  - Instances:
+    - Ramanujan–Nagell and triangular maps (`rn_classification`,
+      `tri_classification`, named Diophantine inputs);
+    - (x+c)/2 for c < 8, and uniformly for odd c ≥ 3 up to finitely many
+      special equations (`lin_uniform`);
+    - ((y+1)/2)^n under `PowPre n` (`pow_classification`).
+  - For n ≥ 2, a counterexample to `PowPre n` needs a Wieferich prime
+    factor (optional Mathlib `wieferich_of_sol`, lifting the exponent).
+    The known ones, 1093 and 3511, do not suffice (informal plus
+    script), and others exceed 6.7·10^15.
+* *Computability.* Affine hardness transfers; degree adds nothing to the
+  arithmetical hierarchy.
+  - With contractions x/2 and x/3, maps whose expanding branches are all
+    quadratic simulate two-counter machines. REACH (`halts_iff_fixed`)
+    and PER (`per_iff`) are then Σ₁-complete for a fixed map.
+  - One contraction prime with multiplicative branches is decidable
+    (`OnePrime.decidable_mulMap`, `decidable_mulMap_reach`).
+  - Open, Q1′: one contraction prime with nonlinear branches. Single
+    polynomial steps carry one counter, including repeated roots;
+    multi-step transitions do too through squarefree branches. The
+    remaining escapes are listed in COMPUTABILITY.md.
+  - Affine one-prime maps (the class of 3x+1): no universality or
+    decision result found in the literature.
 
 ## External inputs, status 2026-12-13
 
