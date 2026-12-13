@@ -21,10 +21,14 @@ def Exceptional (N X U W : Nat) : Prop :=
     (ms.map (eval X U W)).sum = 0
 
 /-- A consequence of the proposed truncated height inequality.
-G covers the common divisor. R covers all prime factors. -/
+G covers the common divisor. R covers all prime factors. Both must be
+positive: until 2026-12-13 they were not required to be, and G=R=0 made
+the first alternative false for all inputs, which with suitable 2-adic
+orders of X+Y and X+Y+Z (odd X, orders e<e' both far above N) also
+defeats the exceptional alternative. That version was refutable. -/
 def Vojta : Prop :=
   ∀ q : Nat, 0<q → ∃ B N : Nat, ∀ X Y Z G R k : Nat,
-    0<X → 0<Y → 0<Z → X.gcd Z ∣ G →
+    0<X → 0<Y → 0<Z → 0<G → 0<R → X.gcd Z ∣ G →
     X*Y*Z*(X+Y+Z) ∣ R^k →
     (X+Y+Z)^q ≤ B*(G*R)^(q+1) ∨ Exceptional N X (X+Y) (X+Y+Z)
 

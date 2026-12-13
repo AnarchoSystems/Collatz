@@ -44,12 +44,12 @@ theorem finish {x s r : Nat} :
 shared factors. The endpoint need not be odd. -/
 theorem union_bound (plane : Vojta) (q : Nat) (pq : 0<q) :
     ∃ B N : Nat, ∀ x t e y, x%2=1 → N<t → run x t=2^e*y → y%2=1 →
-    ∀ s r R k, s+r=t → 0<s → 0<r → run x s%2=1 →
+    ∀ s r R k, s+r=t → 0<s → 0<r → 0<R → run x s%2=1 →
     offset x s * offset (run x s) r ∣ R^k →
     (2^t)^(q+1) ≤ B*(x*(6*x*R))^(q+1)*(3^t*(x+1)) ∨ Resonant N s (t+e) := by
   obtain ⟨B,N,f⟩ := plane q pq
   refine ⟨B,N,?_⟩
-  intro x t e y ox big endpt oy s r R k add ps pr odd h
+  intro x t e y ox big endpt oy s r R k add ps pr pR odd h
   subst t
   have good (z l : Nat) (o : z%2=1) (p : 0<l) :
       0<offset z l ∧ offset z l%3≠0 := by
@@ -71,7 +71,9 @@ theorem union_bound (plane : Vojta) (q : Nat) (pq : 0<q) :
   rw [← fin] at w
   have ans := f _ _ _ x _ j (Nat.mul_pos (Nat.pow_pos (by decide)) (by omega))
     (Nat.mul_pos (Nat.pow_pos (by decide)) c.1)
-    (Nat.mul_pos (Nat.pow_pos (by decide)) v.1) (denominator _ v.2) w
+    (Nat.mul_pos (Nat.pow_pos (by decide)) v.1) (by omega)
+    (Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (by decide) (by omega)) pz) pR)
+    (denominator _ v.2) w
   rw [fin,split] at ans
   rcases ans with l|u
   · left

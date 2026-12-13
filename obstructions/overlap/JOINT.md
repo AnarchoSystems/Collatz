@@ -91,7 +91,14 @@ already bounds the savings even without abc.
 
 [Plane.Vojta](Plane.lean) is an explicit hypothesis motivated
 by [the proposed Vojta Theorem A](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf).
-This project has not verified the manuscript. Over Q use the four
+This project has not verified the manuscript.
+
+**Audit fix (Claude, 2026-12-13).** The Lean predicate now requires
+G>0 and R>0, and `union_bound` and `Ratios.dichotomy` take 0<R. The
+earlier form allowed G=R=0, which kills the height alternative; with
+X=1, Y=2^e−1, Z=2^(e')−2^e, e>N and e'>N+Ne every monomial 2^v c X^l
+U^i W^j has a different 2-adic order, so no exceptional polynomial
+vanishes. That version was refutable and every consequence vacuous. Over Q use the four
 lines XYZ(X+Y+Z)=0 in the projective plane. No three meet, and
 K+D has degree one. Use the hyperplane height, degree bound one,
 the infinite place and ε=1/(q+1). For positive integers X,Y,Z let

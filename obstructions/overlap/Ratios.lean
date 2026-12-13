@@ -135,7 +135,7 @@ theorem uniform_shared {x : Nat} (esc : Escapes x) (ox : x%2=1) (mx : x%3≠0)
 
 theorem dichotomy (plane : Plane.Vojta) (q : Nat) (pq : 0<q)
     {x : Nat} (esc : Escapes x) (ox : x%2=1) (mx : x%3≠0) :
-    ∃ B N I : Nat, ∀ s ≥ I, ∀ r > N, ∀ e y R k,
+    ∃ B N I : Nat, ∀ s ≥ I, ∀ r > N, ∀ e y R k, 0<R →
     run x (s+r)=2^e*y → y%2=1 → run x s%2=1 →
     offset x s * offset (run x s) r ∣ R^k →
     (2^(s+r))^(q+1) ≤ B*(x*(6*x*R))^(q+1)*(3^(s+r)*(x+1)) ∨
@@ -144,8 +144,8 @@ theorem dichotomy (plane : Plane.Vojta) (q : Nat) (pq : 0<q)
         2^N * (run x s ^ d * x^c + (cap+1)^d*(y^c*x^d)) := by
   obtain ⟨B,N,u⟩ := union_bound plane q pq
   obtain ⟨I,v⟩ := uniform_shared esc ox mx N
-  refine ⟨B,N,I+1,fun s l r m e y R k endpt oy odd h => ?_⟩
-  rcases u x (s+r) e y ox (by omega) endpt oy s r R k rfl (by omega) (by omega) odd h with z|z
+  refine ⟨B,N,I+1,fun s l r m e y R k pR endpt oy odd h => ?_⟩
+  rcases u x (s+r) e y ox (by omega) endpt oy s r R k rfl (by omega) (by omega) pR odd h with z|z
   · exact Or.inl z
   obtain ⟨d,c,pd,f,g,a,b⟩ := slope z
   have lt : c<d := by
