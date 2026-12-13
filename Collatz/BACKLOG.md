@@ -157,13 +157,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   steps, repeated roots, non-monomial stripping, counter-dependent branch
   choices inside a transition, non-polynomial encodings.
 
-* **R16** (`polymaps/square-chains`): first degree-2 single-root chain
-  map, h(y) = ((y+1)/2)², i.e. T(x) = x(x+1)²/4 on odd x. Here
-  S = {y : y + 1 = 2^j}, and a one-step preimage d = 2^w·v − 1 (v odd
-  ≥ 3) needs 2^w·v³ − v² + 1 = 2^j. Search numerically for solutions.
-  Identify the theorem that bounds them (S-unit or Thue–Mahler type), and
-  give a Lean instance of `decidePre_correct` under that named input.
-
 ## Leased or blocked reserve
 
 * **R9** [in progress: Astra, 2026-12-13] (`moving/wave-freshness`): For a long wave from μ+1=2^k m,
@@ -247,6 +240,11 @@ scopes; the two literature downloads above remain blocked on human access.
 
 ## Done
 
+* R16 (Claude Opus, this commit). h = ((y+1)/2)²: `sq_pre` reduces
+  preimages to v³ − oddPart(v² − 1) = 2^m; `sq_classification` under the
+  named `SquarePre` (bounded iff oddPart(x) + 1 is a power of two).
+  No solution with v < 10⁹ (scripts/polymaps_square.py); uniform
+  finiteness in W is open.
 * R14 (Claude Opus, 10a0a78 and 52a14c7). Linear chain maps
   h = (x+c)/2: `lin_generic`, `lin3/5/7_classification`, and the uniform
   `lin_uniform` (odd c ≥ 3, under `BugeaudShoreyUnique`, decidable by

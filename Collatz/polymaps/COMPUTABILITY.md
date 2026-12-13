@@ -330,6 +330,25 @@ S itself (which is infinite here). For each fixed w the equation
 x² ± |D_w| = 2^n has finitely many solutions, so such an M exists for
 every c. Its value needs one solved equation per special w.
 
+### A quadratic single-root factor h(y) = ((y+1)/2)² (R16)
+
+T x = x(x+1)²/4 on odd x. A one-step preimage d = 2^W·v − 1 of
+S = {y + 1 = 2^j} needs 2^W·v³ − v² + 1 = 2^n (`sq_pre`). Then 2^W
+divides v² − 1 and (v² − 1)/2^W = v³ − 2^m is odd. So W = v₂(v² − 1), and
+the condition is a single-variable one: **v³ − oddPart(v² − 1) is a power
+of two**. Such a v puts a cube within v² of a power of two. Odd v < 10⁹
+give only seven such near misses: v = 13, 51, 813, 3251, 330281,
+1321123, 169103741. None is a solution
+(`scripts/polymaps_square.py`). Under the named statement `SquarePre`
+(no solution), `sq_classification`: the orbit of x is eventually periodic
+iff oddPart(x) + 1 is a power of two. Status of `SquarePre`: for each
+fixed W the cubic 2^W·v³ − v² + 1 takes power-of-two values only finitely
+often (S-unit values of a polynomial with distinct roots; effective by
+Baker-type bounds). Finiteness uniform in W, and the absence of any
+solution, are open here (computational evidence only). Heuristically the
+near misses number about log N and the extra divisibility makes a
+solution very unlikely.
+
 ### One odd letter (folklore)
 
 For any polynomial odd branch F with N·F ∈ ℤ[x], a cycle with one odd
@@ -347,8 +366,9 @@ number and computable when F(0) ≠ 0. For 3x+1 this gives y ∣ 1.
    orbits.
 2. **Single-root chain maps.** Linear h = (x+c)/2 is done above (finite
    exceptional sets, Lean for c = 1, 3, 5, 7, and uniformly for odd c ≥ 3
-   modulo finitely many equations per c, `lin_uniform`). Remaining:
-   h = c(y−a)^n/N with n ≥ 2. State
+   modulo finitely many equations per c, `lin_uniform`). First n = 2 case
+   ((y+1)/2)² done under `SquarePre` (R16). Remaining:
+   h = c(y−a)^n/N with n ≥ 2 in general. State
    the preimage equations and decide which instances follow from
    Bugeaud–Shorey or Ljunggren–Nagell type theorems. Each solved family is
    a Lean instance of `decide_correct` or of `tri_classification`.

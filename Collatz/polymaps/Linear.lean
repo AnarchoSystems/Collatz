@@ -519,4 +519,93 @@ theorem lin_uniform (BSU : BugeaudShoreyUnique) {c M : Nat} (hc : c % 2 = 1) (h3
     have := lin_generic BSU hc h1 h2 big n7 n23 nk
     omega
 
+/-! ## A degree-2 single-root chain map: `h y = ((y+1)/2)²` (R16)
+
+`T x = x(x+1)²/4` on odd `x`. Here `S = {y : y + 1 = 2^j}`, and a one-step
+preimage `d = 2^W·v − 1` (`v` odd, `v ≥ 3`) needs `2^W·v³ − v² + 1 = 2^n`.
+Equivalently `v³ − oddPart(v² − 1)` is a power of two. Numerically
+there is no solution with `v < 10^9`
+(see COMPUTABILITY.md); `SquarePre` names the statement. -/
+
+def hsq (y : Nat) : Nat := ((y + 1) / 2)^2
+
+theorem hsq_pos : Pos hsq := fun x hx => by
+  unfold hsq
+  exact Nat.pow_pos (by omega)
+
+theorem oddPart_sq {y : Nat} (pos : 0 < y) : oddPart (y^2) = (oddPart y)^2 := by
+  obtain ⟨e, he, ho⟩ := decomp y pos
+  generalize oddPart y = o at he ho
+  subst he
+  have h1 : (2^e * o)^2 = o * (o * 2^(e + e)) := by rw [Nat.pow_add]; grind
+  rw [h1, oddPart_mul ho, oddPart_mul ho, oddPart_two_pow, Nat.mul_one, Nat.pow_two]
+
+/-- No one-step preimage of `S`: `2^W·v³ + 1 = v² + 2^n` has no solution with
+`W ≥ 1` and odd `v ≥ 3`. -/
+def SquarePre : Prop :=
+  ∀ W v n, 1 ≤ W → v % 2 = 1 → 3 ≤ v → 2^W * v^3 + 1 ≠ v^2 + 2^n
+
+theorem sq_pre {d : Nat} (hd : d % 2 = 1) (nS : oddPart (hsq d) ≠ 1)
+    (hS : oddPart (hsq (cstep hsq d)) = 1) :
+    ∃ W v n, 1 ≤ W ∧ v % 2 = 1 ∧ 3 ≤ v ∧ 2^W * v^3 + 1 = v^2 + 2^n := by
+  have qpos : 0 < (d + 1) / 2 := by omega
+  obtain ⟨a, ha, hv⟩ := decomp _ qpos
+  generalize hvv : oddPart ((d + 1) / 2) = v at ha hv
+  have h1 : oddPart (hsq d) = v^2 := by
+    unfold hsq; rw [oddPart_sq qpos, hvv]
+  rw [h1] at nS
+  have v3 : 3 ≤ v := by
+    have : v ≠ 1 := fun e => nS (by rw [e])
+    omega
+  have hc : cstep hsq d = d * v^2 := by unfold cstep; rw [h1]
+  rw [hc] at hS
+  have dv : d * v^2 % 2 = 1 := mul_odd hd (by rw [Nat.pow_two]; exact mul_odd hv hv)
+  have rpos : 0 < (d * v^2 + 1) / 2 := by omega
+  unfold hsq at hS
+  rw [oddPart_sq rpos, Nat.pow_two] at hS
+  have o1 := Nat.eq_one_of_mul_eq_one_right hS
+  obtain ⟨b, hb⟩ := oddPart_eq_one rpos o1
+  refine ⟨a + 1, v, b + 1, by omega, hv, v3, ?_⟩
+  have e1 : d + 1 = 2^(a+1) * v := by
+    have : 2^(a+1) * v = 2 * (2^a * v) := by rw [Nat.pow_succ]; grind
+    omega
+  have e2 : d * v^2 + 1 = 2^(b+1) := by
+    have : 2^(b+1) = 2 * 2^b := by rw [Nat.pow_succ]; omega
+    omega
+  have e3 : (d + 1) * v^2 = 2^(a+1) * v^3 := by rw [e1]; grind
+  rw [Nat.add_mul, Nat.one_mul] at e3
+  omega
+
+/-- **R16.** Under `SquarePre`, the orbit of `x > 0` under `x ↦ x(x+1)²/4`
+(odd `x`), `x ↦ x/2` (even `x`) is eventually periodic iff `oddPart x + 1`
+is a power of two. -/
+theorem sq_classification (H : SquarePre) {x : Nat} (pos : 0 < x) :
+    (∃ n p, 0 < p ∧ orbit hsq x (n + p) = orbit hsq x n) ↔
+      ∃ e, oddPart x + 1 = 2^e := by
+  rw [← decidePre_correct hsq_pos (M := 0) _ pos]
+  · obtain ⟨_, _, co⟩ := decomp x pos
+    have opos : 0 < oddPart x := by omega
+    have qpos : 0 < (oddPart x + 1) / 2 := by omega
+    have key : oddPart (hsq (oddPart x)) = 1 ↔ ∃ e, oddPart x + 1 = 2^e := by
+      unfold hsq
+      rw [oddPart_sq qpos, Nat.pow_two]
+      constructor
+      · intro h
+        obtain ⟨e, he⟩ := oddPart_eq_one qpos (Nat.eq_one_of_mul_eq_one_right h)
+        exact ⟨e + 1, by rw [Nat.pow_succ]; omega⟩
+      · rintro ⟨e, he⟩
+        cases e with
+        | zero => simp at he; omega
+        | succ e =>
+          rw [show (oddPart x + 1) / 2 = 2^e by rw [he, Nat.pow_succ]; omega,
+            oddPart_two_pow]
+    rw [← key]
+    unfold decidePre preSearch
+    by_cases h : oddPart (hsq (oddPart x)) = 1
+    · simp [h]
+    · simp [h]; omega
+  · intro d hd nS hS
+    obtain ⟨W, v, n, hW, hv, v3, e⟩ := sq_pre hd nS hS
+    exact absurd e (H W v n hW hv v3)
+
 end Collatz.Polymaps
