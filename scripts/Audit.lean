@@ -1,3 +1,4 @@
+import Collatz.Spacing
 import Collatz.Shadow
 import Collatz.Ceiling
 import Collatz.Record
@@ -419,3 +420,8 @@ import Collatz.Mirror
 #print axioms Collatz.Observation.dichotomy
 #print axioms Collatz.Observation.Visits.doubles
 #print axioms Collatz.Observation.control_cost
+#print axioms Collatz.Observation.tail_tight
+#print axioms Collatz.Observation.close_clocks
+#print axioms Collatz.Observation.sparse_crossings
+#print axioms Collatz.Observation.escape_spacing
+#print axioms Collatz.Observation.uniform_spacing

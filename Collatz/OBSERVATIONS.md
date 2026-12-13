@@ -259,3 +259,50 @@ cycle fails the uniform hypothesis. On positive 3z+b the complementary
 identity pairs it with 3u−b wherever the mirror stays positive, but
 the cost calculation here uses the unit correction. Arbitrary single
 finite shadows exist just by choosing 2^h−u as the initial value.
+
+## Separation of crossing origins
+
+Call z a crossing origin if Below(z) fails. This concerns the entire
+future from z. A crossing may only be detected much later.
+
+[Spacing.lean](Spacing.lean) proves `sparse_crossings` **unconditionally**
+for any escape. For each L, sufficiently late crossing origins are
+either separated by no odd inputs at all, or by more than L odd inputs.
+The exception is necessary for the argument since halving leaves the
+normalized ceiling unchanged. Group origins by cumulative odd count.
+Between successive distinct groups there are increasingly long runs of
+odd counts whose every cut stays under its own ceiling forever. This
+strengthens fixed window control in a different direction. On a
+positive cycle every cut crosses, by repeating the lap with multiplier
+below one. On the mirror the normalized values never cross upward.
+
+Here is the quantitative version. Say Tight(x,D) holds when
+2^s T^s x / 3^odds(x,s) ≤ (1+1/D)x for every s, with D positive.
+If x and T^t x are crossing origins, put a = odds(x,t) and
+j = t + floor(log₂ T^t x) − floor(log₂ x). Then `close_clocks` gives
+
+    D |3^a − 2^j| ≤ 3^a.
+
+Indeed both 3^a U(x) and 2^t U(T^t x) lie between 3^a x and
+(1+1/D) 3^a x. Their difference is U(x) times the power gap.
+For a positive the gap is at least one. On an escape after the
+initial multiples of three, the earlier product estimate in Growth
+gives D = 2^k whenever **all** future states are at least 2^(900+100k).
+This proves sparsity. Under the uniform backward bound B we can take
+D = floor(x/B) instead.
+
+The Lean statements `escape_spacing` and `uniform_spacing` assume
+PowerGap(C), the estimate 3^a ≤ C a^8 |3^a−2^j| for a positive.
+Thus D ≤ C a^8. The following justification for existence of C is
+on paper only. [Siefken, Proposition 31 quoting Rhin](https://www.math.toronto.edu/siefkenj/homepage/papers/kc-minimality.pdf#page=27)
+gives |a log 3 − j log 2| ≥ max(a,j)^(-7.616) for large height.
+If 2^j/3^a lies outside [1/2,2] the relative gap is at least 1/2.
+Inside that interval j ≤ 2a+1 and the absolute logarithm of the
+ratio is at most twice its distance from one. Increase C to absorb
+the finitely many remaining pairs. No explicit threshold is assumed.
+
+This still allows infinitely many increasingly sparse origins, and
+an escape with a Full suffix has none there. A contradiction based
+only on separation would require an independent source of frequent
+crossings. Neither the mirror nor arbitrary positive additive constants
+supply that source.
