@@ -38,7 +38,9 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 [Parity block counts](Collatz/FACTORS.md) force exponential lower growth
 on any escape with fewer than 4k length-k blocks at every large scale.
-How restrictive are the analogous bounds on primitive cycles?
+[Under an explicit abc hypothesis](Collatz/FACTORS.md#conditional-cycle-bound),
+all sufficiently long cycles require more than 2k blocks at a specified
+scale k. Can one force stronger restrictions when most blocks differ?
 
 [Uniform expansion](Collatz/CENTERED.md) is equivalent to bounded
 backward values for a mirror recurrence driven by the ordinary parity

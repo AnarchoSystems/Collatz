@@ -1,6 +1,7 @@
 # Two powers, one orbit
 
 Research note for [Diophantine.lean](Diophantine.lean).
+The reusable ABC predicate and powers lemma are in [ABC.lean](../../Collatz/ABC.lean).
 The Collatz conjecture remains open in this project.
 
 ## What the December manuscripts suggest

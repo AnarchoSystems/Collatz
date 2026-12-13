@@ -42,3 +42,45 @@ with t is essential. For 3x+c with positive odd c replace x+1 by x+c
 in the forward estimate. The factory can increase the initial height
 and c without bound. No uniform height restriction follows from a
 prescribed finite parity pattern.
+
+## Conditional cycle bound
+
+[FactorCycle.lean](FactorCycle.lean) checks `Factors.long_cycle`.
+Assume [Diophantine.ABC 9 B](ABC.lean), the same explicit hypothesis
+as in the [sparse argument](../obstructions/sparse/DIOPHANTINE.md).
+For a positive cycle of least period t with
+
+    t ≥ 270 (floor(log₂ B) + 30),    q = floor(t/270),
+
+we have p(130q) ≥ 270q. Thus a family with p(k) ≤ 2k at every scale
+has bounded period under that hypothesis. This includes the case of
+many parity changes. There is no effective value of B supplied here.
+
+Write a for the number of odd inputs and D=2^t−3^a. For any common
+lower bound m on the cycle, `deficit` gives 3mD ≤ t·2^t using the
+existing charge bound. Apply abc to 3^a+D=2^t and cancel powers of two
+to get `min_power`
+
+    m^10 ≤ B (6t)^10 2^t.
+
+Taking m=2^(30q) violates this estimate at the stated threshold.
+Rotate to a state below m. The 170q steps ahead and 100q steps behind
+provide at least 270q phases with different length-130q words.
+
+**Adversary check.** The gap estimate uses D positive for the ordinary
+map. The mirror has the opposite sign, including its nontrivial cycles.
+For positive odd translation c the charge bound allows an extra factor
+c in the estimate for mD. The factory can exploit this. For instance,
+the word of s ones followed by s zeros has a return for c=4^s−3^s
+from x=3^s−2^s. Indeed x+c=2^s(2^s−1),
+so the first s odd steps give 3^s(2^s−1)−c = 2^s x, followed
+by s halvings. The word has least period 2s and p(k)≤2k for k≥1.
+For k≤s there are two constant words and at most 2(k−1) words with
+a change. For k>s simply count phases. Common factors of c and x
+may be divided out without changing parity. This example is a direct
+calculation on paper. The signed charge and the height cost, rather
+than the word count alone, are essential.
+
+The theorem leaves high-complexity cycles open. Even for a fixed B
+it gives no exclusion when all 270q phases required by the theorem
+are present. A highly irregular cyclic word may easily pass that test.

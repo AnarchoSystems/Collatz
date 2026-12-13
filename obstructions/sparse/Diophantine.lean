@@ -1,3 +1,4 @@
+import Collatz.ABC
 import obstructions.sign.Reflection
 import obstructions.least.Exit
 import Collatz.Mirror
@@ -8,47 +9,6 @@ The prime support test a*b*(a+b) ∣ R^k permits any multiple R of the
 radical. The hypothesis is an argument to the theorems below.
 -/
 namespace Collatz.Diophantine
-
-def ABC (q B : Nat) : Prop :=
-  ∀ a b R k : Nat, 0<a → 0<b → a.Coprime b → a*b*(a+b) ∣ R^k →
-    (a+b)^q ≤ B*R^(q+1)
-
-private theorem support (x n k : Nat) (l : 1 ≤ k) (t : n ≤ k) (v : Nat) :
-    x^n*v ∣ (x*v)^k := by
-  rw [Nat.mul_pow]
-  exact Nat.mul_dvd_mul (Nat.pow_dvd_pow _ t) (by simpa using Nat.pow_dvd_pow v l)
-
-/-- Cancel the gcd while retaining the saving from both prime powers. -/
-theorem powers {q B a t M K U : Nat} (abc : ABC q B)
-    (pm : 0<M) (pk : 0<K) (h : 3^a*M + K = 2^t*U) :
-    (2^t*U)^q ≤ B*(6*M*K*U)^(q+1) := by
-  let X := 3^a*M
-  let g := X.gcd K
-  let x := X/g
-  let y := K/g
-  have px : 0<X := Nat.mul_pos (Nat.pow_pos (by decide)) pm
-  have pg : 0<g := Nat.gcd_pos_of_pos_left K px
-  have dx : g ∣ X := Nat.gcd_dvd_left ..
-  have dy : g ∣ K := Nat.gcd_dvd_right ..
-  have ex : g*x=X := Nat.mul_div_cancel' dx
-  have ey : g*y=K := Nat.mul_div_cancel' dy
-  have eq : g*(x+y)=2^t*U := by rw [Nat.mul_add,ex,ey]; exact h
-  have l : 0<x := Nat.pos_of_mul_pos_left (show 0<g*x by rwa [ex])
-  have r : 0<y := Nat.pos_of_mul_pos_left (show 0<g*y by rwa [ey])
-  let k := a+t+1
-  have u : x ∣ (3*M)^k := Nat.dvd_trans (Nat.div_dvd_of_dvd dx)
-    (support 3 a k (by unfold k; omega) (by unfold k; omega) _)
-  have v : y ∣ y^k := by simpa using Nat.pow_dvd_pow y (show 1≤k by unfold k; omega)
-  have w : x+y ∣ (2*U)^k := Nat.dvd_trans (show x+y ∣ 2^t*U by
-    rw [← eq]; exact Nat.dvd_mul_left ..) (support 2 t k (by unfold k; omega) (by unfold k; omega) _)
-  have s := Nat.mul_dvd_mul (Nat.mul_dvd_mul u v) w
-  rw [← Nat.mul_pow,← Nat.mul_pow] at s
-  have bound := abc x y _ k l r (Nat.coprime_div_gcd_div_gcd pg) s
-  rw [← eq,Nat.mul_pow]
-  apply Nat.le_trans (Nat.mul_le_mul (Nat.pow_le_pow_right pg (by omega : q ≤ q+1)) bound)
-  rw [Nat.mul_left_comm _ B,← Nat.mul_pow,show g*(3*M*y*(2*U))=6*M*K*U by
-    rw [← ey]; rw [show (6:Nat)=3*2 by decide]; ac_rfl]
-  exact Nat.le_refl _
 
 theorem compression {q B a t M K : Nat} (abc : ABC q B)
     (pm : 0<M) (pk : 0<K) (h : 2^t ∣ 3^a*M+K) :

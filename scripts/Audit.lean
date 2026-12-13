@@ -1,3 +1,4 @@
+import Collatz.FactorCycle
 import Collatz.Factors
 import Collatz.Centered
 import obstructions.ternary.Approach
@@ -316,3 +317,7 @@ import Collatz.Mirror
 #print axioms Collatz.Factors.revisit
 #print axioms Collatz.Factors.cycle
 #print axioms Collatz.Factors.fast
+#print axioms Collatz.Factors.rotated
+#print axioms Collatz.Factors.deficit
+#print axioms Collatz.Factors.min_power
+#print axioms Collatz.Factors.long_cycle
