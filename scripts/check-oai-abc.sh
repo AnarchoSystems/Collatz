@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Optional external check: derive the project's hypothesis
 # `Collatz.Diophantine.ABC q B` (for every q, some B) from Theorem A
-# (`explicit_abc_bound`) of the openai/math Lean release, and print axioms.
+# (`explicit_abc_bound`) of the openai/math Lean release, specialize its sharp
+# higher abc (Theorem B) to integer tuples, and print axioms.
 # Separate from check.sh: different toolchain (v4.34.1) and Mathlib.
 # Needs network on first run (openai/math sparse clone, Mathlib cache).
 set -eu
@@ -18,4 +19,4 @@ ln -sfn vendor/math/lean/OAI OAI
 mkdir -p Collatz
 cp ../../Collatz/ABC.lean Collatz/ABC.lean
 lake exe cache get
-lake build Bridge
+lake build Bridge HigherAbc

@@ -24,8 +24,10 @@ end of MOVING.md for why smoothness or parity averages do not suffice.
   The main Std build still takes it as a hypothesis.
 * `Plane.Vojta`, `Moving.MovingBound`, `Sparse.Subspace`,
   `Range.LogBound`, `Spacing.PowerGap`: still hypotheses. The release's
-  Vojta Theorem A and sharp higher abc are axiom-clean in Lean but are
-  not yet specialized to our statements (BACKLOG, Research).
+  Vojta Theorem A is axiom-clean but not specialized. Its sharp higher
+  abc is specialized to coprime integer tuples as `higher_abc_int`
+  (optional/oai-abc/HigherAbc.lean): n-term abc with exponent 1+ε off one
+  hypersurface depending on n. No module uses it yet.
 
 ## Other checked lines, newest first
 

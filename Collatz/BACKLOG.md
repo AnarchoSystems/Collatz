@@ -98,20 +98,14 @@ with citations. Read the primary sources where they are available.
   F-dependent constants (Langevin), which `MovingBound` does not allow.
   Reuse optional/oai-abc if either becomes available.
 
-* The openai/math release also states, with a Lean proof, Theorem B
-  `OAI.NumberTheory.Vojta.Unbounded.sharp_higher_abc`: for n+1 nonzero
-  terms summing to 0 (n ≥ 2), off one homogeneous P depending on n, ε,
-  tupleHeight ≤ (1+ε)(radical + charge) + C·cost. Over ℚ (F=E=ℚ, b=1)
-  this is n-term abc with exponent 1+ε off a hypersurface. It could
-  replace `Sparse.Subspace` (cycles with boundedly many turns) after
-  unfolding `tupleHeight`, `radical`, `charge`, `cost` over ℚ, but P and
-  C depend on n, so it does not by itself handle an unbounded number of
-  turns (QUEUE E). Built at 0a7d702 in the optional/oai-abc setup
-  (`lake build OAI.NumberTheory.Vojta.Unbounded.SharpHigherAbc`, 883
-  files, no sorry/axiom): depends only on propext, Classical.choice,
-  Quot.sound (Claude, 2026-12-13). Next step: specialize to F=E=ℚ, b=1
-  (Height.logHeight of an integer tuple, primes of 𝓞 ℚ, charge ℚ ℚ = 0)
-  and derive a Std-statable n-term inequality as an optional bridge.
+* Use `higher_abc_int` (optional/oai-abc/HigherAbc.lean, checked
+  2026-12-13): for n+1 nonzero coprime integers summing to 0, off one
+  hypersurface P(n,ε) (P = 1 when n = 2), log max|a_i| ≤ (1+ε)·log R + C
+  for every R divisible by all prime factors. Candidate consumers: the
+  sparse row (replace `Sparse.Subspace` for cycles with boundedly many
+  turns) and any argument whose number of terms stays bounded. P and C
+  depend on n, so it cannot by itself handle unboundedly many turns.
+  Expressing P in Std would need a monomial list as in `Plane.Exceptional`.
 * Open statement 1 (HANDOFF): force many distinct witnesses at one scale
   from one hypothetical bad orbit. The capacity converse (ASSESSMENT.md)
   shows the factory cannot supply them at small b.
@@ -120,6 +114,10 @@ with citations. Read the primary sources where they are available.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* Specialized the release's sharp higher abc to integer tuples:
+  `higher_abc_int` in optional/oai-abc/HigherAbc.lean, standard axioms
+  only, built by scripts/check-oai-abc.sh (Claude).
 
 * Discharged `Diophantine.ABC` externally: optional/oai-abc/Bridge.lean
   proves `∀ q, ∃ B, ABC q B` from openai/math Theorem A (standard axioms

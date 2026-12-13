@@ -88,7 +88,9 @@ Quot.sound, for the bridge and for `explicit_abc_bound` itself; the 569
 imported OAI files contain no sorry, axiom, extern or kernel-skipping
 option. Run `bash scripts/check-oai-abc.sh`. The manuscript is
 unrefereed, but its Lean proof is kernel-checked. Because the toolchains
-differ, the main build still lists ABC as a hypothesis.
+differ, the main build still lists ABC as a hypothesis. The same check
+also proves `higher_abc_int`, the integer form of the release's sharp
+higher abc (n+1 terms, exponent 1+ε, off a hypersurface P(n,ε)).
 Theorem A of the abc manuscript would supply B by raising its
 threshold to the qth power. This hypothesis remains explicit.
 

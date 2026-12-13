@@ -23,3 +23,7 @@ roots = ["Collatz.ABC"]
 [[lean_lib]]
 name = "Bridge"
 roots = ["Bridge"]
+
+[[lean_lib]]
+name = "HigherAbc"
+roots = ["HigherAbc"]
