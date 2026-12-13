@@ -364,6 +364,56 @@ solution, are open here (computational evidence only). Heuristically the
 near misses number about log N and the extra divisibility makes a
 solution very unlikely.
 
+### All exponents h(y) = ((y+1)/2)^n, and a reduction to Wieferich primes
+
+**Lean (`pow_classification`).** For every n ≥ 1 the same analysis
+gives T x = x·((x+1)/2)^n. A preimage d = 2^W·v − 1 needs
+2^W·v^(n+1) + 1 = v^n + 2^N (`pow_pre`). Under `PowPre n` (no such
+solution), the orbit of x is eventually periodic iff oddPart(x) + 1 is a
+power of two. `PowPre 2` is `SquarePre` (`powPre_two`). `PowPre 1` is
+false (`not_powPre_one`): v = 3 gives the exceptional preimage 5 of the
+triangular map.
+
+**Computational.** For each m only v = ⌈2^(m/(n+1))⌉ can satisfy
+0 < v^(n+1) − 2^m < v^n, so scanning m covers all v up to a power of
+two (`scripts/polymaps_powers.py`). With m < 6000 there is no solution
+for 2 ≤ n ≤ 10. That covers v < 2^1999 for n = 2 (previously v < 10⁹)
+and v < 2^545 for n = 10.
+
+**Wieferich reduction (informal, new as far as we found; Claude,
+2026-12-13).** Let n ≥ 2 and suppose (W, v, N) is a solution. The
+equation says 2^N − 1 = v^n·d with d = 2^W·v − 1, and d is prime to v.
+So for every prime p | v with e = v_p(v), v_p(2^N − 1) = n·e exactly.
+Let o_p be the order of 2 mod p, so o_p | N, and let
+w_p = v_p(2^(o_p) − 1) ≥ 1. Lifting the exponent (p odd) gives
+v_p(2^N − 1) = w_p + v_p(N), hence **v_p(N) = n·e − w_p**. Size gives
+2^N < 2^W·v^(n+1) ≤ v^(2n+1), because 2^W divides v^n − 1. So
+**N < (2n+1)·log₂ v**.
+
+* Non-Wieferich primes (w_p = 1) satisfy v_p(N) ≥ (n−1)·e. So if b is
+  the part of v made of such primes, b^(n−1) divides N.
+* If v has no Wieferich factor, then v^(n−1) ≤ N < (2n+1)·log₂ v.
+  This leaves only n = 2 with v ≤ 21 and n = 3 with v = 3, and direct
+  computation excludes all of them.
+* If the only Wieferich factors are the known ones, 1093 (order 364,
+  w = 2) and 3511 (order 1755, w = 2), then N is a multiple of 364 or
+  1755, times 1093^(n·e₁−2)·3511^(n·e₂−2). This exceeds
+  (2n+1)(e₁·log₂1093 + e₂·log₂3511 + log₂N/(n−1)) for every n ≥ 2 and
+  every e₁, e₂. A script check covers n < 60 and e₁, e₂ < 8; larger
+  values only make the left side grow faster than the right.
+
+**Consequence.** For every n ≥ 2, a counterexample to `PowPre n` (so in
+particular to `SquarePre`) has a prime factor p that is a Wieferich
+prime other than 1093 and 3511, so p > 6.7·10^15 (Dorais–Klyve 2011
+search; PrimeGrid reports a later search to about 2^64, not checked
+here). Moreover o_p ≤ N < (2n+1)·log₂ v, and 2^(o_p) > p², since p²
+divides 2^(o_p) − 1. So p must be a square factor of a Mersenne number
+2^o − 1 with o < (2n+1)·log₂ v. Square factors of 2^o − 1 come only from
+Wieferich primes. The remaining open input is therefore a statement about
+Wieferich primes, not a uniform-in-W Diophantine finiteness. Formalizing
+it needs lifting the exponent (Mathlib has `padicValNat.pow_sub_pow`),
+so it belongs in optional Mathlib if done.
+
 ### One odd letter (folklore)
 
 For any polynomial odd branch F with N·F ∈ ℤ[x], a cycle with one odd
@@ -382,7 +432,8 @@ number and computable when F(0) ≠ 0. For 3x+1 this gives y ∣ 1.
 2. **Single-root chain maps.** Linear h = (x+c)/2 is done above (finite
    exceptional sets, Lean for c = 1, 3, 5, 7, and uniformly for odd c ≥ 3
    modulo finitely many equations per c, `lin_uniform`). First n = 2 case
-   ((y+1)/2)² done under `SquarePre` (R16). Remaining:
+   ((y+1)/2)² done under `SquarePre` (R16), and ((y+1)/2)^n for all n under
+   `PowPre n`, which reduces to Wieferich primes above 6.7·10^15. Remaining:
    h = c(y−a)^n/N with n ≥ 2 in general. State
    the preimage equations and decide which instances follow from
    Bugeaud–Shorey or Ljunggren–Nagell type theorems. Each solved family is

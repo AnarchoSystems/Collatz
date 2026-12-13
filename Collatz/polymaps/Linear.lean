@@ -608,4 +608,108 @@ theorem sq_classification (H : SquarePre) {x : Nat} (pos : 0 < x) :
     obtain ⟨W, v, n, hW, hv, v3, e⟩ := sq_pre hd nS hS
     exact absurd e (H W v n hW hv v3)
 
+/-! ## All exponents: `h y = ((y+1)/2)^n`
+
+The same preimage analysis for every `n ≥ 1`. A one-step preimage
+`d = 2^W·v − 1` of `S` needs `2^W·v^(n+1) + 1 = v^n + 2^N`, i.e.
+`v^(n+1) − oddPart(v^n − 1)` is a power of two. For `n = 1` (the triangular
+map) `v = 3` is a solution (`d = 5`); for `2 ≤ n ≤ 10` none is known
+(scripts/polymaps_powers.py). `PowPre n` names the statement. -/
+
+def hpow (n y : Nat) : Nat := ((y + 1) / 2)^n
+
+theorem hpow_pos (n : Nat) : Pos (hpow n) := fun x hx => by
+  unfold hpow
+  exact Nat.pow_pos (by omega)
+
+theorem odd_pow {o : Nat} (ho : o % 2 = 1) (n : Nat) : o^n % 2 = 1 := by
+  rw [Nat.pow_mod, ho, Nat.one_pow]
+
+theorem oddPart_pow {y : Nat} (pos : 0 < y) (n : Nat) : oddPart (y^n) = (oddPart y)^n := by
+  obtain ⟨e, he, ho⟩ := decomp y pos
+  generalize oddPart y = o at he ho
+  subst he
+  rw [Nat.mul_pow, ← Nat.pow_mul, Nat.mul_comm, oddPart_mul (odd_pow ho n), oddPart_two_pow,
+    Nat.mul_one]
+
+theorem pow_eq_one_of {a n : Nat} (hn : 1 ≤ n) (h : a^n = 1) : a = 1 := by
+  rcases Nat.lt_trichotomy a 1 with l | e | g
+  · have : a = 0 := by omega
+    subst this; rw [Nat.zero_pow (by omega)] at h; omega
+  · exact e
+  · have := Nat.one_lt_pow (by omega : n ≠ 0) g; omega
+
+/-- No one-step preimage of `S` for `hpow n`. False for `n = 1`. -/
+def PowPre (n : Nat) : Prop :=
+  ∀ W v N, 1 ≤ W → v % 2 = 1 → 3 ≤ v → 2^W * v^(n+1) + 1 ≠ v^n + 2^N
+
+theorem pow_pre {n d : Nat} (hn : 1 ≤ n) (hd : d % 2 = 1) (nS : oddPart (hpow n d) ≠ 1)
+    (hS : oddPart (hpow n (cstep (hpow n) d)) = 1) :
+    ∃ W v N, 1 ≤ W ∧ v % 2 = 1 ∧ 3 ≤ v ∧ 2^W * v^(n+1) + 1 = v^n + 2^N := by
+  have qpos : 0 < (d + 1) / 2 := by omega
+  obtain ⟨a, ha, hv⟩ := decomp _ qpos
+  generalize hvv : oddPart ((d + 1) / 2) = v at ha hv
+  have h1 : oddPart (hpow n d) = v^n := by
+    unfold hpow; rw [oddPart_pow qpos, hvv]
+  rw [h1] at nS
+  have v3 : 3 ≤ v := by
+    have : v ≠ 1 := fun e => nS (by rw [e, Nat.one_pow])
+    omega
+  have hc : cstep (hpow n) d = d * v^n := by unfold cstep; rw [h1]
+  rw [hc] at hS
+  have dv : d * v^n % 2 = 1 := mul_odd hd (odd_pow hv n)
+  have rpos : 0 < (d * v^n + 1) / 2 := by omega
+  unfold hpow at hS
+  rw [oddPart_pow rpos] at hS
+  have o1 := pow_eq_one_of hn hS
+  obtain ⟨b, hb⟩ := oddPart_eq_one rpos o1
+  refine ⟨a + 1, v, b + 1, by omega, hv, v3, ?_⟩
+  have e1 : d + 1 = 2^(a+1) * v := by
+    have : 2^(a+1) * v = 2 * (2^a * v) := by rw [Nat.pow_succ]; grind
+    omega
+  have e2 : d * v^n + 1 = 2^(b+1) := by
+    have : 2^(b+1) = 2 * 2^b := by rw [Nat.pow_succ]; omega
+    omega
+  have e3 : (d + 1) * v^n = 2^(a+1) * v^(n+1) := by rw [e1, Nat.pow_succ]; grind
+  rw [Nat.add_mul, Nat.one_mul] at e3
+  omega
+
+/-- Under `PowPre n` (`n ≥ 1`), the orbit of `x > 0` under
+`x ↦ x·((x+1)/2)^n` (odd `x`), `x ↦ x/2` (even `x`) is eventually periodic
+iff `oddPart x + 1` is a power of two. -/
+theorem pow_classification {n : Nat} (hn : 1 ≤ n) (H : PowPre n) {x : Nat} (pos : 0 < x) :
+    (∃ k p, 0 < p ∧ orbit (hpow n) x (k + p) = orbit (hpow n) x k) ↔
+      ∃ e, oddPart x + 1 = 2^e := by
+  rw [← decidePre_correct (hpow_pos n) (M := 0) _ pos]
+  · obtain ⟨_, _, co⟩ := decomp x pos
+    have qpos : 0 < (oddPart x + 1) / 2 := by omega
+    have key : oddPart (hpow n (oddPart x)) = 1 ↔ ∃ e, oddPart x + 1 = 2^e := by
+      unfold hpow
+      rw [oddPart_pow qpos]
+      constructor
+      · intro h
+        obtain ⟨e, he⟩ := oddPart_eq_one qpos (pow_eq_one_of hn h)
+        exact ⟨e + 1, by rw [Nat.pow_succ]; omega⟩
+      · rintro ⟨e, he⟩
+        cases e with
+        | zero => simp at he; omega
+        | succ e =>
+          rw [show (oddPart x + 1) / 2 = 2^e by rw [he, Nat.pow_succ]; omega,
+            oddPart_two_pow, Nat.one_pow]
+    rw [← key]
+    unfold decidePre preSearch
+    by_cases h : oddPart (hpow n (oddPart x)) = 1
+    · simp [h]
+    · simp [h]; omega
+  · intro d hd nS hS
+    obtain ⟨W, v, N, hW, hv, v3, e⟩ := pow_pre hn hd nS hS
+    exact absurd e (H W v N hW hv v3)
+
+/-- `PowPre 1` fails (`v = 3`, `W = 1`: `d = 5`, `5·3 + 1 = 16`), matching the
+exceptional preimage `5` of the triangular map. -/
+theorem not_powPre_one : ¬ PowPre 1 := fun H => H 1 3 4 (by decide) (by decide) (by decide) rfl
+
+/-- `PowPre 2` is `SquarePre`. -/
+theorem powPre_two : PowPre 2 ↔ SquarePre := Iff.rfl
+
 end Collatz.Polymaps

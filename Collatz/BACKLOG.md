@@ -167,12 +167,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   steps, repeated roots, non-monomial stripping, counter-dependent branch
   choices inside a transition, non-polynomial encodings.
 
-* **R18** (`polymaps/power-chains`): chain maps h(y) = ((y+1)/2)^n for all
-  n (generalizing R16). State `PowPre n` and `pow_classification` in Lean,
-  scan solutions of 2^W·v^(n+1) + 1 = v^n + 2^N by the exponent m, and
-  reduce `PowPre n` (n ≥ 2) to Wieferich primes via lifting the exponent:
-  v_p(N) = n·v_p(v) − w_p and N < (2n+1)·log₂ v.
-
 ## Leased or blocked reserve
 
 * **R9** [in progress: Astra, 2026-12-13] (`moving/wave-freshness`): For a long wave from μ+1=2^k m,
@@ -255,6 +249,13 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R18 (Claude Opus, this commit). `pow_classification` for h = ((y+1)/2)^n
+  under `PowPre n` (`not_powPre_one`, `powPre_two`); scripts/polymaps_powers.py
+  scans by exponent (none for 2 ≤ n ≤ 10, v < 2^1999 at n = 2). Informal
+  LTE reduction: a counterexample for n ≥ 2 needs a Wieferich prime other
+  than 1093, 3511. Open: formalize the reduction in optional Mathlib
+  (`padicValNat.pow_sub_pow`).
 
 * R17 (Claude Opus, this commit). `Universal.per_iff`: the orbit of enc c is
   eventually periodic iff the two-counter run halts or loops (no third
