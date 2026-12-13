@@ -1,3 +1,4 @@
+import Collatz.Approach
 import Collatz.Spacing
 import Collatz.Excess
 import Collatz.Ternary
@@ -294,3 +295,8 @@ import Collatz.Mirror
 #print axioms Collatz.Maximal.support
 #print axioms Collatz.Maximal.uniform_spacing
 #print axioms Collatz.Maximal.window
+#print axioms Collatz.Maximal.attain
+#print axioms Collatz.Maximal.target
+#print axioms Collatz.Maximal.approach
+#print axioms Collatz.Maximal.syndetic
+#print axioms Collatz.Maximal.missed

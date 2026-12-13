@@ -191,3 +191,37 @@ bounded orbit `bounded_seed` disposes of successes regardless of m.
 The mirror supplies the factor 49/50. Positivity of the ordinary
 correction enters both the affine lower bound and the bounded seed
 argument. The proof gives no rule forcing any mirror return.
+
+## Fixed precision does not force the meeting
+
+[Approach.lean](Approach.lean) gives a positive result about *every*
+hypothetical escaping orbit w. For each fixed A, `Maximal.syndetic`
+supplies W independent of w. For all sufficiently large D, some
+E in [D,D+W] is the odd count at a tight state of w. Increasing A
+makes the relative deficit below 5·2^r arbitrarily small. The clock
+counts odd inputs. No bound on the number of even steps is required.
+
+To see the mechanism, set B=6(A+1). The near-powers lemma gives
+3^j/2^e slightly below 1. Multiply repeatedly by this ratio until
+crossing a dyadic threshold scaled by B/(B+1). This gives an odd
+count increment d≤W and a dyadic multiple R of 5 with
+
+    (B+1)3^d x ≤ B R ≤ (B+3)3^d x.
+
+Take the actual segment with d odd inputs starting from x. Its final
+value exceeds the multiplicative prediction by at most 3^d. Escape
+makes this additive error small compared with the final value
+uniformly for d≤W. The deliberate downward offset leaves enough room
+to stay below the target, as proved in `approach`.
+
+Now fix **both** A and H. In each sufficiently late block of
+(seeds H + 1)(W + 1) consecutive odd counts there are more distinct
+tight observations than possible successful thresholds. Thus at least
+one tight observation has no successful meeting for **any** permitted
+choice of x,k,n,z,s. This is `Maximal.missed`. The quantifiers matter.
+The result is conditional on escape, and does not exclude isolated
+exact meetings. It prevents using fixed relative precision as a
+sufficient local test for such meetings on an escape without a new
+argument. The approach theorem requires divergence to infinity.
+Neither the cycle at 1 nor the mirror cycles at 5 and 17 satisfy that
+premise. Bounded trajectories are covered separately by `bounded_seed`.
