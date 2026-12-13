@@ -1,3 +1,4 @@
+import Collatz.Moving
 import Collatz.Dwell
 import Collatz.Crossings
 import Collatz.Tracking
@@ -473,3 +474,9 @@ import Collatz.Mirror
 #print axioms Collatz.Range.residents
 #print axioms Collatz.Range.charge
 #print axioms Collatz.Range.dwell
+#print axioms Collatz.Moving.affine
+#print axioms Collatz.Moving.ordered
+#print axioms Collatz.Moving.union_bound
+#print axioms Collatz.Moving.sparse
+#print axioms Collatz.Moving.log_window
+#print axioms Collatz.Moving.escape

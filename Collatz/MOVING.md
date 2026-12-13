@@ -2,8 +2,8 @@
 
 Active lead from the [tensor investigation](../obstructions/tensors/README.md).
 The source is [The abc conjecture, Theorem B](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf),
-family 383. Treat it as an external hypothesis. The following application
-is a paper argument pending Lean verification of the reduction.
+family 383. Treat it as an external hypothesis. The following outline
+is supplemented by a [checked conditional reduction](#lean-handoff).
 
 For r≥2 positions i≤N with distinct cumulative odd counts, put
 A_i=3^a_i, D_i=2^i, C_i=D_i x_i−A_i x. Select the squarefree form
@@ -42,3 +42,40 @@ normalized intercepts. The same argument applies to the union of
 prime divisors of z_i at arbitrary positions. The mirror has z=2x−1
 and correction −1. For fixed +b use z=2x+b. The open question is
 whether a counterexample must force a radical loss at many positions.
+
+## Lean handoff
+
+[Moving.lean](Moving.lean) checks both routes in one proof.
+`MovingBound r K` is the explicit integer hypothesis. For affine
+factors with positive slopes and nonnegative intercepts bounded by
+H≥2, strictly ordered roots up to sign, and values supported on R,
+it asserts z^(2r−3) ≤ H^K R². Supported means dividing some power
+of R. Existence of K for each fixed r≥2 follows on paper from the
+manuscript statement above by absorbing constants and the coefficient
+height into K. This existence has not been proved in the repository.
+
+The observable is (c+1)x+c with c=0 or 1. Its one-step correction
+is 1 on an odd input and c otherwise. The proof uses the sharper
+bound B_i+2^i≤3^i for the accumulated correction B_i, and takes
+H=3^(N+1). Every pair of selected positions has increasing normalized
+intercepts if the earlier one has positive correction. Thus the
+ordinary test uses odd inputs, the centered test allows all inputs.
+`union_bound` counts the joint prime support, without charging
+twice for common prime factors.
+
+For d≥2 let K be the constant for r=2d and put L=2K+2+4(d−1).
+The checked `log_window` says that whenever x>2^((N+1)L), at most
+2d−1 eligible positions in 0 through N can have rad(z_i)^d ≤
+z_i^(d−1). In Lean, `Cheap` uses an existential positive support R
+with R^d≤z_i^(d−1), avoiding a factorization library. For example
+with d=2 there cannot be four perfect squares among the eligible
+observations. The checks for c=0 and c=1 are separate.
+`escape` gives both conclusions for every sufficiently late start
+of one escaping orbit for each fixed N. The additional density
+argument and the extensions to other translations are on paper.
+
+What is missing is a source of many highly repeated prime factors.
+A large smooth number can be squarefree and need not be Cheap.
+Likewise, a neutral average parity multiplier controls only the
+prime 2 removed during the dynamics. It gives no direct loss in
+the radical of the remaining odd state.
