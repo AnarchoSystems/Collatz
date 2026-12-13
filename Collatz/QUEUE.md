@@ -299,8 +299,9 @@ for checked prime and composite cases, including the obstruction for
 two fixed affine maps. [R2](../obstructions/HORIZON.md#exceptional-primes)
 handles prime moduli with ord_q(4) a power of three.
 [R7](../obstructions/HORIZON.md#all-moduli-coprime-to-six) gives
-24q² + 10q + 2 log₄ x for every q coprime to six. The general Std
-theorem remains nonconstructive.
+24q² + 10q + 2 log₄ x for every q coprime to six.
+[R5](../obstructions/HORIZON.md#ternary-unit-classes) covers q·3^k
+when x is prime to 3. The general Std theorem remains nonconstructive.
 
 **Partial (computational).** [steer.py](../scripts/steer.py) computes
 τ(q,m), the first t at which some multiple of q has T^t = m, by exact

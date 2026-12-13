@@ -60,9 +60,9 @@ on the accumulated digit sums for one fixed positive start?
 ## Other active tests
 
 [Explicit steering](obstructions/HORIZON.md#all-moduli-coprime-to-six)
-now covers all progression moduli coprime to six. Can the time bound
-be extended to powers of two and three while keeping its dependence on
-the starting offset logarithmic?
+covers all progression moduli coprime to six and extends to
+[ternary unit classes](obstructions/HORIZON.md#ternary-unit-classes).
+Can a short forward prefix handle the remaining progressions?
 
 [Tracking ternary bands](Collatz/RANGE.md#changes-of-ternary-band) records when an orbit changes scale. For [histories within a factor three](Collatz/RANGE.md#a-factor-of-three-preserves-almost-all-parity-information), just one more integer from 0 to k determines the entire k-step parity word.
 A simple cycle requires [at least order √t upward crossings](Collatz/RANGE.md#counting-upward-crossings) over all ternary boundaries, using the same external logarithm bound as the range estimate.

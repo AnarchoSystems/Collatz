@@ -64,3 +64,6 @@ import Sieve
 #print axioms Collatz.Steer.coprime_ready
 #print axioms Collatz.Steer.uniform_time_coprime
 #print axioms Collatz.Steer.mixed133
+#print axioms Collatz.Steer.raise_ready
+#print axioms Collatz.Steer.turn_unit
+#print axioms Collatz.Steer.uniform_time_ternary

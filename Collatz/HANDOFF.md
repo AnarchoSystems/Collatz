@@ -38,11 +38,14 @@ many distinct primes give no positive density bound.
 
 ## Other checked lines, newest first
 
+* [Ternary unit classes](../obstructions/HORIZON.md#ternary-unit-classes)
+  (R5, Astra). `Steer.uniform_time_ternary` handles q·3^k and x prime
+  to 3 with a logarithmic offset cost. R6 can apply it after forcing
+  one odd step, since the image of an odd input is prime to 3.
+
 * [All moduli coprime to six](../obstructions/HORIZON.md#all-moduli-coprime-to-six)
   (R7, Astra). Optional Mathlib `Steer.uniform_time_coprime` gives
-  24q² + 10q + 2 log₄ x for every such q. For R5 use `coprime_ready`
-  and preserve q while raising the level by lifts with exponents
-  divisible by the period from `mixed_period`. R6 handles the prefix.
+  24q² + 10q + 2 log₄ x for every such q.
   The same-integer collision in D2 remains open.
 
 * [Exceptional primes](../obstructions/HORIZON.md#exceptional-primes)

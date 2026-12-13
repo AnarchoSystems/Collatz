@@ -258,8 +258,38 @@ sets. The general Lean theorem is for +1. For a signed translation B
 the swap difference acquires a factor B, preserving the cosets when B
 is a unit. Shared factors can obstruct +5 as in R1. For both cycles and
 escape the bound still permits distinct ancestors in one progression.
-It supplies no collision or contradiction. The powers of 2 and 3 in
-the progression modulus still require separate arguments.
+It supplies no collision or contradiction. R5 below handles powers of
+three for unit starting classes.
+
+### Ternary unit classes
+
+R5, Astra, 2026-12-13. [Ternary.lean](../optional/sieve/Sieve/Ternary.lean)
+proves `Steer.uniform_time_ternary`. For q > 0 coprime to 6, k ≥ 0,
+and x and m prime to 3, some x + q·3^k·j reaches m within
+
+    24q² + 6q + (4q+1)3^k + floor(log₂ x)
+
+shortcut steps. The q = 1 case includes pure powers of three.
+
+Choose the final doubling exponent a first. Starting at the binary
+digit length of x, at most 3^k consecutive choices suffice to make
+−2^a ≡ x modulo 3^k. This uses `Progressions.power_to_unit`, reducing
+its exponent modulo φ(3^k). The digit length ensures 2^a > x.
+Prepare m as in R7, then ask `coprime_ready` for the class 2^(−a)x
+modulo q. The resulting z is −1 modulo 3^(i+1). For j from i to i+k−1,
+multiply by 4^(3^j n s) with s in {0,1,2}. Since 3 ∤ n, this allows
+all three lift digits. Since 3^i n is a period modulo q, it leaves
+the q class unchanged. These lifts cost at most 4q·3^k steps in total.
+After the final doublings the two congruences combine and the ancestor
+exceeds x. Read the construction in reverse for the forward orbit.
+
+[Finite controls](../scripts/steer_ternary.py) start with a supplied
+ready residue for translations +1, −1 and +5. Each passes 1,340 tests
+with q in {1,7,25,133}, k from 0 to 4, and x ≤ 100 prime to 3.
+They check the lifting and doubling arithmetic only. For +5 at q = 25
+the supplied residue need not be reachable from the target, as R1
+explains. The unit constraint on x is needed by the doubling step.
+No conclusion about cycles or escape follows from hitting a class.
 
 ## H2. Divergence and S-unit equations (Verger-Gaugry)
 

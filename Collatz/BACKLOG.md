@@ -122,7 +122,7 @@ the literature map and handoff, separating claims from verified results.
 
 These are bounded starting points, not claimed results or invitations to
 external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. Four credible tasks are listed; capacity
+leased or blocked when appropriate. Three credible tasks are listed; capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 * **R4** (`steer/level-hypothesis`): In the optional Mathlib project,
@@ -133,13 +133,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   entry, or record the precise missing library lemma. This formalizes a
   premise, not a cycle or escape separator.
 
-* **R5** (`steer/ternary-extension`): Extend R7 to progressions of
-  modulus q·3^k with starting class prime to 3. Raise the ready level
-  to at least k, then prepend a prescribed number of doublings to match
-  the unit class modulo 3^k, compensating modulo q before steering.
-  Use `coprime_ready` and `mixed_period` in Mixed.lean. At levels j ≥ i
-  choose the lift exponent divisible by n·3^j to preserve q. Include
-  the final lift above x in the time bound.
 * **R6** (`steer/prefix-extension`): Given a time bound for unit
   starting classes modulo q·3^k as in R5, reduce general progressions
   2^a·3^k·q to these by a fixed forward prefix. Use `Core.lean` affine
@@ -156,6 +149,14 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   estimate that a D2 collision argument would need.
 
 ## Leased or blocked reserve
+
+* **R5** [in progress: Astra, 2026-12-13] (`steer/ternary-extension`): Extend R7 to progressions of
+  modulus q·3^k with starting class prime to 3. Raise the ready level
+  to at least k, then prepend a prescribed number of doublings to match
+  the unit class modulo 3^k, compensating modulo q before steering.
+  Use `coprime_ready` and `mixed_period` in Mixed.lean. At levels j ≥ i
+  choose the lift exponent divisible by n·3^j to preserve q. Include
+  the final lift above x in the time bound.
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
