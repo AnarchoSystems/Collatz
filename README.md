@@ -1,5 +1,9 @@
 # Collatz in Lean 4
 
+[![Collatz proved?](https://github.com/AnarchoSystems/Collatz/actions/workflows/collatz-proof.yml/badge.svg?branch=main)](https://github.com/AnarchoSystems/Collatz/actions/workflows/collatz-proof.yml) [![Research health](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml)
+
+The first badge is intentionally red until an unconditional proof of the reference statement passes Lean and the standard-axiom audit. Red can also mean infrastructure failure; green is a machine-check result, not independent mathematical acceptance. Research health checks the normal builds, audited axioms, reference equivalence, sampled A5 and lease tests. See [reference statement](optional/sieve/Sieve/ReferenceCollatz.lean), [proof target](optional/sieve/ProofTarget.lean) and [research leases](coordination/README.md).
+
 **The conjecture is open in this repository.** This is an experimental
 collaboration with AI models. A reduction with an unproved premise is
 a research question, and a failed proof method need not be a false theorem.
