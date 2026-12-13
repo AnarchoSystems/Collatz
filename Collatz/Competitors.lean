@@ -3,7 +3,7 @@ import Collatz.MaximalMirror
 namespace Collatz.Maximal
 open Family
 
-private theorem floor5 {z s t : Nat} (e : Mirror.run z s = Mirror.run 5 t) : 5 ≤ z := by
+theorem floor5 {z s t : Nat} (e : Mirror.run z s = Mirror.run 5 t) : 5 ≤ z := by
   apply Nat.le_of_not_gt; intro l
   have sm (i : Nat) : Mirror.run z i < 5 := by
     clear e
@@ -46,7 +46,7 @@ theorem mirror_allowance {z s t d : Nat} (l : s≤t)
 
 /-- Recover a mirror ancestor using the ternary digits common to
 the positive endpoint and the negated mirror endpoint. -/
-private theorem partner {s t k z d : Nat}
+theorem partner {s t k z d : Nat}
     (h : run z s + Mirror.run 5 t = 3^Mirror.odds 5 t*k)
     (a : Mirror.odds 5 t=odds z s+d) :
     ∃ u, Mirror.run u s=Mirror.run 5 t ∧ Mirror.odds u s=odds z s ∧
@@ -91,7 +91,7 @@ theorem short {z s t k : Nat} (l : s≤t)
   have : t-s<2^(t-s) := Nat.lt_two_pow_self
   omega
 
-private theorem suffix {z s a : Nat} (l : a≤odds z s) :
+theorem suffix {z s a : Nat} (l : a≤odds z s) :
     ∃ i≤s, odds (run z i) (s-i)=a := by
   induction s generalizing z with
   | zero =>
@@ -188,7 +188,7 @@ theorem shadow {x k t : Nat} (h : x+5=2^t*k) :
       Nat.mul_assoc]
     exact ih _ _ f q
 
-private theorem terminal {z i : Nat} (l : 0<odds z i) : run z i%3≠0 := by
+theorem terminal {z i : Nat} (l : 0<odds z i) : run z i%3≠0 := by
   induction i generalizing z with
   | zero => contradiction
   | succ i ih =>

@@ -1,3 +1,4 @@
+import Collatz.Ternary
 import Collatz.Competitors
 import Collatz.MaximalMirror
 import Collatz.Maximal
@@ -259,3 +260,8 @@ import Collatz.Mirror
 #print axioms Collatz.Maximal.longer
 #print axioms Collatz.Maximal.one_more
 #print axioms Collatz.Maximal.immune
+#print axioms Collatz.Maximal.pairs5
+#print axioms Collatz.Maximal.shift5
+#print axioms Collatz.Maximal.strip_extra
+#print axioms Collatz.Maximal.protected_start
+#print axioms Collatz.Maximal.arbitrary_budget
