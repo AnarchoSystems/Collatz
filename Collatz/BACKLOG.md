@@ -147,6 +147,11 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   two-counter encoding with additive structure, or an invariant that
   forces decidability for one quadratic branch. Test on the sweep
   (scripts/polymaps_quadratic.py) first.
+  Progress (Claude, 2026-12-13): single-step no-go for polynomial-in-powers
+  encodings (COMPUTABILITY.md): one polynomial step plus stripping by one
+  prime carries one counter. scripts/polymaps_slow.py: only one-parameter
+  slow families in 512 modulus-2 maps. Open: multi-step transitions or
+  other encodings.
 * **R13** (`polymaps/one-counter`): Lean proof of the one-prime
   multiplicative case. For x ↦ (a_r/p^(j_r))·x on residues mod m, show that
   eventual periodicity of each orbit is decidable, via the deterministic

@@ -196,6 +196,33 @@ classification splits.
   one prime simulates one counter (the 2^j+1 family is an example).
   Q1′ asks whether two counters can be simulated.
 
+**Single-step no-go (informal, new as far as we found).** Let a state
+family be x = f(X_1, …, X_s) with f a nonconstant polynomial and
+X_j = q_j^(a_j). Let one branch with squarefree P of degree d ≥ 2 send
+x to (garbage)·(next state), where the next state is f∘σ (σ rescales
+the variables, e.g. X_1 ↦ 2X_1), identically in the X_j. With
+K = (f − r)/m this means P(K) = c·M·f∘σ, with M a monomial. Over Q̄ the
+factors K − θ_i of P(K) all have degree n = deg f and differ pairwise by
+nonzero constants. So no variable divides two of them. If X divides
+F_1 and Y divides F_2, setting Y = 0 gives F_1(X, 0) = θ_2 − θ_1 ≠ 0,
+which is impossible because X divides F_1. Hence M lies in a single
+factor F_1 = M·g_1, and comparing degrees gives
+deg M = (d−1)n ≤ n − deg g_1, which forces **d = 2, g_1 constant and
+K = θ_1 + c·M**. The state therefore depends on the exponents only
+through the monomial M. With one contraction prime p the garbage must
+be a power of p, so M records only one integer combination of the
+exponents: one counter. With two primes, M = 2^a·3^b separates a and b,
+which is exactly why Universal.lean works. Limits: this covers
+transitions made of one polynomial step plus stripping, and
+polynomial-in-powers encodings. Multi-step transitions through
+intermediate classes and other encodings remain open.
+
+Computational check: `scripts/polymaps_slow.py` scans 512 maps
+T(2k) = k, T(2k+1) = a₂k² + a₁k + a₀ for starts below 1500 that neither
+cycle nor exceed 10¹⁵⁰ within 6000 steps. Only four maps have such
+orbits, each a single one-parameter family with odd parts 2^j + 1,
+2^j − 1 or 2^j + 3. No two-parameter family appears.
+
 ### The divisor-chain class (Lean)
 
 T(2k) = k and T(x) = x·h(x) for odd x. The odd points of every orbit
