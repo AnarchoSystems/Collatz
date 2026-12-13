@@ -170,15 +170,25 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
-## Leased or blocked reserve
+* **R22** (`polymaps/odd-factor`): In the 119 permutation quadratics
+  of scripts/polymaps_quadratic.py, test reducible P(k) with an
+  always-odd affine factor eventually exceeding 2k+1. Prove PER and
+  REACH decidable when oddPart(P(k)) grows strictly beyond a finite
+  threshold even with unbounded halving runs. Reuse Rank.lean on
+  accelerated odd returns. Include even targets between odd inputs,
+  zero and arbitrary starts. Test boundaries when the surviving
+  affine factor equals 2k+1 or falls below it.
 
-* **R20** [in progress: Astra, 2026-12-13] (`polymaps/residue-graph`): Test a sufficient decision procedure
-  for PER and REACH on the quadratic sweep. Refine modulo powers of 2.
-  Require closed growing components (all simple cycle compositions
-  eventually strictly increase at every rotation) and strictly decreasing
-  simple cycles elsewhere. Prove a threshold by erasing simple cycles
-  using eventual monotonicity on all short paths. Start with odd x ↦ x²+1,
-  even x ↦ x/2 modulo 4. Check why ordinary, mirror and +5 fail.
+* **R23** (`moving/whole-cycle`): Test whether R21 gives a lower
+  bound on the number of distinct primes across a full cycle in terms
+  of its minimum m, independent of period. Use N ≍ √log m and
+  shifted values to get N distinct primes. For actual inputs, choose
+  a window starting at the minimum and use the necessary odd count.
+  Compare with the stronger product bounds from R19 and MovingBound.
+  Test mirror and +5. Check whether scaling examples in the family
+  rule out an upper bound from cycle closure alone.
+
+## Leased or blocked reserve
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
@@ -251,6 +261,10 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R20 (Astra, dc0fb88). Rank.lean proves PER and REACH decision
+  under persistent growth, including bounded stripping. Graph argument
+  informal. 207 of 428 quadratic maps pass, none of the 119 permutations.
 
 * R21 (Astra, fb9b204). Exclusive.lean uses ABC 1 B to force an
   exclusive prime at all but one selected position in high arbitrary
