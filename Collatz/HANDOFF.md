@@ -35,9 +35,10 @@ minimum above L·b, and one b serving all prefixes with a count.
   exponent ≈ 0.747; per-prefix H₂(φ) is impossible, see QUEUE F2) while
   keeping its quantifiers. Checked: the chain lemma
   (`chain_large`), the affine slot formula (`Slots.correction_fill`)
-  and the class hit bound (`class_hits`). Next: step 2 (large
-  deviations for runs of bounded-gap slots) and step 4 (sieve over
-  classes).
+  the class hit bound (`class_hits`), the class large-prime count
+  (`class_large`), `core_abstract` and the per-class sieve
+  (`class_sieve`). Next: step 2 (most completions lie in classes with
+  many bounded-gap runs) and the sum over classes via `frame`.
 * **F1 (routine).** The asymptotic form of `fiber_count`.
 * **Separators.** Use the fiber view in STRATEGY.md. A b = 1 property
   counts only if some fiber b < D lacks it. The open target is a
@@ -69,5 +70,6 @@ minimum above L·b, and one b serving all prefixes with a count.
 
 * **Weaker models:** F1, F2 step 2 (counting classes with many runs), bridging to the Merle statements, B-section
   scripts, doc maintenance, the constructive rewrite of `no_block`.
-* **Frontier reasoning:** F2 step 4 (sieve summed over classes), and
+* **Frontier reasoning:** F2 final assembly (sum of `class_sieve` over the
+  pair classes of each prefix, parameters as in `Final.parameters`), and
   separator search (open statement 2).
