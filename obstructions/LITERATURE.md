@@ -55,6 +55,15 @@ in full.
 | D = 1 only for 4−3 (`Invariants.unit_denominator`) | Special case of Catalan/Mihăilescu, elementary mod 8. | **Known.** |
 | gcd(x,b) invariant along orbits (`Invariants.gcd_run`) | Standard for 3x+k with gcd(k,6)=1 (the reduction to primitive cycles in Lagarias 1990). | **Known.** |
 
+### External Lean formalizations
+
+See [PRIMARY_SOURCES.md](PRIMARY_SOURCES.md), section "Verification notes".
+The Merle stack (CC BY 4.0) already proves most of Lagarias 1990, except
+Thm 3.3 and 4.3. It also proves Halbeisen–Hungerbühler 1997 and Steiner's
+1-cycle theorem. Our `SieveProof.fiber_count` is the finite core of Lagarias
+Thm 3.3 combined with high minima and a prefix. Its pigeonhole is Lagarias's.
+The combination with `high_cycle` and the cycle conversion are ours.
+
 ## Known dead ends from the literature
 
 Use these before proposing a direction. Each names what a proof would

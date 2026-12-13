@@ -199,3 +199,57 @@ The post explicitly notes the obstacle when q exceeds the cube volume.
 
 No Lean execution or independent novelty certification was performed
 for these notes. Existing Lean code was not changed.
+
+## Verification notes (second session, 2026-12-13)
+
+**External formalizations, checked.**
+
+- collatz-workbench (KokunoYumeto): the Lagarias file is a careful
+  *paper* audit, not Lean. Its only Lean (`GeneralizedResidueItinerary`,
+  Mathlib v4.31) counts residue itineraries of generalized maps over
+  ZMod. The repository has **no license**, so do not copy code.
+- Merle stack, [Zenodo 10.5281/zenodo.24041065](https://doi.org/10.5281/zenodo.24041065),
+  **CC BY 4.0**, Lean 4.34 / Mathlib v4.34. From the inspected statement
+  files (`lagarias1990/Lagarias/*_Enonces.lean`), it proves the following
+  with no sorry:
+  * Lagarias 1990 Thm 2.1, Cor. 2.1a (fixed-weight injectivity), 2.1b,
+    the Q[(2)] denominator facts, (4.4), (4.5), (4.8);
+  * Thm 3.1 (with 6/5 unconditionally, 5/4 under a named PNT hypothesis)
+    and Thm 3.2 (under a named Baker–Fel'dman hypothesis);
+  * Thms 3.4, 3.5, 4.1 (with the repaired core `cntRes n M r ≤
+    (m+1)2^(n−m)` when 3^m ≤ M) and 4.2 (constant 4n⁴).
+  * Out of scope there: **Theorem 3.3 (the cycle count) and 4.3**.
+  * The same stack proves Halbeisen–Hungerbühler 1997 and Steiner's
+    1-cycle theorem, the latter without hypothesis in `logs23/`.
+
+  Its conventions are `C v` and `d v` over ℤ and ℚ, so reuse needs a
+  bridge to `Family.correction`. CC BY permits adaptation with
+  attribution. We have not built it.
+- ccchallenge.org lists Lean formalizations, mostly AI-assisted and
+  mostly unaudited: Böhm–Sontacchi (tcosmo, "audited"), Eliahou 1993,
+  Hercher 2023, Tao 2022 (three entries, partial), Lagarias 1990 (Merle).
+  Simons–de Weger, Steiner 1981, Everett and Applegate–Lagarias have
+  none.
+
+**Consequences for our queue.**
+
+- Do not re-prove Lagarias 4.1/4.2. If a concentration bound is needed,
+  bridge to the Merle statement or reprove the short core (a few dozen
+  lines with `Fiber.correction_inj` and `Pump.correction_append`).
+- Theorem 3.3's pigeonhole is now ours in finite form, combined with high
+  minima and a prefix: `SieveProof.fiber_count`.
+
+**Checks of the reconstruction above.**
+
+- The high-minimum condition (3L+1)D ≤ 3^a is exactly the hypothesis of
+  `Family.high_cycle`. Confirmed in `Fiber.realize_reduced`.
+- The concentration comparison for the winning b is right in exponent: a
+  fiber with b ≤ β needs (D/β) | C. With 3^m ≤ D/β, at most
+  (m+1)2^(t−m) words qualify, with m ≈ φt. That is 2^((1−φ)t+o(t)) words
+  against the 2^((H₂(φ)−o(1))t) words of weight ≈ φt. So the winning b
+  grows exponentially. It is not shown to be 2^(t−o(t)).
+- "Theorem 3.4 already gives padding": right, and Merle proves it. Pump's
+  remaining distinctions are b ≡ 1 mod M and the certified unique
+  minimum (`Pump.certificate`).
+- Belaga–Mignotte's year: the printed volume says 1998, the bibliography
+  1999. Both refer to Exp. Math. 7(2).
