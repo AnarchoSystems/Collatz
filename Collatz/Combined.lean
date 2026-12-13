@@ -292,8 +292,8 @@ theorem count_le (p : List Bool) : count p ≤ p.length := by
 /-- The frame of A5 for arbitrary words: g, t, a and b are fixed first.
 **Every** word of length t and weight a accepted by the sieve conditions
 gives a primitive high cycle through x = C/g. -/
-theorem frame_gen (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (T : Nat → Nat) :
-    ∃ g, 0<g ∧ g.Coprime 6 ∧ ∀ N0, ∃ t a b : Nat, T g ≤ t ∧ N0 ≤ t ∧ L<b ∧ b%M = r%M ∧
+theorem frame_gen (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) :
+    ∃ g, 0<g ∧ g.Coprime 6 ∧ ∀ N0, ∃ t a b : Nat, N0 ≤ t ∧ L<b ∧ b%M = r%M ∧
       b%2=1 ∧ b%3≠0 ∧ a < t ∧ t ≤ 2*a ∧ 4*a ≤ 3*t ∧ ∃ D : Nat,
         D < 2^t ∧ D.Coprime 6 ∧ g ∣ D ∧ D/g = b ∧
         ∀ v : List Bool, v.length = t → count v = a → g ∣ Family.correction v →
@@ -304,7 +304,7 @@ theorem frame_gen (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (T : Nat → Nat) 
   obtain ⟨k,g,P,G,k1,gpos,cg,pP,_,cong⟩ := setup M r pm cr
   refine ⟨g,gpos,cg,fun N0 => ?_⟩
   let c := 3*L+1
-  let N := T g+N0+8+3*c*g*(L+1)
+  let N := N0+8+3*c*g*(L+1)
   obtain ⟨I,J,lJ,w1,w2⟩ := window c k P N (by omega) k1 pP
   have eq := cong I J
   generalize ht : 2*k+P*I = t at w1 w2 eq
@@ -375,7 +375,7 @@ theorem frame_gen (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (T : Nat → Nat) 
     have := Nat.le_of_mul_le_mul_left this (show 0<3*c by omega)
     have := Nat.le_of_mul_le_mul_left this gpos
     omega
-  refine ⟨t,a,b,by omega,by omega,lb,bM,ob,b3,a_t,t2a,a43,D,by omega,coprime6 Dpos D3,gD,rfl,
+  refine ⟨t,a,b,by omega,lb,bM,ob,b3,a_t,t2a,a43,D,by omega,coprime6 Dpos D3,gD,rfl,
     fun v vl vc gC cop => ?_⟩
   let C := Family.correction v
   let x := C/g
@@ -402,10 +402,10 @@ theorem frame (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (T : Nat → Nat) :
             (Family.correction (word p w o z)/g) ∧
           (word p w o z).length = t ∧
           ∀ k, L*b < runB b (Family.correction (word p w o z)/g) k := by
-  obtain ⟨g,gpos,cg,fr⟩ := frame_gen M L r pm cr T
+  obtain ⟨g,gpos,cg,fr⟩ := frame_gen M L r pm cr
   refine ⟨g,gpos,cg,fun N0 => ?_⟩
-  obtain ⟨t,a,b,h1,h2,lb,bM,ob,b3,a_t,t2a,a43,D,hD,cD,gD,eDb,all⟩ := fr N0
-  refine ⟨t,b,h1,h2,lb,bM,ob,b3,fun p pl => ?_⟩
+  obtain ⟨t,a,b,h1,lb,bM,ob,b3,a_t,t2a,a43,D,hD,cD,gD,eDb,all⟩ := fr (T g+N0)
+  refine ⟨t,b,by omega,by omega,lb,bM,ob,b3,fun p pl => ?_⟩
   have cp := count_le p
   let n := t/8
   let o := a-count p-n

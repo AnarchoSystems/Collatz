@@ -31,7 +31,8 @@ minimum above L·b, and one b serving all prefixes with a count.
 
 * **F2, entropy A5: checked per block length c** (`SieveProof.entropy`).
   Exponent → the per-prefix cap ≈ 0.747 as c → ∞ (0.358 at c = 2,
-  against A5's 1/8). Open: c growing with t (c-uniform constants), and a
+  against A5's 1/8); one g serves all c. Open: c growing with t inside one
+  proof, and a
   Lean proof that #classes is the binomial C(Nc, a−s−N).
 * **F1 (routine).** The asymptotic form of `fiber_count`.
 * **Separators.** Use the fiber view in STRATEGY.md. A b = 1 property

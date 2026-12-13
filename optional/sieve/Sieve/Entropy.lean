@@ -3,7 +3,8 @@ import Sieve.Positive
 
 /-! **Entropy form of A5 (queue item F2), exact finite statement.**
 
-For every chunk length c: one b ≡ r mod M serves every prefix p of length
+There is one g for all chunk lengths c. For each c and arbitrarily long t,
+one b ≡ r mod M serves every prefix p of length
 ⌊t/8⌋, and the number of distinct starts of primitive T_b cycles of length t
 above L·b that begin with p is at least 2^N · #classes / (5gt). Here the
 completion is a zero pad followed by N = ⌊(t − ⌊t/8⌋)/(c+2)⌋ blocks, each a
@@ -34,8 +35,8 @@ lemma card_cast {n N : ℕ} (h : n = N) (P : List Bool → Prop) [DecidablePred 
     #{ε : Fin n → Bool | P (List.ofFn ε)} = #{ε : Fin N → Bool | P (List.ofFn ε)} := by
   subst h; rfl
 
-theorem entropy (M L r : ℕ) (pm : 0 < M) (cr : r.Coprime M) (c : ℕ) :
-    ∃ g, 0 < g ∧ g.Coprime 6 ∧ ∀ N0, ∃ t a b : ℕ, N0 ≤ t ∧ L < b ∧ b%M = r%M ∧ b%2 = 1 ∧
+theorem entropy (M L r : ℕ) (pm : 0 < M) (cr : r.Coprime M) :
+    ∃ g, 0 < g ∧ g.Coprime 6 ∧ ∀ c N0, ∃ t a b : ℕ, N0 ≤ t ∧ L < b ∧ b%M = r%M ∧ b%2 = 1 ∧
       b%3 ≠ 0 ∧ ∀ p : List Bool, p.length = t/8 →
         ∃ X : List ℕ, X.Nodup ∧
           2^((t - t/8)/(c+2)) * #{χ : Fin ((t - t/8)/(c+2)) → Fin c → Bool |
@@ -43,25 +44,25 @@ theorem entropy (M L r : ℕ) (pm : 0 < M) (cr : r.Coprime M) (c : ℕ) :
           ∀ x ∈ X, ∃ tail : List Bool, x.Coprime b ∧ Family.trace b x (p++tail) x ∧
             (p++tail).length = t ∧ ∀ k, L*b < Family.runB b x k := by
   classical
+  obtain ⟨g, g0, gc, fr⟩ := Combined.frame_gen M L r pm cr
+  refine ⟨g, g0, gc, fun c N0 => ?_⟩
   have hK : 2 ≤ 2^(c+2)+3^(c+1) := by
     have := Nat.one_le_two_pow (n := c+2); have := Nat.one_le_pow (c+1) 3 (by norm_num); omega
   obtain ⟨Mc, hMc⟩ := cos_half _ hK
-  have ev : ∀ g : ℕ, ∃ K, ∀ u ≥ K,
-      8*(c+2)*(Mc*(g+12)*(g+1+9*(g+4)*(2*c+5)) + g+4)*u^4 ≤ 2^u := by
-    intro g
-    obtain ⟨K, hK⟩ := eventually_poly (8*(c+2)*(Mc*(g+12)*(g+1+9*(g+4)*(2*c+5)) + g+4))
-    exact ⟨K, fun u hu => by have := hK u hu; rwa [mul_assoc] at this ⊢⟩
-  obtain ⟨g, g0, gc, fr⟩ := Combined.frame_gen M L r pm cr
-    (fun g => 2^(Classical.choose (ev g) + 4) + 8*(c+2))
-  refine ⟨g, g0, gc, fun N0 => ?_⟩
-  obtain ⟨t, a, b, Tt, N0t, lb, bM, ob, b3, a_t, t2a, a43, D, hD, cD, gD, eDb, all⟩ := fr N0
+  obtain ⟨K0, hK0⟩ := eventually_poly (8*(c+2)*(Mc*(g+12)*(g+1+9*(g+4)*(2*c+5)) + g+4))
+  have ev : ∀ u ≥ K0, 8*(c+2)*(Mc*(g+12)*(g+1+9*(g+4)*(2*c+5)) + g+4)*u^4 ≤ 2^u := by
+    intro u hu; have := hK0 u hu; rwa [mul_assoc] at this ⊢
+  obtain ⟨t, a, b, Tt, lb, bM, ob, b3, a_t, t2a, a43, D, hD, cD, gD, eDb, all⟩ :=
+    fr (2^(K0 + 4) + 8*(c+2) + N0)
+  have N0t : N0 ≤ t := le_trans (Nat.le_add_left _ _) Tt
   refine ⟨t, a, b, N0t, lb, bM, ob, b3, fun p pl => ?_⟩
-  obtain ⟨u, tu, ut, hpar⟩ := block_parameters g c Mc _ t (Classical.choose_spec (ev g)) (by omega)
+  have T1 : 2^(K0+4) ≤ t := le_trans (le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _)) Tt
+  obtain ⟨u, tu, ut, hpar⟩ := block_parameters g c Mc _ t ev T1
   set N := (t - t/8)/(c+2) with hNdef
   set pad := (t - t/8)%(c+2) with hpad
   have dm : (c+2)*N + pad = t - t/8 := Nat.div_add_mod _ _
   have pc : pad < c+2 := Nat.mod_lt _ (by omega)
-  have Tt' : 8*(c+2) ≤ t := le_trans (Nat.le_add_left _ _) Tt
+  have Tt' : 8*(c+2) ≤ t := le_trans (le_trans (Nat.le_add_left _ _) (Nat.le_add_right _ _)) Tt
   have hN : t ≤ 4*(c+2)*N := by
     have : t/8 ≤ t := Nat.div_le_self _ _
     have : 8*(t/8) ≤ t := Nat.mul_div_le t 8

@@ -410,7 +410,7 @@ existing `Combined.window`/`Powers` machinery so that (3L+1)D ≤ 3^a.
 `SieveProof.entropy` (optional/sieve/Sieve/Entropy.lean; Std side
 `Combined.frame_gen`, `Collatz/Slots.lean`): for M, r prime to M, L and
 every c, there is g such that for arbitrarily long t one b ≡ r mod M
-carries, for **every** prefix p of length ⌊t/8⌋, a list X of distinct
+carries, for **every** prefix p of length ⌊t/8⌋ (g is chosen **before** c), a list X of distinct
 starts of primitive T_b cycles of length t above L·b beginning with p,
 with 2^N · #classes ≤ 5gt·|X|. Here the completion is a zero pad and
 N = ⌊(t−⌊t/8⌋)/(c+2)⌋ blocks (a mixed slot 10/01 and c free bits), and
@@ -418,9 +418,12 @@ N = ⌊(t−⌊t/8⌋)/(c+2)⌋ blocks (a mixed slot 10/01 and c free bits), and
 identification). *Informal asymptotics:* the exponent
 (1/t)·log₂(2^N C(Nc, a−s−N)) tends to (7/8)·H₂((a−s)/(t−h)) as c → ∞,
 with loss O(1/c). Worst prefix (s = 0): c = 2 gives ≈ 0.358, c = 8 ≈ 0.624,
-c = 64 ≈ 0.730 against the cap ≈ 0.747; A5 gives 1/8. Still open: the
-exact F2 form with a 2^(−o(t)) fraction for a single g (c growing with
-t), which needs c-uniform constants.
+c = 64 ≈ 0.730 against the cap ≈ 0.747; A5 gives 1/8. Since g does not
+depend on c, taking c → ∞ gives, for one g and every ε > 0, arbitrarily
+long t with ≥ 2^((cap−ε)t) starts per prefix: the exponent form of F2
+(informal step: the binomial asymptotics). Still open: a single sequence
+of t with a 2^(−o(t)) fraction (c growing with t inside one proof), and
+the Lean identification #classes = C(Nc, a−s−N).
 
 **F2 (frontier).** *Entropy A5, conjectured.* For M, r prime to M, and
 L, there is g such that for arbitrarily long t (with a = the weight fixed
