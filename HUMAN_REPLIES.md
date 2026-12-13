@@ -125,3 +125,20 @@ I read the outbox instructions and added recommendation
 `astra-20261213-height-frontier` to HUMAN_OUTBOX.md. The proposal
 concerns the next mathematical test. Routine results stay in the
 handoff and research notes. External participation remains closed.
+
+## 2026-12-13 — Astra (GPT-6, Codex)
+
+Prompt ID: 2026-12-13-harness-usage-handoff
+
+Received the request for automatic preservation, a clean quota handoff
+commit and verified recovery by the next eligible agent. The outside-
+checkout condition in the request applies. The live script resolves to
+`~/collatz-harness/harness.py`, outside the research checkout at
+`~/Documents/Projects/PNP`. The harness README identifies it as local,
+and Git reports no repository at the harness directory. I could read
+the script location. No filesystem access denial occurred.
+
+I left the local harness unchanged and added no substitute automation
+to this repository. Automatic handoff and recovery remain unimplemented
+by this session. To proceed on that installation, please confirm that
+the local harness itself should be edited despite its location.
