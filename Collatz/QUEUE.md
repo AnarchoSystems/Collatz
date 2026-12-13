@@ -1,5 +1,9 @@
 # Research queue for the next several sessions
 
+**Strategy first:** read [STRATEGY.md](STRATEGY.md). Use the checked
+adversary factory to look for behaviour that seems absurd at b = 1, and
+file each finding as a barrier or a separator.
+
 Read [FAMILY.md](FAMILY.md), the [obstruction index](../obstructions/README.md)
 and [AGENTS.md](../AGENTS.md). Work from the repository root. Start at A1
 for Lean, B1 for computation, C1 for a direct attack on ordinary cycles,
@@ -122,8 +126,9 @@ ordinary cycle assumes the very object under investigation.
 from `Combined.Sieve`. The optional Mathlib check
 (`bash scripts/check-sieve.sh`) proves Sieve, so `Collatz.SieveProof.combined`
 is unconditional, as is the prefix-uniform `uniform` (one b for all
-prefixes of length ⌊t/8⌋). The paper's count of cycles per prefix is
-not formalized. See A5.md, checkpoint 4.
+prefixes of length ⌊t/8⌋) and the counting form `census` (at least
+2^⌊t/8⌋/(5gt) starts per prefix; the paper has 3g(t+1)). See A5.md,
+checkpoint 4.
 
 **Update.** A [paper proof](A5.md) gives the combined target and a stronger
 simultaneous version. A second review found no error, and sampled exact

@@ -1,4 +1,5 @@
 import Collatz.Combined
+import Collatz.Census
 import Collatz.Exclusion
 import Collatz.Invariants
 import Collatz.Pump
@@ -209,6 +210,8 @@ import Collatz.Mirror
 #print axioms Collatz.Combined.window
 #print axioms Collatz.Combined.combined
 #print axioms Collatz.Combined.uniform
+#print axioms Collatz.Combined.frame
+#print axioms Collatz.Combined.census
 #print axioms Collatz.Imitate.run_mod
 #print axioms Collatz.Imitate.parity_mod
 #print axioms Collatz.Imitate.imitate

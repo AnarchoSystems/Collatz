@@ -1,0 +1,69 @@
+# Strategy: play with the adversary factory
+
+Read this before picking a queue item.
+
+**The idea.** We have a checked factory of adversaries: maps T_b with
+b > 1 coprime to 6, and primitive cycles built to order. Use it like a
+sandbox. Look for things adversaries can do that would seem absurd for
+the actual map (b = 1). Each such behaviour helps in one of two ways.
+
+* **Barrier.** If adversaries realize behaviour X, a proof that rules out
+  X using only steps valid for every b must fail. A Collatz proof has to
+  use b = 1 exactly where it excludes X. Record X and the step that would
+  need b = 1.
+* **Separator.** If X is provably impossible at b = 1, the impossibility
+  proof names an arithmetic fact special to b = 1. Collect these. A proof
+  of Collatz is a chain of such facts strong enough to exclude every bad
+  component.
+
+Always test the 3x−1 mirror (b = −1 on positive integers, the 3x+1 map on
+negatives), which has cycles through 5 and 17. A separator that the mirror
+passes is not sensitive to the sign of the translation. See the sign row
+in the [obstruction index](../obstructions/README.md).
+
+## What the factory can do (checked in Lean)
+
+| Request | Theorem |
+| --- | --- |
+| A cycle containing any finite parity words, entirely above L, start coprime to b | `Family.periodic` |
+| Prescribed prefix and every orbit value above L·b | `Family.normalized` |
+| b ≡ 1 mod any M, primitive cycle with a unique minimum per lap above L | `Pump.two_insertions` |
+| b ≡ r mod M, prefix, all values above L·b | `Combined.combined` (+ optional sieve) |
+| One b for **every** prefix of length ⌊t/8⌋ | `Combined.uniform` (+ sieve) |
+| …with at least 2^⌊t/8⌋/(5gt) distinct starts per prefix | `Combined.census`, `SieveProof.census` |
+| Copy any cycle's residue data mod 2^(k−i)·m through k steps, from the same start | `Imitate.imitate` |
+| Append an arbitrarily long even tail keeping b mod M | `Pump.pump`, `Pump.increment` |
+
+## Separators found so far
+
+| Fact at b = 1 | Adversary behaviour it excludes | Mirror? | Where |
+| --- | --- | --- | --- |
+| D = 1 only for the cycle 1 → 2 → 1 | — (b = 1 means D ∣ C) | — | `Invariants.unit_denominator` |
+| Every progression contains ancestors of every target prime to 3 | Primitive b > 1 basins miss 0 mod p for p ∣ b (gcd invariance) | passes | `Progressions.uniform_time`, `Invariants.gcd_run` |
+| An adjacent 10 ↔ 01 swap between two returns forces t=2, a=1 | Pairs of returns one swap apart | passes | `Exclusion.ordinary_swap` |
+
+Rows that turned out to carry no new information go to the obstruction
+index (for example C2 in [rotations](../obstructions/rotations/)).
+
+## Playground ideas
+
+* **Count.** One b carries exponentially many cycles of length t, with
+  any prefix. A counting argument that ignores the size of b against 2^t
+  cannot bound the number of cycles at b = 1. How small can b be while
+  the count stays exponential? The Fourier step suggests g up to
+  about 2^(c√t) is tolerable (an unchecked estimate). Pushing g toward
+  D is the A5 stress test and moves b toward 1.
+* **Imitation.** `Imitate.imitate` copies residue data. Which forward
+  statistics of the orbit of 1, or of any finite computation, can a
+  cycle imitate for k steps with b ≡ 1 mod 2^k·m? Anything local and
+  finite will be imitable. Find the first statistic that is not.
+* **Combine requests.** Ask for several properties at once (residue of b,
+  height, prefix, count, imitation, unique minimum). Every combination
+  the factory refuses is a candidate separator. Every combination it
+  accepts is a barrier.
+* **Scale.** Adversaries need b roughly 2^t / g. Look for a property that
+  depends continuously on log b / t and is absurd at log b / t → 0.
+
+When something looks absurd, write the exact statement, test it on
+b = 1, the mirror and the b = 5 components, and then file it as a
+barrier, a separator or an obstruction.

@@ -9,3 +9,4 @@ import Sieve
 #print axioms Collatz.SieveProof.sieve
 #print axioms Collatz.SieveProof.combined
 #print axioms Collatz.SieveProof.uniform
+#print axioms Collatz.SieveProof.census

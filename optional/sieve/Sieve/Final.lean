@@ -1,4 +1,5 @@
 import Sieve.Main
+import Collatz.Census
 
 /-! Parameter choice for the sieve and the proof of `Combined.Sieve`. -/
 namespace Collatz.SieveProof
@@ -9,7 +10,7 @@ core lower bound is positive. -/
 lemma positive (g n u m s l R H b : ℕ) (g0 : 0 < g) (hm : m+1 ≤ 2^u) (hs : s ≤ 2^u)
     (el : l = g+2*u+2) (eR : R = 4*u+5) (eb : b = 2+g+u*(R+1)) (hl : l ≤ n)
     (hn : 12*b ≤ n/(H+1)) :
-    0 < 2^n/g * (1/((m:ℝ)+1) - Real.log ((m:ℝ)+1)^(R+1)/(R+1).factorial)
+    31/64 * (2^n/(g*2^u)) ≤ 2^n/g * (1/((m:ℝ)+1) - Real.log ((m:ℝ)+1)^(R+1)/(R+1).factorial)
       - ((m:ℝ)+1)^R * (2^n * κ^(n/(H+1))) - s * 2^(n-l) := by
   set X : ℝ := 2^u with hX
   have X0 : 0 < X := by positivity
@@ -79,13 +80,8 @@ lemma positive (g n u m s l R H b : ℕ) (g0 : 0 < g) (hm : m+1 ≤ 2^u) (hs : s
       rw [mul_one_div]; gcongr
     nlinarith
   have a3 : (s:ℝ) * 2^(n-l) ≤ N/(4*g*X) := T4.trans (by gcongr)
-  have key : N/(4*g*X) + N/(4*g*X) < N/g * (1/X - 1/(64*X)) := by
-    have : N/g * (1/X - 1/(64*X)) = (63/64) * (N/(g*X)) := by field_simp; ring
-    rw [this]
-    have : N/(4*g*X) = (1/4) * (N/(g*X)) := by field_simp
-    rw [this]
-    have : 0 < N/(g*X) := by positivity
-    linarith
+  have k1 : N/g * (1/X - 1/(64*X)) = (63/64) * (N/(g*X)) := by field_simp; ring
+  have k2 : N/(4*g*X) = (1/4) * (N/(g*X)) := by field_simp
   linarith
 
 lemma eventually_poly (C : ℕ) : ∃ K, ∀ u ≥ K, C*u^4 ≤ 2^u := by
@@ -127,14 +123,14 @@ lemma modulus_bound (g l R : ℕ) : g*(4^l)^R*3^(3*(g+2*l*R)) < 4^(3*(g+2*l*R)) 
 
 lemma parameters (g t K : ℕ) (hK : ∀ u ≥ K, 16*(12*(g+12)*(57*g+217)+g+4)*u^4 ≤ 2^u)
     (ht : 2^(K+4) ≤ t) :
-    ∃ u, t+1 ≤ 2^u ∧ g+2*u+2 ≤ t/8 ∧
+    ∃ u, t+1 ≤ 2^u ∧ 2^u ≤ 2*t ∧ g+2*u+2 ≤ t/8 ∧
       12*(2+g+u*(4*u+5+1)) ≤ (t/8)/(3*(g+2*(g+2*u+2)*(4*u+5))+1) := by
   have t0 : t ≠ 0 := by have := Nat.one_le_two_pow (n := K+4); omega
   have jK : K+4 ≤ Nat.log 2 t := Nat.le_log_of_pow_le (by norm_num) ht
   have tu : t+1 ≤ 2^(Nat.log 2 t + 1) := Nat.lt_pow_succ_log_self (by norm_num) t
   have jt : 2^(Nat.log 2 t) ≤ t := Nat.pow_log_le_self 2 t0
   generalize Nat.log 2 t = j at jK tu jt
-  refine ⟨j+1, tu, ?_⟩
+  refine ⟨j+1, tu, by rw [pow_succ]; omega, ?_⟩
   have pb := poly_bound g (j+1) (by omega)
   have ku := hK (j+1) (by omega)
   rw [pow_succ 2 j, mul_assoc] at ku
@@ -149,11 +145,11 @@ lemma parameters (g t K : ℕ) (hK : ∀ u ≥ K, 16*(12*(g+12)*(57*g+217)+g+4)*
   rw [Nat.le_div_iff_mul_le (by omega)]; omega
 
 /-- **Sections 3–4 of Collatz/A5.md.** The sieve input of `Combined.combined` holds. -/
-theorem sieve (g : ℕ) (g0 : 0 < g) (gc : g.Coprime 6) : Combined.Sieve g := by
+theorem census_sieve (g : ℕ) (g0 : 0 < g) (gc : g.Coprime 6) : Combined.SieveCount g := by
   obtain ⟨K, hK⟩ := eventually_poly (16*(12*(g+12)*(57*g+217)+g+4))
   refine ⟨2^(K+4), ?_⟩
   intro t D p o z ht hp hlen hD hDc hgD
-  obtain ⟨u, tu, hln, hnH⟩ := parameters g t K hK ht
+  obtain ⟨u, tu, ut, hln, hnH⟩ := parameters g t K hK ht
   have hHq := modulus_bound g (g+2*u+2) (4*u+5)
   generalize hn : t/8 = n at hln hnH
   generalize hl : g+2*u+2 = l at hln hnH hHq
@@ -192,20 +188,47 @@ theorem sieve (g : ℕ) (g0 : 0 < g) (gc : g.Coprime 6) : Combined.Sieve g := by
   have mS : (S.filter (· < 4^l)).card ≤ S.card := card_filter_le _ _
   have pos := positive g n u (S.filter (· < 4^l)).card S.card l R H b g0 (by omega) (by omega)
     hl.symm hR.symm hb.symm hln hnH
-  have cnt := pos.trans_le hc
-  norm_cast at cnt
-  obtain ⟨ε, hε⟩ := card_pos.1 cnt
-  simp only [mem_filter, mem_univ, true_and] at hε
-  have bridge : Family.correction (PairSums.word p (List.ofFn ε) o z) = A + U*pairSum n ε := by
+  have cnt := pos.trans hc
+  set G := (univ : Finset (Fin n → Bool)).filter
+    (fun ε => g ∣ A + U*pairSum n ε ∧ ∀ p ∈ S, ¬ g*p ∣ A + U*pairSum n ε) with hG
+  have bridge (ε : Fin n → Bool) :
+      Family.correction (PairSums.word p (List.ofFn ε) o z) = A + U*pairSum n ε := by
     rw [PairSums.word_correction, List.length_ofFn, value_ofFn, hA, hU']; ring
-  refine ⟨List.ofFn ε, by simp [hn], bridge ▸ hε.1, ?_⟩
-  rw [bridge]
-  apply Nat.coprime_of_dvd
-  intro k hk h1 h2
-  have kS : k ∈ S := Nat.mem_primeFactors.2 ⟨hk, h2, Q0⟩
-  apply hε.2 k kS
-  have := mul_dvd_mul_left g h1
-  rwa [Nat.mul_div_cancel' hε.1] at this
+  refine ⟨G.toList.map List.ofFn, (Finset.nodup_toList G).map List.ofFn_injective, ?_, ?_⟩
+  · rw [List.length_map, Finset.length_toList]
+    have u2 : (2:ℝ)^u ≤ 2*t := by exact_mod_cast ut
+    have g0' : (0:ℝ) < g := by exact_mod_cast g0
+    have t0 : (0:ℝ) < t := by
+      have : 0 < t := by have := Nat.one_le_two_pow (n := u); omega
+      exact_mod_cast this
+    have l1 : 31/64 * (2^n/(g*(2*t))) ≤ 31/64 * ((2:ℝ)^n/(g*2^u)) := by gcongr
+    have : (2:ℝ)^n ≤ 5*g*t*G.card := by
+      have e : 31/64 * ((2:ℝ)^n/(g*(2*t))) = (31/128) * (2^n/(g*t)) := by field_simp; ring
+      have := l1.trans cnt
+      rw [e] at this
+      have gt : (0:ℝ) < g*t := by positivity
+      have h2 : (2:ℝ)^n = (2^n/(g*t))*(g*t) := (div_mul_cancel₀ _ gt.ne').symm
+      have c0 : (0:ℝ) ≤ G.card := Nat.cast_nonneg _
+      rw [h2]
+      have : 2^n/(g*t) ≤ (128/31:ℝ)*G.card := by linarith
+      calc (2:ℝ)^n/(g*t)*(g*t) ≤ (128/31:ℝ)*G.card*(g*t) := by gcongr
+        _ ≤ 5*g*t*G.card := by nlinarith
+    exact_mod_cast this
+  · intro w hw
+    obtain ⟨ε, hε, rfl⟩ := List.mem_map.1 hw
+    rw [Finset.mem_toList, hG, mem_filter] at hε
+    obtain ⟨_, hε⟩ := hε
+    refine ⟨by simp [hn], bridge ε ▸ hε.1, ?_⟩
+    rw [bridge]
+    apply Nat.coprime_of_dvd
+    intro k hk h1 h2
+    have kS : k ∈ S := Nat.mem_primeFactors.2 ⟨hk, h2, Q0⟩
+    apply hε.2 k kS
+    have := mul_dvd_mul_left g h1
+    rwa [Nat.mul_div_cancel' hε.1] at this
+
+theorem sieve (g : ℕ) (g0 : 0 < g) (gc : g.Coprime 6) : Combined.Sieve g :=
+  Combined.sieve_of_count (census_sieve g g0 gc)
 
 /-- **A5, unconditional.** For every modulus M, residue r prime to M,
 bound L and parity prefix q, some primitive cycle of T_b with b ≡ r mod M,
@@ -223,5 +246,16 @@ theorem uniform (M L r : ℕ) (pm : 0 < M) (cr : r.Coprime M) (N0 : ℕ) :
       ∀ p : List Bool, p.length = t/8 → ∃ x : ℕ, ∃ tail : List Bool, x.Coprime b ∧
         Family.trace b x (p ++ tail) x ∧ (p ++ tail).length = t ∧ ∀ k, L*b < Family.runB b x k :=
   Combined.uniform M L r pm cr N0 sieve
+
+/-- **A5, the paper claim, unconditional.** One g; for arbitrarily long t a
+single b serves every prefix of length t/8 with at least 2^(t/8)/(5gt)
+distinct starts on primitive T_b cycles above L·b (paper: 3g(t+1)). -/
+theorem census (M L r : ℕ) (pm : 0 < M) (cr : r.Coprime M) :
+    ∃ g, 0 < g ∧ ∀ N0, ∃ t b : ℕ, N0 ≤ t ∧ L < b ∧ b % M = r % M ∧ b % 2 = 1 ∧ b % 3 ≠ 0 ∧
+      ∀ p : List Bool, p.length = t/8 → ∃ X : List ℕ, X.Nodup ∧
+        2^(t/8) ≤ 5*g*t*X.length ∧ ∀ x ∈ X, ∃ tail : List Bool, x.Coprime b ∧
+          Family.trace b x (p ++ tail) x ∧ (p ++ tail).length = t ∧
+            ∀ k, L*b < Family.runB b x k :=
+  Combined.census M L r pm cr census_sieve
 
 end Collatz.SieveProof

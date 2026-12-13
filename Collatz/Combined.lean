@@ -289,19 +289,25 @@ theorem count_le (p : List Bool) : count p ≤ p.length := by
   | nil => simp [count]
   | cons h p ih => cases h <;> simp [count] <;> omega
 
-/-- **A5, uniform in the prefix.** For arbitrarily long t one translation b
-serves every prefix of length t/8: each one begins the parity word of a
-primitive T_b cycle of length t whose values all exceed L·b. (The paper
-claim also counts the cycles per prefix; that needs a counting sieve.) -/
-theorem uniform (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (N0 : Nat)
-    (sieve : ∀ g, 0<g → g.Coprime 6 → Sieve g) :
-    ∃ t b : Nat, N0 ≤ t ∧ L<b ∧ b%M = r%M ∧ b%2=1 ∧ b%3≠0 ∧
-      ∀ p : List Bool, p.length = t/8 → ∃ x : Nat, ∃ tail : List Bool, x.Coprime b ∧
-        trace b x (p++tail) x ∧ (p++tail).length = t ∧ ∀ k, L*b < runB b x k := by
+/-- The frame of A5: g, t and b are fixed before the prefix. For every
+prefix of length t/8 there is a split o, z such that **every** pair choice
+w accepted by the sieve conditions gives a primitive high cycle through
+x = C/g. `T` is the sieve threshold as a function of g. -/
+theorem frame (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (T : Nat → Nat) :
+    ∃ g, 0<g ∧ g.Coprime 6 ∧ ∀ N0, ∃ t b : Nat, T g ≤ t ∧ N0 ≤ t ∧ L<b ∧ b%M = r%M ∧ b%2=1 ∧ b%3≠0 ∧
+      ∀ p : List Bool, p.length = t/8 → ∃ o z D : Nat,
+        p.length+2*(t/8)+o+z = t ∧ D < 2^t ∧ D.Coprime 6 ∧ g ∣ D ∧ D/g = b ∧
+        ∀ w : List Bool, w.length = t/8 → g ∣ Family.correction (word p w o z) →
+          (Family.correction (word p w o z)/g).Coprime (D/g) →
+          (Family.correction (word p w o z)/g).Coprime b ∧
+          trace b (Family.correction (word p w o z)/g) (word p w o z)
+            (Family.correction (word p w o z)/g) ∧
+          (word p w o z).length = t ∧
+          ∀ k, L*b < runB b (Family.correction (word p w o z)/g) k := by
   obtain ⟨k,g,P,G,k1,gpos,cg,pP,_,cong⟩ := setup M r pm cr
-  obtain ⟨T,hT⟩ := sieve g gpos cg
+  refine ⟨g,gpos,cg,fun N0 => ?_⟩
   let c := 3*L+1
-  let N := T+N0+8+3*c*g*(L+1)
+  let N := T g+N0+8+3*c*g*(L+1)
   obtain ⟨I,J,lJ,w1,w2⟩ := window c k P N (by omega) k1 pP
   have eq := cong I J
   generalize ht : 2*k+P*I = t at w1 w2 eq
@@ -372,13 +378,13 @@ theorem uniform (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (N0 : Nat)
     have := Nat.le_of_mul_le_mul_left this (show 0<3*c by omega)
     have := Nat.le_of_mul_le_mul_left this gpos
     omega
-  refine ⟨t,b,by omega,lb,bM,ob,b3,fun p pl => ?_⟩
+  refine ⟨t,b,by omega,by omega,lb,bM,ob,b3,fun p pl => ?_⟩
   have cp := count_le p
   let o := a-count p-n
   let z := t-3*n-o
   have split : p.length+2*(t/8)+o+z = t := by
     change p.length+2*n+o+z = t; unfold z o; omega
-  obtain ⟨w,wl,gC,cop⟩ := hT t D p o z (by omega) pl split (by omega) (coprime6 Dpos D3) gD
+  refine ⟨o,z,D,split,by omega,coprime6 Dpos D3,gD,rfl,fun w wl gC cop => ?_⟩
   let C := Family.correction (word p w o z)
   let x := C/g
   have ex : g*x = C := Nat.mul_div_cancel' gC
@@ -389,13 +395,33 @@ theorem uniform (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (N0 : Nat)
     rw [len,cnt,eD,Nat.add_mul,← eb,show Family.correction (word p w o z) = g*x from ex.symm]; grind
   have high := high_cycle ob (by omega) _ (by omega) tr
     (by rw [len,cnt]; change c*2^t ≤ (c+1)*3^a; exact w2)
-  refine ⟨x,pairs w ++ List.replicate o true ++ List.replicate z false,cop,?_,?_,high⟩
-  · have : p ++ (pairs w ++ List.replicate o true ++ List.replicate z false) = word p w o z := by
-      simp [word]
-    rw [this]; exact tr
-  · have : p ++ (pairs w ++ List.replicate o true ++ List.replicate z false) = word p w o z := by
-      simp [word]
-    rw [this]; exact len
+  exact ⟨cop,tr,len,high⟩
+
+/-- **A5, uniform in the prefix.** For arbitrarily long t one translation b
+serves every prefix of length t/8: each one begins the parity word of a
+primitive T_b cycle of length t whose values all exceed L·b. -/
+theorem uniform (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (N0 : Nat)
+    (sieve : ∀ g, 0<g → g.Coprime 6 → Sieve g) :
+    ∃ t b : Nat, N0 ≤ t ∧ L<b ∧ b%M = r%M ∧ b%2=1 ∧ b%3≠0 ∧
+      ∀ p : List Bool, p.length = t/8 → ∃ x : Nat, ∃ tail : List Bool, x.Coprime b ∧
+        trace b x (p++tail) x ∧ (p++tail).length = t ∧ ∀ k, L*b < runB b x k := by
+  have pick (g : Nat) : ∃ T, 0<g → g.Coprime 6 → ∀ t D (p : List Bool) (o z : Nat),
+      T ≤ t → p.length = t/8 → p.length+2*(t/8)+o+z = t → D < 2^t → D.Coprime 6 → g ∣ D →
+      ∃ w : List Bool, w.length = t/8 ∧ g ∣ Family.correction (word p w o z) ∧
+        (Family.correction (word p w o z)/g).Coprime (D/g) := by
+    by_cases h : 0<g ∧ g.Coprime 6
+    · obtain ⟨T,hT⟩ := sieve g h.1 h.2
+      exact ⟨T,fun _ _ => hT⟩
+    · exact ⟨0,fun a b => absurd ⟨a,b⟩ h⟩
+  obtain ⟨g,gpos,cg,fr⟩ := frame M L r pm cr (fun g => Classical.choose (pick g))
+  obtain ⟨t,b,Tt,lt,lb,bM,ob,b3,all⟩ := fr N0
+  refine ⟨t,b,lt,lb,bM,ob,b3,fun p pl => ?_⟩
+  obtain ⟨o,z,D,split,hD,cD,gD,_,each⟩ := all p pl
+  obtain ⟨w,wl,gC,cop⟩ := Classical.choose_spec (pick g) gpos cg t D p o z Tt pl split hD cD gD
+  obtain ⟨cx,tr,len,high⟩ := each w wl gC cop
+  have e : p ++ (pairs w ++ List.replicate o true ++ List.replicate z false) = word p w o z := by
+    simp [word]
+  exact ⟨_,pairs w ++ List.replicate o true ++ List.replicate z false,cx,e ▸ tr,e ▸ len,high⟩
 
 /-- **A5, conditional on `Sieve`.** For every modulus M, residue r prime to
 M, cutoff L and prescribed parity word q there is a translation b ≡ r mod M,

@@ -36,6 +36,10 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+Strategy: [STRATEGY.md](Collatz/STRATEGY.md). Use the checked adversary
+factory to find behaviour that seems absurd at b = 1.
+
+
 Which steps of a Collatz proof require the translation to equal 1?
 [Family.lean](Collatz/Family.lean) adds positive odd translations b to
 the mirror tests. For any finite parity word, cutoff L and positive q
@@ -62,6 +66,6 @@ counting estimate `Combined.Sieve`. The optional Mathlib project
 [optional/sieve](optional/sieve) proves that estimate
 (`bash scripts/check-sieve.sh`), so the combined target is checked
 unconditionally there, including one b for all prefixes of length
-⌊t/8⌋. The per-prefix count of cycles is still paper only. The
+⌊t/8⌋ with at least 2^⌊t/8⌋/(5gt) cycle starts per prefix. The
 [research queue](Collatz/QUEUE.md) lists the remaining assignments,
 including results conditional on recently claimed abc and Vojta proofs.
