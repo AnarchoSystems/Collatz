@@ -42,8 +42,9 @@ other continues from here.
   level, as were Branch and obstructions/ternary (`extra23` premises
   satisfiable by CRT). Numerical claims re-run: the record list
   (306,485),(971,1539),… and the six-row control table in
-  OBSERVATIONS.md match. Remaining (lower risk): DigitGrid, Complement,
-  MaximalMirror at statement level.
+  OBSERVATIONS.md match. DigitGrid, Complement, MaximalMirror also
+  checked. Statement-level pass over all modules since 99529e8 is
+  complete; a proof-level pass was not done (Lean checks the proofs).
 
 ## Literature
 
@@ -63,12 +64,10 @@ with citations. Read the primary sources where they are available.
   itself (only secondhand) and check whether M/m bounds appear there.
   The Geneva archive record (unige:12087) has no full text; the DOI
   10.1016/0012-365x(93)90052-u is Elsevier, not reachable unattended.
-* Escape characterizations:
-  - liftable windows (`Magnification`, `OddWindows`);
-  - uniform expansion (`Centered`);
-  - observation quotients (`Observation`).
-
-  Compare with Terras, Lagarias's surveys, and Bernstein–Lagarias.
+* Escape characterizations: rows added 2026-12-13 (Claude) from the
+  Terras/Bernstein–Lagarias material already cited. Open: read Terras
+  1976 itself for any escape criterion in terms of coefficient stopping
+  times that would subsume `eventually_liftable_iff`.
 
 ## Consolidation
 
