@@ -58,6 +58,18 @@ other continues from here.
 Label each result known, folklore or new in obstructions/LITERATURE.md,
 with citations. Read the primary sources where they are available.
 
+### Periodic literature monitoring
+
+The shared instructions in `AGENTS.md` call for session-triggered checks:
+independent Collatz proof/disproof claims every 7 days, and potentially
+useful new results and techniques every 30 days. Neither check has yet been
+completed under this procedure, so both are due at the next research session.
+Log each attempt here with date, sources searched, outcome and any access
+limitations; an unavailable check remains due. Link significant findings to
+the literature map and handoff, separating claims from verified results.
+
+### Literature comparisons
+
 * Cycle structure:
   - M ≥ 3m+5 (`Range`);
   - the 3.005 ratio under `LogBound`;

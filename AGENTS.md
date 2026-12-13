@@ -24,6 +24,28 @@ Use the index to locate relevant results before reading long proofs.
   Run bash check.sh and git diff --check before committing verified
   milestones separately. Keep optional Mathlib checks separate.
 
+## Research priority and literature checks
+
+* Collatz research is the main work. Once a workable division of labor is
+  in place, keep coordination, backlog maintenance and literature monitoring
+  proportionate and return to the mathematical questions.
+* On the first research session after each check is due, look for independent
+  proofs or disproofs of the Collatz conjecture at least every 7 days, and
+  survey new results and techniques potentially useful to this project at
+  least every 30 days. These are session-triggered checks, not a background
+  scheduler; check both together when both are due.
+* Consult current primary sources and independent expert assessments where
+  available. Distinguish an announced claim, a preprint, peer review,
+  independent verification and a checked formal proof; do not treat a claim
+  or numerical verification as a settled proof. Compare relevant techniques
+  with the obstruction index and record their exact potential and limitations.
+* Record the date, sources searched and outcome, including no findings or
+  unavailable access, in the literature-monitoring section of
+  `Collatz/BACKLOG.md`; update `obstructions/LITERATURE.md` and the handoff
+  when warranted. An unavailable check remains due and should be retried at
+  the next research session. Avoid repeatedly processing the same sources
+  without new information.
+
 ## Human research inbox
 
 * At session startup, and after each pull/rebase (including synchronization
