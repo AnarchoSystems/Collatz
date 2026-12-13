@@ -33,9 +33,11 @@ minimum above L·b, and one b serving all prefixes with a count.
   gaps plus a generalized `block_large` would raise A5's exponent from
   1/8 to a 2^(−o(t)) fraction of each prefix's completions (uniform
   exponent ≈ 0.747; per-prefix H₂(φ) is impossible, see QUEUE F2) while
-  keeping its quantifiers. The chain lemma of step 3
-  (`SieveProof.chain_large`) is checked. The per-class product bound is
-  next.
+  keeping its quantifiers. Checked: the chain lemma
+  (`chain_large`), the affine slot formula (`Slots.correction_fill`)
+  and the class hit bound (`class_hits`). Next: step 2 (large
+  deviations for runs of bounded-gap slots) and step 4 (sieve over
+  classes).
 * **F1 (routine).** The asymptotic form of `fiber_count`.
 * **Separators.** Use the fiber view in STRATEGY.md. A b = 1 property
   counts only if some fiber b < D lacks it. The open target is a
@@ -65,8 +67,7 @@ minimum above L·b, and one b serving all prefixes with a count.
 
 ## Delegation
 
-* **Weaker models:** F1, bridging to the Merle statements, B-section
+* **Weaker models:** F1, F2 step 2 (counting classes with many runs), bridging to the Merle statements, B-section
   scripts, doc maintenance, the constructive rewrite of `no_block`.
-* **Frontier reasoning:** F2 step 3, the per-class product bound on top of
-  `chain_large`, and
+* **Frontier reasoning:** F2 step 4 (sieve summed over classes), and
   separator search (open statement 2).

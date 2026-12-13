@@ -427,8 +427,13 @@ natural target. Proof plan:
    and `length_fill` show that weight and length do not depend on the
    choices. `slots_chain` gives consecutive slots p' ≥ p+2, s' < s and
    s − s' < p' − p, which is exactly `chain_large`'s `rel` with
-   d = p'−p, e = s−s'. Next: connect to `hitsZ` (class hit bound with
-   m = number of disjoint runs of H+1 slots with gaps ≤ B).
+   d = p'−p, e = s−s'. **Checked (Mathlib, `SieveProof.class_hits` in
+   Sieve/Classes.lean):** if the slots of a class contain m disjoint runs
+   of H+1 consecutive slots with 2^d + 3^e ≤ K, and q < 3^H (q prime to
+   6), then #{fillings with C ≡ r mod q} is within 2^n cos(π/K)^m of 2^n/q.
+   Remaining for F2: step 2 (most completions lie in classes with
+   m ≥ ct runs, B bounded) and step 4 (sieve summed over classes, with the
+   prefix and the high-minimum window from `frame`).
 2. Most words of density ≈ φ have ≥ ct mixed slots with gaps ≤ B
    (large deviations). The leftover classes are negligible.
 3. Fourier in a class. Consecutive coefficient ratios are 2^d/3^e with

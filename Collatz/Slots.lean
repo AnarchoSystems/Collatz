@@ -135,4 +135,14 @@ theorem slots_chain : ∀ bs : List Blk, Steps (slots bs)
       have b := slots_bound r q (by rw [hs]; exact List.mem_cons_self ..)
       exact ⟨⟨by simp <;> omega, by simp <;> omega, by simp <;> omega⟩, t⟩
 
+/-- `Steps` at an index. -/
+theorem steps_getD : ∀ (L : List (Nat × Nat)) (k : Nat), Steps L → k+1 < L.length →
+    Step (L.getD k (0,0)) (L.getD (k+1) (0,0))
+  | [], _, _, h => by simp at h
+  | [_], _, _, h => by simp at h
+  | a :: b :: L, 0, h, _ => by simpa using h.1
+  | a :: b :: L, k+1, h, hk => by
+    have := steps_getD (b :: L) k h.2 (by simp at hk ⊢; omega)
+    simpa using this
+
 end Collatz.Slots

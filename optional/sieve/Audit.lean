@@ -15,3 +15,4 @@ import Sieve
 #print axioms Collatz.SieveProof.norm_one_add_char_K
 #print axioms Collatz.SieveProof.hitsZ_close
 #print axioms Collatz.SieveProof.chains_large
+#print axioms Collatz.SieveProof.class_hits
