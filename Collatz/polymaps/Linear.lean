@@ -16,6 +16,10 @@ only finitely many exceptional `v`. For `c = 7` the exceptions are
 (no admissible solution). Result: under the three named inputs, the orbit
 of `x > 0` is eventually periodic iff `oddPart x + 7` is a power of two or
 `oddPart x = 87` (`lin7_classification`).
+
+Uniformly in odd `c ≥ 3` (`lin_uniform`): `decidePre (hlin c) M` decides
+periodicity once the preimage solutions at the finitely many special `w`
+(`special_bound`: `2^(w+3) ≤ c² + 23`) are bounded by `M`.
 -/
 
 namespace Collatz.Polymaps
@@ -366,5 +370,153 @@ theorem lin5_classification (BS : BugeaudShorey) (BSU : BugeaudShoreyUnique) {x 
       show oddPart (hlin 5 (oddPart x * oddPart (hlin 5 (oddPart x)))) = 1
       rw [h1, show hlin 5 1 = 3 by decide, oddPart_odd (n := 3) (by decide),
         show hlin 5 (1 * 3) = 2^2 by decide, oddPart_two_pow]
+
+/-! ## Uniform statement for all odd `c` (R14)
+
+A second decision procedure: test membership in `S` before the size bound,
+so that only the one-step preimages of `S` need to be bounded (`S` itself is
+infinite for `hlin c`). -/
+
+/-- Follow the chain; succeed on a point of `S`, give up above `M`. -/
+def preSearch (h : Nat → Nat) (M : Nat) : Nat → Nat → Bool
+  | 0, _ => false
+  | f+1, c => if oddPart (h c) == 1 then true else
+      if M < c then false else preSearch h M f (cstep h c)
+
+def decidePre (h : Nat → Nat) (M x : Nat) : Bool := preSearch h M (M + 2) (oddPart x)
+
+theorem preSearch_sound (h : Nat → Nat) (M : Nat) (f c : Nat) (hs : preSearch h M f c = true) :
+    ∃ i, oddPart (h (citer h c i)) = 1 := by
+  induction f generalizing c with
+  | zero => simp [preSearch] at hs
+  | succ f ih =>
+    unfold preSearch at hs
+    split at hs
+    · rename_i e; exact ⟨0, by show oddPart (h c) = 1; simpa using e⟩
+    · split at hs
+      · simp at hs
+      · obtain ⟨i, hi⟩ := ih _ hs
+        exact ⟨i+1, by rw [← citer_shift]; exact hi⟩
+
+theorem preSearch_complete {h : Nat → Nat} (hp : Pos h) (M : Nat) (j : Nat) :
+    ∀ f c, c % 2 = 1 → j < f → oddPart (h (citer h c j)) = 1 →
+      (∀ k, k < j → oddPart (h (citer h c k)) ≠ 1) → (∀ k, k < j → citer h c k ≤ M) →
+      preSearch h M f c = true := by
+  induction j with
+  | zero =>
+    intro f c _ hf pj _ _
+    obtain ⟨f, rfl⟩ : ∃ g, f = g + 1 := ⟨f - 1, by omega⟩
+    change oddPart (h c) = 1 at pj
+    unfold preSearch
+    simp [pj]
+  | succ j ih =>
+    intro f c hc hf pj hmin hle
+    obtain ⟨f, rfl⟩ : ∃ g, f = g + 1 := ⟨f - 1, by omega⟩
+    have n0 := hmin 0 (by omega)
+    have c_le : c ≤ M := hle 0 (by omega)
+    change oddPart (h c) ≠ 1 at n0
+    unfold preSearch
+    rw [ite_eq_right_of_eq_false _ _ (eq_false (by simpa using n0)),
+      ite_eq_right_of_eq_false _ _ (eq_false (Nat.not_lt.2 c_le))]
+    have cs : cstep h c % 2 = 1 := citer_odd hp hc 1
+    apply ih f _ cs (by omega)
+    · rw [citer_shift]; exact pj
+    · intro k hk; rw [citer_shift]; exact hmin (k+1) (by omega)
+    · intro k hk; rw [citer_shift]; exact hle (k+1) (by omega)
+
+/-- `decidePre` is correct when every one-step preimage of `S` (an odd `d`
+outside `S` whose chain successor lies in `S`) is at most `M`. -/
+theorem decidePre_correct {h : Nat → Nat} (hp : Pos h) {M : Nat}
+    (fin : ∀ d, d % 2 = 1 → oddPart (h d) ≠ 1 → oddPart (h (cstep h d)) = 1 → d ≤ M)
+    {x : Nat} (pos : 0 < x) :
+    decidePre h M x = true ↔ ∃ n p, 0 < p ∧ orbit h x (n + p) = orbit h x n := by
+  obtain ⟨_, _, co⟩ := decomp x pos
+  rw [periodic_iff_chain hp pos, decidePre]
+  constructor
+  · exact preSearch_sound h M _ _
+  · rintro ⟨i, hi⟩
+    obtain ⟨j, _, pj, hmin⟩ :=
+      least_witness (fun k => oddPart (h (citer h (oddPart x) k)) = 1) hi
+    cases j with
+    | zero => exact preSearch_complete hp M 0 _ _ co (by omega) pj hmin (fun k hk => by omega)
+    | succ j =>
+      have cj := citer_odd hp co j
+      have pre : citer h (oddPart x) j ≤ M :=
+        fin _ cj (hmin j (by omega)) pj
+      have grow := citer_grows hp co j (fun k hk => hmin k (by omega))
+      refine preSearch_complete hp M (j + 1) _ _ co (by omega) pj hmin ?_
+      intro k hk
+      exact Nat.le_trans (citer_mono hp co (show k ≤ j by omega)) pre
+
+/-- The `w` not covered by `lin_generic`: `D_w = c(2^(w+3) − c)` nonpositive
+or exceptional for Bugeaud–Shorey. -/
+def Special (c w : Nat) : Prop :=
+  ¬ (c < 2 * 2^(w+1) ∧ 4 * c * 2^(w+1) - c * c ≠ 7 ∧ 4 * c * 2^(w+1) - c * c ≠ 23 ∧
+    ∀ k, 4 * c * 2^(w+1) - c * c + 1 ≠ 2^k)
+
+/-- Only finitely many `w` are special when `c ≥ 3`: `2^(w+3) ≤ c² + 23`. -/
+theorem special_bound {c w : Nat} (hc : c % 2 = 1) (h3 : 3 ≤ c) (hs : Special c w) :
+    4 * 2^(w+1) ≤ c * c + 23 := by
+  obtain ⟨P, hP⟩ : ∃ P, P = 2^(w+1) := ⟨_, rfl⟩
+  rw [← hP]
+  unfold Special at hs
+  rw [← hP] at hs
+  have cc3 : 3 * c ≤ c * c := Nat.mul_le_mul_right c h3
+  have Pp : 0 < P := by rw [hP]; exact Nat.two_pow_pos _
+  refine Classical.byContradiction fun hbig => ?_
+  have hlt : c * c < 4 * P := by omega
+  have hcP : c < 2 * P := by
+    refine Classical.byContradiction fun hn => ?_
+    have : 2 * P * 3 ≤ c * c := by
+      have := Nat.mul_le_mul (show 2 * P ≤ c by omega) h3
+      omega
+    omega
+  have c4 : 4 * c * P ≥ 12 * P := by
+    have := Nat.mul_le_mul_right P (show 12 ≤ 4 * c by omega)
+    rw [Nat.mul_assoc] at this ⊢; omega
+  have hD : 4 * c * P - c * c ≥ 8 * P := by omega
+  apply hs
+  refine ⟨hcP, by omega, by omega, fun k hk => ?_⟩
+  -- `D + 1 = 2^k ≥ 8P`, so `4P = 2^(w+3)` divides `2^k`, hence `c² − 1`
+  have hk3 : w + 3 ≤ k := by
+    refine Classical.byContradiction fun hn => ?_
+    have := Nat.pow_le_pow_right (show 2 > 0 by decide) (show k ≤ w + 2 by omega)
+    have e : 2^(w+2) = 2 * P := by rw [hP, Nat.pow_succ]; omega
+    omega
+  have hdv : 4 * P ∣ 2^k := by
+    have e0 : 2^(w+3) = 2^(w+1) * 4 := by
+      rw [show w + 3 = (w + 1) + 2 by omega, Nat.pow_add]
+    have e : 4 * P = 2^(w+3) := by rw [e0, hP, Nat.mul_comm]
+    rw [e]; exact Nat.pow_dvd_pow 2 hk3
+  have hsum : 4 * c * P = 2^k + (c * c - 1) := by
+    have : 1 ≤ c * c := by omega
+    omega
+  have hdv2 : 4 * P ∣ c * c - 1 := by
+    have h1 : 4 * P ∣ 4 * c * P := ⟨c, Nat.mul_right_comm 4 c P⟩
+    rw [hsum] at h1
+    exact (Nat.dvd_add_right hdv).1 h1
+  have := Nat.le_of_dvd (by omega) hdv2
+  omega
+
+/-- **R14, uniform form.** For every odd `c ≥ 3`, under `BugeaudShoreyUnique`,
+eventual periodicity for `T x = x(x+c)/2` is decided by `decidePre (hlin c) M`
+as soon as the preimage equations at the finitely many special `w`
+(`2^(w+3) ≤ c² + 23`) have their solutions `d` bounded by `M`. -/
+theorem lin_uniform (BSU : BugeaudShoreyUnique) {c M : Nat} (hc : c % 2 = 1) (h3 : 3 ≤ c)
+    (H : ∀ d w E u, 4 * 2^(w+1) ≤ c * c + 23 → u % 2 = 1 → 3 ≤ u →
+      d + c = 2^(w+1) * u → d * u + c = 2^(E+1) → d ≤ M)
+    {x : Nat} (pos : 0 < x) :
+    decidePre (hlin c) M x = true ↔
+      ∃ n p, 0 < p ∧ orbit (hlin c) x (n + p) = orbit (hlin c) x n := by
+  apply decidePre_correct (hlin_pos (by omega)) _ pos
+  intro d hd nS hS
+  obtain ⟨w, E, u, hu, u3, h1, h2⟩ := lin_data hc hd nS hS
+  by_cases hs : Special c w
+  · exact H d w E u (special_bound hc h3 hs) hu u3 h1 h2
+  · unfold Special at hs
+    have hs' := Classical.not_not.1 hs
+    obtain ⟨big, n7, n23, nk⟩ := hs'
+    have := lin_generic BSU hc h1 h2 big n7 n23 nk
+    omega
 
 end Collatz.Polymaps

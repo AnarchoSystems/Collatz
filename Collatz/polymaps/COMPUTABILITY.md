@@ -318,6 +318,18 @@ S), `lin5_classification` (c = 5, S ∪ {1}), via the generic step
 c = 7 the orbit of x is bounded iff oddPart(x) + 7 is a power of 2 or
 oddPart(x) = 87, since 87 + 7 = 2·47 and 87·47 + 7 = 2^12.
 
+**Uniform form (Lean, `lin_uniform`).** For every odd c ≥ 3, under
+`BugeaudShoreyUnique`, the procedure `decidePre (hlin c) M` decides
+eventual periodicity as soon as the preimage equations at the finitely
+many special w have their solutions d bounded by M. The special w are
+those where D_w is nonpositive or exceptional, and `special_bound` shows
+2^(w+3) ≤ c² + 23 for them: an exceptional D_w + 1 = 2^k with 2^(w+3)
+small forces 2^(w+3) | c² − 1. `decidePre_correct` is the general chain
+criterion behind it: only the one-step preimages of S need a bound, not
+S itself (which is infinite here). For each fixed w the equation
+x² ± |D_w| = 2^n has finitely many solutions, so such an M exists for
+every c. Its value needs one solved equation per special w.
+
 ### One odd letter (folklore)
 
 For any polynomial odd branch F with N·F ∈ ℤ[x], a cycle with one odd
@@ -334,8 +346,9 @@ number and computable when F(0) ≠ 0. For 3x+1 this gives y ∣ 1.
    decidability. Test cases: the 2^j+1 family and the sweep's slowest
    orbits.
 2. **Single-root chain maps.** Linear h = (x+c)/2 is done above (finite
-   exceptional sets, Lean for c = 1, 3, 5, 7). Remaining: h = c(y−a)^n/N with
-   n ≥ 2, and a uniform Lean statement for all c with D_v > 0. State
+   exceptional sets, Lean for c = 1, 3, 5, 7, and uniformly for odd c ≥ 3
+   modulo finitely many equations per c, `lin_uniform`). Remaining:
+   h = c(y−a)^n/N with n ≥ 2. State
    the preimage equations and decide which instances follow from
    Bugeaud–Shorey or Ljunggren–Nagell type theorems. Each solved family is
    a Lean instance of `decide_correct` or of `tri_classification`.

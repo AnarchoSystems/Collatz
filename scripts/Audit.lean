@@ -521,6 +521,9 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.lin_generic
 #print axioms Collatz.Polymaps.lin3_classification
 #print axioms Collatz.Polymaps.lin5_classification
+#print axioms Collatz.Polymaps.decidePre_correct
+#print axioms Collatz.Polymaps.special_bound
+#print axioms Collatz.Polymaps.lin_uniform
 #print axioms Collatz.Polymaps.OnePrime.search_correct
 #print axioms Collatz.Polymaps.OnePrime.cert_complete
 #print axioms Collatz.Polymaps.OnePrime.decidable_mulMap

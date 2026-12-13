@@ -143,7 +143,7 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   Universal.lean needs two contraction primes (2 and 3, one per counter).
   With one prime the cofactor trick gives one counter (the 2^j+1 family of
   T(2k+1) = k(4k+1)), and multiplicative branches are decidable through
-  one-counter machines (paper argument in the note). Try either a
+  one-counter machines (Lean: OnePrime.lean, R13). Try either a
   two-counter encoding with additive structure, or an invariant that
   forces decidability for one quadratic branch. Test on the sweep
   (scripts/polymaps_quadratic.py) first.
@@ -156,17 +156,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   every step is quadratic with a monomial root). Open escapes: affine
   steps, repeated roots, non-monomial stripping, counter-dependent branch
   choices inside a transition, non-polynomial encodings.
-* **R14** (`polymaps/linear-chains`): uniform Lean statement for chain
-  maps h(x) = (x+c)/2, c odd. Under `BugeaudShoreyUnique` (and RN/BS for
-  the exceptional D), the one-step preimages of S come only from v with
-  D_v = c(2^(v+2) − c) ∈ {7, 23, 2^k − 1} or D_v < 0. Prove this
-  reduction for all c with 8 > c first (D_v > 0 for all v ≥ 1), recovering
-  `tri_classification` and `lin7_classification`, and c = 3, 5.
-  Progress (Claude, 2026-12-13): `lin_generic` (generic Bugeaud–Shorey
-  step), `lin3_classification`, `lin5_classification` done; with
-  `tri_classification` and `lin7_classification` every c < 8 is covered.
-  Remaining: one uniform theorem over all odd c (negative D_v for
-  2^(v+2) < c needs x² − D = 2^n).
 
 ## Leased or blocked reserve
 
@@ -251,6 +240,12 @@ scopes; the two literature downloads above remain blocked on human access.
 
 ## Done
 
+* R14 (Claude Opus, 10a0a78 and this commit). Linear chain maps
+  h = (x+c)/2: `lin_generic`, `lin3/5/7_classification`, and the uniform
+  `lin_uniform` (odd c ≥ 3, under `BugeaudShoreyUnique`, decidable by
+  `decidePre` given bounds at the special w, `special_bound`:
+  2^(w+3) ≤ c² + 23). `decidePre_correct`: chain maps are decidable
+  when the one-step preimages of S are bounded.
 * R13 (Claude Opus, 0d21b1a). `Collatz/polymaps/OnePrime.lean`:
   multiplicative residue maps with one contraction prime have decidable
   PER and DIV (`decidable_mulMap`). Certificate x_(t+P) = λ·x_t with
