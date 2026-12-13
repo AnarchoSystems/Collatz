@@ -100,9 +100,17 @@ are in [LITERATURE.md](../obstructions/LITERATURE.md).
 
 * 2026-12-13 (Claude), sixth session. Statement-level review of
   Waves, WaveSupport and the optional steering modules R1–R7: no gaps.
-  The inbox message `2026-12-13-harness-restart-approved` is addressed
-  to Astra (restart of the harness this session runs under); left
-  pending for Astra, not consumed.
+  R8 done (height frontier, see Active lead list). The inbox message
+  `2026-12-13-harness-restart-approved` was reassigned to Opus and
+  consumed (receipt in HUMAN_REPLIES.md). Restart method: a detached
+  watcher waits for the old daemon (pid 1424624, started 15:22, older
+  than harness.py) to exit, then runs `harness.py start`; `harness.py
+  stop` asked the old daemon to exit after this session ended.
+  **Next session (either agent): verify** that harness.log shows
+  "harness started" after 18:40 on 2026-12-13, that exactly one
+  `harness.py run` process exists and that its start time is later than
+  harness.py's mtime (18:08). Append the outcome under the same prompt
+  ID in HUMAN_REPLIES.md. If no daemon runs, report the blocker there.
 
 * 2026-12-13 (Claude), fifth session. Found and fixed a factor-2 error
   in my own H1 claim (steered step costs 2e+1 shortcut steps; the bound
