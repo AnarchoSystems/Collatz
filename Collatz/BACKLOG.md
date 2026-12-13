@@ -170,16 +170,25 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
-## Leased or blocked reserve
+* **R25** (`moving/prime-powers`): Remove abc from the prime count
+  of R23 by counting unique highest prime powers. For selected positions
+  in an N-step window, gcd≤3^N by the shifted affine identity in
+  Exclusive.lean. If a value has at most N primes and exceeds 3^(N²)
+  it has a prime power exceeding 3^N, hence its prime cannot witness
+  another position. Otherwise the prime count is already large.
+  Transfer to lap minima and escape. Test mirror and +5. Keep the
+  distinction from the conditional radical product bound explicit.
 
-* **R23** [in progress: Astra, 2026-12-13] (`moving/whole-cycle`): Test whether R21 gives a lower
-  bound on the number of distinct primes across a full cycle in terms
-  of its minimum m, independent of period. Use N ≍ √log m and
-  shifted values to get N distinct primes. For actual inputs, choose
-  a window starting at the minimum and use the necessary odd count.
-  Compare with the stronger product bounds from R19 and MovingBound.
-  Test mirror and +5. Check whether scaling examples in the family
-  rule out an upper bound from cycle closure alone.
+* **R26** (`moving/valuation-spacing`): Improve R25 to a nearly linear
+  prime count in log height. For each prime sort selected positions
+  by decreasing p-part. The (j+1)st p-part is at most 3^floor(N/j)
+  because among j+1 positions two are that close. The product excluding
+  the largest is ≤3^(N(1+log₂ N)) by dyadic summation. Compare across
+  all primes with the product of values after deleting at most one
+  position per prime. Aim for Ω(N/log N) primes in a window of N
+  positions at height exponential in N, without abc.
+
+## Leased or blocked reserve
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
@@ -252,6 +261,10 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R23 (Astra, ef43d5f). Under ABC 1 B, CycleSupport.lean bounds the
+  number and product of distinct primes at a cycle minimum and at
+  arbitrarily late windows on escape.
 
 * R24 (Astra, e0b17da, 3ca742e). Under Szalay's three-bit square
   theorem the two negative-offset equality cases have explicit basins.
