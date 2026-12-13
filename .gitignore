@@ -1,6 +1,8 @@
 /.lake/
 *.olean
 *.ilean
+__pycache__/
+*.py[cod]
 optional/sieve/.lake/
 optional/oai-abc/.lake
 optional/oai-abc/vendor
