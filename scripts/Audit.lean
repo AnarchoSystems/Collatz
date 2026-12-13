@@ -1,3 +1,4 @@
+import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
 import Collatz.polymaps.Rank
@@ -557,3 +558,8 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.OddFactor.drop_cert
 #print axioms Collatz.Polymaps.ThreeBits.preimage
 #print axioms Collatz.Polymaps.ThreeBits.classification
+#print axioms Collatz.Polymaps.Rank.reach_of_prefix
+#print axioms Collatz.Polymaps.ChainReach.correct
+#print axioms Collatz.Polymaps.ChainReach.minus
+#print axioms Collatz.Polymaps.ChainReach.plus
+#print axioms Collatz.Polymaps.ChainReach.separation

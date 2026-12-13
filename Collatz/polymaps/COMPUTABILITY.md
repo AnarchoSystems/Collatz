@@ -681,3 +681,28 @@ listed inputs. This is a synthesis, not a Lean theorem enumerating
 the sweep. The 99 irreducible examples remain outside this argument.
 The odd shortcut for translation b=1,−1,5 cannot have x as a factor
 at every odd x since it would require x to divide b.
+
+### Point reachability needs no Diophantine input
+
+For all four equality cases, [ChainReach.lean](ChainReach.lean)
+decides REACH unconditionally. More generally, suppose that an odd
+input z goes to z·h(z), and h(z)>0 whenever z is odd and z>H. For
+target y put L=max(H,y). Once the odd part exceeds L it cannot drop
+back. Thus every prefix reaching y stays below or equal to
+
+    M = max(x, max { T(z) : z≤L }).
+
+An even step decreases or fixes the value, and every preceding odd
+input is at most L. A scan of M+2 points suffices by pigeonhole.
+`Rank.reach_of_prefix` makes this a reusable stopping criterion.
+`ChainReach.correct` includes target zero and all intervening even
+targets. Positivity beyond H is essential to this proof.
+
+`ChainReach.separation` applies this test to the exact map of
+`halting_reduction`. For a computable Boolean predicate the point
+reachability test terminates, yet PER represents existential search
+for a witness to that predicate. Taking bounded halting tests gives
+the usual computability separation informally. The Lean statement
+pairs the search algorithm with the reduction, without a machine
+formalization. The coding map uses a general computable factor h,
+so it does not establish a separation for polynomial branches.

@@ -79,6 +79,8 @@ optional Mathlib file.
     (`drop_cert`). The four equality cases have conditional periodicity tests
     ([R24](polymaps/COMPUTABILITY.md#the-four-equality-cases), Astra).
     ThreeBits.lean uses the explicit Szalay input for k and 3k+1.
+    ChainReach.lean decides point reachability unconditionally in all
+    four cases and on the computable halting-encoding divisor chain.
   - Open, Q1′: one contraction prime with nonlinear branches. Single
     polynomial steps carry one counter, including repeated roots;
     multi-step transitions do too through squarefree branches. The

@@ -58,7 +58,8 @@ of halvings. [Surviving odd factors](Collatz/polymaps/COMPUTABILITY.md#unbounded
 handle some branches with binary roots. [Growing levels](Collatz/polymaps/COMPUTABILITY.md#allowing-occasional-decreases)
 allow occasional decreases. [Three-bit squares](Collatz/polymaps/COMPUTABILITY.md#the-four-equality-cases)
 give conditional periodicity tests in the remaining reducible cases.
-Which irreducible branches admit such tests?
+[Point reachability](Collatz/polymaps/COMPUTABILITY.md#point-reachability-needs-no-diophantine-input)
+is unconditional there. Which irreducible branches admit such tests?
 
 [Moving binary forms](Collatz/MOVING.md) constrain the union of prime factors along an orbit under an explicit manuscript hypothesis. Can a counterexample force a large loss from repeated factors? [Arithmetic tensor geometry](obstructions/tensors/README.md) records the source audit and why the first matrix comparison loses the corrections.
 

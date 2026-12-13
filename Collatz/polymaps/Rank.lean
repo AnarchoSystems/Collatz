@@ -41,19 +41,19 @@ private theorem later (cert : Certificate T r K) (hk : K≤M) (hx : r x≤M)
 def bounded (T r : Nat → Nat) (M x : Nat) : Bool :=
   (List.range (M+2)).all fun i => decide (r (iter T i x) ≤ M)
 
-private theorem repeated (cert : Certificate T r K)
+private theorem repeated (dom : ∀ z, z≤r z)
     (low : bounded T r M x = true) :
     ∃ i j, i<j ∧ j≤M+1 ∧ iter T i x = iter T j x := by
   simp only [bounded,List.all_eq_true,List.mem_range,decide_eq_true_eq] at low
   apply pigeon (M+1) (fun i => iter T i x)
   intro n hn
-  exact Nat.lt_succ_of_le (Nat.le_trans (cert.dominates _) (low n (by omega)))
+  exact Nat.lt_succ_of_le (Nat.le_trans (dom _) (low n (by omega)))
 
 theorem periodic_correct (cert : Certificate T r K) (hk : K≤M) (hx : r x≤M) :
     bounded T r M x = true ↔ EvPeriodic T x := by
   constructor
   · intro h
-    obtain ⟨i,j,l,_,e⟩ := repeated cert h
+    obtain ⟨i,j,l,_,e⟩ := repeated cert.dominates h
     exact ⟨i,j-i,by omega,by rw [Nat.add_sub_of_le (by omega : i≤j),e]⟩
   · rintro ⟨t,P,p,e⟩
     simp only [bounded,List.all_eq_true,List.mem_range,decide_eq_true_eq]
@@ -99,8 +99,10 @@ private theorem scan_spec (n y : Nat) :
 
 def hits (T r : Nat → Nat) (M x y : Nat) : Bool := scan T r M y (M+2) x
 
-theorem reach_correct (cert : Certificate T r K) (hk : K≤M) (hx : r x≤M)
-    {y : Nat} (hy : r y≤M) : hits T r M x y = true ↔ Reaches T x y := by
+/-- A bound on prefixes of successful searches is enough. -/
+theorem reach_of_prefix {y : Nat} (dom : ∀ z, z≤r z)
+    (prefixBound : ∀ n, iter T n x=y → ∀ i≤n, r (iter T i x) ≤ M) :
+    hits T r M x y = true ↔ Reaches T x y := by
   rw [hits,scan_spec]
   constructor
   · rintro ⟨i,_,e,_⟩
@@ -108,20 +110,25 @@ theorem reach_correct (cert : Certificate T r K) (hk : K≤M) (hx : r x≤M)
   · rintro ⟨n,e⟩
     induction n using Nat.strongRecOn with
     | ind n ih =>
-      have safe (i : Nat) (l : i≤n) : r (iter T i x) ≤ M := by
-        apply Nat.le_of_not_gt
-        intro high
-        have h := later cert hk hx high (n-i)
-        rw [Nat.add_sub_of_le l,e] at h
-        omega
+      have safe := prefixBound n e
       by_cases short : n<M+2
       · exact ⟨n,short,e,safe⟩
       have low : bounded T r M x = true := by
         simp only [bounded,List.all_eq_true,List.mem_range,decide_eq_true_eq]
         exact fun i l => safe i (by omega)
-      obtain ⟨i,j,l,b,eq⟩ := repeated cert low
+      obtain ⟨i,j,l,b,eq⟩ := repeated dom low
       apply ih (i+(n-j)) (by omega)
       rw [iter_add,eq,← iter_add,Nat.add_sub_of_le (by omega : j≤n),e]
+
+theorem reach_correct (cert : Certificate T r K) (hk : K≤M) (hx : r x≤M)
+    {y : Nat} (hy : r y≤M) : hits T r M x y = true ↔ Reaches T x y := by
+  apply reach_of_prefix cert.dominates
+  intro n e i l
+  apply Nat.le_of_not_gt
+  intro high
+  have h := later cert hk hx high (n-i)
+  rw [Nat.add_sub_of_le l,e] at h
+  omega
 
 /-- For at most d trailing zeroes, assign weight 3^(d-v₂(x)).
 Outside this range use weight one. -/
