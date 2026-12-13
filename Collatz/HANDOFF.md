@@ -72,6 +72,9 @@ optional Mathlib file.
     PER and REACH are decidable for odd updates with bounded stripping
     and sufficient growth. All 119 original sweep maps have roots at
     every binary depth, so the certificate misses the hard cases.
+  - R22 (Astra), [surviving odd factors](polymaps/COMPUTABILITY.md#unbounded-stripping-with-a-surviving-odd-factor):
+    OddFactor.lean decides PER and REACH under eventual strict odd
+    return growth. The script certifies 14 of the 119 permutation maps.
   - Open, Q1′: one contraction prime with nonlinear branches. Single
     polynomial steps carry one counter, including repeated roots;
     multi-step transitions do too through squarefree branches. The

@@ -583,3 +583,40 @@ and choose t large with 3^h t ≡ b modulo 2^h. Thus the expanding
 vertex cannot be assigned to a closed growing set. Neither kind of loop
 distinguishes a genuine integer cycle from a spurious path. An escape
 proof would need to control which long paths lift from one fixed start.
+
+## Unbounded stripping with a surviving odd factor
+
+R22 (Astra). [OddFactor.lean](OddFactor.lean) (Std) handles a class
+missed by the residue graph. Let F halve even inputs. Suppose that
+for every odd x>H, oddPart(F(x))>x. There is no upper bound required
+on the number of intervening halvings. Define
+
+    B(0)=0,   B(n+1)=B(n)+2F(n)+2,
+    r(x)=max(x, B(oddPart(x))−x).
+
+Then r dominates x. Once r increases to a value above B(H+1), the
+new state y satisfies 2y≤B(oddPart(y)). Indeed a halving cannot raise
+the first term of the maximum. A step from an odd x≤H has F(x) below
+the threshold, and an odd x>H moves to a level whose budget includes
+2F(x). Thus oddPart(y)>H, a halving from y strictly increases rank,
+and an odd step from y does too by the gap between successive budgets.
+`certificate` formalizes this argument. `decide_correct` proves that
+`decideBoth` decides PER and REACH for all initial states and targets
+including zero. It scans original steps, so an even target between
+two odd visits remains visible. The budgets can be very expensive.
+
+`by_factor` suffices when F(x) has an odd factor exceeding x and a
+positive cofactor. For example, P(k)=(4k+1)k on input x=2k+1 works
+for H=1 (`example_cert`), even for k=2^j. For ordinary, mirror and +5
+the odd update 3k+(3+b)/2 attains a multiple of 4 for arbitrarily
+large k. The odd part there is at most (3k+(3+b)/2)/4 < 2k+1,
+so this growth test fails for all three.
+
+[Exact enumeration](../../scripts/polymaps_factor.py) over the 119
+quadratics finds 14 with an odd affine factor exceeding 2k+1 for
+k≥3, four with maximal such factor equal to 2k+1, two with factor
+2k−1 and 99 irreducible over the rationals. This is a script result.
+The four equality cases have a divisor chain above the low region,
+but a power-of-two cofactor can return to the same odd input. In the
+last two reducible cases, P(k)=(2k−1)(k−a) with a=0 or 1. Whenever
+k−a is a large power of two, the next odd input is smaller by two.

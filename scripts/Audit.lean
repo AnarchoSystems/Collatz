@@ -1,3 +1,4 @@
+import Collatz.polymaps.OddFactor
 import Collatz.polymaps.Rank
 import Collatz.Exclusive
 import Collatz.WaveSupport
@@ -546,3 +547,7 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.Rank.reach_correct
 #print axioms Collatz.Polymaps.Rank.of_no_root
 #print axioms Collatz.Polymaps.Rank.square_cert
+#print axioms Collatz.Polymaps.OddFactor.certificate
+#print axioms Collatz.Polymaps.OddFactor.by_factor
+#print axioms Collatz.Polymaps.OddFactor.example_cert
+#print axioms Collatz.Polymaps.OddFactor.decide_correct

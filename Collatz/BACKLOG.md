@@ -170,15 +170,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
-* **R22** (`polymaps/odd-factor`): In the 119 permutation quadratics
-  of scripts/polymaps_quadratic.py, test reducible P(k) with an
-  always-odd affine factor eventually exceeding 2k+1. Prove PER and
-  REACH decidable when oddPart(P(k)) grows strictly beyond a finite
-  threshold even with unbounded halving runs. Reuse Rank.lean on
-  accelerated odd returns. Include even targets between odd inputs,
-  zero and arbitrary starts. Test boundaries when the surviving
-  affine factor equals 2k+1 or falls below it.
-
 * **R23** (`moving/whole-cycle`): Test whether R21 gives a lower
   bound on the number of distinct primes across a full cycle in terms
   of its minimum m, independent of period. Use N ≍ √log m and
@@ -189,6 +180,15 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   rule out an upper bound from cycle closure alone.
 
 ## Leased or blocked reserve
+
+* **R22** [in progress: Astra, 2026-12-13] (`polymaps/odd-factor`): In the 119 permutation quadratics
+  of scripts/polymaps_quadratic.py, test reducible P(k) with an
+  always-odd affine factor eventually exceeding 2k+1. Prove PER and
+  REACH decidable when oddPart(P(k)) grows strictly beyond a finite
+  threshold even with unbounded halving runs. Reuse Rank.lean on
+  accelerated odd returns. Include even targets between odd inputs,
+  zero and arbitrary starts. Test boundaries when the surviving
+  affine factor equals 2k+1 or falls below it.
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.

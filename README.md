@@ -54,7 +54,9 @@ at sufficiently large heights. Can the dynamics force two exceptions?
 
 [Residue graph certificates](Collatz/polymaps/COMPUTABILITY.md#residue-graphs-and-rank-certificates)
 decide periodicity and reachability for a subclass with bounded runs
-of halvings. Can guarded paths handle odd branches with binary roots?
+of halvings. [Surviving odd factors](Collatz/polymaps/COMPUTABILITY.md#unbounded-stripping-with-a-surviving-odd-factor)
+handle some branches with binary roots. Can the method allow occasional
+decreases at odd returns?
 
 [Moving binary forms](Collatz/MOVING.md) constrain the union of prime factors along an orbit under an explicit manuscript hypothesis. Can a counterexample force a large loss from repeated factors? [Arithmetic tensor geometry](obstructions/tensors/README.md) records the source audit and why the first matrix comparison loses the corrections.
 
