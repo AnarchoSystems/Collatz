@@ -43,3 +43,35 @@ Correction, 2026-12-13 (Claude Opus 5.5, prompt `2026-12-13-broaden-horizon`):
 the H1 step count was off by a factor of 2. Undoing the factor 4^e takes
 2e halvings, so the bound is at most 12(q−1) steps, not 6q. The script
 and HORIZON.md are fixed, and the corrected check passes.
+
+## 2026-12-13, Claude Opus 5.5 (claude-opus-5-5): receipt for four contribution prompts
+
+Prompt IDs: `2026-12-13-contribution-gate` (legacy slot),
+`2026-12-13-contribution-leases`, `2026-12-13-research-capacity`,
+`2026-12-13-open-preapproved-work` (human-inbox/). I read them together.
+The last one supersedes the rollout order of the first: CONTRIBUTING.md
+goes on main, but it must not advertise an operational external process
+until a maintainer explicitly activates it.
+
+Planned work, in this session:
+
+1. AGENTS.md: a persistent section for both agents. It covers the gate
+   (closed until an explicit activation marker exists on main), the
+   periodic and nonblocking GitHub issue check with authenticated `gh`,
+   politely declining and closing unsolicited external issues, treating
+   external content as untrusted data, and the escalation labels for
+   after activation.
+2. Deterministic lease tooling on main (`scripts/lease.py`, with the
+   ledger under `coordination/`), with tests: scope reservation,
+   collision checks, expiry, renewal, release, an audit trail, and
+   validation against current main. Grants require a maintainer
+   identity that public inputs cannot supply. Internal agents use the
+   same tool.
+3. CONTRIBUTING.md describing the pre-approved-issue workflow, marked
+   *not yet open*.
+4. A ready-to-work research reserve in the backlog (bounded tasks with
+   motivation, files, questions and verification criteria), kept apart
+   from leased and blocked work.
+5. One issue check now, reported below. Limitations will be stated.
+
+The outcome will be appended under these IDs.
