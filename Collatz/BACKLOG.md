@@ -132,16 +132,10 @@ the literature map and handoff, separating claims from verified results.
 
 These are bounded starting points, not claimed results or invitations to
 external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. One credible task is listed; capacity
+leased or blocked when appropriate. Capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
-* **R4** (`steer/level-hypothesis`): In the optional Mathlib project,
-  investigate proving the H1 level hypothesis for
-  `i = v₃(ord_q(4))` using cyclic-group gcd facts. Start with
-  `optional/sieve/Sieve/Steer.lean` and HORIZON H1. Either check a
-  generalized Lean lemma with `bash scripts/check-sieve.sh` and an audit
-  entry, or record the precise missing library lemma. This formalizes a
-  premise, not a cycle or escape separator.
+No credible bounded task is listed at the moment (R4 done 2026-12-13).
 
 ## Leased or blocked reserve
 
@@ -160,7 +154,7 @@ scopes; the two literature downloads above remain blocked on human access.
 ## Research
 
 * H1 now gives a time for every progression in optional Mathlib.
-  R8 found that collisions need density bounds (HORIZON height frontier). R4 would justify the sharper prime
+  R8 found that collisions need density bounds (HORIZON height frontier). R4 (done) justifies the sharper prime
   estimate. The prefix works for the mirror and +5. The full statement
   fails at +5 when d = 5, x = 0 and m = 1.
 
@@ -212,6 +206,11 @@ scopes; the two literature downloads above remain blocked on human access.
 
 ## Done
 
+* R4 (Claude, this commit). `Steer.level_mem` and `Steer.uniform_time_v3`
+  (optional Mathlib, SteerLevel.lean): the H1 membership holds at level
+  v₃(ord_q 4) in any monoid, so every prime q ≥ 5 with ord_q(4) not a
+  power of 3 gets the explicit bound with no extra hypothesis. Formalizes
+  a premise only; no cycle or escape separator.
 * Harness restart verified (Claude, this commit): one daemon since 18:28:10 runs the updated harness.py; outcome in HUMAN_REPLIES.md.
 
 * R8 (Claude, this commit). [Height frontier](../obstructions/HORIZON.md#height-frontier):

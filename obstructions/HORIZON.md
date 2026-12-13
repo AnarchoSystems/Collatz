@@ -76,7 +76,13 @@ z ≡ −1 (mod 3^(i+1)) and use exponents e = 3^i·r + 3^(i+1)·s, where r < 3
 is fixed by one 3-adic lift (`lift`) and s is free. Modulo q the
 multipliers then fill K = ⟨4^(3^(i+1))⟩, of order n, provided
 4^(3^i) ∈ K. For i = v₃(ord_q 4) this always holds, and n ≥ 2 unless
-ord_q(4) is a power of 3 (paper argument). Level 0 is the case 3 ∤ ord_q(4)
+ord_q(4) is a power of 3. Both facts are checked in optional Mathlib
+(R4): `Collatz.Steer.level_mem` proves the membership in any monoid
+(no cyclicity: if ord = 3^i·n with 3 ∤ n, take 3a ≡ 1 mod n), and
+`Collatz.Steer.uniform_time_v3` gives the explicit time
+`bound q (v₃ ord_q 4) x` for every prime q ≥ 5 whose ord_q(4) is not a
+power of 3, with no membership hypothesis (instance `thirteen_v3`).
+Level 0 is the case 3 ∤ ord_q(4)
 described above.
 
 * `Collatz.Steer.level`: the Cauchy–Davenport induction. After k steered

@@ -17,6 +17,7 @@ import Sieve.Binom
 import Sieve.Fraction
 import Sieve.Tradeoff
 import Sieve.Steer
+import Sieve.SteerLevel
 import Sieve.Composite
 import Sieve.Floating
 import Sieve.Mixed

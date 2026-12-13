@@ -34,6 +34,9 @@ import Sieve
 #print axioms Collatz.Steer.lift_all
 #print axioms Collatz.Steer.uniform_time_level
 #print axioms Collatz.Steer.thirteen
+#print axioms Collatz.Steer.level_mem
+#print axioms Collatz.Steer.uniform_time_v3
+#print axioms Collatz.Steer.thirteen_v3
 #print axioms Collatz.Steer.affine_full
 #print axioms Collatz.Steer.affine_cover
 #print axioms Collatz.Steer.choose_step

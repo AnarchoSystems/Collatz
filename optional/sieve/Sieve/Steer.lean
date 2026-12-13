@@ -20,8 +20,8 @@ at least min(q, k(n−1)+1) of them. Each steered step costs at most
 2·3^(i+1)·n − 1 shortcut steps.
 
 For i = v₃(ord_q 4) the hypothesis 4^(3^i) ∈ ⟨4^(3^(i+1))⟩ holds, and
-n ≥ 2 unless ord_q(4) is a power of 3 (paper argument; for q < 400 the
-exceptions are 7, 19, 73, 163). Lean instances: i = 0 covers all q with
+n ≥ 2 unless ord_q(4) is a power of 3 (checked as `uniform_time_v3` in
+SteerLevel.lean; for q < 400 the exceptions are 7, 19, 73, 163). Lean instances: i = 0 covers all q with
 3 ∤ ord_q(4) (`uniform_time_prime`), and `thirteen` checks i = 1, q = 13.
 
 Main results:
