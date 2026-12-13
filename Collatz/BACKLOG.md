@@ -122,7 +122,7 @@ the literature map and handoff, separating claims from verified results.
 
 These are bounded starting points, not claimed results or invitations to
 external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. Three credible tasks are listed; capacity
+leased or blocked when appropriate. Four credible tasks are listed; capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 * **R4** (`steer/level-hypothesis`): In the optional Mathlib project,
@@ -146,13 +146,17 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   divisible by 3. Track the resulting exponent and offset explicitly.
   The R5 bound may enter as a parameter. Check the q=1 boundary.
 
-## Leased or blocked reserve
+* **R7** (`steer/mixed-orders`): Combine R2 at q=A·B with
+  G=4^(3^i), G³=1 modulo q, 1−G a unit modulo A and G=1 modulo B.
+  Try **exactly** A−1 pairs of moves, choosing F₀F₁ or F₁F₀.
+  The two images of a proper nonempty set modulo A differ by a unit
+  translation and have equal size, so their union grows. Modulo B
+  both apply the same permutation. Compensate for it before steering
+  using a lower-level bound for B, then raise readiness by a lift
+  invisible modulo B. Start with A=19, B=7. Test mirror and +5.
+  See HORIZON R2 and optional/sieve/Sieve/Floating.lean.
 
-* **R2** [in progress: Astra, 2026-12-13] (`steer/exceptional-primes`): Investigate primes where
-  `ord_q(4)` is a power of 3, excluded by H1. Use HORIZON H1 and
-  `scripts/steer_levels.py`; prerequisite: H1. Give a reproducible finite
-  experiment and either a stated bound or the exact floating-class barrier.
-  Compare the mirror and +5; do not infer a uniform theorem from examples.
+## Leased or blocked reserve
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
@@ -160,15 +164,10 @@ scopes; the two literature downloads above remain blocked on human access.
 ## Research
 
 * H1 (obstructions/HORIZON.md): extend the explicit steering bound.
-  Done for prime q ≥ 5 unless ord_q(4) is a power of 3:
-  `Collatz.Steer.uniform_time_level` (optional/sieve/Sieve/Steer.lean).
-  Open, in order of value:
-  - R1 handles composite q when 1−4^(3^i) is a unit and a period
-    prime to 3 exists at that level. R5 and R6 address extra powers of
-    2 and 3. Exceptional prime factors still need another argument.
-  - the primes with ord_q(4) a power of 3 (7, 19, 73, 163, …): the
-    3-adic class must float, so no plain sumset. A finite check per q
-    is possible.
+  For primes q ≥ 5 the two cases are `uniform_time_level` and
+  `uniform_time_exceptional` (optional Mathlib). Open items include
+  - R7 for mixed exceptional orders, then mixing with R1 moduli,
+  - R5 and R6 for extra powers of 3 and 2,
   - a Lean proof that i = v₃(ord_q 4) satisfies the level hypothesis
     (cyclic-group gcd argument; only paper and decide instances so far).
   Not a separator: it holds for the mirror and +5 too.
@@ -226,6 +225,9 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R2 (Astra, 5b4f101). [Restoring a ternary digit](../obstructions/HORIZON.md#exceptional-primes)
+  gives explicit steering for primes with ord_q(4) a power of three.
 
 * R1 (Astra, 1388d19). [Composite steering](../obstructions/HORIZON.md#composite-steering)
   via `uniform_time_composite` and the matching two-map `affine_trap`.
