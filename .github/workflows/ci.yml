@@ -19,7 +19,10 @@ jobs:
       - name: Whitespace
         run: git diff --check $(git hash-object -t tree /dev/null) HEAD
       - name: Build and audit
-        run: bash check.sh
+        run: |
+          set -o pipefail
+          bash check.sh | tee /tmp/std-audit.log
+          python3 scripts/check_axiom_output.py /tmp/std-audit.log
       - name: Sampled A5 check
         run: python3 scripts/a5check.py
 
@@ -41,4 +44,21 @@ jobs:
         working-directory: optional/sieve
         run: lake exe cache get
       - name: Build and audit
-        run: bash scripts/check-sieve.sh
+        run: |
+          set -o pipefail
+          bash scripts/check-sieve.sh | tee /tmp/sieve-audit.log
+          python3 scripts/check_axiom_output.py /tmp/sieve-audit.log
+      - name: Reference statement equivalence
+        working-directory: optional/sieve
+        run: |
+          set -o pipefail
+          lake env lean Sieve/ReferenceCollatz.lean | tee /tmp/reference-audit.log
+          python3 ../../scripts/check_axiom_output.py /tmp/reference-audit.log
+
+  coordination:
+    name: Research lease health
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/test_lease.py
+      - run: python3 scripts/lease.py validate
