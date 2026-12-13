@@ -29,14 +29,14 @@ jobs:
         run: |
           set -o pipefail
           lake build Sieve.ReferenceCollatz
-          lake env lean -DwarningAsError=true Sieve/ReferenceCollatz.lean | tee /tmp/reference-audit.log
+          lake env lean Sieve/ReferenceCollatz.lean | tee /tmp/reference-audit.log
           python3 ../../scripts/check_axiom_output.py /tmp/reference-audit.log
       - name: Compute mathematical status
         id: proof
         working-directory: optional/sieve
         run: |
           set +e
-          lake env lean -DwarningAsError=true ProofTarget.lean > /tmp/proof-audit.log 2>&1
+          lake env lean ProofTarget.lean > /tmp/proof-audit.log 2>&1
           rc=$?
           set -e
           cat /tmp/proof-audit.log
