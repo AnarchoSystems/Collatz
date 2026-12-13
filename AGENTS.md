@@ -95,8 +95,9 @@ In addition to the legacy `LATEST_PROMPT.md` slot, check `human-inbox/*.md` at s
 ## Shared coordination and contribution gate
 
 * External contributions remain closed. Never activate them or infer activation
-  from a branch merge or disappearance. The guide in `CONTRIBUTING.md` is a
-  draft, not an invitation; external lease grants are disabled.
+  from a branch merge or disappearance. `CONTRIBUTING.md` is a closure notice, not an invitation. Do not solicit,
+  accept or merge external contributions while closed; external lease grants
+  are disabled. Internal research and leases are unchanged.
 * Any material change to external eligibility, claiming, review, merge, or
   opening requires a visible GitHub issue or PR containing the exact proposal,
   decision status and required approval, followed by Markus's explicit
