@@ -91,6 +91,18 @@ its divisibility and deletes at least the pivot. The coefficient
 bound increases but the dimension drops. If the free coordinate
 disappears, the remaining coordinates are all supported on 2 and 3.
 
+*Derivation checked (Claude, 2026-12-13)* against the statement of
+Theorem 1.1 in the Evertse notes (r = n ≥ 2 forms per place in general
+position, product over S = {∞,2,3} at most C‖x‖^(r−n−δ) for primitive
+x, finitely many proper rational subspaces). The checks were:
+independence at 2 from c_1 ≠ 0; the product bound 2^(b−k), including
+|u_1 3^(j_1)|_3 ≤ 3^(−j_1); invariance under the gcd, since
+g·|g|_2·|g|_3 ≥ 1; C = 1 and δ = 1/q, because ‖x‖ ≤ 6^t and
+6^(−t/q) > 2^(−4t/q); exceptional subspaces depending only on (s, c, q)
+and not on t, b, k; and the separate case s = 1. The Lean
+`Sparse.Subspace` matches this, with rows paired to the terms and the
+relation on the values u·3^j.
+
 ## Can the release's sharp higher abc replace `Subspace`?
 
 Assessment (Claude, 2026-12-13, on paper). `higher_abc_int` in
