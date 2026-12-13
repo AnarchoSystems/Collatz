@@ -40,3 +40,25 @@ so 2M ≡ 1 mod 3. Since M is even and m odd, M−3m ≥ 5.
 An escaping orbit has no maximum. A large range alone is compatible
 with many possible cycles. The next question is how tightly M can
 approach 3m from above as the minimum grows.
+
+## The surplus has a large power of two in its predecessor
+
+[Band.lean](Band.lean) checks `Range.surplus` and `Range.square`.
+Write R=M−3m for a nontrivial ordinary cycle. Some k≥1 satisfies
+
+    2^k divides R−1,       m ≤ 2^k R.
+
+In particular m ≤ R(R−1). For two distinct states x<y in the band
+3m≤2x,2y≤M, let i be their first differing parity time. Their
+difference is divisible by 2^i. Write N=2^(i+1), A=3^a where a is
+their common odd count up to that time. The odd state at the split
+is at most 2M/3, and the even state is at least 2m. The ordinary
+affine error estimates therefore give
+
+    9Am ≤ 2NM,      2Nm ≤ A(M+N).
+
+Since N≤2(y−x)≤R, comparing 3A with 2N gives m≤NR. In the case
+2N−3A=1, use the unit denominator lemma to get N=2. Apply this
+argument to x=T(m), y=T(M). Their doubled difference is R−1.
+This argument uses `wide` to put the two distinct images in the band.
+It needs no Diophantine conjecture and has no implication for escape.

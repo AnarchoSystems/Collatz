@@ -43,7 +43,7 @@ on the accumulated digit sums for one fixed positive start?
 ## Other active tests
 
 [Ordering the cycle states](Collatz/RANGE.md) forces M ≥ 3m+5 on any
-nontrivial ordinary cycle. How large must the surplus above 3m be?
+nontrivial ordinary cycle. The [surplus estimate](Collatz/RANGE.md#the-surplus-has-a-large-power-of-two-in-its-predecessor) gives m ≤ R(R−1) for R=M−3m.
 
 [Parity block counts](Collatz/FACTORS.md) force exponential lower growth
 on any escape with fewer than 4k length-k blocks at every large scale.

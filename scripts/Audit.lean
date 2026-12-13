@@ -1,3 +1,4 @@
+import Collatz.Band
 import Collatz.PrefixFlow
 import Collatz.DigitGrid
 import Collatz.Range
@@ -358,3 +359,9 @@ import Collatz.Mirror
 #print axioms Collatz.PrefixFlow.layers
 #print axioms Collatz.PrefixFlow.cofinal
 #print axioms Collatz.PrefixFlow.escape
+#print axioms Collatz.Range.split_at
+#print axioms Collatz.Range.squeeze
+#print axioms Collatz.Range.band_power
+#print axioms Collatz.Range.band_spacing
+#print axioms Collatz.Range.surplus
+#print axioms Collatz.Range.square
