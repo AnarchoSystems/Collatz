@@ -54,6 +54,9 @@ in full.
 | Block lemma D \| b(C_u − C_u') and the adjacent swap (`Exclusion`) | Immediate from the Böhm–Sontacchi formula. | **Folklore.** Formalization ours. |
 | D = 1 only for 4−3 (`Invariants.unit_denominator`) | Special case of Catalan/Mihăilescu, elementary mod 8. | **Known.** |
 | gcd(x,b) invariant along orbits (`Invariants.gcd_run`) | Standard for 3x+k with gcd(k,6)=1 (the reduction to primitive cycles in Lagarias 1990). | **Known.** |
+| M ≥ 3m+5 on every nontrivial cycle (`Range`, RANGE.md) | Eliahou 1993 bounds cycle length using the min and max of the cycle; Steiner/Simons–de Weger work with local minima. *Secondhand.* | **Not found** as stated. Elementary (ordering plus `unit_denominator`). Lean statement ours. |
+| M > 3.005m, √t upward band crossings, lap fractions (`Range.ratio`, `Range.Level.*`) | Rhin's linear-form bound for log 2/log 3, as used by Eliahou and Simons–de Weger for cycle lengths. | **Known tool, new combination not found.** Rhin's bound enters as the external hypothesis `Range.LogBound`. |
+| Few cheap-radical states in a log-size window (`Moving.log_window`, `Moving.escape`) | Langevin (1990s): abc implies rad(F(a,b)) ≫ max(|a|,|b|)^(deg F−2−ε) for squarefree binary forms. Rozier 2023 relates abc to Collatz. *Secondhand.* | **Method known; application not found.** Needs the coefficient-uniform version (claimed manuscript, Theorem B) as the hypothesis `MovingBound`. Classical abc gives constants depending on F, which would not suffice. Constrains only states with rad(z)^d ≤ z^(d−1), so it inherits the sparse-row dependence on a count with no a priori bound. |
 
 ### External Lean formalizations
 
@@ -130,6 +133,9 @@ have to avoid.
 * Barina, *Improved verification limit for the convergence of the Collatz conjecture*, [J. Supercomput. 81 (2025)](https://link.springer.com/article/10.1007/s11227-025-07337-0).
 * Kurtz, Simon, *The undecidability of the generalized Collatz problem*, TAMC 2007.
 * Yolcu, Aaronson, Heule, *An automated approach to the Collatz conjecture*, [arXiv:2105.14697](https://arxiv.org/abs/2105.14697).
+* Eliahou, *The 3x+1 problem: new lower bounds on nontrivial cycle lengths*, Discrete Math. 118 (1993). *Secondhand.*
+* Rhin, *Approximants de Padé et mesures effectives d'irrationalité*, Progr. Math. 71 (1987). *Secondhand, via Siefken.*
+* Langevin, *Cas d'égalité pour le théorème de Mason et applications de la conjecture (abc)*, C. R. Acad. Sci. Paris 317 (1993). *Secondhand.*
 * Opfer, Hamburger Beiträge zur Angewandten Mathematik 2011-09. Withdrawn.
 
 ## To check before claiming novelty

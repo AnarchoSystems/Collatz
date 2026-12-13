@@ -1,23 +1,47 @@
 # Handoff, 2026-12-13
 
-The [minimal violation theorem](OBSERVATIONS.md#the-shortest-obstruction-is-an-approximation-record) constrains all recurring failures.
+Single entry point. Read this section, then the linked note for the
+active lead. Everything below "Established" is older background.
 
-See [observation quotients](OBSERVATIONS.md) for the latest checked results.
+## Active lead
 
-Start with [the simultaneous binary and ternary identities](DIGITS.md).
+[Moving binary forms](MOVING.md), Lean module [Moving.lean](Moving.lean).
+Under the explicit hypothesis `MovingBound r K` (a uniform abc-type
+bound for products of linear forms, from the claimed abc manuscript,
+Theorem B), `Moving.log_window` shows: if x > 2^((N+1)·rate d K), then
+fewer than 2d positions among the first N+1 steps (odd inputs for x,
+all steps for 2x+1) have rad(z)^d ≤ z^(d−1). `Moving.escape` applies
+this to all late starts of an escaping orbit. Open: force a
+counterexample to produce many highly repeated prime factors. See the
+end of MOVING.md for why smoothness or parity averages do not suffice.
 
-The latest unconditional cycle test uses [ordering the states](RANGE.md).
+## Other checked lines, newest first
 
-See [parity block counts](FACTORS.md) for the latest growth restriction.
+* [Ternary bands and ordered cycle states](RANGE.md): M ≥ 3m+5 for
+  nontrivial cycles unconditionally; M > 3.005m, √t upward crossings
+  and lap fractions under the external Rhin-type `Range.LogBound` (Ratio.lean).
+* [Observation quotients](OBSERVATIONS.md): exact finite tests for
+  escape through late windows; ceiling crossings; mirror shadows under
+  uniform expansion; sparse crossing origins on every escape.
+* [Binary/ternary digit transport](DIGITS.md), [parity block
+  counts](FACTORS.md), [uniform expansion](CENTERED.md).
+* Older: [ternary maximum](MAXIMAL.md), [assessment](ASSESSMENT.md),
+  [strategy](STRATEGY.md), [ternary competitors](../obstructions/ternary/TERNARY.md).
 
-Start with [the uniform expansion test](CENTERED.md).
+## Stalled
 
-See [forced near misses](../obstructions/ternary/TERNARY.md#fixed-precision-does-not-force-the-meeting) for the previous experiment.
-Start with [the bounded excess result](../obstructions/ternary/TERNARY.md#what-happens-above-d).
-The [fixed-window theorem](../obstructions/ternary/TERNARY.md#fixed-windows-checked-in-lean) is checked through `Maximal.window`. The quantitative density rate is on paper.
+[Arithmetic tensors](../obstructions/tensors/README.md); all rows in
+[the obstruction index](../obstructions/README.md). Literature labels
+are in [LITERATURE.md](../obstructions/LITERATURE.md).
 
-Read [the ternary maximum test](MAXIMAL.md) for background
-and the last section of [the current assessment](ASSESSMENT.md) first, then STRATEGY.md.
+## Review log
+
+* 2026-12-13 (Claude): first review of the full history through
+  3e88094. check.sh passes; the audit shows only propext,
+  Classical.choice and Quot.sound; no sorry. External inputs enter as
+  `Range.LogBound` (Ratio.lean), `Moving.MovingBound`, the abc/Subspace hypotheses
+  in obstructions/sparse and overlap, and the stated sieve hypothesis
+  in Std. Rewrote this entry point and added literature rows.
 
 ## Established and verified in Lean
 
