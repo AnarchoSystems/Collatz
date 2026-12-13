@@ -370,3 +370,40 @@ divide both. This proves `prime_count`, without any abc hypothesis.
   check the gcd nondivisibility at all 8,273 selected positions,
   including the three shifted positions that missed the stronger
   exclusion test. The mirror and +5 controls pass as well.
+
+## Dyadic prime count
+
+R26, [DyadicSupport.lean](../optional/sieve/Sieve/DyadicSupport.lean)
+(optional Mathlib). This count is unconditional. Write N=2^k, use
+indices 0 through N−1, and put X=z₀. Let s count selected positions
+and let r count distinct primes in the full window or in a complete
+period. If X≥4^N and 3^(kN)≤X^d then `dyadic_count` gives
+
+    s ≤ 2(d+2) r.
+
+For a fixed prime p put f(i) equal to the full p-part of zᵢ on
+selected positions and 1 elsewhere. For i<j, the smaller of f(i)
+and f(j) divides the gcd when both are selected, hence is at most
+3^(j−i). Split the window into halves recursively, retaining the
+larger representative of each pair. The discarded representative
+costs at most 3 to the power of the interval length. Each of the k
+levels costs at most 3^N, and the final representative is ≤2^N X.
+Thus the product of selected values is at most (3^(kN)·2^N X)^r
+(`dyadic_product`, `volume`). Each selected value has square ≥X
+since it is ≥X/2^N. Comparing and cancelling powers of X gives the
+claim.
+
+* **Cycles.** At a cycle minimum m≥4^N, at least N/2 positions are
+  odd. Taking d=k gives N≤4(k+2)r for actual primes in one lap
+  (`dyadic_minimum`). Informally, taking the largest dyadic N≤log₄ m
+  gives r of order at least log m / log log m for large m. This
+  improves R25's count but does not assign a prime to each position.
+* **Escape.** For any fixed dyadic length N, take a sufficiently late
+  tail minimum so d=1 works. `dyadic_escape` gives N≤12r in
+  arbitrarily late windows. R25 gives a larger count at a larger
+  height threshold. Neither forces the prime supply to run out.
+* **Controls.** [The script](../scripts/dyadic_support.py) tests
+  k=1,…,4 and x=4^N+j for 0≤j<8 with both selections and b=1,−1,5.
+  All 192 windows pass the count and all 2,204 prime instances pass
+  the product comparison. The signed gaps still depend on b, as in
+  R21. No separation follows from the samples.

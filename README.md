@@ -53,7 +53,8 @@ abc forces an exclusive prime at all but at most one selected position
 at sufficiently large heights. [Whole-cycle prime supply](Collatz/MOVING.md#whole-cycle-prime-supply)
 bounds both the number and product of distinct primes at a cycle
 minimum. Counting [unique prime powers](Collatz/MOVING.md#unconditional-prime-counts)
-gives an unconditional prime count. Can the dynamics force two exceptions?
+gives an unconditional prime count. A [dyadic argument](Collatz/MOVING.md#dyadic-prime-count)
+raises it to order at least log m / log log m for large cycle minima m. Can the dynamics force two exceptions?
 
 [Residue graph certificates](Collatz/polymaps/COMPUTABILITY.md#residue-graphs-and-rank-certificates)
 decide periodicity and reachability for a subclass with bounded runs

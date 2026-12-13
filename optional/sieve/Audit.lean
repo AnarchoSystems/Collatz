@@ -92,3 +92,8 @@ import Sieve
 #print axioms Collatz.Moving.minimum_count
 #print axioms Collatz.Moving.shifted_count
 #print axioms Collatz.Moving.escape_count
+#print axioms Collatz.Moving.dyadic_product
+#print axioms Collatz.Moving.volume
+#print axioms Collatz.Moving.dyadic_count
+#print axioms Collatz.Moving.dyadic_minimum
+#print axioms Collatz.Moving.dyadic_escape

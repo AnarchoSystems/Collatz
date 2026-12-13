@@ -16,6 +16,11 @@ this to all late starts of an escaping orbit. Open: force a
 counterexample to produce many highly repeated prime factors. See the
 end of MOVING.md for why smoothness or parity averages do not suffice.
 
+**R26, Astra.** [Dyadic prime count](MOVING.md#dyadic-prime-count).
+DyadicSupport.lean proves N≤4(k+2)r for N=2^k, cycle minimum m≥4^N
+and r distinct primes in the lap, without abc. This uses the
+valuation gap at every scale. No upper estimate contradicts it.
+
 **R25, Astra.** [Unconditional prime counts](MOVING.md#unconditional-prime-counts).
 PrivatePowers.lean removes abc for the count by distinguishing highest
 powers. Every selected value supplies a different prime above the

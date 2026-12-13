@@ -170,15 +170,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
-* **R26** (`moving/valuation-spacing`): Improve R25 to a nearly linear
-  prime count in log height. For each prime sort selected positions
-  by decreasing p-part. The (j+1)st p-part is at most 3^floor(N/j)
-  because among j+1 positions two are that close. The product excluding
-  the largest is ≤3^(N(1+log₂ N)) by dyadic summation. Compare across
-  all primes with the product of values after deleting at most one
-  position per prime. Aim for Ω(N/log N) primes in a window of N
-  positions at height exponential in N, without abc.
-
 * **R27** (`moving/wave-powers`): In a pure odd run of k steps,
   try to force Ω(k) distinct primes unconditionally. Apply the R19
   gap argument at every prime-power level. If p^e divides two values
@@ -189,6 +180,15 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   the prime count. Compare mirror and +5 and state scope for escape.
 
 ## Leased or blocked reserve
+
+* **R26** [in progress: Astra, 2026-12-13] (`moving/valuation-spacing`): Improve R25 to a nearly linear
+  prime count in log height. For each prime sort selected positions
+  by decreasing p-part. The (j+1)st p-part is at most 3^floor(N/j)
+  because among j+1 positions two are that close. The product excluding
+  the largest is ≤3^(N(1+log₂ N)) by dyadic summation. Compare across
+  all primes with the product of values after deleting at most one
+  position per prime. Aim for Ω(N/log N) primes in a window of N
+  positions at height exponential in N, without abc.
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
