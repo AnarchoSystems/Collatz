@@ -219,6 +219,7 @@ import Collatz.Mirror
 #print axioms Collatz.Combined.combined
 #print axioms Collatz.Combined.uniform
 #print axioms Collatz.Combined.frame
+#print axioms Collatz.Combined.frame_gen
 #print axioms Collatz.Combined.census
 #print axioms Collatz.Imitate.run_mod
 #print axioms Collatz.Imitate.parity_mod
