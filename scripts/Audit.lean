@@ -1,3 +1,4 @@
+import Collatz.OddWindows
 import Collatz.Magnification
 import Collatz.Observation
 import Collatz.Band
@@ -389,3 +390,10 @@ import Collatz.Mirror
 #print axioms Collatz.Observation.large_lift
 #print axioms Collatz.Observation.return_obstruction
 #print axioms Collatz.Observation.eventually_liftable_iff
+#print axioms Collatz.Observation.upper_power
+#print axioms Collatz.Observation.local_bounds
+#print axioms Collatz.Observation.controlled
+#print axioms Collatz.Observation.concrete
+#print axioms Collatz.Observation.counterexample
+#print axioms Collatz.Observation.separation
+#print axioms Collatz.Observation.odd_window_iff

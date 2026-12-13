@@ -108,3 +108,42 @@ The mirror cycles have the reversed multiplier inequality. Their edge
 ratios drift in the opposite direction and still leave a factor-two
 band. They cannot supply arbitrarily large shifted copies either,
 since the additive error is bounded on any fixed window.
+
+## Count odd events, with no bound on intervening halvings
+
+[OddWindows.lean](OddWindows.lean) strengthens the quantifiers.
+`odd_window_iff` says a positive start escapes exactly when, for
+every fixed D, every sufficiently late window containing at most D
+odd inputs is liftable. Use N=D·3^D+1. On a segment with minimum
+at least N and d≤D odd inputs, the growth numerator relative to
+the elapsed powers of two is at most (3+1/N)^d. By `separation`
+this cannot exceed the first power of two strictly above 3^d.
+The additive correction is positive, which controls the other side.
+Checking every subsegment gives the simultaneous interval intersection.
+
+**Uniform restriction on a hypothetical counterexample.** Lean checks
+`counterexample` for D=305 from time zero, for escape and cycles alike.
+Every state of a bad trajectory is at least 65536 by the verified
+descent table. For this floor the repository's `pairs_485` and a
+direct integer comparison give the required separation through 305
+odd inputs. The estimate itself first fails at d=306, r=485.
+That does not establish a trajectory realizing the failure.
+
+Small controls, calculated with exact fractions on the initial
+window, are below. The third column is the first time the interval
+test max P ≥ 2 min P fires. For the other maps this tests the
+power ratios only, since the Lean liftability equivalence uses +1.
+
+| Translation | Start | Steps | Odd inputs | Max, min indices |
+| --- | ---: | ---: | ---: | --- |
+| +1 | 1 | 5 | 3 | 5, 0 |
+| +1 | 27 | 43 | 31 | 43, 2 |
+| −1 | 1 | 2 | 2 | 0, 2 |
+| −1 | 5 | 10 | 7 | 0, 10 |
+| −1 | 17 | 17 | 12 | 0, 17 |
+| +5 | 23 | 11 | 7 | 11, 2 |
+
+A positive translation b costs b/N in place of 1/N. The small
+factory example and the mirror controls do not meet the hypotheses.
+For b>1 at a correspondingly larger minimum, bounded windows may
+pass the same test. No exclusion of all factory cycles follows.
