@@ -49,7 +49,8 @@ in full.
 | Cycles of 3x+b for every word (`Family.periodic`) | Lagarias 1990: integer cycles of 3x+k are rational cycles of 3x+1 with denominator k. Cox–Ghosh–Sultanow 2022 take c = 2^l−3^n. | **Known in essence.** Extra conditions ours: the cycle lies above L, b avoids a fixed modulus. |
 | Cycles above L·b (`Family.normalized`) | Halbeisen–Hungerbühler 1997, optimal length bounds for rational cycles in terms of the minimum. | **Folklore** (choose 2^t/3^a just above 1). Formalization ours. |
 | Two insertions, b ≡ 1 mod M with a certified unique minimum (`Pump.two_insertions`) | Lagarias 1990 conjectures every 3x+k (k ≡ ±1 mod 6) has a primitive integer cycle. Belaga–Mignotte 1998 study cycles of 3x+d. | **Not found.** Elementary and weaker than Lagarias's conjecture. Its role is as an adversary to proofs, not as number theory. |
-| A5: b ≡ r mod M, minimum > Lb, prescribed prefix (Lean `Combined.combined` given `Sieve`; counting on paper) | Equidistribution of φ(s) modulo q via Fourier analysis is the Littlewood–Offord theme of Tao's 2011 blog post (*title and context only*). Tao 2019 uses similar characteristic-function decay 3-adically. | **Technique known; statement not found.** |
+| A5: b ≡ r mod M, minimum > Lb, prescribed prefix (`Combined.combined`); one b for all prefixes (`uniform`); ≥ 2^⌊t/8⌋/(5gt) starts per prefix (`census`). All unconditional in the optional Mathlib check | Lagarias 1990 (annotation, read): "infinitely many k have at least k^(1−ε) distinct such cycles of period at most log k". Belaga–Mignotte 1999: at most d^(kc) periodic orbits with ≤ k odd terms (Baker–Wüstholz). The Fourier step is the Littlewood–Offord theme of Tao's 2011 post (*title and context only*). | **The count alone is known and stronger in print.** Lagarias has k^(1−ε) cycles for one k. Ours is about b^(1/8). Not found: the **combination** of k in a prescribed residue class, all cycle values above L·k, and a prescribed prefix shared uniformly by many cycles of one k. Lean formalization ours. |
+| Copy residue data through k steps (`Imitate.run_mod`, `imitate`) | Terras/Everett: parity vectors of length k ↔ residues mod 2^k. | **Folklore** congruence. Combining it with the pump is ours and elementary. |
 | Block lemma D \| b(C_u − C_u') and the adjacent swap (`Exclusion`) | Immediate from the Böhm–Sontacchi formula. | **Folklore.** Formalization ours. |
 | D = 1 only for 4−3 (`Invariants.unit_denominator`) | Special case of Catalan/Mihăilescu, elementary mod 8. | **Known.** |
 | gcd(x,b) invariant along orbits (`Invariants.gcd_run`) | Standard for 3x+k with gcd(k,6)=1 (the reduction to primitive cycles in Lagarias 1990). | **Known.** |
@@ -124,7 +125,11 @@ have to avoid.
 
 ## To check before claiming novelty
 
-Read Lagarias 1990 and Belaga–Mignotte 1998 in full for residue-class
-control of k and for cycles with large minima. Read Tao's 2011 post for
+Read Lagarias 1990 and Belaga–Mignotte 1999 in full for residue-class
+control of k and for cycles with large minima. Their bibliography
+annotations (Lagarias, annotated bibliography 1963–1999, items 17 and 89)
+were read on 2026-12-13. They mention neither residue classes nor minima.
+Lagarias's k^(1−ε) construction may give residue control easily, and
+then A5 is a variant. Read Tao's 2011 post for
 Littlewood–Offord equidistribution of φ(s) modulo q. Search for
 "common divisor of consecutive corrections" for the overlap row.
