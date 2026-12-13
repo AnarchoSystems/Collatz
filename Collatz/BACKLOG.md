@@ -181,15 +181,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 ## Leased or blocked reserve
 
-* **R26** [in progress: Astra, 2026-12-13] (`moving/valuation-spacing`): Improve R25 to a nearly linear
-  prime count in log height. For each prime sort selected positions
-  by decreasing p-part. The (j+1)st p-part is at most 3^floor(N/j)
-  because among j+1 positions two are that close. The product excluding
-  the largest is ≤3^(N(1+log₂ N)) by dyadic summation. Compare across
-  all primes with the product of values after deleting at most one
-  position per prime. Aim for Ω(N/log N) primes in a window of N
-  positions at height exponential in N, without abc.
-
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
 
@@ -261,6 +252,10 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R26 (Astra, 1cc899f). DyadicSupport.lean bounds the number r of
+  primes in a lap by 2^k ≤ 4(k+2)r when the minimum exceeds 4^(2^k).
+  Split at dyadic scales instead of sorting the valuations.
 
 * R25 (Astra, dcfd0ed). PrivatePowers.lean counts distinct primes
   without abc on laps and high windows. A prime may recur at lower
