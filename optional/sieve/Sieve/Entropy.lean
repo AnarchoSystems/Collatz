@@ -37,12 +37,12 @@ lemma card_cast {n N : ℕ} (h : n = N) (P : List Bool → Prop) [DecidablePred 
 
 theorem entropy (M L r : ℕ) (pm : 0 < M) (cr : r.Coprime M) :
     ∃ g, 0 < g ∧ g.Coprime 6 ∧ ∀ c N0, ∃ t a b : ℕ, N0 ≤ t ∧ L < b ∧ b%M = r%M ∧ b%2 = 1 ∧
-      b%3 ≠ 0 ∧ ∀ p : List Bool, p.length = t/8 →
+      b%3 ≠ 0 ∧ Combined.Scale L g t a b ∧ ∀ p : List Bool, p.length = t/8 →
         ∃ X : List ℕ, X.Nodup ∧
           2^((t - t/8)/(c+2)) * #{χ : Fin ((t - t/8)/(c+2)) → Fin c → Bool |
             Family.count p + ones (cls (chunks χ)) = a} ≤ 5*g*t*X.length ∧
           ∀ x ∈ X, ∃ tail : List Bool, x.Coprime b ∧ Family.trace b x (p++tail) x ∧
-            (p++tail).length = t ∧ ∀ k, L*b < Family.runB b x k := by
+            (p++tail).length = t ∧ Family.count (p++tail) = a ∧ ∀ k, L*b < Family.runB b x k := by
   classical
   obtain ⟨g, g0, gc, fr⟩ := Combined.frame_gen M L r pm cr
   refine ⟨g, g0, gc, fun c N0 => ?_⟩
@@ -52,10 +52,10 @@ theorem entropy (M L r : ℕ) (pm : 0 < M) (cr : r.Coprime M) :
   obtain ⟨K0, hK0⟩ := eventually_poly (8*(c+2)*(Mc*(g+12)*(g+1+9*(g+4)*(2*c+5)) + g+4))
   have ev : ∀ u ≥ K0, 8*(c+2)*(Mc*(g+12)*(g+1+9*(g+4)*(2*c+5)) + g+4)*u^4 ≤ 2^u := by
     intro u hu; have := hK0 u hu; rwa [mul_assoc] at this ⊢
-  obtain ⟨t, a, b, Tt, lb, bM, ob, b3, a_t, t2a, a43, D, hD, cD, gD, eDb, all⟩ :=
+  obtain ⟨t, a, b, Tt, lb, bM, ob, b3, a_t, t2a, a43, scale, D, hD, cD, gD, eDb, all⟩ :=
     fr (2^(K0 + 4) + 8*(c+2) + N0)
   have N0t : N0 ≤ t := le_trans (Nat.le_add_left _ _) Tt
-  refine ⟨t, a, b, N0t, lb, bM, ob, b3, fun p pl => ?_⟩
+  refine ⟨t, a, b, N0t, lb, bM, ob, b3, scale, fun p pl => ?_⟩
   have T1 : 2^(K0+4) ≤ t := le_trans (le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _)) Tt
   obtain ⟨u, tu, ut, hpar⟩ := block_parameters g c Mc _ t ev T1
   set N := (t - t/8)/(c+2) with hNdef
@@ -205,6 +205,6 @@ theorem entropy (M L r : ℕ) (pm : 0 < M) (cr : r.Coprime M) :
     obtain ⟨v, hv, rfl⟩ := List.mem_map.1 hx
     obtain ⟨l1, c1, g1, o1, tail, rfl⟩ := Wgood v hv
     obtain ⟨cb, tr, hi⟩ := all _ l1 c1 g1 o1
-    exact ⟨tail, cb, tr, l1, hi⟩
+    exact ⟨tail, cb, tr, l1, c1, hi⟩
 
 end Collatz.SieveProof

@@ -22,3 +22,5 @@ import Sieve
 #print axioms Collatz.SieveProof.block_sieve
 #print axioms Collatz.SieveProof.entropy
 #print axioms Collatz.SieveProof.entropy_binom
+#print axioms Collatz.SieveProof.entropy_all
+#print axioms Collatz.SieveProof.fraction
