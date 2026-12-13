@@ -1,0 +1,21 @@
+{
+  "claimant": "astra",
+  "expires_at": "2026-12-14T21:42:54Z",
+  "granted_at": "2026-12-13T21:42:54Z",
+  "granted_by": "AnarchoSystems",
+  "history": [
+    {
+      "at": "2026-12-13T21:42:54Z",
+      "by": "AnarchoSystems",
+      "event": "grant",
+      "note": "",
+      "until": "2026-12-14T21:42:54Z"
+    }
+  ],
+  "id": "20261213T214254Z-astra-R19",
+  "kind": "internal",
+  "scope": [
+    "moving/wave-union"
+  ],
+  "task": "R19"
+}
