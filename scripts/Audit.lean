@@ -1,3 +1,4 @@
+import Collatz.Waves
 import Collatz.Moving
 import Collatz.Dwell
 import Collatz.Crossings
@@ -482,3 +483,7 @@ import Collatz.Mirror
 #print axioms Collatz.Moving.sparse
 #print axioms Collatz.Moving.log_window
 #print axioms Collatz.Moving.escape
+
+#print axioms Collatz.Waves.cofinal
+#print axioms Collatz.Waves.first_pair
+#print axioms Collatz.Waves.escape

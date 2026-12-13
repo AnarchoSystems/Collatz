@@ -124,3 +124,53 @@ powerfulness threshold from 1/2 to 1 − 1/d. Neither version supplies a
 reason for a counterexample to have powerful states. Not formalized,
 because the conclusion is strictly weaker than `log_window` and has no
 consumer.
+
+## Wave primes
+
+[Verger-Gaugry, pp. 2–4 and 7](https://arxiv.org/pdf/2611.14569)
+(preprint, Theorem 1.2 and Conjecture 3.2) considers maximal odd runs of
+length k ≥ 2, called waves, from a local minimum μ through the first even
+peak. The generated primes divide μ+1 or some Tʲ(μ) for 1 ≤ j ≤ k.
+Theorem 1.2(iii) assumes uniformly bounded k on a divergent orbit.
+
+[Waves.lean](Waves.lean) removes that restriction for this conclusion.
+
+* `Waves.cofinal` finds arbitrarily late even–odd–odd triples on every
+  injective orbit. An infinite odd tail would make its starting value
+  plus one divisible by every power of two. From an even input x ≥ 8,
+  either a wave starts next or we reach a smaller even input after
+  halving or after halving and taking one odd step.
+* `Waves.first_pair` takes any odd μ. Write y = T(μ). Then
+  y+1 = 3((μ+1)/2). If μ+1 and y divide powers of R > 0, the product
+  y(y+1) divides a power of 3R. Apply `Diophantine.ABC q B` to y and 1
+  to obtain (y+1)^q ≤ B(3R)^(q+1).
+* `Waves.escape` uses q = 1. For each fixed R, eventually **every**
+  wave violates this joint support condition since y tends to infinity.
+  Taking R to be the product of any finite prime set gives the
+  infinite-union conclusion on paper. The Std theorem retains abc
+  explicitly, with a separate [external derivation](../optional/oai-abc/Bridge.lean).
+
+There is also a short paper proof using the classical S-unit theorem
+([Evertse, 1984](https://pub.math.leidenuniv.nl/~evertsejh/publications.shtml), item 4, for
+two-variable finiteness). Enlarge a putative finite set by 2
+and 3. Then (y+1, −y) solves u+v=1 in its rational units, with distinct
+y on escape. This argument only needs j=1. It avoids any need to include
+μ itself at j=0 in the preprint's proof. No novelty claim.
+
+**Comparison.** Moving.escape controls many individual small radicals in
+a short window. It does not directly observe μ+1. Both tests penalize
+limited support, and both permit mostly squarefree states with fresh
+primes. Even infinitely many generated primes need not imply positive
+density in the preprint's sense. No inference here forces the radical
+loss needed for a contradiction.
+
+**Controls (paper).** With signed translation b the identity is
+y+b = 3(μ+b)/2. For a hypothetical escape, enlarge the finite prime
+set by primes dividing 6b and use ((y+b)/b, −y/b) in the same equation
+for all sufficiently large minima. This works for the mirror and +5.
+For cycles, mirror 10 → 5 → 7 → 10 and +5 at 46 → 23 → 37 → 58 → 29 → 46
+have height two and repeat their finite supports. The latter wave gives
+28, 37, 58. The +5 lap through 1 has no wave. The ordinary trivial
+cycle has none either. The [factory](FAMILY.md) varies b between
+instances and each periodic instance fails injectivity. There is no
+cycle exclusion or sign separation.

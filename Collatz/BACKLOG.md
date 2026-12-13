@@ -62,11 +62,20 @@ with citations. Read the primary sources where they are available.
 
 The shared instructions in `AGENTS.md` call for session-triggered checks:
 independent Collatz proof/disproof claims every 7 days, and potentially
-useful new results and techniques every 30 days. Neither check has yet been
-completed under this procedure, so both are due at the next research session.
+useful new results and techniques every 30 days. Next checks due 2026-12-20 (claims) and 2027-01-12 (techniques).
 Log each attempt here with date, sources searched, outcome and any access
 limitations; an unavailable check remains due. Link significant findings to
 the literature map and handoff, separating claims from verified results.
+
+* 2026-12-13 (Astra), both checks. Searched arXiv and the web for
+  Collatz proofs, disproofs, Lean verification, cycles and escape, including
+  Tao's blog, Lean release notes and [math.observer](https://math.observer/problems/collatz-conjecture/).
+  Found no independently verified resolution. The July Lean disproof
+  was invalidated by a kernel bug according to that review. Numerical
+  tests and almost-all results leave exceptional starts open. Rechecked
+  [Verger-Gaugry](https://arxiv.org/pdf/2611.14569) pp. 2–7 for R3.
+  The first iterate already suffices for the support test, with no wave
+  height bound. See [comparison](MOVING.md#wave-primes).
 
 ### Literature comparisons
 
@@ -113,7 +122,7 @@ the literature map and handoff, separating claims from verified results.
 
 These are bounded starting points, not claimed results or invitations to
 external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. Four credible tasks are listed; capacity
+leased or blocked when appropriate. Three credible tasks are listed; capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 * **R1** (`steer/composite`): Check whether Mathlib supplies a usable
@@ -127,11 +136,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   `scripts/steer_levels.py`; prerequisite: H1. Give a reproducible finite
   experiment and either a stated bound or the exact floating-class barrier.
   Compare the mirror and +5; do not infer a uniform theorem from examples.
-* **R3** (`moving/s-unit-comparison`): Compare the hypotheses and escape
-  conclusions of Verger-Gaugry's wave decomposition (HORIZON H2) with
-  `Collatz/MOVING.md` and `Moving.escape`. Establish whether the regimes
-  overlap or complement one another, and test the +5 factory. Cite the
-  primary source and explicitly separate its assumptions from checked Lean.
 * **R4** (`steer/level-hypothesis`): In the optional Mathlib project,
   investigate proving the H1 level hypothesis for
   `i = v₃(ord_q(4))` using cyclic-group gcd facts. Start with
@@ -142,7 +146,13 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 ## Leased or blocked reserve
 
-None currently recorded. The lease ledger is authoritative for active
+* **R3** [in progress: Astra, 2026-12-13] (`moving/s-unit-comparison`): Compare the hypotheses and escape
+  conclusions of Verger-Gaugry's wave decomposition (HORIZON H2) with
+  `Collatz/MOVING.md` and `Moving.escape`. Establish whether the regimes
+  overlap or complement one another, and test the +5 factory. Cite the
+  primary source and explicitly separate its assumptions from checked Lean.
+
+The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
 
 ## Research

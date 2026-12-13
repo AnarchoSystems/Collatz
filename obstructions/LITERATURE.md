@@ -132,6 +132,12 @@ words) and neighbors (Petojević–Tamura). It also has two leads: H1,
 explicit steering via Cauchy–Davenport, and H2, divergence via S-unit
 equations.
 
+[Verger-Gaugry](https://arxiv.org/pdf/2611.14569), preprint, Theorem 1.2(iii)
+assumes bounded wave heights. [R3](../Collatz/MOVING.md#wave-primes)
+uses the first pair to obtain the support obstruction in Conjecture 3.2
+via abc in Lean or classical S-unit finiteness on paper. Neither gives
+positive density or rules out escape.
+
 ## Sources
 
 * openai/math Lean release, commit 0a7d702 (Apache-2.0),

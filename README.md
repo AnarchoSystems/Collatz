@@ -40,6 +40,10 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[Wave primes](Collatz/MOVING.md#wave-primes) rule out fixed finite prime
+support on escape under the explicit abc hypothesis, even for unbounded
+wave heights. Can the dynamics force a conflicting upper bound on support?
+
 [Moving binary forms](Collatz/MOVING.md) constrain the union of prime factors along an orbit under an explicit manuscript hypothesis. Can a counterexample force a large loss from repeated factors? [Arithmetic tensor geometry](obstructions/tensors/README.md) records the source audit and why the first matrix comparison loses the corrections.
 
 [Observation quotients](obstructions/observations/OBSERVATIONS.md) identify precisely what

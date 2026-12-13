@@ -16,6 +16,13 @@ this to all late starts of an escaping orbit. Open: force a
 counterexample to produce many highly repeated prime factors. See the
 end of MOVING.md for why smoothness or parity averages do not suffice.
 
+**R3, 2026-12-13 (Astra).** [Wave primes](MOVING.md#wave-primes).
+`Waves.cofinal` and `Waves.escape` remove the wave height restriction
+from the finite-support obstruction using only `Diophantine.ABC 1 B`
+for the arithmetic step. The first pair suffices. The unresolved step
+is to force repeated prime factors or restricted support. Infinitely
+many distinct primes give no positive density bound.
+
 ## External inputs, status 2026-12-13
 
 * `Diophantine.ABC q B`: **derived for every q** from the openai/math
