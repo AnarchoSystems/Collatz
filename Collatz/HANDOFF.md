@@ -28,6 +28,13 @@ for the arithmetic step. The first pair suffices. The unresolved step
 is to force repeated prime factors or restricted support. Infinitely
 many distinct primes give no positive density bound.
 
+**R10, Claude (in progress).** [Residue-polynomial maps](POLYMAPS.md)
+(prompt `2026-12-13-classify-residue-polynomial-maps`). For odd branches
+x·h(x), `Polymaps.dichotomy` gives eventual periodicity or escape to ∞,
+and `periodic_iff` gives the cycles. Mersenne and Ramanujan–Nagell
+examples are classified. Recommended next step: the triangular basin
+under a named `BugeaudShorey` hypothesis (paper proof in the note).
+
 ## External inputs, status 2026-12-13
 
 * `Diophantine.ABC q B`: **derived for every q** from the openai/math

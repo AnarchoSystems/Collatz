@@ -206,3 +206,21 @@ x·h(x), where odd parts form a divisibility chain. The literature
 assessment (Conway/Kurtz–Simon undecidability for affine branches,
 Matthews–Watts, p-adic permutation polynomials) and the outcome will be
 appended under this ID in a research note.
+
+Outcome (Claude Opus 5.5, same session, 2026-12-13). Notes in
+[Collatz/POLYMAPS.md](Collatz/POLYMAPS.md), Lean in `Collatz/Polymaps.lean`
+(Std only, audited). Assessment: worth pursuing in bounded subclasses.
+The uniform questions are already undecidable for affine branches
+(Conway 1972; Kurtz–Simon 2007, Π⁰₂-complete), so the useful questions
+are which explicit subclasses become decidable and which invariant
+separates them. First result: when the odd branch is a multiple of the
+state, T(x) = x·h(x), odd parts form a divisibility chain. Then an odd y
+is periodic iff h(y) is a power of 2, and every other orbit tends to
+infinity (checked). For x(x+1)/2 the cycles are exactly the Mersenne
+numbers. For x(x²+7)/8 there are exactly five cycles (the
+Ramanujan–Nagell solutions). Its orbits are completely classified under
+Nagell's theorem as a named hypothesis. Growth and contraction both
+occur, yet everything is decided. The chain fails for 3x+1, the mirror
+and +5, so this is not a reduction of Collatz. It is a classified
+example class that marks where the difficulty begins (an additive
+constant). Next steps are listed at the end of the note and in R10.
