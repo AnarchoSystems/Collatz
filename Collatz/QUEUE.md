@@ -431,9 +431,16 @@ natural target. Proof plan:
    Sieve/Classes.lean):** if the slots of a class contain m disjoint runs
    of H+1 consecutive slots with 2^d + 3^e ≤ K, and q < 3^H (q prime to
    6), then #{fillings with C ≡ r mod q} is within 2^n cos(π/K)^m of 2^n/q.
-   Remaining for F2: step 2 (most completions lie in classes with
-   m ≥ ct runs, B bounded) and step 4 (sieve summed over classes, with the
-   prefix and the high-minimum window from `frame`).
+   **Also checked:** `class_large` (if the first l slots, with the common
+   factor 2^(p_0)3^(s_(l−1)) removed, span less than p, then at most
+   2^(n−l) fillings have p ∣ C; uses `Slots.correction_fill_inj`) and
+   `core_abstract` (`core` for any C, with the Fourier and large-prime
+   estimates as hypotheses). So the per-class sieve is assembled from
+   checked parts.
+   Remaining for F2: the per-class instantiation of `core_abstract`
+   (bookkeeping), step 2 (most completions lie in classes with m ≥ ct
+   runs, B bounded), and the sum over classes with the prefix and the
+   high-minimum window from `frame`.
 2. Most words of density ≈ φ have ≥ ct mixed slots with gaps ≤ B
    (large deviations). The leftover classes are negligible.
 3. Fourier in a class. Consecutive coefficient ratios are 2^d/3^e with

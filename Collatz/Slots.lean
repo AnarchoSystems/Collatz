@@ -1,4 +1,4 @@
-import Collatz.Family
+import Collatz.Fiber
 
 /-! Mixed-slot classes of parity words (queue item F2, step 1).
 
@@ -144,5 +144,43 @@ theorem steps_getD : ∀ (L : List (Nat × Nat)) (k : Nat), Steps L → k+1 < L.
   | a :: b :: L, k+1, h, hk => by
     have := steps_getD (b :: L) k h.2 (by simp at hk ⊢; omega)
     simpa using this
+
+/-- Fillings with full-length choices are distinct. -/
+theorem fill_inj : ∀ (bs : List Blk) (cs cs' : List Bool),
+    cs.length = (slots bs).length → cs'.length = (slots bs).length →
+    fill bs cs = fill bs cs' → cs = cs'
+  | [], [], [], _, _, _ => rfl
+  | [], _::_, _, h, _, _ => by simp [slots] at h
+  | [], [], _::_, _, h, _ => by simp [slots] at h
+  | bit _ :: r, cs, cs', h, h', e => by
+    simp only [fill, List.cons.injEq, true_and] at e
+    exact fill_inj r cs cs' (by simpa [slots] using h) (by simpa [slots] using h') e
+  | mix :: r, [], _, h, _, _ => by simp [slots] at h
+  | mix :: r, _, [], _, h, _ => by simp [slots] at h
+  | mix :: r, c :: cs, c' :: cs', h, h', e => by
+    simp only [fill, List.cons.injEq] at e
+    obtain ⟨_, rfl, e⟩ := e
+    rw [fill_inj r cs cs' (by simpa [slots] using h) (by simpa [slots] using h') e]
+
+/-- Over one class the correction determines the choices. -/
+theorem correction_fill_inj (bs : List Blk) (cs cs' : List Bool)
+    (h : cs.length = (slots bs).length) (h' : cs'.length = (slots bs).length)
+    (e : Family.correction (fill bs cs) = Family.correction (fill bs cs')) : cs = cs' :=
+  fill_inj bs cs cs' h h' (Fiber.correction_inj (by rw [length_fill, length_fill])
+    (by rw [count_fill, count_fill]) e)
+
+/-- Positions grow and ones-after counts shrink along the slots. -/
+theorem steps_mono (L : List (Nat × Nat)) (h : Steps L) (i : Nat) : ∀ j, i ≤ j → j < L.length →
+    (L.getD i (0,0)).1 ≤ (L.getD j (0,0)).1 ∧ (L.getD j (0,0)).2 ≤ (L.getD i (0,0)).2
+  | j, hij, hj => by
+    induction j with
+    | zero => have : i = 0 := by omega
+              subst this; exact ⟨Nat.le_refl _, Nat.le_refl _⟩
+    | succ j ih =>
+      rcases Nat.eq_or_lt_of_le hij with e | lt
+      · subst e; exact ⟨Nat.le_refl _, Nat.le_refl _⟩
+      · obtain ⟨a, b⟩ := ih (by omega) (by omega)
+        obtain ⟨s1, s2, _⟩ := steps_getD L j h hj
+        exact ⟨by omega, by omega⟩
 
 end Collatz.Slots

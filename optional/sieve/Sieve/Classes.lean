@@ -107,4 +107,107 @@ theorem class_hits (bs : List Blk) (q : ℕ) [NeZero q] (c2 : q.Coprime 2) (c3 :
     exact lt_of_lt_of_le big (Nat.pow_le_pow_right (by norm_num) ge)
   · exact hf
 
+/-- The correction of a filling as a sum over slot indices. -/
+lemma correction_sum (bs : List Blk) (ε : Fin (slots bs).length → Bool) :
+    (Family.correction (fill bs (List.ofFn ε)) : ℤ) = Family.correction (fill bs []) +
+      ∑ k ∈ range (slots bs).length,
+        (if h : k < (slots bs).length then ((ε ⟨k,h⟩).toNat : ℤ) else 0) *
+        (2^((slots bs).getD k (0,0)).1 * 3^((slots bs).getD k (0,0)).2) := by
+  rw [correction_fill]; push_cast
+  rw [dot_ofFn, ← Fin.sum_univ_eq_sum_range
+    (fun k => (if h : k < (slots bs).length then ((ε ⟨k,h⟩).toNat : ℤ) else 0) *
+      (2^((slots bs).getD k (0,0)).1 * 3^((slots bs).getD k (0,0)).2))]
+  congr 1
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  rw [coefZ_getD]; simp
+
+/-- **Large primes in a class.** If the first l slots span less than p
+(after removing the common factor 2^(p_0) 3^(s_(l−1))), then fixing the
+other slots leaves at most one filling with p ∣ C. -/
+theorem class_large (bs : List Blk) (p : ℕ) (c2 : p.Coprime 2) (c3 : p.Coprime 3) {l : ℕ}
+    (hl : l ≤ (slots bs).length) (l0 : 0 < l)
+    (span : ∑ k ∈ range l, 2^(((slots bs).getD k (0,0)).1 - ((slots bs).getD 0 (0,0)).1) *
+        3^(((slots bs).getD k (0,0)).2 - ((slots bs).getD (l-1) (0,0)).2) < p) :
+    #{ε : Fin (slots bs).length → Bool | p ∣ Family.correction (fill bs (List.ofFn ε))} ≤
+      2^((slots bs).length - l) := by
+  classical
+  set P : ℕ → ℕ := fun k => ((slots bs).getD k (0,0)).1 with hP
+  set S : ℕ → ℕ := fun k => ((slots bs).getD k (0,0)).2 with hS
+  set n := (slots bs).length with hn
+  let φ : (Fin n → Bool) → (Fin (n-l) → Bool) := fun ε j => ε ⟨l + j, by omega⟩
+  calc #{ε : Fin n → Bool | p ∣ Family.correction (fill bs (List.ofFn ε))}
+      ≤ #(univ : Finset (Fin (n-l) → Bool)) := by
+        apply card_le_card_of_injOn φ (fun _ _ => mem_univ _)
+        intro ε hε ε' hε' e
+        simp only [coe_filter, mem_univ, true_and, Set.mem_ofPred_eq] at hε hε'
+        let δ : ℕ → ℤ := fun k => (if h : k < n then ((ε ⟨k,h⟩).toNat : ℤ) else 0) -
+          (if h : k < n then ((ε' ⟨k,h⟩).toNat : ℤ) else 0)
+        have δz : ∀ k, l ≤ k → δ k = 0 := by
+          intro k hk
+          simp only [δ]
+          split
+          · next h =>
+            have := congrFun e ⟨k - l, by omega⟩
+            simp only [φ] at this
+            have hk' : (⟨k, h⟩ : Fin n) = ⟨l + (k - l), by omega⟩ := Fin.ext (by simp; omega)
+            rw [hk', this]; ring
+          · ring
+        -- the difference of corrections
+        have diff : (Family.correction (fill bs (List.ofFn ε)) : ℤ) -
+            Family.correction (fill bs (List.ofFn ε')) =
+            ∑ k ∈ range l, δ k * (2^(P k) * 3^(S k)) := by
+          rw [correction_sum, correction_sum, add_sub_add_left_eq_sub, ← Finset.sum_sub_distrib]
+          rw [show range (slots bs).length = range (l + ((slots bs).length - l)) by
+            rw [Nat.add_sub_cancel' hl], Finset.sum_range_add]
+          rw [Finset.sum_eq_zero (s := range ((slots bs).length-l)) (fun k _ => by
+            have := δz (l+k) (by omega); simp only [δ] at this
+            rw [← sub_mul, this, zero_mul]), add_zero]
+          refine Finset.sum_congr rfl (fun k _ => ?_)
+          simp only [δ, P, S]; ring
+        have mono := fun k (hk : k < l) => steps_mono (slots bs) (slots_chain bs) 0 k (Nat.zero_le _) (by omega)
+        have mono' := fun k (hk : k < l) => steps_mono (slots bs) (slots_chain bs) k (l-1) (by omega) (by omega)
+        set F : ℤ := 2^(P 0) * 3^(S (l-1))
+        set Δ : ℤ := ∑ k ∈ range l, δ k * (2^(P k - P 0) * 3^(S k - S (l-1)))
+        have fac : ∑ k ∈ range l, δ k * (2^(P k) * 3^(S k)) = F * Δ := by
+          simp only [F, Δ, Finset.mul_sum]
+          refine Finset.sum_congr rfl (fun k hk => ?_)
+          have h1 := (mono k (Finset.mem_range.1 hk)).1
+          have h2 := (mono' k (Finset.mem_range.1 hk)).2
+          simp only [P, S] at h1 h2 ⊢
+          obtain ⟨u, hu⟩ : ∃ u, ((slots bs).getD k (0,0)).1 = ((slots bs).getD 0 (0,0)).1 + u := ⟨_, (Nat.add_sub_cancel' h1).symm⟩
+          obtain ⟨v, hv⟩ : ∃ v, ((slots bs).getD k (0,0)).2 = ((slots bs).getD (l-1) (0,0)).2 + v := ⟨_, (Nat.add_sub_cancel' h2).symm⟩
+          rw [hu, hv, Nat.add_sub_cancel_left, Nat.add_sub_cancel_left, pow_add, pow_add]; ring
+        have pd : (p:ℤ) ∣ F * Δ := by
+          rw [← fac, ← diff]
+          exact dvd_sub (Int.natCast_dvd_natCast.2 hε) (Int.natCast_dvd_natCast.2 hε')
+        have cop : IsCoprime (p:ℤ) F := by
+          apply IsCoprime.mul_right
+          · apply IsCoprime.pow_right; exact Int.isCoprime_iff_gcd_eq_one.2 (by exact_mod_cast c2)
+          · apply IsCoprime.pow_right; exact Int.isCoprime_iff_gcd_eq_one.2 (by exact_mod_cast c3)
+        have pΔ : (p:ℤ) ∣ Δ := cop.dvd_of_dvd_mul_left pd
+        have bΔ : |Δ| < p := by
+          calc |Δ| ≤ ∑ k ∈ range l, |δ k * (2^(P k - P 0) * 3^(S k - S (l-1)))| :=
+                Finset.abs_sum_le_sum_abs _ _
+            _ ≤ ∑ k ∈ range l, ((2^(P k - P 0) * 3^(S k - S (l-1)) : ℕ) : ℤ) := by
+                apply Finset.sum_le_sum; intro k _
+                rw [abs_mul]
+                have : |δ k| ≤ 1 := by
+                  simp only [δ]; split
+                  · rw [abs_le]; constructor <;>
+                    cases ε ⟨k, by assumption⟩ <;> cases ε' ⟨k, by assumption⟩ <;> simp
+                  · simp
+                push_cast
+                calc |δ k| * |(2:ℤ)^(P k - P 0) * 3^(S k - S (l-1))|
+                    ≤ 1 * |(2:ℤ)^(P k - P 0) * 3^(S k - S (l-1))| :=
+                      mul_le_mul_of_nonneg_right this (abs_nonneg _)
+                  _ = _ := by rw [one_mul, abs_of_nonneg (by positivity)]
+            _ < p := by exact_mod_cast span
+        have Δ0 : Δ = 0 := Int.eq_zero_of_abs_lt_dvd pΔ bΔ
+        have eqC : Family.correction (fill bs (List.ofFn ε)) =
+            Family.correction (fill bs (List.ofFn ε')) := by
+          have := diff; rw [fac, Δ0, mul_zero] at this
+          exact_mod_cast sub_eq_zero.1 this
+        exact List.ofFn_injective (correction_fill_inj bs _ _ (List.length_ofFn ..) (List.length_ofFn ..) eqC)
+    _ = 2^(n-l) := by simp
+
 end Collatz.SieveProof

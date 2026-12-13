@@ -16,3 +16,5 @@ import Sieve
 #print axioms Collatz.SieveProof.hitsZ_close
 #print axioms Collatz.SieveProof.chains_large
 #print axioms Collatz.SieveProof.class_hits
+#print axioms Collatz.SieveProof.class_large
+#print axioms Collatz.SieveProof.core_abstract
