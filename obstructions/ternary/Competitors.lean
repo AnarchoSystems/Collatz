@@ -1,3 +1,4 @@
+import Collatz.Complement
 import Collatz.MaximalMirror
 
 namespace Collatz.Maximal
@@ -160,32 +161,6 @@ theorem longer {z s t k : Nat} (l : t<s) (big : 22≤k)
   rw [Nat.mul_right_comm] at d
   have := Nat.mul_le_mul_left (2^s) big
   omega
-
-theorem complement_run {z y i k : Nat} (eq : z+y=2^i*k) (p : 0<y) :
-    run z i + Mirror.run y i=3^Mirror.odds y i*k := by
-  suffices ∀ z y i, z+y=2^i*k → 0<y → run z i + Mirror.run y i=3^Mirror.odds y i*k from this z y i eq p
-  clear eq p z y i
-  intro z y i
-  induction i generalizing z y k with
-  | zero => simp [run,Mirror.run,Mirror.odds]; omega
-  | succ i ih =>
-    intro eq p
-    have e : 2*Mirror.step y + y%2=3^(y%2)*y := by
-      unfold Mirror.step
-      split
-      · rename_i h; rw [h]; omega
-      rw [show y%2=1 by omega]; omega
-    have q : 0<Mirror.step y := by unfold Mirror.step; split <;> omega
-    rw [Nat.pow_succ',Nat.mul_assoc] at eq
-    have f : step z + Mirror.step y = 2^i*(3^(y%2)*k) := by
-      rw [Nat.mul_left_comm (2^i)]
-      unfold step
-      split
-      · rw [show y%2=0 by omega] at e ⊢; omega
-      rw [show y%2=1 by omega] at e ⊢; omega
-    rw [run,Mirror.run,Mirror.odds,Nat.pow_add,Nat.mul_comm (3^(y%2)),
-      Nat.mul_assoc]
-    exact ih _ _ f q
 
 theorem shadow {x k t : Nat} (h : x+5=2^t*k) :
     run x t + Mirror.run 5 t = 3^Mirror.odds 5 t*k := by

@@ -216,3 +216,46 @@ normalized y decreases, so the bare upper test would accept even
 the 5 cycle. For positive b the same monotonicity works with y+b
 for the shortcut 3y+b map, but the infinite margin argument needs
 multiplier divergence and gives no exclusion of escape by itself.
+
+## When the mirror becomes necessary
+
+[Shadow.lean](Shadow.lean) and [Complement.lean](Complement.lean)
+give a restriction on the other branch. Suppose z+u=2^h, u positive.
+Write M for the mirror and a for the number of odd inputs before s.
+Through s≤h the two parity words agree and
+
+    2^s (T^s z + M^s u) = 3^a 2^h.
+
+Thus if the right side is the scaled binary ceiling of z, a Full
+orbit must have M^s u > 1 for every such s (`Full.avoid`). In the
+opposite direction consider the event Cross(z,u) that normalized
+growth from z ever strictly exceeds z+u. It transfers **exactly**
+to Cross(T^s z,M^s u) for each s≤h, since the reflected distance
+prevents an earlier crossing. This transfer needs no growth assumption.
+
+Now suppose the [backward values](CENTERED.md) are bounded by B at
+all cuts, equivalently there is uniform doubling for some window W.
+This is a special escape hypothesis. The Lean theorem `dichotomy`
+gives two alternatives.
+
+* Some suffix is Full.
+* A **single positive u** gives infinitely many visits z=2^h−u
+  with Cross(z,u), with h unbounded. For all s, 2 M^s u ≤ B.
+  The mirror from u enters a cycle by time floor(B/2)+1.
+  It also satisfies the very same W-step doubling test (`Visits.doubles`).
+
+Indeed, `Centered.balance` at a crossing forces the backward value
+to exceed 2u−1. By transfer the same cost applies to every reflected
+distance through h. The bound leaves finitely many possible u, so
+one recurs. Escape lets us pass every finite length on that same u.
+In particular the initial h parity bits then agree with an eventually
+periodic mirror word with fixed preperiod and period.
+
+For the known mirror starts 1, 5 and 17 the necessary costs are at
+least 2, 20 and 272 respectively (`control_cost`). All three pass
+some uniform doubling test. Nothing here rules out widely spaced
+visits or forces one of these three cycles to be selected. An ordinary
+cycle fails the uniform hypothesis. On positive 3z+b the complementary
+identity pairs it with 3u−b wherever the mirror stays positive, but
+the cost calculation here uses the unit correction. Arbitrary single
+finite shadows exist just by choosing 2^h−u as the initial value.

@@ -40,6 +40,7 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 binary magnitude histories and residue classes have in common. What
 survives when the initial absolute scale is forgotten? [An exact finite test](Collatz/OBSERVATIONS.md#forget-the-initial-scale) characterizes escape through all late windows.
 [For one fixed start](Collatz/OBSERVATIONS.md#one-fixed-start), all horizons lift exactly when normalized growth stays under every binary ceiling. Can a hypothetical escape keep crossing these ceilings arbitrarily late?
+Under uniform expansion, [repeated crossings](Collatz/OBSERVATIONS.md#when-the-mirror-becomes-necessary) force arbitrarily long matches with a single eventually periodic mirror orbit. Can such matches recur on one ordinary trajectory?
 
 [Binary and ternary digits](Collatz/DIGITS.md) obey an exact transport
 identity at every cut of the orbit. An [averaging argument](Collatz/DIGITS.md#a-barrier-for-nonnegative-prefix-weights) rules out bounded nonnegative prefix weights for pointwise descent. Can we impose a sign restriction

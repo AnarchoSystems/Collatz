@@ -1,3 +1,4 @@
+import Collatz.Shadow
 import Collatz.Ceiling
 import Collatz.Record
 import Collatz.OddWindows
@@ -411,3 +412,10 @@ import Collatz.Mirror
 #print axioms Collatz.Observation.full_iff
 #print axioms Collatz.Observation.Full.escape
 #print axioms Collatz.Observation.Full.margin
+#print axioms Collatz.Observation.Full.avoid
+#print axioms Collatz.Observation.transfer
+#print axioms Collatz.Observation.price
+#print axioms Collatz.Observation.shadow_bound
+#print axioms Collatz.Observation.dichotomy
+#print axioms Collatz.Observation.Visits.doubles
+#print axioms Collatz.Observation.control_cost

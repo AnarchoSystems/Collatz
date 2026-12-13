@@ -249,31 +249,6 @@ theorem construct (T D : Nat) :
   have := Nat.mod_lt a pm
   exact ⟨k,2^T*k-5,by change 22*m≤k; unfold k; omega,by change k<23*m; unfold k; omega,by omega,(EqMod.diff u).mp z⟩
 
-theorem complement_odds {z y i k : Nat} (eq : z+y=2^i*k) (p : 0<y) :
-    odds z i=Mirror.odds y i := by
-  suffices ∀ z y i k, z+y=2^i*k → 0<y → odds z i=Mirror.odds y i from this z y i k eq p
-  clear eq p z y i k
-  intro z y i
-  induction i generalizing z y with
-  | zero => intros; rfl
-  | succ i ih =>
-    intro k e p
-    have f : 2*Mirror.step y + y%2=3^(y%2)*y := by
-      unfold Mirror.step
-      split
-      · rename_i h; rw [h]; omega
-      rw [show y%2=1 by omega]; omega
-    rw [Nat.pow_succ',Nat.mul_assoc] at e
-    rw [odds,Mirror.odds,show z%2=y%2 by omega]
-    apply congrArg (y%2+·)
-    apply ih _ _ (3^(y%2)*k)
-    · rw [Nat.mul_left_comm (2^i)]
-      unfold step
-      split
-      · rw [show y%2=0 by omega] at f ⊢; omega
-      rw [show y%2=1 by omega] at f ⊢; omega
-    unfold Mirror.step; split <;> omega
-
 theorem shadow_odds {x t k : Nat} (hx : x+5=2^t*k) :
     odds x t=Mirror.odds 5 t := by
   exact complement_odds hx (by decide)
