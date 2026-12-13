@@ -93,6 +93,17 @@ already bounds the savings even without abc.
 by [the proposed Vojta Theorem A](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf).
 This project has not verified the manuscript.
 
+*Derivation checked against the statement (Claude, 2026-12-13).*
+The manuscript's Theorem A (p. 2) holds for smooth proper X over a
+number field, reduced D with geometric normal crossings, big A, degree
+bound r and rational ε > 0. It gives a proper closed Z ⊇ D and C with
+h_{K+D}(x) ≤ d(F) + N^(1)_S(D,x) + ε h_A(x) + C for x off Z. The steps
+below match it with X = P²_Q, the four lines (no three concurrent, so
+normal crossings), A = O(1), r = 1 and d(Q) = 0. Excluded places only
+shrink N^(1). Lean's `Exceptional` is a weakening: the X exponent and
+homogeneity are not enforced. A weaker exceptional alternative makes
+the hypothesis weaker, so the paper implies the Lean statement.
+
 **Audit fix (Claude, 2026-12-13).** The Lean predicate now requires
 G>0 and R>0, and `union_bound` and `Ratios.dichotomy` take 0<R. The
 earlier form allowed G=R=0, which kills the height alternative; with
