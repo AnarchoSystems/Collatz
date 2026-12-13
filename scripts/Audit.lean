@@ -1,3 +1,4 @@
+import Collatz.Ceiling
 import Collatz.Record
 import Collatz.OddWindows
 import Collatz.Magnification
@@ -406,3 +407,7 @@ import Collatz.Mirror
 #print axioms Collatz.Observation.best
 #print axioms Collatz.Observation.cycle_record
 #print axioms Collatz.Observation.window_iff
+#print axioms Collatz.Observation.detect
+#print axioms Collatz.Observation.full_iff
+#print axioms Collatz.Observation.Full.escape
+#print axioms Collatz.Observation.Full.margin

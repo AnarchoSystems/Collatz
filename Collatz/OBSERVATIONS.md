@@ -183,3 +183,36 @@ multiplication. This short list is computational, not an input.
 The mirror's negative correction can cause a violation of the
 **lower** bound instead. At +5 the sign remains positive, but the
 verified floor for the ordinary map does not transfer.
+
+## One fixed start
+
+[Ceiling.lean](Ceiling.lean) changes the quantifier order. Say x is
+Full if **every** finite initial height history lifts to arbitrarily
+large scales. The lift may depend on the horizon. For positive x,
+`full_iff` proves that this happens exactly when, at every cut z of
+the orbit, writing y = T^t z and a for the number of odd inputs,
+
+    2^t y / 3^a ≤ U(z) = 2^(floor(log₂ z)+1)     for every t.
+
+In fact `Full.margin` improves y to y+1 and ≤ to <. Hence a Full
+orbit cannot visit even one Mersenne number. Full implies escape.
+The earlier escape criterion allows the starting time to depend on
+the horizon, so its converse gives no Full suffix.
+
+Why does a tiny strict excess matter? The normalized value on the
+left never decreases. If it exceeds U at time t, its ratio to U is
+at least (B+1)/B with B = 3^a U. Choose 1 < 2^k/3^d ≤ (B+1)/B
+using the powers lemma. Integrality forces 3^d ≥ B, so the orbit
+attains odd count d at or after t. At that time the clock crosses
+the threshold for Over. This is `detect`. The reverse direction
+just rounds y down to a power of two.
+
+For the margin, the normalized (y+1) is also nondecreasing. Its
+difference from normalized y tends to zero by multiplier divergence
+on escape. Equality with U cannot persist since the denominator 3^a
+is odd while the factor 2^t eventually contains more twos than U.
+This uses the ordinary positive correction. For the mirror the
+normalized y decreases, so the bare upper test would accept even
+the 5 cycle. For positive b the same monotonicity works with y+b
+for the shortcut 3y+b map, but the infinite margin argument needs
+multiplier divergence and gives no exclusion of escape by itself.
