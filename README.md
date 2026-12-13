@@ -52,7 +52,8 @@ distinct primes ≥ 2^(n²) for n odd steps starting at x+1 ≥ 36B·2^(12n). In
 abc forces an exclusive prime at all but at most one selected position
 at sufficiently large heights. [Whole-cycle prime supply](Collatz/MOVING.md#whole-cycle-prime-supply)
 bounds both the number and product of distinct primes at a cycle
-minimum. Can the dynamics force two exceptions?
+minimum. Counting [unique prime powers](Collatz/MOVING.md#unconditional-prime-counts)
+gives an unconditional prime count. Can the dynamics force two exceptions?
 
 [Residue graph certificates](Collatz/polymaps/COMPUTABILITY.md#residue-graphs-and-rank-certificates)
 decide periodicity and reachability for a subclass with bounded runs

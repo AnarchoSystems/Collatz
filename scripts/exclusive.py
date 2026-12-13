@@ -16,6 +16,8 @@ def check(b, c, n, x, r):
     misses = 0
     for i, z in values:
         shared = prod(gcd(z,w) for j,w in values if j != i)
+        # A nondividing product of pairwise gcds forces a unique prime power.
+        assert shared % z != 0
         # Exclude an index-dependent product plus all shared primes.
         misses += not outside(z, shared*(r-i))
     assert misses <= 1

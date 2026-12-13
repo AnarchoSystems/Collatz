@@ -25,7 +25,7 @@ private theorem segment (lt : i<j) (pos : 0<kick c x i) (hc : c≤1) :
   rw [v] at e
   exact e.symm
 
-private theorem common (lt : i<j) (pos : 0<kick c x i) (hc : c≤1) :
+theorem window_gcd (lt : i<j) (pos : 0<kick c x i) (hc : c≤1) :
     (value c x i).gcd (value c x j) ≤ 3^(j-i) := by
   obtain ⟨a,K,pK,le,e⟩ := segment lt pos hc
   apply Nat.le_trans _ le
@@ -61,8 +61,8 @@ private theorem shared_size (px : 0<x) (hc : c≤1) (hi : i≤N) (pos : 0<kick c
       · rename_i h
         rcases Nat.lt_or_gt_of_ne h.1 with lt|lt
         · rw [Nat.gcd_comm]
-          exact Nat.le_trans (common lt h.2 hc) (Nat.pow_le_pow_right (by decide) (by omega))
-        · exact Nat.le_trans (common lt pos hc) (Nat.pow_le_pow_right (by decide) (by omega))
+          exact Nat.le_trans (window_gcd lt h.2 hc) (Nat.pow_le_pow_right (by decide) (by omega))
+        · exact Nat.le_trans (window_gcd lt pos hc) (Nat.pow_le_pow_right (by decide) (by omega))
       · exact Nat.pow_pos (by decide)
 
 private theorem factor_dvd (t : Nat) (hj : j<t) :

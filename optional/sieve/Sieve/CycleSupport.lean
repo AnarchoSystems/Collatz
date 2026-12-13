@@ -114,7 +114,7 @@ theorem lap_size (abc : Diophantine.ABC 1 B) (px : 0<x) (hc : c≤1) (pr : 0<R)
     unfold value at hp ⊢
     rwa [e] at hp
 
-private theorem odd_card (x n : ℕ) :
+theorem odd_card (x n : ℕ) :
     ((range n).filter (fun i => 0<kick 0 x i)).card = odds x n := by
   induction n with
   | zero => simp [odds]
@@ -127,7 +127,7 @@ private theorem odd_card (x n : ℕ) :
       rw [ite_eq_left (by simp [kick,o]),card_insert_of_notMem a,ih]
       simp [odds,show run x n%2=1 by omega]
 
-private theorem cost_steps (px : 0<x) (n : ℕ) :
+theorem cost_steps (px : 0<x) (n : ℕ) :
     2^n*run x n ≤ 2^(2*odds x n)*x := by
   induction n generalizing x with
   | zero => simp [run,odds]

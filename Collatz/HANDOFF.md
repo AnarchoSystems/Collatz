@@ -16,6 +16,11 @@ this to all late starts of an escaping orbit. Open: force a
 counterexample to produce many highly repeated prime factors. See the
 end of MOVING.md for why smoothness or parity averages do not suffice.
 
+**R25, Astra.** [Unconditional prime counts](MOVING.md#unconditional-prime-counts).
+PrivatePowers.lean removes abc for the count by distinguishing highest
+powers. Every selected value supplies a different prime above the
+window height threshold. No corresponding radical weight bound follows.
+
 **R23, Astra.** [Prime supply](MOVING.md#whole-cycle-prime-supply)
 in optional Mathlib. Under ABC 1 B, m>exclusiveCost B (2n+1) R forces
 n primes with product ≥(R+1)^n on a lap with minimum m. Escape gives

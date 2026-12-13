@@ -87,3 +87,8 @@ import Sieve
 #print axioms Collatz.Moving.minimum_support
 #print axioms Collatz.Moving.shifted_lap
 #print axioms Collatz.Moving.escape_supply
+#print axioms Collatz.Moving.unique_power
+#print axioms Collatz.Moving.prime_count
+#print axioms Collatz.Moving.minimum_count
+#print axioms Collatz.Moving.shifted_count
+#print axioms Collatz.Moving.escape_count

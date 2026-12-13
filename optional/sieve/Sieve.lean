@@ -27,3 +27,4 @@ import Sieve.ReferenceCollatz
 import Sieve.PowerChains
 import Sieve.WaveUnion
 import Sieve.CycleSupport
+import Sieve.PrivatePowers

@@ -344,3 +344,29 @@ arbitrarily large heights. Thus a bound uniform in translation
 without a primitivity restriction would fail. In the actual-value
 affine identity the offset acquires the factor b. It cannot be
 bounded by the ordinary gap cost independently of b.
+
+## Unconditional prime counts
+
+[PrivatePowers.lean](../optional/sieve/Sieve/PrivatePowers.lean) (R25,
+optional Mathlib). Keep the selection of R21. If z₀>2^N·3^(N²),
+every selected value exceeds 3^(N²). Multiply its gcds with the other
+selected values. There are at most N factors, each at most 3^N by
+`window_gcd`. Hence the value cannot divide this product. Some prime
+power dividing the value must fail to divide the product. That power
+therefore divides no other selected value (`unique_power`). Two
+positions cannot use the same prime, since the smaller power would
+divide both. This proves `prime_count`, without any abc hypothesis.
+
+* **Cycles.** At a minimum m>2^(2n+1)·3^((2n+1)²), at least n+1
+  different primes divide actual values in one lap (`minimum_count`).
+  For 2x+1>2^N·3^(N²), at least N+1 primes divide the shifted values
+  on the lap (`shifted_count`).
+* **Escape.** `escape_count` gives arbitrarily late windows of 2n+2
+  actual values with at least n+1 primes. It uses tail minima.
+* **Limits.** The same prime can recur elsewhere with smaller exponent.
+  This proof gives neither R21's exclusive primes nor R23's radical
+  product estimate. A prime-rich cycle or escaping orbit is consistent
+  with the count. The [finite controls](../scripts/exclusive.py)
+  check the gcd nondivisibility at all 8,273 selected positions,
+  including the three shifted positions that missed the stronger
+  exclusion test. The mirror and +5 controls pass as well.

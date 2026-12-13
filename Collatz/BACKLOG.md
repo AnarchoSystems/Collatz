@@ -170,15 +170,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
-* **R25** (`moving/prime-powers`): Remove abc from the prime count
-  of R23 by counting unique highest prime powers. For selected positions
-  in an N-step window, gcd≤3^N by the shifted affine identity in
-  Exclusive.lean. If a value has at most N primes and exceeds 3^(N²)
-  it has a prime power exceeding 3^N, hence its prime cannot witness
-  another position. Otherwise the prime count is already large.
-  Transfer to lap minima and escape. Test mirror and +5. Keep the
-  distinction from the conditional radical product bound explicit.
-
 * **R26** (`moving/valuation-spacing`): Improve R25 to a nearly linear
   prime count in log height. For each prime sort selected positions
   by decreasing p-part. The (j+1)st p-part is at most 3^floor(N/j)
@@ -189,6 +180,15 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   positions at height exponential in N, without abc.
 
 ## Leased or blocked reserve
+
+* **R25** [in progress: Astra, 2026-12-13] (`moving/prime-powers`): Remove abc from the prime count
+  of R23 by counting unique highest prime powers. For selected positions
+  in an N-step window, gcd≤3^N by the shifted affine identity in
+  Exclusive.lean. If a value has at most N primes and exceeds 3^(N²)
+  it has a prime power exceeding 3^N, hence its prime cannot witness
+  another position. Otherwise the prime count is already large.
+  Transfer to lap minima and escape. Test mirror and +5. Keep the
+  distinction from the conditional radical product bound explicit.
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
