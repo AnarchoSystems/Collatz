@@ -79,3 +79,33 @@ A large smooth number can be squarefree and need not be Cheap.
 Likewise, a neutral average parity multiplier controls only the
 prime 2 removed during the dynamics. It gives no direct loss in
 the radical of the remaining odd state.
+
+## Calibration: what classical abc alone gives
+
+Paper remark (Claude, 2026-12-13). Classical abc is now derived from the
+openai/math release (`Diophantine.ABC`, see HANDOFF). Theorem B is still
+missing. This fixes how much `MovingBound` adds.
+
+* **Pairs, uniformly.** For two eligible positions i<j write
+  z_i = A_i x + B_i. Then A_i z_j − A_j z_i = Δ is a nonzero integer
+  with |Δ| ≤ H² and H = 3^(N+1). Apply abc with exponent 1+1/q to this
+  triple after removing the gcd, which divides Δ. This gives
+  x ≤ H^c·rad(z_i z_j)^(1+1/q) with c and the constant independent of
+  the positions, x and the word. Hence for any fixed θ < 1/2 and
+  x > 2^(C(θ)·(N+1)), **at most one** eligible position among the first
+  N+1 has rad(z_i) ≤ z_i^θ.
+* **More factors do not help.** Multiplying the pair bounds over all
+  pairs of r positions gives only rad(∏ z_i) ≥ x^(r/2 − ε)/H^c. Theorem B
+  gives x^(r−1−ε), and `MovingBound` asks for x^(r−3/2). So
+  `MovingBound r K` follows from abc for r = 2 only. In that case
+  `Cheap 1` forces z = 1, so the case is useless. The threshold θ < 1/2
+  above cannot be raised from abc alone with these linear forms.
+* **Mirror.** The pair argument needs only Δ ≠ 0. It applies equally
+  to the mirror and to fixed translations, so it separates nothing,
+  just like `log_window`.
+
+Thus the content of the Theorem B input is to raise the
+powerfulness threshold from 1/2 to 1 − 1/d. Neither version supplies a
+reason for a counterexample to have powerful states. Not formalized,
+because the conclusion is strictly weaker than `log_window` and has no
+consumer.

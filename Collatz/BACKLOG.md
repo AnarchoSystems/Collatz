@@ -116,6 +116,10 @@ with citations. Read the primary sources where they are available.
 
 ## Done
 
+* Calibrated the Moving lead against classical abc (MOVING.md, last
+  section): abc alone gives the pair version (θ < 1/2, one position) and
+  implies `MovingBound` only for r = 2, so Theorem B is essential (Claude).
+
 * Checked the summation step of ASSESSMENT.md's converse:
   `SieveProof.tradeoff` (optional/sieve/Sieve/Tradeoff.lean) sums
   `fraction` over all prefixes against `Capacity.capacity`, giving
