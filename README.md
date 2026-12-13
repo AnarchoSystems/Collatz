@@ -8,6 +8,9 @@ a research question, and a failed proof method need not be a false theorem.
 
 * [Obstruction index](obstructions/README.md) summarizes which arguments
   were tried and what prevents each from finishing the proof.
+* [Literature comparison](obstructions/LITERATURE.md) says which of these
+  were already known, what is only formalization, and lists published
+  dead ends. Read it before choosing a direction.
 * [Detailed earlier experiments](obstructions/DETAILS.md) preserves the
   proof outlines, numerical examples and optional checks.
 * [AGENTS.md](AGENTS.md) describes the layout and verification workflow.

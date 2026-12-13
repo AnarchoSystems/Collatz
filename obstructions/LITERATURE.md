@@ -1,0 +1,129 @@
+# What was already known
+
+Comparison of this repository with the published literature, written
+2026-12-13. The Collatz conjecture remains open. "Known" means we found
+the result or the same obstruction in a published source. "Folklore"
+means it is a direct consequence of a standard formula that experts
+would regard as routine, even where we found no explicit statement.
+"Not found" means only that the sources checked below do not contain
+it. It is not a novelty claim. Sources marked *secondhand* were not read
+in full.
+
+## Summary
+
+* **Most obstruction rows rediscover known barriers.** Density, inverse
+  trees, 2-adic and sign arguments, and the Diophantine bounds for cycles
+  with few turns all stop where the literature stops, for the same reason.
+  The ancestors row is quantitatively weaker than Applegate–Lagarias and
+  Krasikov–Lagarias.
+* **The Lean formalization is likely our main contribution.** We found no
+  axiom-free Lean development of the Böhm–Sontacchi cycle formula, of rational
+  cycles for 3x+b, of Terras-type parity steering, or of the conditional
+  abc/Subspace consequences. All of these are checked here with Std only.
+* **Candidates for new content, all modest.** These are the quantitative
+  adversary constructions (b in a prescribed class, minimum above Lb,
+  prescribed prefix, primitivity, exponentially many cycles) and the
+  shared-factor estimate for two adjacent corrections. Before calling any
+  of them new, read Lagarias 1990 and Belaga–Mignotte 1998 in full.
+
+## Our obstruction rows
+
+| Row | Closest literature | Status |
+| --- | --- | --- |
+| [ancestors](ancestors/) | Inverse-tree lower bounds: Applegate–Lagarias π_a(x) ≥ x^0.81 and Krasikov–Lagarias x^0.84 for **every** a ≢ 0 mod 3; Wirsching's predecessor-density program. | **Known, and stronger in print.** Our bound of s³ bad starts below Cs⁴ (exponent 3/4) is weaker than 0.84. The same bounds hold for a hypothetical bad tree, which is exactly why lower bounds on trees cannot finish the proof. Our row's "no matching upper bound" is this standard barrier. |
+| [neighbors](neighbors/) | Stochastic models (Lagarias–Weiss, Kontorovich–Lagarias): log T^k behaves like a drifted random walk with √k fluctuations. Coalescence of nearby trajectories has been studied experimentally. | **Known in spirit.** The square-root scale is the random-walk fluctuation scale. The specific boundary-counting and coupling statements and their Lean proofs are ours. |
+| [least](least/) | Residue sieves on a least counterexample: Terras and Everett stopping times, and the 2^k and 3^k sieves used in verification (Barina). Long rises: n = 2^k−1. | **Known.** Residue classes with arbitrarily long stopping times have positive density for each length. Hence no uniform deadline, which is our row's failure. |
+| [density](density/) | Terras 1976, Everett 1977 (finite stopping time on a density-1 set), Allouche and Korec (below n^c for c > log 3/log 4), Tao 2019 (almost bounded values for almost all N, logarithmic density). | **Known barrier.** Density methods leave a density-zero exceptional set. Tao notes that a single constant bound for almost all N is "likely almost as hard" as Collatz. |
+| [transport](transport/) | Tao 2019 uses decay of a characteristic function on 3-adic cyclic groups rather than an invariant measure, and remarks that useful invariant measures are not expected. | **Framing is ours; the barrier is known.** Our "transfer to the initial block is equivalent to Collatz" is the usual circularity of "almost all ⇒ all". |
+| [certificate](certificate/) | None specific. The general lesson is that finite verification (Barina, all n < 2^71) does not propagate. | **Not found** as stated. The mirror failure is an instance of the known sign barrier (below). |
+| [sign](sign/) | Lagarias 1985 and Bernstein–Lagarias 1996: on Z₂ the map is ergodic, measure preserving and conjugate to the shift. The negative integers form the 3n−1 mirror, which has cycles. | **Known barrier.** Any argument valid on Z₂, or insensitive to the sign of the translation, must fail. Our near-return and reflection results are concrete instances. |
+| [sparse](sparse/) | Baker's method for cycles with few local minima: Steiner 1977 (no 1-cycles), Simons–de Weger 2005 (m ≤ 68), Hercher 2023 (m ≤ 91). Rozier 2023 relates abc to rising Collatz sequences. | **Known barrier.** Bounds depend on the number m of turns or local minima, and no method bounds m. Our conditional abc and Subspace versions are formalizations of this type of argument. Effective abc changes only constants. |
+| [overlap](overlap/) | None found. | **Not found.** The subexponential gcd of adjacent corrections, and the t+o(t) radical cost under abc, are candidates for new, modest results. |
+
+## Constructions in Collatz/
+
+| Result | Closest literature | Status |
+| --- | --- | --- |
+| Return equation 2^t y = 3^a x + bC (`Family.realize`, `affine_trace`) | Böhm–Sontacchi 1978; Lagarias 1990 (*secondhand* via Cox–Ghosh–Sultanow, Lemma 2): every parity word s gives a rational cycle x₀ = φ(s)/(2^l−3^n). | **Known; Lean formalization ours.** |
+| Cycles of 3x+b for every word (`Family.periodic`) | Lagarias 1990: integer cycles of 3x+k are rational cycles of 3x+1 with denominator k. Cox–Ghosh–Sultanow 2022 take c = 2^l−3^n. | **Known in essence.** Extra conditions ours: the cycle lies above L, b avoids a fixed modulus. |
+| Cycles above L·b (`Family.normalized`) | Halbeisen–Hungerbühler 1997, optimal length bounds for rational cycles in terms of the minimum. | **Folklore** (choose 2^t/3^a just above 1). Formalization ours. |
+| Two insertions, b ≡ 1 mod M with a certified unique minimum (`Pump.two_insertions`) | Lagarias 1990 conjectures every 3x+k (k ≡ ±1 mod 6) has a primitive integer cycle. Belaga–Mignotte 1998 study cycles of 3x+d. | **Not found.** Elementary and weaker than Lagarias's conjecture. Its role is as an adversary to proofs, not as number theory. |
+| A5: b ≡ r mod M, minimum > Lb, prescribed prefix, ≥ 2^n/(3g(t+1)) primitive starts (paper) | Equidistribution of φ(s) modulo q via Fourier analysis is the Littlewood–Offord theme of Tao's 2011 blog post (*title and context only*). Tao 2019 uses similar characteristic-function decay 3-adically. | **Technique known; statement not found.** |
+| Block lemma D \| b(C_u − C_u') and the adjacent swap (`Exclusion`) | Immediate from the Böhm–Sontacchi formula. | **Folklore.** Formalization ours. |
+| D = 1 only for 4−3 (`Invariants.unit_denominator`) | Special case of Catalan/Mihăilescu, elementary mod 8. | **Known.** |
+| gcd(x,b) invariant along orbits (`Invariants.gcd_run`) | Standard for 3x+k with gcd(k,6)=1 (the reduction to primitive cycles in Lagarias 1990). | **Known.** |
+
+## Known dead ends from the literature
+
+Use these before proposing a direction. Each names what a proof would
+have to avoid.
+
+1. **Generic structure is not enough.** Conway (1972) showed that
+   generalized Collatz maps can simulate any computation. Kurtz–Simon
+   (2007) showed that totality for the generalized problem is
+   Π₂-complete. A method that would also apply to all maps of the same
+   shape cannot work, so a proof must use specific properties of 2 and 3.
+2. **3x−1, 5x+1 and 3x+k.** 3x−1 (the negative integers) has three
+   cycles. 5x+1 has cycles, and its stochastic model predicts that almost
+   all orbits diverge, yet no divergent orbit is proved. 3x+k has cycles
+   for many k. Every candidate argument must fail on at least one of
+   these, and the step where it fails must be identified.
+3. **Pseudorandomness is the core difficulty.** Lagarias, in the 2010
+   overview, places the difficulty in the "inability to analyze the
+   pseudorandom nature of successive iterates". Heuristics assuming
+   independent parities are evidence, not a proof.
+4. **Almost all ≠ all.** Terras, Everett, Korec and Tao all leave a
+   density-zero set. No known method shrinks an exceptional set to the
+   empty set. Tao: a uniform constant bound for almost all N is out of
+   reach of his methods.
+5. **Inverse-tree counting.** Lower bounds π_a(x) ≥ x^γ hold for every
+   tree with a ≢ 0 mod 3, including a hypothetical bad one, so they cannot
+   separate the components. Even γ = 1 would not exclude a second
+   component.
+6. **2-adic and ergodic arguments.** On Z₂ the map is conjugate to the
+   shift (Bernstein–Lagarias). The integers have measure zero, and Z₂
+   contains the negative cycles.
+7. **Cycles via linear forms in logarithms.** Baker's method with
+   verification excludes cycles with up to 91 local minima (Hercher 2023).
+   Bounds grow with that number, and nothing bounds it. abc (Rozier 2023,
+   and our sparse row) has the same dependence.
+8. **Finite verification.** Barina (2025) checked all n < 2^71. Combined
+   with the m-cycle bounds this forces any nontrivial cycle to be very
+   long. It says nothing about divergence.
+9. **Automated termination.** Yolcu–Aaronson–Heule (2021/2023) encode
+   Collatz as string-rewriting termination. Matrix interpretations prove
+   weakened systems but not the full one. Search over certificates of
+   bounded size has so far failed.
+10. **Analytic functional equations.** The Berg–Meinardus functional
+    equations led to Opfer's 2011 claimed proof. A gap was found and the
+    claim was withdrawn. Analytic reformulations are equivalent to the
+    problem and carry no new information by themselves.
+11. **Escape is harder than cycles.** No technique proves or disproves
+    divergence for any 3x+k or 5x+1 orbit. Every cycle argument above
+    (Baker, abc, block divisibility) says nothing about escape.
+
+## Sources
+
+* Lagarias, *The 3x+1 problem: an overview* (2010), [arXiv:2111.02635](https://arxiv.org/abs/2111.02635).
+* Lagarias, annotated bibliographies, [arXiv:math/0309224](https://arxiv.org/abs/math/0309224) and [arXiv:math/0608208](https://arxiv.org/abs/math/0608208).
+* Lagarias, *The set of rational cycles for the 3x+1 problem*, Acta Arith. 56 (1990) 33–53. *Secondhand only.*
+* Cox, Ghosh, Sultanow, *Collatz cycles and 3n+c cycles*, [arXiv:2101.04067](https://arxiv.org/abs/2101.04067).
+* Belaga, Mignotte, *Embedding the 3x+1 conjecture in a 3x+d context*, Exp. Math. 7 (1998), [Project Euclid](https://projecteuclid.org/journals/experimental-mathematics/volume-7/issue-2/Embedding-the-3x1-conjecture-in-a-3xd-context/em/1048515662.pdf).
+* Applegate, Lagarias, *Density bounds for the 3x+1 problem II*, [Math. Comp. 64 (1995)](https://www.ams.org/mcom/1995-64-209/S0025-5718-1995-1270613-2/).
+* Krasikov, Lagarias, *Bounds for the 3x+1 problem using difference inequalities*, [arXiv:math/0205002](https://arxiv.org/abs/math/0205002).
+* Tao, *Almost all orbits of the Collatz map attain almost bounded values*, [arXiv:1909.03562](https://arxiv.org/abs/1909.03562).
+* Tao, *The Collatz conjecture, Littlewood–Offord theory, and powers of 2 and 3*, blog post, 25 August 2011. *Unread here.*
+* Bernstein, Lagarias, *The 3x+1 conjugacy map*, [Canad. J. Math. 1996](https://dept.math.lsa.umich.edu/~lagarias/doc/bernstein.pdf).
+* Hercher, *There are no Collatz m-cycles with m ≤ 91*, [J. Integer Seq. 26 (2023)](https://cs.uwaterloo.ca/journals/JIS/VOL26/Hercher/hercher5.html), with a corrigendum.
+* Rozier, *Are the Collatz and abc conjectures related?*, [arXiv:2306.15284](https://arxiv.org/abs/2306.15284).
+* Barina, *Improved verification limit for the convergence of the Collatz conjecture*, [J. Supercomput. 81 (2025)](https://link.springer.com/article/10.1007/s11227-025-07337-0).
+* Kurtz, Simon, *The undecidability of the generalized Collatz problem*, TAMC 2007.
+* Yolcu, Aaronson, Heule, *An automated approach to the Collatz conjecture*, [arXiv:2105.14697](https://arxiv.org/abs/2105.14697).
+* Opfer, Hamburger Beiträge zur Angewandten Mathematik 2011-09. Withdrawn.
+
+## To check before claiming novelty
+
+Read Lagarias 1990 and Belaga–Mignotte 1998 in full for residue-class
+control of k and for cycles with large minima. Read Tao's 2011 post for
+Littlewood–Offord equidistribution of φ(s) modulo q. Search for
+"common divisor of consecutive corrections" for the overlap row.

@@ -18,6 +18,10 @@ the first seven rows. The last two have separate notes.
 | [sparse](sparse/) | [abc and two rises](sparse/DIOPHANTINE.md), then [linear forms](sparse/SUBSPACE.md) for few turns or bounded mirror errors. | The conditional bounds depend on the number of turns or errors. There is no uniform bound on that number for a putative counterexample. |
 | [overlap](overlap/) | [Charge shared prime factors once](overlap/JOINT.md) across two adjacent nonzero corrections. | For slow escape the gcd is subexponential uniformly over cuts. With abc the combined radical already costs t+o(t) bits. The plane bound has genuine cycle exceptions. Fast escape can make the height cost large. |
 
+[LITERATURE.md](LITERATURE.md) maps each row to prior work. Most rows
+rediscover known barriers, and ancestors is weaker than Krasikov–Lagarias.
+It also lists eleven dead ends from the literature.
+
 ## Screening a new idea
 
 * Separate nontrivial cycles from nonrepeating escape. A return argument
