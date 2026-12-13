@@ -1,4 +1,4 @@
-import Collatz.Ternary
+import obstructions.ternary.Ternary
 namespace Collatz.Maximal
 
 /-- Before the first visit to 5 every odd input is at least 7. -/

@@ -194,7 +194,7 @@ argument. The proof gives no rule forcing any mirror return.
 
 ## Fixed precision does not force the meeting
 
-[Approach.lean](Approach.lean) gives a positive result about *every*
+[Dyadic.lean](../../Collatz/Dyadic.lean) gives a positive result about *every*
 hypothetical escaping orbit w. For each fixed A, `Maximal.syndetic`
 supplies W independent of w. For all sufficiently large D, some
 E in [D,D+W] is the odd count at a tight state of w. Increasing A
@@ -218,7 +218,7 @@ Now fix **both** A and H. In each sufficiently late block of
 (seeds H + 1)(W + 1) consecutive odd counts there are more distinct
 tight observations than possible successful thresholds. Thus at least
 one tight observation has no successful meeting for **any** permitted
-choice of x,k,n,z,s. This is `Maximal.missed`. The quantifiers matter.
+choice of x,k,n,z,s. This is [`Maximal.missed`](Approach.lean). The quantifiers matter.
 The result is conditional on escape, and does not exclude isolated
 exact meetings. It prevents using fixed relative precision as a
 sufficient local test for such meetings on an escape without a new

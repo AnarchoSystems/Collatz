@@ -1,4 +1,4 @@
-import Collatz.Competitors
+import obstructions.ternary.Competitors
 
 namespace Collatz.Maximal
 open Family

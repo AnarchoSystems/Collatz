@@ -1,8 +1,8 @@
 # Handoff, 2026-12-13
 
-See [forced near misses](TERNARY.md#fixed-precision-does-not-force-the-meeting) for the latest checked result.
-Start with [the bounded excess result](TERNARY.md#what-happens-above-d).
-The [fixed-window theorem](TERNARY.md#fixed-windows-checked-in-lean) is checked through `Maximal.window`. The quantitative density rate is on paper.
+See [forced near misses](../obstructions/ternary/TERNARY.md#fixed-precision-does-not-force-the-meeting) for the latest checked result.
+Start with [the bounded excess result](../obstructions/ternary/TERNARY.md#what-happens-above-d).
+The [fixed-window theorem](../obstructions/ternary/TERNARY.md#fixed-windows-checked-in-lean) is checked through `Maximal.window`. The quantitative density rate is on paper.
 
 Read [the ternary maximum test](MAXIMAL.md) for the latest experiment
 and the last section of [the current assessment](ASSESSMENT.md) first, then STRATEGY.md.

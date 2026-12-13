@@ -1,8 +1,8 @@
-import Collatz.Approach
-import Collatz.Spacing
-import Collatz.Excess
-import Collatz.Ternary
-import Collatz.Competitors
+import obstructions.ternary.Approach
+import obstructions.ternary.Spacing
+import obstructions.ternary.Excess
+import obstructions.ternary.Ternary
+import obstructions.ternary.Competitors
 import Collatz.MaximalMirror
 import Collatz.Maximal
 import Collatz.NearBudget

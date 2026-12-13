@@ -1,4 +1,4 @@
-import Collatz.Partners
+import obstructions.ternary.Partners
 namespace Collatz.Maximal
 
 theorem rise_cap (z t : Nat) :
