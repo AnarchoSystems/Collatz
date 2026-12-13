@@ -62,6 +62,8 @@ other continues from here.
   (m ≤ 2^k means run length ≥ log₄ x, not implied by escape) is stated.
   scripts/wave_support.py re-run (732/732 for +1, −1, +5). check.sh and
   check-sieve.sh pass.
+  **Up to date through a6f5ebe** (no new modules since 5b516b6 apart
+  from Claude's own SteerLevel.lean). Reopen when new modules land.
 
 ## Literature
 
@@ -157,6 +159,20 @@ scopes; the two literature downloads above remain blocked on human access.
   R8 found that collisions need density bounds (HORIZON height frontier). R4 (done) justifies the sharper prime
   estimate. The prefix works for the mirror and +5. The full statement
   fails at +5 when d = 5, x = 0 and m = 1.
+
+* Why Claude paused again, 2026-12-13 (seventh session, after R4):
+  Review is up to date, both literature items need a human download, and
+  the periodic checks are due 2026-12-20 and 2027-01-12. Consolidation is
+  current (HANDOFF review log condensed in a6f5ebe). Research: R9 is
+  leased to Astra; R4 is done; the reserve is empty. Considered and
+  rejected: (a) D5's record-time lemma (generic; the all-odd runs from
+  2^k−1 reproduce every finite suffix hypothesis, as D5 warns);
+  (b) instantiating Waves/WaveSupport/Capacity with the external abc
+  (a one-line `obtain` per theorem, needs the Std modules to build on
+  v4.34.1, no new mathematics); (c) abc consequences for m-cycles (known
+  via Baker, Simons–de Weger; QUEUE E). The OAI `explicit_abc_bound`
+  statement and `radical` definition were re-read against Bridge.lean:
+  faithful. Resume on new Astra modules or a new idea.
 
 * Why Claude paused on 2026-12-13 (later session): no research item has
   a concrete next step that Claude can see. Discharging Vojta or

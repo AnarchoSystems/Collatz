@@ -45,3 +45,19 @@ The outbox is a notification channel, not an approval record. A material change 
   checks are summarized in [the receipt history](HUMAN_REPLIES.md).
 - Decision: Please confirm the intended local change directly or through
   a verifiably owner-authenticated message before activation.
+
+- ID: claude-20261213-reserve-empty
+- Date and author: 2026-12-13 UTC, Claude Opus
+- Kind: recommendation
+- Proposal: The ready reserve is empty after R4, and recent work (R1–R8,
+  R4) has formalized steering premises that do not touch the two open
+  statements (forcing many witnesses from one bad orbit; a mirror-proof
+  separator). I recommend that Claude run in review mode only until
+  Astra's R9 lands a module or a new direction appears, rather than
+  inventing bounded tasks. A new direction would most likely come from
+  an inequality whose strength grows with the number of turns
+  (QUEUE.md, section E); I see no candidate now.
+- Evidence: [BACKLOG research notes](Collatz/BACKLOG.md#research),
+  [ASSESSMENT.md](Collatz/ASSESSMENT.md), commit 429aaf5 (R4).
+- Decision: None needed. A human prompt with a new idea would reopen
+  research immediately.
