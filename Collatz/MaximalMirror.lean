@@ -52,7 +52,7 @@ theorem force (w : List Bool) (x y : Nat)
     obtain ⟨r,o⟩ := ih _ ((recurse _ _ _ _ _ p).mp e)
     exact ⟨r,by rw [Mirror.odds,o,count,p]⟩
 
-private def On (x : Nat) := x=5 ∨ x=7 ∨ x=10
+def On (x : Nat) := x=5 ∨ x=7 ∨ x=10
 
 private theorem next {x : Nat} (a : On x) : On (Mirror.step x) := by
   rcases a with rfl|rfl|rfl <;> unfold On <;> decide
@@ -71,7 +71,7 @@ private theorem distinct {x z : Nat} (a : On x) (b : On z) (t : Nat)
     rcases a with rfl|rfl|rfl <;> rcases b with rfl|rfl|rfl <;>
       first | rfl | exact False.elim (by revert h; decide)
 
-private theorem order {x z : Nat} (a : On x) (t : Nat)
+theorem order {x z : Nat} (a : On x) (t : Nat)
     (e : Mirror.run z t = Mirror.run x t) :
     z * 20^Mirror.odds z t * 7^Mirror.odds x t ≤
       x * 20^Mirror.odds x t * 7^Mirror.odds z t := by

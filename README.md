@@ -93,3 +93,6 @@ MIT (see [LICENSE](LICENSE)) for code and notes in this repository.
 Material adapted from third-party sources keeps its own license and
 attribution. For example, the CC BY 4.0 Merle stack must be credited if
 any of it is adapted (see obstructions/PRIMARY_SOURCES.md).
+
+[Unequal competitors](Collatz/TERNARY.md) tracks the current test of
+minimality against earlier starts with different odd counts and lengths.

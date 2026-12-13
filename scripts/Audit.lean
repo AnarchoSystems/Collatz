@@ -1,3 +1,4 @@
+import Collatz.Competitors
 import Collatz.MaximalMirror
 import Collatz.Maximal
 import Collatz.NearBudget
@@ -253,3 +254,8 @@ import Collatz.Mirror
 #print axioms Collatz.Maximal.separator
 #print axioms Collatz.Maximal.mirror_passes
 #print axioms Collatz.Maximal.long_survivors
+#print axioms Collatz.Maximal.mirror_allowance
+#print axioms Collatz.Maximal.deadline
+#print axioms Collatz.Maximal.longer
+#print axioms Collatz.Maximal.one_more
+#print axioms Collatz.Maximal.immune
