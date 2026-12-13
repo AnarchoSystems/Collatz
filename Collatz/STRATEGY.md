@@ -1,6 +1,6 @@
 # Strategy: play with the adversary factory
 
-Read this before picking a queue item.
+See [the current assessment](ASSESSMENT.md) for the F2 result and its converse.
 
 **The idea.** We have a checked factory of adversaries: maps T_b with
 b > 1 coprime to 6, and primitive cycles built to order. Use it like a
@@ -34,6 +34,11 @@ in the [obstruction index](../obstructions/README.md).
 | …with at least 2^N·C(Nc, a−s−N)/(5gt) starts per prefix (blocks of c+2; exponent → cap as c → ∞) | `SieveProof.entropy` |
 | Copy any cycle's residue data mod 2^(k−i)·m through k steps, from the same start | `Imitate.imitate` |
 | Append an arbitrarily long even tail keeping b mod M | `Pump.pump`, `Pump.increment` |
+
+The optional theorem `SieveProof.fraction` bounds loss relative to each
+prefix's own completion count. `Capacity.relative_gap` bounds the
+number of starts in the opposite direction. Both concern returns.
+Neither supplies a mechanism for multiplying ordinary counterexamples.
 
 ## Separators found so far
 

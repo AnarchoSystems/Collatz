@@ -421,10 +421,11 @@ with loss O(1/c). Worst prefix (s = 0): c = 2 gives ≈ 0.358, c = 8 ≈ 0.624,
 c = 64 ≈ 0.730 against the cap ≈ 0.747; A5 gives 1/8. Since g does not
 depend on c, taking c → ∞ gives, for one g and every ε > 0, arbitrarily
 long t with ≥ 2^((cap−ε)t) starts per prefix: the exponent form of F2
-(informal step: the binomial asymptotics). Still open: a single sequence
-of t with a 2^(−o(t)) fraction (c growing with t inside one proof).
+(informal step: the binomial asymptotics). The [finite fraction theorem](ASSESSMENT.md) now implies the single
+sequence by taking R increasing and t strictly increasing. This
+controls the loss relative to each prefix's own completion count.
 
-**F2 (frontier).** *Entropy A5, conjectured.* For M, r prime to M, and
+**F2 (original target, now obtained for return times).** For M, r prime to M, and
 L, there is g such that for arbitrarily long t (with a = the weight fixed
 by t) one b ≡ r mod M carries, for **every** prefix u of length
 h = ⌊t/8⌋ and weight s, at least 2^(−o(t))·C(t−h, a−s) primitive T_b
@@ -436,7 +437,7 @@ min_s (7/8)·H₂((a−s)/(t−h)) ≈ (7/8)·H₂(8φ/7) ≈ 0.747 (worst case 
 s = h gives ≈ 0.859). H₂(φ) remains the right exponent for F1, which
 fixes no prefix. Heuristically each completion lands in the fiber D/g
 with probability ≍ 1/g up to τ(D), so a 2^(−o(t)) fraction is the
-natural target. Proof plan:
+natural target. Historical proof plan (superseded by the block proof):
 1. Classes. Fix disjoint 2-slots after the prefix. A class fixes all bits
    outside the mixed slots (10 or 01). Swapping inside a slot changes C
    by ±2^pos·3^(ones after), a unit times a coefficient.
@@ -495,8 +496,8 @@ improvements must enlarge the free family (F2), not the fiber step.
 
 ## Suggested handoff order
 
-**Latest (2026-12-13):** F1 is routine and delegable. F2 is the main
-frontier target for the factory. For separators, see the fiber view in
+**Latest (2026-12-13):** F1 is routine and delegable. F2 is complete for return times. Read
+[the assessment](ASSESSMENT.md) before extending the factory. For separators, see the fiber view in
 STRATEGY.md: every candidate must fail for some fiber b < D. Rotation
 closure, swap-independence and concentration do not.
 

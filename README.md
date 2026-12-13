@@ -36,6 +36,13 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[Assessment and next steps](Collatz/ASSESSMENT.md) explains the checked
+F2 fraction theorem and a converse. A single translation supports a
+subexponential loss against the available completions of every prefix.
+In the same power window this much demand forces an exponentially
+large translation. The open problem is how a single bad orbit could
+force enough additional witnesses for a contradiction.
+
 Strategy: [STRATEGY.md](Collatz/STRATEGY.md). Use the checked adversary
 factory to find behaviour that seems absurd at b = 1.
 

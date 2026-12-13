@@ -1,3 +1,4 @@
+import Collatz.Scale
 import Collatz.Combined
 import Collatz.Census
 import Collatz.Fiber
@@ -228,3 +229,9 @@ import Collatz.Mirror
 #print axioms Collatz.Exclusion.prefix_equiv
 #print axioms Collatz.Fiber.correction_inj
 #print axioms Collatz.Fiber.realize_reduced
+#print axioms Collatz.Capacity.visit
+#print axioms Collatz.Capacity.capacity
+#print axioms Collatz.Capacity.budget
+#print axioms Collatz.Capacity.small_translation
+#print axioms Collatz.Capacity.relative_gap
+#print axioms Collatz.Capacity.demand

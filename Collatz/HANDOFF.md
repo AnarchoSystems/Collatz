@@ -1,7 +1,6 @@
 # Handoff, 2026-12-13
 
-For the next agent. Read STRATEGY.md and QUEUE.md (section F and the
-handoff order) next.
+Read [the current assessment](ASSESSMENT.md) first, then STRATEGY.md.
 
 ## Established and verified in Lean
 
@@ -31,8 +30,9 @@ minimum above L·b, and one b serving all prefixes with a count.
 
 * **F2, entropy A5: checked per block length c** (`SieveProof.entropy`).
   Exponent → the per-prefix cap ≈ 0.747 as c → ∞ (0.358 at c = 2,
-  against A5's 1/8); one g serves all c. Explicit binomial form: `entropy_binom`. Open: c growing with t
-  inside one proof.
+  against A5's 1/8); one g serves all c. Explicit binomial form: `entropy_binom`. The stronger
+  `SieveProof.fraction` gives the diagonal sequence directly by its
+  quantifiers. See also `Capacity.budget` for the reverse bound.
 * **F1 (routine).** The asymptotic form of `fiber_count`.
 * **Separators.** Use the fiber view in STRATEGY.md. A b = 1 property
   counts only if some fiber b < D lacks it. The open target is a
@@ -54,7 +54,7 @@ minimum above L·b, and one b serving all prefixes with a count.
 
 ## Strongest open statements
 
-1. F2 as stated in QUEUE.md.
+1. Can one hypothetical bad orbit force many distinct witnesses at one scale?
 2. A property P of words with D ∣ C(w) that is false for some word in
    every fiber b < D, for infinitely many (t,a). It must survive the
    3x−1 mirror test, where complete cancellation happens at b = −1.
@@ -62,7 +62,7 @@ minimum above L·b, and one b serving all prefixes with a count.
 
 ## Delegation
 
-* **Weaker models:** F1, F2 step 2 (counting classes with many runs), bridging to the Merle statements, B-section
-  scripts, doc maintenance, the constructive rewrite of `no_block`.
-* **Frontier reasoning:** F2 with c growing with t, and
-  separator search (open statement 2).
+* Routine work includes F1, bridging to the Merle statements, B-section
+  scripts, doc maintenance and the constructive rewrite of `no_block`.
+* For a direct attack prioritize the missing amplification step or a
+  separator that survives the mirror test. See ASSESSMENT.md.
