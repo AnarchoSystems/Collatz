@@ -362,6 +362,11 @@ What the release actually states in Lean (lean/OAI/NumberTheory, read
 2026-12-13, manuscripts themselves not read). **Update:** Theorem A was
 built at commit 0a7d702 with standard axioms only, and implies our
 `Diophantine.ABC q B` for every q (scripts/check-oai-abc.sh).
+Vojta Theorem A (`Vojta.Main.truncated_height_inequality`) and Theorem B
+(`Vojta.Unbounded.sharp_higher_abc`, n-term abc with exponent 1+ε off one
+hypersurface P(n,ε)) also build with standard axioms only. Their
+specializations to our integer statements are not yet formalized; see
+BACKLOG.
 
 * `abc.variants.lt_constant_mul`: ∃ K for each ε, no formula.
 * `ABC/Effective/Main.lean`, `explicit_abc_bound`: c ≤ cutoff δ · rad^(1+δ)

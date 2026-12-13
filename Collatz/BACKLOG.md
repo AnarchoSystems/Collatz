@@ -90,7 +90,8 @@ with citations. Read the primary sources where they are available.
   polynomial of bounded 2-adic data (our `Exceptional N`). That is a large
   formalization project. Theorem B for binary forms is not in the release
   (only its d=2 case `LogRadicalBound` inside the abc proof), so
-  `MovingBound` cannot be discharged from it. Classical abc alone gives
+  `MovingBound` cannot be discharged from it. `truncated_height_inequality`
+  itself builds with standard axioms only (checked 2026-12-13). Classical abc alone gives
   F-dependent constants (Langevin), which `MovingBound` does not allow.
   Reuse optional/oai-abc if either becomes available.
 
@@ -102,7 +103,12 @@ with citations. Read the primary sources where they are available.
   replace `Sparse.Subspace` (cycles with boundedly many turns) after
   unfolding `tupleHeight`, `radical`, `charge`, `cost` over ℚ, but P and
   C depend on n, so it does not by itself handle an unbounded number of
-  turns (QUEUE E). Not built or axiom-checked yet (Claude, 2026-12-13).
+  turns (QUEUE E). Built at 0a7d702 in the optional/oai-abc setup
+  (`lake build OAI.NumberTheory.Vojta.Unbounded.SharpHigherAbc`, 883
+  files, no sorry/axiom): depends only on propext, Classical.choice,
+  Quot.sound (Claude, 2026-12-13). Next step: specialize to F=E=ℚ, b=1
+  (Height.logHeight of an integer tuple, primes of 𝓞 ℚ, charge ℚ ℚ = 0)
+  and derive a Std-statable n-term inequality as an optional bridge.
 * Open statement 1 (HANDOFF): force many distinct witnesses at one scale
   from one hypothetical bad orbit. The capacity converse (ASSESSMENT.md)
   shows the factory cannot supply them at small b.
