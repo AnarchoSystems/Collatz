@@ -272,6 +272,17 @@ second ingredient sensitive to the sign.
 
 ### D2. Quantify steering in a growing modulus
 
+**Partial (computational).** [steer.py](../scripts/steer.py) computes
+τ(q,m), the first t at which some multiple of q has T^t = m, by exact
+reverse BFS. Results for 5 ≤ q < 3000 coprime to 6 and m ∈ {1,5,7}:
+τ − log_{4/3} q lies in [−17, +9.3] with mean in [−1.7, 0.5]. The least
+such multiple has size at most q^2.75 for q > 100. So steering costs about
+the depth at which the inverse tree has q elements: equidistribution,
+not better. `uniform_time` gives no explicit T, because `family` argues
+by contradiction. An explicit bound needs a constructive rewrite of
+`no_block`. The collision step (same integer, not just the same residue)
+is untouched.
+
 Fix a target m coprime to 3. Define the first time a multiple of q
 can reach m. Extract an explicit upper bound from uniform_time
 and compare with reverse breadth-first search for small q. Keep
