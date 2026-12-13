@@ -1,3 +1,4 @@
+import Collatz.Frequency
 import Collatz.Excursion
 import Collatz.Ratio
 import Collatz.Branch
@@ -443,3 +444,8 @@ import Collatz.Mirror
 #print axioms Collatz.Range.population
 #print axioms Collatz.Range.excursions
 #print axioms Collatz.Range.fraction
+#print axioms Collatz.Range.rational_gap
+#print axioms Collatz.Range.finite_min
+#print axioms Collatz.Range.finite_frequency
+#print axioms Collatz.Range.long_frequency
+#print axioms Collatz.Range.frequency

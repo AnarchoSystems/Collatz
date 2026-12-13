@@ -182,3 +182,41 @@ If t≥464 · 2^(3q), taking r=floor(q/8) gives t≤1042 H (`fraction`).
 An escape has no cyclic shift invariance for a finite sample. The
 population bound survives, while this averaging argument needs
 control of the sample endpoints.
+
+## A positive fraction of the lap
+
+[Frequency.lean](Frequency.lean) checks that **t ≤ 1432 H** for
+every nontrivial ordinary cycle, where t is the least period and H
+counts all shortcut states strictly above 3.005m in one lap. As in
+the range theorem, the only external input is LogBound. The theorem
+does not bound the longest gap between high states.
+
+* Through t=2,000,000 no external input is needed. The kernel compares
+  3^Q and 2^P with Q=190537 and P=301994. The ratio 2^P/3^Q lies
+  strictly above 1+1/16000000 and at most 1+1/4000000. In particular
+  (2^P/3^Q)^t ≤ 2 by the elementary powers lemma. Since 3^a<2^t,
+  this forces aP≤Qt by integrality. If 2^t/3^a were within
+  1+1/(2·16000000·P), raising this ratio to P would give at most
+  1+1/16000000. Yet it is at least (2^P/3^Q)^t. The contradiction
+  gives a lower bound for d/2^t, and 3md≤t·2^t gives m≤2^65.
+  This is `finite_min`. Hence q=1 works, H≥1 by the narrow period
+  bound and t≥485, and the excursion inequality gives t≤928+66H.
+* Above that threshold, LogBound gives m≤t^16. Take the least q
+  with m≤2^(65q), and r=floor(q/11). The checked `choose_width`
+  gives 464 · 2^(2q+8r) ≤ t. For q≤6 the period threshold suffices.
+  Otherwise t>2^(4(q−1)) by minimality, and
+  9+2q+8r ≤ 4(q−1). Thus the population term uses at most half
+  the lap, while r+1+65q≤716(r+1). The claim follows.
+
+The mirror through 5 has H=0, below the size threshold and with the
+opposite sign. For the mirror through 17 the states 55, 82, 61, 91,
+136 and 68 exceed 3.005·17, so the frequency conclusion by itself
+does not separate all mirror cycles. The +5 cycle through 23 has
+H=0 and does not satisfy the correction estimate for unit translation.
+For escape the proof of `population` remains available. The upper
+bound on m from the period equation has no analogue supplied here.
+
+The remaining issue is that frequent large excursions are compatible
+with the cycle equation. A sharper argument would need to control
+the joint distribution of state sizes and positions of odd inputs,
+or restrict trajectories that spend most of their lap well above m.

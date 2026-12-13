@@ -51,8 +51,12 @@ on the accumulated digit sums for one fixed positive start?
 
 [Ordering the cycle states](Collatz/RANGE.md) forces M ≥ 3m+5 on any
 nontrivial ordinary cycle. The [surplus estimate](Collatz/RANGE.md#the-surplus-has-a-large-power-of-two-in-its-predecessor) gives m ≤ R(R−1) for R=M−3m.
-A [parity encoding](Collatz/RANGE.md#one-bit-per-65-steps) and an explicit logarithm bound give [M > 3.005m](Collatz/RANGE.md#the-range-exceeds-3005-times-the-minimum). The logarithm bound is an external hypothesis in Lean. Can the coding argument constrain cycles with wide ranges?
+A [parity encoding](Collatz/RANGE.md#one-bit-per-65-steps) and an explicit logarithm bound give [M > 3.005m](Collatz/RANGE.md#the-range-exceeds-3005-times-the-minimum). The logarithm bound is an external hypothesis in Lean.
 [Recording the positions of large odd steps](Collatz/RANGE.md#allowing-an-arbitrarily-high-maximum) bounds the number of low starts even when the maximum is unrestricted.
+At least [one state in 1432](Collatz/RANGE.md#a-positive-fraction-of-the-lap)
+exceeds 3.005m, averaged over a lap. This uses the same logarithm bound
+only for periods above two million. Can the joint distribution of
+state sizes and odd inputs force a contradiction?
 
 [Parity block counts](Collatz/FACTORS.md) force exponential lower growth
 on any escape with fewer than 4k length-k blocks at every large scale.
