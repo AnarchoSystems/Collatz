@@ -1,3 +1,4 @@
+import Collatz.Magnification
 import Collatz.Observation
 import Collatz.Band
 import Collatz.PrefixFlow
@@ -376,3 +377,15 @@ import Collatz.Mirror
 #print axioms Collatz.Observation.compare
 #print axioms Collatz.Observation.exact_code
 #print axioms Collatz.Observation.interval
+#print axioms Collatz.Observation.shift_residue
+#print axioms Collatz.Observation.same_clock
+#print axioms Collatz.Observation.boundary_ne
+#print axioms Collatz.Observation.add_center
+#print axioms Collatz.Observation.band
+#print axioms Collatz.Observation.limit_shift
+#print axioms Collatz.Observation.construct
+#print axioms Collatz.Observation.liftable_iff
+#print axioms Collatz.Observation.envelope
+#print axioms Collatz.Observation.large_lift
+#print axioms Collatz.Observation.return_obstruction
+#print axioms Collatz.Observation.eventually_liftable_iff

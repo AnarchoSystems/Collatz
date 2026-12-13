@@ -60,3 +60,51 @@ The mirror also separates parity by the sign of the height change
 translation, the odd step increases the state. Exact deterministic
 prediction of binary magnitude therefore also leaks parity there.
 This fact alone cannot distinguish the known adversarial cycles.
+
+## Forget the initial scale
+
+[Magnification.lean](Magnification.lean) asks about an intermediate
+observation. Keep the changes in h but forget the initial height.
+Call a length-t pattern from x liftable when arbitrarily large K admit
+a positive y satisfying
+
+    h(T^i y) = h(T^i x) + K      for all 0≤i≤t.
+
+The y may depend on K and t. Its residue modulo 2^t must equal that of
+x, since the changes still reveal parity. Define a_i as the odd count
+through i steps and write
+
+    P_i = 2^(i+h(T^i x)) / 3^a_i,
+    Q_i = 2^i T^i x / 3^a_i.
+
+**Exact finite decision.** `liftable_iff` says liftability is equivalent
+to max P_i < 2 min P_i. Lean multiplies P and Q by 3^t, calling the
+resulting integers edge and center. The real intervals [P_i,2P_i)
+are constraints on a single initial magnitude after dropping all
+additive corrections. Why does that approximate model give the exact
+test? Adding 2^t j to x increases every Q_i by the same 2^t j. For
+large K, any strict interval overlap allows a shift on that lattice
+landing inside all the rescaled intervals at once. If P_i > 2P_j,
+`limit_shift` bounds 2^K by the scaled center at i. Equality is
+impossible since the odd parts would agree, forcing equal odd counts.
+Across a purely even stretch the quantity i+h(T^i x) is constant.
+
+**Infinite consequence.** `eventually_liftable_iff` proves
+
+    x escapes  ↔  for every t, all sufficiently late length-t
+                   windows of the orbit of x are liftable.
+
+For fixed t, every start at least 2·6^t suffices. The common binary
+factor of the scaled edges then exceeds the possible discrepancy
+between centers. Conversely, for a cycle of length d with a odds,
+2^d > 3^a. Repeating the cycle 3^a times already forces the edges
+to vary by a factor at least two, and this obstruction recurs forever.
+
+This equivalence is a diagnostic. Proving that every start has some
+fixed window length with infinitely many failures would itself exclude
+escape. It does not show that the length exists. Also, the repeated
+cycle argument detects the trivial cycle just as well as a bad cycle.
+The mirror cycles have the reversed multiplier inequality. Their edge
+ratios drift in the opposite direction and still leave a factor-two
+band. They cannot supply arbitrarily large shifted copies either,
+since the additive error is bounded on any fixed window.

@@ -38,7 +38,7 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 [Observation quotients](Collatz/OBSERVATIONS.md) identify precisely what
 binary magnitude histories and residue classes have in common. What
-survives when the initial absolute scale is forgotten?
+survives when the initial absolute scale is forgotten? [An exact finite test](Collatz/OBSERVATIONS.md#forget-the-initial-scale) characterizes escape through all late windows.
 
 [Binary and ternary digits](Collatz/DIGITS.md) obey an exact transport
 identity at every cut of the orbit. An [averaging argument](Collatz/DIGITS.md#a-barrier-for-nonnegative-prefix-weights) rules out bounded nonnegative prefix weights for pointwise descent. Can we impose a sign restriction
