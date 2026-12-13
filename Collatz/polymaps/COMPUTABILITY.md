@@ -228,8 +228,28 @@ be a power of p, so M records only one integer combination of the
 exponents: one counter. With two primes, M = 2^a·3^b separates a and b,
 which is exactly why Universal.lean works. Limits: this covers
 transitions made of one polynomial step plus stripping, and
-polynomial-in-powers encodings. Multi-step transitions through
-intermediate classes and other encodings remain open.
+polynomial-in-powers encodings.
+
+**Multi-step extension (informal, Claude, R12).** Let a transition pass
+through intermediate states f_0 = f, f_1, …, f_k = f∘σ (up to a
+constant), each a polynomial in the X_j, where step i applies a
+squarefree branch P_i of degree d_i ≥ 2 to K_i = (f_(i−1) − r_i)/m_i
+and strips a monomial M_i: P_i(K_i) = c_i·M_i·f_i, identically in the
+X_j, with branch choices independent of the counters. The argument
+above, applied to step i, puts M_i inside one factor K_i − θ of P_i(K_i).
+So deg M_i ≤ deg f_(i−1) and deg f_i = d_i·deg f_(i−1) − deg M_i ≥
+(d_i − 1)·deg f_(i−1) ≥ deg f_(i−1). Since f_k has the degree of f_0,
+equality holds at every step: d_i = 2 and K_i = θ_i + c·M_i. Then
+every intermediate state, f in particular, has the form A + B·M for one
+monomial M, and with one prime p every monomial is p raised to one linear
+form in the exponents. **Uniform transitions of any length through
+nonlinear squarefree branches therefore carry one counter.** Escapes from
+the argument: affine branches (d_i = 1, where the degree can drop, as in
+3x+1 itself), repeated roots (P = (K − θ)^e·Q), stripping amounts that
+are not monomials in the X_j (v_p of a value that depends on the counters
+non-linearly), branch choices that depend on the counters inside the
+transition, and encodings that are not polynomial in powers (e.g.
+iterated polynomial values). Q1′ stays open through these escapes.
 
 Computational check: `scripts/polymaps_slow.py` scans 512 maps
 T(2k) = k, T(2k+1) = a₂k² + a₁k + a₀ for starts below 1500 that neither

@@ -150,8 +150,12 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   Progress (Claude, 2026-12-13): single-step no-go for polynomial-in-powers
   encodings (COMPUTABILITY.md): one polynomial step plus stripping by one
   prime carries one counter. scripts/polymaps_slow.py: only one-parameter
-  slow families in 512 modulus-2 maps. Open: multi-step transitions or
-  other encodings.
+  slow families in 512 modulus-2 maps. Multi-step extension (Claude,
+  2026-12-13, COMPUTABILITY.md): uniform transitions of any length through
+  nonlinear squarefree branches carry one counter (degrees never drop, so
+  every step is quadratic with a monomial root). Open escapes: affine
+  steps, repeated roots, non-monomial stripping, counter-dependent branch
+  choices inside a transition, non-polynomial encodings.
 * **R14** (`polymaps/linear-chains`): uniform Lean statement for chain
   maps h(x) = (x+c)/2, c odd. Under `BugeaudShoreyUnique` (and RN/BS for
   the exceptional D), the one-step preimages of S come only from v with
