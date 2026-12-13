@@ -36,6 +36,9 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[Ordering the cycle states](Collatz/RANGE.md) forces M ≥ 3m+5 on any
+nontrivial ordinary cycle. How large must the surplus above 3m be?
+
 [Parity block counts](Collatz/FACTORS.md) force exponential lower growth
 on any escape with fewer than 4k length-k blocks at every large scale.
 [Under an explicit abc hypothesis](Collatz/FACTORS.md#conditional-cycle-bound),

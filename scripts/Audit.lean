@@ -1,3 +1,4 @@
+import Collatz.Range
 import Collatz.FactorCycle
 import Collatz.Factors
 import Collatz.Centered
@@ -326,3 +327,12 @@ import Collatz.Mirror
 #print axioms Collatz.Factors.short_of_abc
 #print axioms Collatz.Factors.collision
 #print axioms Collatz.Factors.all_phases
+#print axioms Collatz.Range.lap
+#print axioms Collatz.Range.push
+#print axioms Collatz.Range.boundary
+#print axioms Collatz.Range.follow
+#print axioms Collatz.Range.unit
+#print axioms Collatz.Range.narrow
+#print axioms Collatz.Range.wide
+#print axioms Collatz.Range.cycle_range
+#print axioms Collatz.Range.mirror_test

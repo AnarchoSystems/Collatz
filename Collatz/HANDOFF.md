@@ -1,5 +1,7 @@
 # Handoff, 2026-12-13
 
+The latest unconditional cycle test uses [ordering the states](RANGE.md).
+
 See [parity block counts](FACTORS.md) for the latest growth restriction.
 
 Start with [the uniform expansion test](CENTERED.md).
