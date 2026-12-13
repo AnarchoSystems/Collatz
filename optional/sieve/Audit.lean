@@ -13,3 +13,5 @@ import Sieve
 #print axioms Collatz.SieveProof.fiber_count
 #print axioms Collatz.SieveProof.chain_large
 #print axioms Collatz.SieveProof.norm_one_add_char_K
+#print axioms Collatz.SieveProof.hitsZ_close
+#print axioms Collatz.SieveProof.chains_large

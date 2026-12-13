@@ -31,7 +31,9 @@ minimum above L·b, and one b serving all prefixes with a count.
 
 * **F2, entropy A5 (frontier).** Classes of mixed 2-slots with bounded
   gaps plus a generalized `block_large` would raise A5's exponent from
-  1/8 to H₂(φ) while keeping its quantifiers. The chain lemma of step 3
+  1/8 to a 2^(−o(t)) fraction of each prefix's completions (uniform
+  exponent ≈ 0.747; per-prefix H₂(φ) is impossible, see QUEUE F2) while
+  keeping its quantifiers. The chain lemma of step 3
   (`SieveProof.chain_large`) is checked. The per-class product bound is
   next.
 * **F1 (routine).** The asymptotic form of `fiber_count`.

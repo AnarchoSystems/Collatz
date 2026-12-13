@@ -31,6 +31,8 @@ variable {q : ℕ} [NeZero q]
 
 def LargeK (K : ℕ) (y : ZMod q) : Prop := q ≤ K*y.val ∧ K*y.val ≤ (K-1)*q
 
+instance (K : ℕ) (y : ZMod q) : Decidable (LargeK K y) := by unfold LargeK; infer_instance
+
 lemma norm_one_add_char_K (K : ℕ) (hK : 2 ≤ K) (y : ZMod q) (h : LargeK K y) :
     ‖1 + stdAddChar y‖ ≤ 2*Real.cos (Real.pi/K) := by
   have qp : (0:ℝ) < q := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)

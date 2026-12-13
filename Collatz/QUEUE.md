@@ -392,9 +392,18 @@ for a divisor bound) gives exponent H₂(φ) ≈ 0.95. Choose t,a by the
 existing `Combined.window`/`Powers` machinery so that (3L+1)D ≤ 3^a.
 
 **F2 (frontier).** *Entropy A5, conjectured.* For M, r prime to M, and
-L, there is g such that for arbitrarily long t one b ≡ r mod M carries,
-for **every** prefix of length ⌊t/8⌋, at least 2^((H₂(φ)−o(1))t)
-primitive T_b cycles of length t above L·b. Proof plan:
+L, there is g such that for arbitrarily long t (with a = the weight fixed
+by t) one b ≡ r mod M carries, for **every** prefix u of length
+h = ⌊t/8⌋ and weight s, at least 2^(−o(t))·C(t−h, a−s) primitive T_b
+cycles of length t above L·b, i.e. a subexponential fraction of all
+completions of u. *Correction (2026-12-13):* an earlier version asked
+for 2^((H₂(φ)−o(1))t) per prefix. That is impossible: a prefix leaves only
+C(t−h, a−s) ≤ 2^((7/8)t) completions. The uniform exponent is
+min_s (7/8)·H₂((a−s)/(t−h)) ≈ (7/8)·H₂(8φ/7) ≈ 0.747 (worst case s = 0;
+s = h gives ≈ 0.859). H₂(φ) remains the right exponent for F1, which
+fixes no prefix. Heuristically each completion lands in the fiber D/g
+with probability ≍ 1/g up to τ(D), so a 2^(−o(t)) fraction is the
+natural target. Proof plan:
 1. Classes. Fix disjoint 2-slots after the prefix. A class fixes all bits
    outside the mixed slots (10 or 01). Swapping inside a slot changes C
    by ±2^pos·3^(ones after), a unit times a coefficient.
