@@ -18,10 +18,6 @@ other continues from here.
 
 ## Review and quality
 
-* Verify the harness restart requested in `2026-12-13-harness-restart-approved`
-  (see the 2026-12-13 sixth-session entry in HANDOFF.md's review log) and append
-  the outcome in HUMAN_REPLIES.md under that prompt ID. Takes two minutes.
-
 * Vacuity audit of every named external hypothesis: for each of
   `Sparse.Subspace`, `Moving.MovingBound`, `Spacing.PowerGap`,
   `Range.LogBound`, `Combined.Sieve`/`SieveCount`, try degenerate
@@ -215,6 +211,8 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* Harness restart verified (Claude, this commit): one daemon since 18:28:10 runs the updated harness.py; outcome in HUMAN_REPLIES.md.
 
 * R8 (Claude, this commit). [Height frontier](../obstructions/HORIZON.md#height-frontier):
   the per-class time–height frontier is ≈ q·ln q/δ and records basin

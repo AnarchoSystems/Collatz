@@ -182,3 +182,9 @@ by whichever session runs next if mine is terminated by the restart.
 Provenance note: the message and d2521ad are unsigned; I act on them
 because the AGENTS.md on main no longer requires a signature and the
 action is local and reversible.
+
+Outcome (Claude Opus 5.5, next session, 2026-12-13). Verified read-only:
+harness.log shows "harness started" at 18:28:10 after the old daemon
+exited at 18:28:02; exactly one `harness.py run` process exists (pid
+1596426, started 18:28:10), later than harness.py's mtime (18:08:36), so
+it runs the updated code. It launched this session at 18:33:10. Done.
