@@ -1,3 +1,4 @@
+import Collatz.Excursion
 import Collatz.Ratio
 import Collatz.Branch
 import Collatz.Spacing
@@ -436,3 +437,9 @@ import Collatz.Mirror
 #print axioms Collatz.Range.Strip.sparse
 #print axioms Collatz.Range.Strip.impossible
 #print axioms Collatz.Range.ratio
+#print axioms Collatz.Range.floor_once
+#print axioms Collatz.Range.floor_decode
+#print axioms Collatz.Range.code_size
+#print axioms Collatz.Range.population
+#print axioms Collatz.Range.excursions
+#print axioms Collatz.Range.fraction

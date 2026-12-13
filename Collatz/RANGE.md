@@ -143,3 +143,42 @@ larger M/m the interval of possible parity disagreements widens.
 Short returns become possible and a single block bit can lose the
 position of a disagreement. A proof for unrestricted cycles would
 have to handle arbitrarily wide ranges.
+
+## Allowing an arbitrarily high maximum
+
+[Excursion.lean](Excursion.lean) keeps the coding argument even when
+M is unrestricted. Assume m≥65536. For integers q,r≥0 with m≤2^(65q),
+consider **all** starts x in [m,3.005m] with the following properties.
+
+* The trajectory from x stays at or above m.
+* In the next 65q steps there are at most r odd inputs whose outputs
+  exceed 3.005m. Call these the exceptional steps.
+
+There are at most 232 · 2^(2q+8r) such starts. This is the checked
+theorem `population`, stated for arbitrary finite lists without
+duplicates. It applies to different trajectories and also to starts
+on one escape. No logarithm estimate enters the count.
+
+Keep the initial bin and the earlier mark bit for each block. Also
+write a list of exceptional positions in that block. Each position
+costs eight bits, a continuation bit and seven for an index from 0
+to 64. One zero ends the list. If the parities first disagree, the
+odd input either triggers an exception or has output ≤3.005m. The
+first case distinguishes the two lists. In the second case the two
+inputs are both in the earlier narrow interval. Its no-return proof
+uses only the lower floor, so their mark bits differ. Thus the same
+modular reconstruction works across excursions of unrestricted size.
+
+On a simple cycle of period t let H count states strictly above
+3.005m. Summing the exceptions in all length-65q windows counts at
+most 65q H by cyclic shift invariance. Each of the t−H low starts
+either belongs to the counted population or costs at least r+1
+exceptions. The resulting unconditional inequality is `excursions`.
+
+    (r+1) t ≤ (r+1) 232 · 2^(2q+8r) + (r+1+65q) H.
+
+Unlike the earlier period bound this allows arbitrarily large M.
+If t≥464 · 2^(3q), taking r=floor(q/8) gives t≤1042 H (`fraction`).
+An escape has no cyclic shift invariance for a finite sample. The
+population bound survives, while this averaging argument needs
+control of the sample endpoints.

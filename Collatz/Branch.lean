@@ -17,19 +17,19 @@ private theorem gaps : ∀ s a : Fin 65, 0<s.val →
     20145*2^s.val < 19889*3^a.val ∨ 20145000*3^a.val < 19869111*2^s.val := by
   decide +kernel
 
-theorem Strip.once (c : Strip n m M) (h : On n x) (v : Hot m x)
+theorem floor_once (large : 65536≤m) (floor : ∀ i, m≤run x i) (v : Hot m x)
     (p : 0<t) (l : t<65) : ¬Hot m (run x t) := by
   intro u
   obtain ⟨w,tr,len,wt⟩ := NearBudget.actual x t
   have a := Family.affine_trace (b:=1) rfl w tr
   have z := Capacity.charge (m:=m) rfl w tr (by
-    intro i _; rw [NearBudget.one]; exact (c.bounds (later h _)).1)
+    intro i _; rw [NearBudget.one]; exact floor i)
   rw [len,wt,Nat.one_mul] at a
   rw [len,wt] at z
   have o := odds_le x t
   have j := Nat.mul_le_mul_right (2^t*run x t) (by omega : odds x t ≤ 64)
   have f := Nat.mul_le_mul_right (Family.correction w) (show 64000≤3*m by
-    have := c.large; omega)
+    omega)
   have e : 999*(2^t*run x t) ≤ 1000*(3^odds x t*x) := by omega
   have r := Nat.mul_le_mul_left (3^odds x t) v.1
   have s := Nat.mul_le_mul_left (2^t) u.2
@@ -40,13 +40,17 @@ theorem Strip.once (c : Strip n m M) (h : On n x) (v : Hot m x)
   rw [Nat.mul_left_comm,Nat.mul_left_comm (3^_) 20145] at g
   rw [Nat.mul_left_comm,Nat.mul_left_comm (2^_) 10000] at k
   rcases gaps ⟨t,l⟩ ⟨odds x t,by omega⟩ p with b|b
-  · have d := Nat.mul_lt_mul_of_pos_right b c.pos
+  · have d := Nat.mul_lt_mul_of_pos_right b (by omega : 0<m)
     simp only [Nat.mul_assoc] at d
     omega
-  have d := Nat.mul_lt_mul_of_pos_right b c.pos
+  have d := Nat.mul_lt_mul_of_pos_right b (by omega : 0<m)
   simp only [Nat.mul_assoc] at d
   omega
 
+
+theorem Strip.once (c : Strip n m M) (h : On n x) (v : Hot m x)
+    (p : 0<t) (l : t<65) : ¬Hot m (run x t) :=
+  floor_once c.large (fun i => (c.bounds (later h i)).1) v p l
 
 def Near (x y : Nat) := 180*x≤181*y ∧ 180*y≤181*x
 
@@ -82,13 +86,13 @@ open Classical in
 noncomputable def mark (m x : Nat) : Nat :=
   if ∃ i<65, Hot m (run x i) ∧ run x i%2=1 then 1 else 0
 
-theorem Strip.read (c : Strip n m M) (h : On n x)
+theorem floor_read (large : 65536≤m) (floor : ∀ i, m≤run x i)
     {i : Nat} (l : i<65) (u : Hot m (run x i)) : mark m x=run x i%2 := by
   have unique {a b : Nat} (lb : b<65) (v : Hot m (run x a)) (w : Hot m (run x b))
       (ab : a<b) : False := by
     obtain ⟨s,rfl⟩ := Nat.exists_eq_add_of_le (Nat.le_of_lt ab)
     rw [run_add] at w
-    exact c.once (later h a) v (by omega) (by omega) w
+    exact floor_once large (fun i => by rw [← run_add]; exact floor _) v (by omega) (by omega) w
   unfold mark
   split
   · rename_i e
@@ -100,6 +104,10 @@ theorem Strip.read (c : Strip n m M) (h : On n x)
   rename_i e
   exact Nat.eq_zero_of_le_zero (Nat.le_of_not_gt (fun b =>
     e ⟨i,l,u,by omega⟩)) |>.symm
+
+theorem Strip.read (c : Strip n m M) (h : On n x)
+    {i : Nat} (l : i<65) (u : Hot m (run x i)) : mark m x=run x i%2 :=
+  floor_read c.large (fun j => (c.bounds (later h j)).1) l u
 
 theorem mismatch (d : Factors.block x t≠Factors.block y t) :
     ∃ i<t, Factors.block x i=Factors.block y i ∧ run x i%2≠run y i%2 := by
@@ -139,7 +147,7 @@ theorem bits_lt (m x q : Nat) : bits m x q<2^q := by
     have := mark_lt m x
     omega
 
-private theorem join {a b : Nat} (e : Factors.block x a=Factors.block y a)
+theorem join {a b : Nat} (e : Factors.block x a=Factors.block y a)
     (f : Factors.block (run x a) b=Factors.block (run y a) b) :
     Factors.block x (a+b)=Factors.block y (a+b) := by
   induction a generalizing x y with
@@ -167,14 +175,15 @@ def weight (m x : Nat) :=
   else if x<2*m then 120*x-99*m
   else 90*x-39*m
 
-theorem Strip.bin (c : Strip n m M) (h : On n x) : weight m x / m < 232 := by
-  apply (Nat.div_lt_iff_lt_mul c.pos).mpr
-  have := c.bounds h
-  have := c.thin
-  have := c.pos
+theorem bin_bound (p : 0<m) (lo : m≤x) (hi : 1000*x≤3005*m) :
+    weight m x / m < 232 := by
+  apply (Nat.div_lt_iff_lt_mul p).mpr
   unfold weight; (repeat' split) <;> omega
 
-private theorem nearby (u : m≤x) (v : m≤y) (p : 0<m)
+theorem Strip.bin (c : Strip n m M) (h : On n x) : weight m x / m < 232 :=
+  bin_bound c.pos (c.bounds h).1 (Nat.le_trans (Nat.mul_le_mul_left _ (c.bounds h).2) c.thin)
+
+theorem nearby (u : m≤x) (v : m≤y) (p : 0<m)
     (e : weight m x / m=weight m y / m) : 180*x≤181*y ∧ x<y+m := by
   have j := Nat.mod_add_div (weight m x) m
   rw [e] at j
