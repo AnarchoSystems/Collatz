@@ -25,3 +25,4 @@ import Sieve
 #print axioms Collatz.SieveProof.entropy_all
 #print axioms Collatz.SieveProof.fraction
 #print axioms Collatz.SieveProof.tradeoff
+#print axioms Collatz.SieveProof.exponential

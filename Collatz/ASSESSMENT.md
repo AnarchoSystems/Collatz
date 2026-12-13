@@ -64,8 +64,11 @@ requires log₂ b ≥ (H₂(log₃ 2)−o(1))t along the sequence above.
 The summed inequality is checked as `SieveProof.tradeoff` in
 [Tradeoff.lean](../optional/sieve/Sieve/Tradeoff.lean) (optional Mathlib):
 for the factory's own parameters
-3·binom(t,a) ≤ 2^loss·5gt·(9L+4)·b·a·t with loss·R ≤ t. Only the
-asymptotic interpretation is on paper.
+3·binom(t,a) ≤ 2^loss·5gt·(9L+4)·b·a·t with loss·R ≤ t.
+`SieveProof.exponential` adds binom(t,a) ≥ (4/3)^a from 4a ≤ 3t,
+so with t ≤ 2a the factory's b exceeds (4/3)^(t/2)·2^(−t/R)/poly(t):
+b is exponential in t (checked). Only the sharp exponent
+H₂(log₃ 2) is on paper.
 
 Even outside the window, `Capacity.small_translation` accepts
 (2^t)^q ≤ K D^(q+1) as an explicit input. This is the shape obtained

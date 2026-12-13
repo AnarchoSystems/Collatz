@@ -156,4 +156,53 @@ theorem tradeoff (M L r : ℕ) (pm : 0 < M) (cr : r.Coprime M) :
     _ = 2^loss*(5*g*t) * (3*Y.length) := by ring
     _ ≤ 2^loss*(5*g*t) * ((9*L+4)*b*a*t) := Nat.mul_le_mul_left _ cnt
 
+/-- (t/a)^a ≤ binom(t,a), cleared of denominators. -/
+theorem pow_le_choose' : ∀ a t : ℕ, a ≤ t → t^a ≤ a^a * t.choose a := by
+  intro a
+  induction a with
+  | zero => intro t _; simp
+  | succ a ih =>
+    intro t l
+    obtain ⟨t, rfl⟩ : ∃ s, t = s+1 := ⟨t-1, by omega⟩
+    have i := ih t (by omega)
+    have key : ((t+1)*a)^a ≤ ((a+1)*t)^a := Nat.pow_le_pow_left (by nlinarith) a
+    rw [Nat.mul_pow, Nat.mul_pow] at key
+    have pas : (a+1)*(t+1).choose (a+1) = (t+1)*t.choose a := by
+      rw [Nat.add_one_mul_choose_eq t a]; ring
+    have pa : 0 < a^a := Nat.pow_self_pos
+    have half : (t+1)^a ≤ (a+1)^a * t.choose a := by
+      apply Nat.le_of_mul_le_mul_right _ pa
+      calc (t+1)^a * a^a ≤ (a+1)^a * t^a := by linarith [key]
+        _ ≤ (a+1)^a * (a^a * t.choose a) := Nat.mul_le_mul_left _ i
+        _ = (a+1)^a * t.choose a * a^a := by ring
+    calc (t+1)^(a+1) = (t+1)^a * (t+1) := by ring
+      _ ≤ (a+1)^a * t.choose a * (t+1) := Nat.mul_le_mul_right _ half
+      _ = (a+1)^a * ((a+1)*(t+1).choose (a+1)) := by rw [pas]; ring
+      _ = (a+1)^(a+1) * (t+1).choose (a+1) := by ring
+
+/-- In the factory's power window 4a ≤ 3t, binom(t,a) ≥ (4/3)^a. -/
+theorem four_thirds {t a : ℕ} (h : 4*a ≤ 3*t) : 4^a ≤ 3^a * t.choose a := by
+  have pa : 0 < a^a := Nat.pow_self_pos
+  apply Nat.le_of_mul_le_mul_right _ pa
+  calc 4^a * a^a = (4*a)^a := by rw [Nat.mul_pow]
+    _ ≤ (3*t)^a := Nat.pow_le_pow_left h a
+    _ = 3^a * t^a := by rw [Nat.mul_pow]
+    _ ≤ 3^a * (a^a * t.choose a) := Nat.mul_le_mul_left _ (pow_le_choose' a t (by omega))
+    _ = 3^a * t.choose a * a^a := by ring
+
+/-- The factory's translation is exponential in t: with t ≤ 2a,
+(4/3)^(t/2) ≤ (4/3)^a ≤ 2^loss · 5gt · (9L+4)·b·a·t / 3 and loss ≤ t/R. -/
+theorem exponential (M L r : ℕ) (pm : 0 < M) (cr : r.Coprime M) :
+    ∃ g, 0 < g ∧ g.Coprime 6 ∧ ∀ R T : ℕ, ∃ t a b loss : ℕ,
+      T ≤ t ∧ loss*R ≤ t ∧ L < b ∧ b%M = r%M ∧ b%2 = 1 ∧ b%3 ≠ 0 ∧
+      Combined.Scale L g t a b ∧
+      3 * 4^a ≤ 3^a * (2^loss * (5*g*t) * ((9*L+4)*b*a*t)) := by
+  obtain ⟨g, pg, cg, f⟩ := tradeoff M L r pm cr
+  refine ⟨g, pg, cg, fun R T => ?_⟩
+  obtain ⟨t, a, b, loss, hT, hl, hL, hM, ho, h3, sc, bd⟩ := f R T
+  refine ⟨t, a, b, loss, hT, hl, hL, hM, ho, h3, sc, ?_⟩
+  calc 3 * 4^a ≤ 3 * (3^a * t.choose a) := Nat.mul_le_mul_left 3 (four_thirds sc.high)
+    _ = 3^a * (3 * t.choose a) := by ring
+    _ ≤ _ := Nat.mul_le_mul_left _ bd
+
 end Collatz.SieveProof
