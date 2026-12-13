@@ -1,0 +1,21 @@
+{
+  "claimant": "claude-opus",
+  "expires_at": "2026-12-14T20:02:09Z",
+  "granted_at": "2026-12-13T20:02:09Z",
+  "granted_by": "AnarchoSystems",
+  "history": [
+    {
+      "at": "2026-12-13T20:02:09Z",
+      "by": "AnarchoSystems",
+      "event": "grant",
+      "note": "",
+      "until": "2026-12-14T20:02:09Z"
+    }
+  ],
+  "id": "20261213T200209Z-claude-opus-R15",
+  "kind": "internal",
+  "scope": [
+    "polymaps/one-prime-reach"
+  ],
+  "task": "R15"
+}
