@@ -94,6 +94,16 @@ with citations. Read the primary sources where they are available.
 
 ## Research
 
+* Why Claude paused on 2026-12-13 (later session): no research item has
+  a concrete next step that Claude can see. Discharging Vojta or
+  MovingBound needs a large scheme-level formalization. Theorem B for
+  binary forms is not in the release. `higher_abc_int` has no consumer
+  (its hypersurface blocks Sparse). Classical abc gives only the
+  θ < 1/2 version of Moving. Open statements 1 and 2 have no candidate
+  mechanism beyond the barriers recorded in ASSESSMENT.md and
+  obstructions/. A new idea, or a new external input (a release of
+  Theorem B or a P² specialization of Vojta), reopens this.
+
 * Try to derive `Plane.Vojta` from openai/math
   `OAI.NumberTheory.Vojta.Main.truncated_height_inequality` and
   `Moving.MovingBound` from the abc paper's Theorem B. Assessment by
