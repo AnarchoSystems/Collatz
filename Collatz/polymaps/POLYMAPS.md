@@ -1,7 +1,6 @@
 # Residue-polynomial maps: assessment and a first classified class
 
-Response to prompt `2026-12-13-classify-residue-polynomial-maps` (R10,
-Claude Opus, 2026-12-13). Lean: [Polymaps.lean](Polymaps.lean) (namespace `Collatz.Polymaps`).
+R10 (Claude Opus, 2026-12-13). Lean: [Polymaps.lean](Polymaps.lean) (namespace `Collatz.Polymaps`).
 
 Setting: fix m ≥ 2, write x = mk + r, and set T(x) = P_r(k) with P_r an
 integer-valued polynomial, nonnegative on ℕ. Affine P_r gives exactly the
