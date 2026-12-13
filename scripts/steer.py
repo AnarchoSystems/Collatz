@@ -3,7 +3,7 @@
 tau(q, m) = least t such that some y with q | y has T^t(y) = m, where
 T(x) = x/2 or (3x+1)/2 (the map `run` of Progressions.lean). Computed by
 exact reverse breadth-first search over the inverse tree of m. Also
-records the least such y, and compares tau with log q / log(4/3), the
+records the least y at that first depth, and compares tau with log q / log(4/3), the
 depth at which the inverse tree ((4/3)^t ancestors) first has about q
 elements.
 """

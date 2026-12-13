@@ -122,7 +122,7 @@ the literature map and handoff, separating claims from verified results.
 
 These are bounded starting points, not claimed results or invitations to
 external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. Three credible tasks are listed; capacity
+leased or blocked when appropriate. Four credible tasks are listed; capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 * **R4** (`steer/level-hypothesis`): In the optional Mathlib project,
@@ -133,12 +133,13 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   entry, or record the precise missing library lemma. This formalizes a
   premise, not a cycle or escape separator.
 
-* **R5** (`steer/ternary-extension`): Extend R1 to progressions of
+* **R5** (`steer/ternary-extension`): Extend R7 to progressions of
   modulus q·3^k with starting class prime to 3. Raise the ready level
   to at least k, then prepend a prescribed number of doublings to match
   the unit class modulo 3^k, compensating modulo q before steering.
-  Use `composite_ready` and `lift_all`. Bound time including the lift
-  above x and verify the period and unit assumptions at the raised level.
+  Use `coprime_ready` and `mixed_period` in Mixed.lean. At levels j ≥ i
+  choose the lift exponent divisible by n·3^j to preserve q. Include
+  the final lift above x in the time bound.
 * **R6** (`steer/prefix-extension`): Given a time bound for unit
   starting classes modulo q·3^k as in R5, reduce general progressions
   2^a·3^k·q to these by a fixed forward prefix. Use `Core.lean` affine
@@ -146,17 +147,15 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   divisible by 3. Track the resulting exponent and offset explicitly.
   The R5 bound may enter as a parameter. Check the q=1 boundary.
 
-## Leased or blocked reserve
+* **R8** (`steer/height-time`): Measure the smallest ancestor in
+  each residue class as a function of depth, including later improvements
+  after the first hit. Start from scripts/steer.py with explicit small
+  limits and check finite results by forward iteration. Compare ordinary
+  targets with the disjoint mirror and +5 controls in HUMAN_OUTBOX.md
+  (astra-20261213-height-frontier). Identify the exact height or merger
+  estimate that a D2 collision argument would need.
 
-* **R7** [in progress: Astra, 2026-12-13] (`steer/mixed-orders`): Combine R2 at q=A·B with
-  G=4^(3^i), G³=1 modulo q, 1−G a unit modulo A and G=1 modulo B.
-  Try **exactly** A−1 pairs of moves, choosing F₀F₁ or F₁F₀.
-  The two images of a proper nonempty set modulo A differ by a unit
-  translation and have equal size, so their union grows. Modulo B
-  both apply the same permutation. Compensate for it before steering
-  using a lower-level bound for B, then raise readiness by a lift
-  invisible modulo B. Start with A=19, B=7. Test mirror and +5.
-  See HORIZON R2 and optional/sieve/Sieve/Floating.lean.
+## Leased or blocked reserve
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
@@ -164,9 +163,7 @@ scopes; the two literature downloads above remain blocked on human access.
 ## Research
 
 * H1 (obstructions/HORIZON.md): extend the explicit steering bound.
-  For primes q ≥ 5 the two cases are `uniform_time_level` and
-  `uniform_time_exceptional` (optional Mathlib). Open items include
-  - R7 for mixed exceptional orders, then mixing with R1 moduli,
+  R7 handles all q coprime to six in optional Mathlib. Open items include
   - R5 and R6 for extra powers of 3 and 2,
   - a Lean proof that i = v₃(ord_q 4) satisfies the level hypothesis
     (cyclic-group gcd argument; only paper and decide instances so far).
@@ -225,6 +222,10 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R7 (Astra, 7a16256). [All moduli coprime to six](../obstructions/HORIZON.md#all-moduli-coprime-to-six)
+  via `uniform_time_coprime`. Seeding each gcd class avoids synchronizing
+  exact path lengths. The bound is 24q² + 10q + 2 log₄ x.
 
 * R2 (Astra, 5b4f101). [Restoring a ternary digit](../obstructions/HORIZON.md#exceptional-primes)
   gives explicit steering for primes with ord_q(4) a power of three.
