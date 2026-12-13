@@ -94,6 +94,11 @@ In addition to the legacy `LATEST_PROMPT.md` slot, check `human-inbox/*.md` at s
 
 ## Shared coordination and contribution gate
 
+* Only Markus may merge pull requests into the upstream repository. Astra,
+  Opus and other agents must not merge PRs, enable auto-merge, or bring in PR
+  changes by squash, rebase or cherry-pick as a substitute for merging. They
+  may review and report findings. This does not change ordinary authorized
+  pushes of their own research or the authenticated lease workflow.
 * External contributions remain closed. Never activate them or infer activation
   from a branch merge or disappearance. `CONTRIBUTING.md` is a closure notice, not an invitation. Do not solicit,
   accept or merge external contributions while closed; external lease grants
