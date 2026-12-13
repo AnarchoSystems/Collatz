@@ -84,3 +84,40 @@ than the word count alone, are essential.
 The theorem leaves high-complexity cycles open. Even for a fixed B
 it gives no exclusion when all 270q phases required by the theorem
 are present. A highly irregular cyclic word may easily pass that test.
+
+## One repeated word forces a strongly contracting segment
+
+[FactorCycle.lean](FactorCycle.lean) also checks an estimate at arbitrary
+scales. Let a be the odd count in one lap of length t and D=2^t−3^a.
+For integers h,d≥0 use either of the following inputs.
+
+* The numerical inequality t·2^t < 3·2^h D suffices by `short_of_gap`.
+  This condition needs no external hypothesis.
+* Given `ABC q B`, use B(6t)^(q+1) 2^t < 2^(h(q+1)) instead.
+  This version is `short_of_abc`.
+
+In either case, two different phases of a least-period cycle sharing
+the next h+d parity bits force at least one of the phases to start
+a segment of length s<t with odd count u satisfying
+
+    3^u · 2^d < 2^s.
+
+This is a statement about the nominal multiplier. The additive
+correction can reduce the actual size of the drop. The reason is
+that one of the two states must be at least 2^(h+d). Without the
+displayed inequality its entire future would stay at or above 2^h,
+contradicting the charge bound. `collision` and `all_phases` package
+the abc version. With no such segment every phase has a different word.
+
+**Asymptotic consequence on paper.** Assume the abc hypotheses for
+all fixed q with constants allowed to depend on q. Consider a family
+of cycles of increasing least periods with p(k)≤Ck for all k and a
+fixed C≥1. For any 0<δ<1/C, choose k=floor((t−1)/C) and d=ceil(δt).
+Take q with 1/(q+1)<1/C−δ. Then h=k−d eventually meets the second
+input and p(k)<t forces a repetition. Thus some segment in each
+sufficiently large cycle has s−u log₂ 3 > δt. A family whose largest
+such deficit is o(t) must therefore have unbounded complexity ratios.
+This is compatible with words of high complexity. The two-run factory
+example has a segment of s halvings in period 2s, so a linear deficit
+is entirely possible. No bound on deficits of ordinary cycles is known
+from these arguments.

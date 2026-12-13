@@ -321,3 +321,8 @@ import Collatz.Mirror
 #print axioms Collatz.Factors.deficit
 #print axioms Collatz.Factors.min_power
 #print axioms Collatz.Factors.long_cycle
+#print axioms Collatz.Factors.floor_of_no_drop
+#print axioms Collatz.Factors.short_of_gap
+#print axioms Collatz.Factors.short_of_abc
+#print axioms Collatz.Factors.collision
+#print axioms Collatz.Factors.all_phases

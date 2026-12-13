@@ -40,7 +40,9 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 on any escape with fewer than 4k length-k blocks at every large scale.
 [Under an explicit abc hypothesis](Collatz/FACTORS.md#conditional-cycle-bound),
 all sufficiently long cycles require more than 2k blocks at a specified
-scale k. Can one force stronger restrictions when most blocks differ?
+scale k. [A repeated block](Collatz/FACTORS.md#one-repeated-word-forces-a-strongly-contracting-segment)
+forces a contracting segment. Can the opposite regime, where most
+blocks differ, be ruled out?
 
 [Uniform expansion](Collatz/CENTERED.md) is equivalent to bounded
 backward values for a mirror recurrence driven by the ordinary parity
