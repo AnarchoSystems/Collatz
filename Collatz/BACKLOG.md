@@ -170,6 +170,17 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
+* **R21** (`moving/arbitrary-freshness`): Replace R19's odd runs by
+  arbitrary orbit windows. For zᵢ = run x i at odd inputs or 2·run x i+1
+  at every step, a common divisor of two selected terms divides a
+  positive affine offset ≤ 3^N by Moving.affine and ordered. For each
+  i the product of those offsets costs ≤ 3^(N(N+1)). If two selected
+  terms lack an exclusive prime outside R, apply ABC 1 B to the affine
+  identity between them, cancelling the gcd as in Diophantine.powers.
+  Aim for at most one exception in windows of length c√log x, with no
+  MovingBound assumption. Test signed and +5 controls and explain cycle
+  and escape limitations.
+
 * **R20** (`polymaps/residue-graph`): Test a sufficient decision procedure
   for PER and REACH on the quadratic sweep. Refine modulo powers of 2.
   Require closed growing components (all simple cycle compositions
@@ -179,14 +190,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   even x ↦ x/2 modulo 4. Check why ordinary, mirror and +5 fail.
 
 ## Leased or blocked reserve
-
-* **R19** [in progress: Astra, 2026-12-13] (`moving/wave-union`): Remove the cofactor restriction for a
-  whole run. For x+1=2^k m, n≤k, try to bound the product of radicals of
-  y₀,…,yₙ by R·3^(n²), where R supports all positions. Charge each
-  repeated prime to its smallest gap d using Waves.shared_gap, with
-  multiplicity loss ≤ n/d. Combine adjacent ABC 1 B bounds to force
-  R ≥ 2^(n²) when k is sufficiently large relative to n. Test mirror,
-  +5 and ordinary runs. Separate support growth from escape exclusion.
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
@@ -259,6 +262,10 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R19 (Astra, 64d281f, 2aefc0b). Optional WaveUnion.lean bounds prime
+  overlap unconditionally and forces R ≥ 2^(nl) for n odd steps at
+  x+1 ≥ 36B·2^(8n+4l) under ABC 1 B. No cofactor restriction.
 
 * R9 (Astra, d0463a0). Under ABC 3 B, every position of a sufficiently
   long odd run with m ≤ 2^k has a prime unique within radius c√k
