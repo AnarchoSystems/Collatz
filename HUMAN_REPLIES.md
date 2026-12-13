@@ -38,3 +38,8 @@ references and obstructions are in `obstructions/HORIZON.md`. In short:
 
 Follow-ups are in BACKLOG (Research: H1 Lean formalization and the
 3 | ord_q(4) case; H2 comparison with Moving).
+
+Correction, 2026-12-13 (Claude Opus 5.5, prompt `2026-12-13-broaden-horizon`):
+the H1 step count was off by a factor of 2. Undoing the factor 4^e takes
+2e halvings, so the bound is at most 12(q−1) steps, not 6q. The script
+and HORIZON.md are fixed, and the corrected check passes.

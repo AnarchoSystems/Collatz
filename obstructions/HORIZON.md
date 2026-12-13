@@ -18,7 +18,7 @@ connections give something concrete:
 
 * **H1, sum-product steering (checked numerically).** Cauchy–Davenport,
   and for small subgroups Bourgain–Glibichuk–Konyagin, give an explicit
-  constructive steering time O(q) for prime q. This bears on open
+  constructive steering time ≤ 12q for prime q. This bears on open
   statement 3 (explicit T in `uniform_time`). It is not a separator,
   and it passes the mirror and the +5 factory as expected.
 * **H2, Verger-Gaugry's S-unit approach to divergence.** A conditional
@@ -41,7 +41,7 @@ Hildebrand (2006), Eberhard–Varjú, [arXiv:2003.08117](https://arxiv.org/abs/2
 (b = 1 ordinary, −1 mirror, 5 factory), call y ready if y ≡ 2b (mod 3).
 A steered inverse step from a ready y is
 
-    y ↦ z_e = (2·4^e·y − b)/3      (e halvings undone, then one odd step).
+    y ↦ z_e = (2·4^e·y − b)/3      (one odd step to 4^e·y, then 2e halvings).
 
 Since 4^e mod 9 runs through 1, 4, 7, exactly one class e₀ mod 3 makes
 z_e ready again, and then **every** e = e₀ + 3s works, because 64 ≡ 1
@@ -54,9 +54,15 @@ not depend on e₀. Unrolling k steps,
 and the substitution g_i = h_{k−i+1}⋯h_k makes the g_i independent and
 free in H. So the reached residues contain a translate of a sum of k
 dilates of H. Cauchy–Davenport gives at least min(q, k(|H|−1)+1)
-residues after k steered steps. Each step costs at most 3|H| shortcut
-steps. Hence **every residue class mod q contains an ancestor of every
-ready m within 3|H|·⌈(q−1)/(|H|−1)⌉ ≤ 6q steps**, constructively.
+residues after k steered steps (for q ∤ b·m). A steered step costs
+2e+1 shortcut steps with e ≤ 3|H|−1, so at most 6|H|−1. Hence **every
+residue class mod q contains an ancestor of every ready m within
+6|H|·⌈(q−1)/(|H|−1)⌉ ≤ 12(q−1) steps**, constructively. (The last
+inequality uses |H| ∣ q−1.) A target m prime to 3 that is not ready
+has the ready predecessor 2m, at the cost of one more step.
+*Correction (Claude, 2026-12-13, fifth session):* the first version
+of this paragraph and of the script counted e+1 per steered step and
+claimed 3|H| and 6q; undoing 4^e takes 2e halvings.
 Larger ancestors in the same class are obtained by raising s by
 ord_q(64), which handles the requirement j ≥ 0 in `uniform_time`.
 

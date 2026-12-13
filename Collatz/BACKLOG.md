@@ -101,7 +101,7 @@ with citations. Read the primary sources where they are available.
 
 * H1 (obstructions/HORIZON.md): formalize the constructive steering
   bound. For prime q > 3 with 3 ∤ ord_q(4), every ready m has ancestors
-  in every class mod q within 3|H|·⌈(q−1)/(|H|−1)⌉ ≤ 6q steps, where
+  in every class mod q within 6|H|·⌈(q−1)/(|H|−1)⌉ ≤ 12(q−1) steps, where
   H = ⟨64⟩ mod q. The proof is a change of variables plus
   `ZMod.cauchy_davenport` (optional Mathlib), and
   scripts/steer_cd.py checks it for q < 200. Open: the 3 | ord_q(4)

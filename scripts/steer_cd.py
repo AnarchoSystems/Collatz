@@ -4,7 +4,7 @@ Map: T(y) = y/2 (y even), (3y+b)/2 (y odd), b odd and prime to 3.
 Inverse odd step z -> (2z - b)/3, allowed when 2z = b (mod 3), i.e.
 z = r := 2b (mod 3). Steered inverse step from a ready y (y = r mod 3):
 
-    y -> z_e = (2 * 4^e * y - b) / 3     (e doublings, then one odd step)
+    y -> z_e = (2 * 4^e * y - b) / 3     (one odd step to 4^e * y, then 2e halvings)
 
 4^e mod 9 runs through 1, 4, 7, so exactly one class e0 mod 3 makes
 z_e ready again, and every e = e0 + 3s works, because 64 = 1 (mod 9).
@@ -16,9 +16,10 @@ Cauchy-Davenport yields
 
     #{residues mod q reached after k steered steps} >= min(q, k(|H|-1)+1).
 
-Each steered step costs at most e0 + 3(|H|-1) + 1 <= 3|H| shortcut
-steps, so all residues mod q are reached within 3|H| * ceil((q-1)/(|H|-1))
-steps. This script checks the bound for small primes, for b = 1 (the
+Each steered step costs 2e + 1 shortcut steps with e <= e0 + 3(|H|-1)
+<= 3|H| - 1, hence at most 6|H| - 1, so all residues mod q are reached
+within 6|H| * ceil((q-1)/(|H|-1)) <= 12(q-1) shortcut steps.
+(Corrected 2026-12-13: the first version counted e + 1 per step.) This script checks the bound for small primes, for b = 1 (the
 Collatz map), b = -1 (the 3x-1 mirror) and b = 5 (the +5 factory).
 Only a lower bound on the reached residues is tracked (one integer per
 class mod 729q), so a pass is a valid check of the inequality.
@@ -54,7 +55,7 @@ def levels(q, b, m, K):
                 z //= 3
                 if z > 0 and z % 3 == r:
                     new.setdefault(z % (729 * q), z)
-                    worst = max(worst, e + 1)
+                    worst = max(worst, 2 * e + 1)
         frontier = set(new.values())
         cost += worst
         counts.append(len({z % q for z in frontier}))
@@ -79,7 +80,7 @@ def main(limit=200):
                 if c < min(q, k * (H - 1) + 1):
                     print("FAIL", b, q, k, c)
                     bad += 1
-            if counts[-1] != q or cost > 3 * H * K:
+            if counts[-1] != q or cost > 6 * H * K:
                 print("FAIL cover", b, q, counts, cost)
                 bad += 1
             checked += 1
