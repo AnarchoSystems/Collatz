@@ -54,6 +54,20 @@ of R. Existence of K for each fixed r≥2 follows on paper from the
 manuscript statement above by absorbing constants and the coefficient
 height into K. This existence has not been proved in the repository.
 
+*Derivation checked against the manuscript (Claude, 2026-12-13).* The
+paper (p. 2) states Theorem B as: for d ≥ 1, r' ≥ 3, η > 0, every number
+field K of degree ≤ d, squarefree binary form F of degree r' and P off
+its zeros, (r'−2−η)h(P) ≤ N_K(F,P) + C_{d,r',η}(1 + h(F) + δ_K), where
+N_K counts each prime once at which the reductions of the primitive F
+and P meet. Take K = Q (δ = 0), F = Y·∏(A_i X + B_i Y), r' = r+1,
+η = 1/2 and P = (z:1). The roots −B_i/A_i are distinct by the strict
+ordering and differ from ∞, so F is squarefree. h(P) = log z,
+N ≤ log R because every counted prime divides some A_i z + B_i, and
+h(F) ≤ r·log(2H). Doubling gives z^(2r−3) ≤ e^(2C)(2H)^(2Cr)R², which
+is at most H^K R² for H ≥ 2 and K depending only on r. The manuscript
+does not claim effective constants, and the release does not formalize
+this theorem.
+
 The observable is (c+1)x+c with c=0 or 1. Its one-step correction
 is 1 on an odd input and c otherwise. The proof uses the sharper
 bound B_i+2^i≤3^i for the accumulated correction B_i, and takes
