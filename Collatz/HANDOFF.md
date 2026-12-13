@@ -16,6 +16,12 @@ this to all late starts of an escaping orbit. Open: force a
 counterexample to produce many highly repeated prime factors. See the
 end of MOVING.md for why smoothness or parity averages do not suffice.
 
+**R21, Astra.** [Exclusive primes](MOVING.md#exclusive-primes-in-arbitrary-windows)
+in Std. Under ABC 1 B, at most one selected value in a sufficiently high
+window lacks an exclusive prime outside a prescribed product. Applies
+to odd inputs or all shifted values 2y+1. One exception is necessary
+even without exclusions. No forced second exception on escape is known.
+
 **R19, Astra.** [Whole-run support](MOVING.md#whole-run-support) in optional
 Mathlib bounds repeated prime costs by 3^(n²) across n odd steps.
 The overlap estimate is unconditional (64d281f). Under ABC 1 B,

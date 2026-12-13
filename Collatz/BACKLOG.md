@@ -170,17 +170,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
-* **R21** (`moving/arbitrary-freshness`): Replace R19's odd runs by
-  arbitrary orbit windows. For zᵢ = run x i at odd inputs or 2·run x i+1
-  at every step, a common divisor of two selected terms divides a
-  positive affine offset ≤ 3^N by Moving.affine and ordered. For each
-  i the product of those offsets costs ≤ 3^(N(N+1)). If two selected
-  terms lack an exclusive prime outside R, apply ABC 1 B to the affine
-  identity between them, cancelling the gcd as in Diophantine.powers.
-  Aim for at most one exception in windows of length c√log x, with no
-  MovingBound assumption. Test signed and +5 controls and explain cycle
-  and escape limitations.
-
 * **R20** (`polymaps/residue-graph`): Test a sufficient decision procedure
   for PER and REACH on the quadratic sweep. Refine modulo powers of 2.
   Require closed growing components (all simple cycle compositions
@@ -190,6 +179,17 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   even x ↦ x/2 modulo 4. Check why ordinary, mirror and +5 fail.
 
 ## Leased or blocked reserve
+
+* **R21** [in progress: Astra, 2026-12-13] (`moving/arbitrary-freshness`): Replace R19's odd runs by
+  arbitrary orbit windows. For zᵢ = run x i at odd inputs or 2·run x i+1
+  at every step, a common divisor of two selected terms divides a
+  positive affine offset ≤ 3^N by Moving.affine and ordered. For each
+  i the product of those offsets costs ≤ 3^(N(N+1)). If two selected
+  terms lack an exclusive prime outside R, apply ABC 1 B to the affine
+  identity between them, cancelling the gcd as in Diophantine.powers.
+  Aim for at most one exception in windows of length c√log x, with no
+  MovingBound assumption. Test signed and +5 controls and explain cycle
+  and escape limitations.
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.

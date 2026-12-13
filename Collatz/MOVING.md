@@ -257,3 +257,47 @@ mirror and +5 maps the adjacent identity changes, but these tests
 show no separation. A cycle could draw the required primes from one
 lap and reuse them. Escape need not contain arbitrarily long odd runs,
 and no upper bound conflicting with this supply is known.
+
+## Exclusive primes in arbitrary windows
+
+[Exclusive.lean](Exclusive.lean) (R21, Std). Choose either zᵢ = run x i
+at odd inputs, or zᵢ = 2·run x i+1 at every input. Select those positions
+in [0,N]. For each selected i choose a positive exclusion product Aᵢ≤R.
+Under the explicit hypothesis `Diophantine.ABC 1 B`, put
+
+    D = R · 3^(N(N+1)),     H = 2^N B (6 D · 3^N · D)².
+
+For positive x with z₀>H (using the formula even if 0 is unselected),
+**all but at most one** selected position have a prime factor absent from
+Aᵢ and every other selected value. This is the pairwise disjunction
+`exclusive_pair`. The cost permits N of order √log x for fixed B,R.
+No restriction on the parity pattern or on a starting cofactor is needed.
+
+Indeed for i<j selected, the shifted affine identity reads
+2^(j−i) zⱼ = 3^a zᵢ + K with 0<K≤3^(j−i). The gcd divides K.
+For each i, multiply Aᵢ by the gcds with the other selected values.
+This costs at most D and supports zᵢ if i is exceptional. For two
+exceptions, apply `Diophantine.powers_supported` to the identity.
+After cancelling the gcd with K, abc gives 2^(j−i) zⱼ ≤ B(6 D K D)².
+Since z₀≤2^i zᵢ, this contradicts the height condition.
+
+**Sharpness (Lean, unconditional).** Even Aᵢ=1 cannot remove the
+exception. For x=29^(8t+2), x is odd and run x 4 is an odd multiple
+of 29 (`odd_exception`). For 2x+1=9^(t+1), the first two steps halve,
+and 2·run x 2+1 is divisible by 3 (`shifted_exception`). Both families
+have arbitrarily large starts.
+
+**Controls.** [The script](../scripts/exclusive.py) tests 201 windows
+per translation and choice of z at the numerical benchmark B=1, R=30,
+Aᵢ=30−i. Only three shifted ordinary windows had a miss, one each.
+The mirror and +5 also pass. With odd translation b the odd-input
+offset scales by b. For shifted values the even kick stays 1 and
+the odd kick becomes 2b−1. The offset is still odd, but may be
+negative for the mirror or require a larger bound for +5. The ordinary
+Lean constants use positive unit kicks. No separation follows.
+
+**Escape.** `exclusive_escape` applies to every sufficiently late window
+for fixed N,R. No mechanism forcing two exceptions is known.
+**Cycles.** Two visits to one residue of the period can repeat the entire
+value. A window spanning such a pair must obey the height bound if both
+are selected. This weak size restriction allows long cycles.

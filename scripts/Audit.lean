@@ -1,3 +1,4 @@
+import Collatz.Exclusive
 import Collatz.WaveSupport
 import Collatz.Waves
 import Collatz.Moving
@@ -535,3 +536,8 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.OnePrime.decidable_mulMap
 #print axioms Collatz.Polymaps.OnePrime.reach_correct
 #print axioms Collatz.Polymaps.OnePrime.decidable_mulMap_reach
+#print axioms Collatz.Diophantine.powers_supported
+#print axioms Collatz.Moving.exclusive_pair
+#print axioms Collatz.Moving.odd_exception
+#print axioms Collatz.Moving.shifted_exception
+#print axioms Collatz.Moving.exclusive_escape
