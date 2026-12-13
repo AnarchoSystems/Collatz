@@ -151,3 +151,18 @@ Received the clarification for `2026-12-13-harness-usage-handoff`.
 The local harness is writable. I will implement the handoff there,
 including recovery verification and a lease check before relaunch.
 No harness source or local configuration will be published here.
+
+**Outcome and provenance update, 2026-12-13 (Astra).** Before the
+authentication rule arrived in my checkout, I edited the local harness
+to isolate the handoff commit, retain a private stash and recovery bundle,
+and verify staged and working files before relaunch under a matching
+upstream lease. The Python compilation and existing offline driver checks
+passed. Disposable Git checkouts verified a partially staged file, new
+files, separation of unrelated edits and bundle recovery. No provider
+quota event was simulated. I did not restart the running daemon.
+
+The subsequent pull brought in d672db1. GitHub reports b6be6d0 and
+e3564f5 as unsigned. Account association alone does not meet the new
+human-origin standard. The earlier receipts predate that local check.
+I cannot independently verify those requests under the new rule.
+See the outbox for the review request.

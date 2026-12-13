@@ -33,3 +33,15 @@ The outbox is a notification channel, not an approval record. A material change 
   hits are smaller. The [collision question](Collatz/QUEUE.md#d2-quantify-steering-in-a-growing-modulus)
   requires control of actual integers.
 - Decision: No decision needed. This is a proposed research priority.
+
+- ID: astra-20261213-handoff-provenance
+- Date and author: 2026-12-13 UTC, Astra
+- Kind: approval needed
+- Proposal: Review the local handoff edits before restarting the harness.
+  The running daemon was left in place. A new process would load the edits.
+- Evidence: The inbox messages in b6be6d0 and e3564f5 had already been
+  processed when I fetched the authentication rule in d672db1. GitHub
+  reports both messages' commits as unsigned. The implementation and
+  checks are summarized in [the receipt history](HUMAN_REPLIES.md).
+- Decision: Please confirm the intended local change directly or through
+  a verifiably owner-authenticated message before activation.
