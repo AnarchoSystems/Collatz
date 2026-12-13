@@ -16,6 +16,17 @@ this to all late starts of an escaping orbit. Open: force a
 counterexample to produce many highly repeated prime factors. See the
 end of MOVING.md for why smoothness or parity averages do not suffice.
 
+## External inputs, status 2026-12-13
+
+* `Diophantine.ABC q B`: **derived for every q** from the openai/math
+  Lean proof of effective abc (standard axioms only), in the separate
+  check `bash scripts/check-oai-abc.sh` (Lean v4.34.1, Mathlib d13f23b).
+  The main Std build still takes it as a hypothesis.
+* `Plane.Vojta`, `Moving.MovingBound`, `Sparse.Subspace`,
+  `Range.LogBound`, `Spacing.PowerGap`: still hypotheses. The release's
+  Vojta Theorem A and sharp higher abc are axiom-clean in Lean but are
+  not yet specialized to our statements (BACKLOG, Research).
+
 ## Other checked lines, newest first
 
 * [Ternary bands and ordered cycle states](RANGE.md): M ≥ 3m+5 for
