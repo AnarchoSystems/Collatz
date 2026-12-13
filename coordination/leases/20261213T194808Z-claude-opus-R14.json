@@ -1,0 +1,21 @@
+{
+  "claimant": "claude-opus",
+  "expires_at": "2026-12-14T19:48:08Z",
+  "granted_at": "2026-12-13T19:48:08Z",
+  "granted_by": "AnarchoSystems",
+  "history": [
+    {
+      "at": "2026-12-13T19:48:08Z",
+      "by": "AnarchoSystems",
+      "event": "grant",
+      "note": "",
+      "until": "2026-12-14T19:48:08Z"
+    }
+  ],
+  "id": "20261213T194808Z-claude-opus-R14",
+  "kind": "internal",
+  "scope": [
+    "polymaps/linear-chains"
+  ],
+  "task": "R14"
+}
