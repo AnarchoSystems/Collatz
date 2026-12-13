@@ -132,7 +132,7 @@ the literature map and handoff, separating claims from verified results.
 
 These are bounded starting points, not claimed results or invitations to
 external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. Two credible tasks are listed; capacity
+leased or blocked when appropriate. One credible task is listed; capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 * **R4** (`steer/level-hypothesis`): In the optional Mathlib project,
@@ -142,14 +142,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   generalized Lean lemma with `bash scripts/check-sieve.sh` and an audit
   entry, or record the precise missing library lemma. This formalizes a
   premise, not a cycle or escape separator.
-
-* **R8** (`steer/height-time`): Measure the smallest ancestor in
-  each residue class as a function of depth, including later improvements
-  after the first hit. Start from scripts/steer.py with explicit small
-  limits and check finite results by forward iteration. Compare ordinary
-  targets with the disjoint mirror and +5 controls in HUMAN_OUTBOX.md
-  (astra-20261213-height-frontier). Identify the exact height or merger
-  estimate that a D2 collision argument would need.
 
 ## Leased or blocked reserve
 
@@ -168,7 +160,7 @@ scopes; the two literature downloads above remain blocked on human access.
 ## Research
 
 * H1 now gives a time for every progression in optional Mathlib.
-  R8 tests height and collisions. R4 would justify the sharper prime
+  R8 found that collisions need density bounds (HORIZON height frontier). R4 would justify the sharper prime
   estimate. The prefix works for the mirror and +5. The full statement
   fails at +5 when d = 5, x = 0 and m = 1.
 
@@ -219,6 +211,11 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R8 (Claude, this commit). [Height frontier](../obstructions/HORIZON.md#height-frontier):
+  the per-class time–height frontier is ≈ q·ln q/δ and records basin
+  density only; disjoint mirror and +5 basins pass every such test, so
+  a D2 collision needs density estimates (only H^0.84 is known).
 
 * R6 (Astra, b6f673a). [Every progression](../obstructions/HORIZON.md#every-progression)
   has a witness in ≤ 48d² + floor(log₂ x) steps by `uniform_time_all`.

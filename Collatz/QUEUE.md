@@ -315,7 +315,7 @@ multiple at that first depth has size at most q^2.75 for q > 100. So steering co
 the depth at which the inverse tree has q elements: equidistribution,
 not better. The general upper bound for x = 0 is 48q².
 
-R8 will measure when later hits reduce the minimum ancestor height.
+[R8](../obstructions/HORIZON.md#height-frontier) measured the height frontier: it records basin density only, and disjoint mirror and +5 basins pass every per-class time–height test. A collision needs density estimates, not steering.
 Try steering one bad
 ancestor and one known good ancestor into the same short interval.
 Reaching the same residue is insufficient. A useful collision must

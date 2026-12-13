@@ -337,6 +337,52 @@ so the full conclusion fails for m = 1. The distinction occurs in
 steering modulo 5, where the swap difference loses its unit factor.
 The Lean time theorem concerns +1 alone.
 
+### Height frontier
+
+R8, Claude, 2026-12-13. [steer_height.py](../scripts/steer_height.py)
+computes, for every class x mod q and y ≤ H = 4·10⁶, the first time h(y)
+at which y hits a target, and the Pareto frontier of (h(y), y) in each
+class: the depths at which the smallest known ancestor in the class
+decreases. Forward hit times agree with the reverse BFS of
+[steer.py](../scripts/steer.py) (q ≤ 211, class 0) and with a
+direct BFS to depth 30 for all five map–target pairs below.
+This is computational evidence only, and the depths are first depths
+with a witness ≤ H.
+
+| map, target | basin density ≤ H | all classes by depth (q = 101, 211, 401) | worst min height / q (q = 101, 211, 401) |
+|---|---|---|---|
+| T, 1 | 1.000 | 19, 20, 24 | 1, 1, 1 (by depth 75–91) |
+| mirror, 1 | 0.327 | 20, 22, 24 | 9.3, 13.6, 22.9 |
+| mirror, 5-cycle | 0.324 | 20, 19, 23 | 8.3, 18.7, 19.8 |
+| +5, 1 | 0.140 | 22, 24, 27 | 28.8, 30.3, 37.9 |
+| +5, 23-cycle | 0.093 | 15, 18, 22 | 33.3, 49.1, 103 |
+
+At the first depth at which every class is hit, about log_{4/3} q + O(1),
+the worst class needs height q^1.7 to q^3.3. Later depths lower it to
+the minimum, which is about q·ln(q)/δ for a basin of density δ: a
+coupon-collector estimate over the q classes. Each class has only 1 to
+2.7 frontier points on average. Thus the frontier records basin density
+and nothing else. The ordinary basin of 1 has δ = 1 in this range only
+because every tested integer reaches 1.
+
+**Consequence for D2.** Two disjoint basins of the mirror, and of +5,
+each meet every class with heights O(q log q) and times comparable to
+the ordinary map. Therefore no estimate on (time, height) per residue
+class can force an integer collision between a good and a bad basin.
+On paper, a collision follows from class data only through counting:
+|G ∩ [1,H]| + |B ∩ [1,H]| > H for disjoint ancestor sets G of 1 and B of
+a bad orbit. The best unconditional lower bound for any ancestor set
+of a ≢ 0 (mod 3) is H^0.84 for large H (Krasikov–Lagarias, known).
+Disjointness requires exponent one with lower densities summing above one.
+The mirror densities 0.327 + 0.324 + 0.349 (cycle 17) sum to one, as
+they must. The missing estimates are positive lower density for the
+ancestors of an arbitrary bad orbit and density above 1 − δ_B for the
+ancestors of 1. Neither is known for the ordinary map. Tao's theorem
+concerns almost bounded orbit values in logarithmic density. It does not
+show that the orbit reaches 1. This makes D2 a density problem rather than a steering problem, the standard barrier in the [ancestors row](LITERATURE.md).
+It applies to cycles and to escape alike, since
+both give a nonempty B disjoint from G.
+
 ## H2. Divergence and S-unit equations (Verger-Gaugry)
 
 *Source (read in full by proxy; preprint):* J.-L. Verger-Gaugry,

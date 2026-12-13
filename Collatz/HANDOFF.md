@@ -43,11 +43,16 @@ many distinct primes give no positive density bound.
 
 ## Other checked lines, newest first
 
+* **R8, Claude.** [Height frontier](../obstructions/HORIZON.md#height-frontier):
+  smallest ancestors per class reflect only basin density (≈ q·ln q/δ).
+  Disjoint mirror and +5 basins pass every per-class time–height test,
+  so D2 collisions reduce to unknown density bounds. D2 is closed as a steering question.
+
 * **Question 3 closed** (R6, Astra). [Every progression](../obstructions/HORIZON.md#every-progression)
   has a witness within 48d² + floor(log₂ x) steps for every target
   prime to 3. Optional Mathlib `Collatz.Steer.uniform_time_all` and
-  `uniform_height` have no external hypotheses. Next test the minimum
-  height as depth increases (R8). Separate witnesses need not merge.
+  `uniform_height` have no external hypotheses. R8 measured the minimum
+  height as depth increases. Separate witnesses need not merge.
 
 * [Ternary unit classes](../obstructions/HORIZON.md#ternary-unit-classes)
   (R5, Astra). `Steer.uniform_time_ternary` handles q·3^k and x prime
