@@ -1,4 +1,4 @@
-import Collatz.Maximal
+import obstructions.ternary.Maximal
 import Collatz.Mirror
 
 namespace Collatz.Maximal

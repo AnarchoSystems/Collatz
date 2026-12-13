@@ -26,8 +26,8 @@ import obstructions.ternary.Spacing
 import obstructions.ternary.Excess
 import obstructions.ternary.Ternary
 import obstructions.ternary.Competitors
-import Collatz.MaximalMirror
-import Collatz.Maximal
+import obstructions.ternary.MaximalMirror
+import obstructions.ternary.Maximal
 import Collatz.NearBudget
 import Collatz.Scale
 import Collatz.Combined

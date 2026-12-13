@@ -88,7 +88,7 @@ limit how often this can happen. [Fixed precision](obstructions/ternary/TERNARY.
 would give frequent near misses on every escape. Forcing exact
 complementary paths to mirror 5 remains open.
 
-[The ternary maximum test](Collatz/MAXIMAL.md) gives a necessary
+[The ternary maximum test](obstructions/ternary/MAXIMAL.md) gives a necessary
 condition on every prefix of a least counterexample. A primitive
 3x+47 component fails it. The mirror cycle through 5 passes at every
 depth. [NearBudget.lean](Collatz/NearBudget.lean) bounds mixed near

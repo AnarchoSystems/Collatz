@@ -116,6 +116,10 @@ with citations. Read the primary sources where they are available.
 
 ## Done
 
+* Consolidation: moved Maximal.lean, MaximalMirror.lean and MAXIMAL.md
+  (ternary maximum test; its doc says no uniform finite certificate) to
+  obstructions/ternary/ with an obstruction row; namespaces kept (Claude).
+
 * Assessed `higher_abc_int` as a replacement for `Sparse.Subspace`:
   off its hypersurface it gives the `Subspace` inequality with no
   hyperplane list, but for s ≥ 3 terms the exceptional set is a

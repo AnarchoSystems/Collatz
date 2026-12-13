@@ -1,5 +1,5 @@
 import Collatz.Complement
-import Collatz.MaximalMirror
+import obstructions.ternary.MaximalMirror
 
 namespace Collatz.Maximal
 open Family
