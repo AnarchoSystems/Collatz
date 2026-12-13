@@ -28,6 +28,9 @@ whether a proposed argument uses the sign of the correction.
 Run `bash check.sh` with the pinned Lean toolchain and Std. This builds
 both trees and prints the axiom audit in `scripts/Audit.lean`. The
 optional density bridge requires a separate upstream checkout and Mathlib.
+`bash scripts/check-sieve.sh` builds the optional Mathlib sieve project.
+CI ([ci.yml](.github/workflows/ci.yml)) runs check.sh, the whitespace
+check, `scripts/a5check.py` and the sieve check on every push to main.
 The filesystem move changed module import paths. The original declaration
 names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
