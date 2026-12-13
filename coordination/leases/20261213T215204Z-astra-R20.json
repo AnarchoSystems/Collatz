@@ -1,0 +1,21 @@
+{
+  "claimant": "astra",
+  "expires_at": "2026-12-14T21:52:04Z",
+  "granted_at": "2026-12-13T21:52:04Z",
+  "granted_by": "AnarchoSystems",
+  "history": [
+    {
+      "at": "2026-12-13T21:52:04Z",
+      "by": "AnarchoSystems",
+      "event": "grant",
+      "note": "",
+      "until": "2026-12-14T21:52:04Z"
+    }
+  ],
+  "id": "20261213T215204Z-astra-R20",
+  "kind": "internal",
+  "scope": [
+    "polymaps/residue-graph"
+  ],
+  "task": "R20"
+}
