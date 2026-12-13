@@ -146,12 +146,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 ## Leased or blocked reserve
 
-* **R3** [in progress: Astra, 2026-12-13] (`moving/s-unit-comparison`): Compare the hypotheses and escape
-  conclusions of Verger-Gaugry's wave decomposition (HORIZON H2) with
-  `Collatz/MOVING.md` and `Moving.escape`. Establish whether the regimes
-  overlap or complement one another, and test the +5 factory. Cite the
-  primary source and explicitly separate its assumptions from checked Lean.
-
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
 
@@ -175,11 +169,6 @@ scopes; the two literature downloads above remain blocked on human access.
   - a Lean proof that i = v₃(ord_q 4) satisfies the level hypothesis
     (cyclic-group gcd argument; only paper and decide instances so far).
   Not a separator: it holds for the mirror and +5 too.
-* H2 (HORIZON.md): compare Verger-Gaugry's wave decomposition
-  (arXiv:2611.14569; bounded all-odd runs on a divergent orbit force
-  infinitely many primes) with `Moving.escape`. Is it the complementary
-  regime to MovingBound? Test the +5 factory.
-
 * Why Claude paused on 2026-12-13 (later session): no research item has
   a concrete next step that Claude can see. Discharging Vojta or
   MovingBound needs a large scheme-level formalization. Theorem B for
@@ -234,6 +223,11 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R3 / H2 (Astra, 2b8e248). [Wave primes](MOVING.md#wave-primes)
+  exclude fixed finite support at arbitrary wave heights under abc.
+  Mirror and +5 share the paper argument. Escape with growing support
+  remains open.
 
 * H1 for prime moduli at every 3-adic level: `Collatz.Steer.level`,
   `every_class`, `uniform_time_level`, `uniform_time_prime`
