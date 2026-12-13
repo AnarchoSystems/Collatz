@@ -8,6 +8,7 @@ the first seven rows. The later rows have separate notes.
 
 | Folder | Attempt and useful result | Where it stops |
 | --- | --- | --- |
+| [Arithmetic tensors](tensors/README.md) | Compare affine segment matrices at all places under the manuscript tensor functional. | Integral changes of basis remove every correction locally at finite places. At infinity singular-value spread only weakens the product obstruction. No cheap competing realization of a shared label is known. |
 | [ancestors](ancestors/) | Steer inverse trees into every progression. One bad component forces at least s³ bad starts below Cs⁴ in each progression, with short interval variants. | The sieve bounds failure to **drop**. A start can drop and still fail to reach 1. No matching upper bound on the bad basin. |
 | [neighbors](neighbors/) | Count boundaries of invariant colourings via nearby orbits, synchronize translated blocks and couple equal slopes. | Short observation leaves too many pairs unresolved. The square-root scale is sharp up to constants. Improving the constant alone cannot give the required rate. Distant is exploratory and unaudited. |
 | [least](least/) | Work backward from a first bad pair or a least counterexample. Restrict its residues and force one halving after the initial rise. | Admissible pairs can touch the quarter threshold then rise arbitrarily long. Strict descent has no uniform deadline. Bounded waiting also fails to connect the sequence. |

@@ -36,6 +36,8 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[Moving binary forms](Collatz/MOVING.md) may constrain the union of prime factors along an orbit. Can a counterexample force a large loss from repeated factors? [Arithmetic tensor geometry](obstructions/tensors/README.md) records the source audit and why the first matrix comparison loses the corrections.
+
 [Observation quotients](Collatz/OBSERVATIONS.md) identify precisely what
 binary magnitude histories and residue classes have in common. What
 survives when the initial absolute scale is forgotten? [An exact finite test](Collatz/OBSERVATIONS.md#forget-the-initial-scale) characterizes escape through all late windows.
