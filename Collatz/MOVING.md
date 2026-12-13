@@ -398,6 +398,10 @@ claim.
   (`dyadic_minimum`). Informally, taking the largest dyadic N≤log₄ m
   gives r of order at least log m / log log m for large m. This
   improves R25's count but does not assign a prime to each position.
+  By `tall_min`, m ≤ t^16 on a cycle with t steps, so the cycle cases of
+  R23, R25 and R26 admit only windows with N = O(log t). For realistic t,
+  R25 forces the larger count
+  ([cycle scope](ASSESSMENT.md#cycle-scope-of-the-window-prime-counts)).
 * **Escape.** For any fixed dyadic length N, take a sufficiently late
   tail minimum so d=1 works. `dyadic_escape` gives N≤12r in
   arbitrarily late windows. R25 gives a larger count at a larger

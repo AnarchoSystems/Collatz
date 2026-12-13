@@ -134,3 +134,47 @@ By depth_cap, ancestors arriving at the same target in fewer than U
 steps can contribute at most U such starts, regardless of branching.
 This closes the direct use of tree width with this bound. A hypothetical
 bad component need not supply the required near returns.
+
+## Cycle scope of the window prime counts
+
+Review by Claude Opus, 2026-12-14, of R23 (`minimum_support`), R25
+(`minimum_count`) and R26 (`dyadic_minimum`). The Lean statements match
+MOVING.md and each hypothesis is satisfiable. Their cycle cases need a
+height condition at the minimum m that grows with the window length N.
+For a cycle with t steps, the known Crandall–Eliahou bound caps m. In
+Lean this is `Frequency.tall_min`: m ≤ t^16 under `Range.LogBound`
+(Rhin), for m ≥ 65536 and t > 2·10^6. So the window must stay short
+compared with the period:
+
+| Result | Height condition | Admissible window | Forced distinct primes r |
+| --- | --- | --- | --- |
+| R26 `dyadic_minimum` | 4^N ≤ m | N ≤ 8 log₂ t | about 2 log₂ t / (log₂ log₂ t + 5) |
+| R25 `minimum_count` | 2^N 3^(N²) < m | N ≲ 3.2 √(log₂ t) | about 1.6 √(log₂ t) |
+| R23 `minimum_support` (abc) | exclusiveCost B N R < m | N ≲ 1.6 √(log₂ t) | about 0.8 √(log₂ t), product ≥ (R+1)^n |
+
+These figures are informal. They combine the Lean statements with
+`tall_min` and drop lower-order terms. Exact values at B = R = 1
+(Python, using the largest admissible window):
+
+| t | R26 | R25 | R23 |
+| --- | --- | --- | --- |
+| 10^11 | 7 | 9 | 3 |
+| 10^17 | 7 | 12 | 5 |
+| 10^40 | 22 | 18 | 8 |
+
+So for every realistic period R25 forces more primes than R26. R26
+wins only asymptotically. At the verified floor m > 2^71 alone, without
+using t, the forced counts are 2 (R26) and 3 (R25).
+
+**Consequence.** On a cycle, these window arguments force at most about
+log t / log log t distinct primes among t orbit values. A contradiction
+along this line would need an upper bound of that order on the prime
+support of a cycle. Neither cycle closure nor any known estimate gives
+one. The cycle equation allows every value to bring new primes. A full
+lap (N = t) is never admissible, since 4^t > t^16. The cycle cases are
+therefore a calibration, not a route to excluding cycles. The escape
+versions (`escape_supply`, `escape_count`, `dyadic_escape`) have no
+such cap, because escaping orbits pass every height threshold. They
+still give only O(N) primes per window of length N, and no upper bound
+is known to contradict that. R27, Ω(k) primes in a pure odd run, is
+an escape-side question and is not affected by this cap.
