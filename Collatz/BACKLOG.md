@@ -157,6 +157,13 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   steps, repeated roots, non-monomial stripping, counter-dependent branch
   choices inside a transition, non-polynomial encodings.
 
+* **R16** (`polymaps/square-chains`): first degree-2 single-root chain
+  map, h(y) = ((y+1)/2)², i.e. T(x) = x(x+1)²/4 on odd x. Here
+  S = {y : y + 1 = 2^j}, and a one-step preimage d = 2^w·v − 1 (v odd
+  ≥ 3) needs 2^w·v³ − v² + 1 = 2^j. Search numerically for solutions.
+  Identify the theorem that bounds them (S-unit or Thue–Mahler type), and
+  give a Lean instance of `decidePre_correct` under that named input.
+
 ## Leased or blocked reserve
 
 * **R9** [in progress: Astra, 2026-12-13] (`moving/wave-freshness`): For a long wave from μ+1=2^k m,
