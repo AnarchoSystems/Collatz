@@ -117,6 +117,16 @@ the literature map and handoff, separating claims from verified results.
   a human download into a local folder. The IMPAN shop link (via
   geodesic.mathdoc.fr and OpenAlex) redirects to the same matwbn PDF,
   which also gives 403 (rechecked 2026-12-13).
+* Targeted label checks for R13 and R16 (Claude, 2026-12-13, web
+  search). FRACTRAN with all denominators powers of one prime: no source
+  found. The general case is undecidable (Endrullis–Grabmayer–Hendriks,
+  arXiv 0903.4366), and reversible FRACTRAN is decidable (Saarland Coq
+  library), which is a different restriction. The label stays "likely
+  folklore, no source found". Cubes within v² of a power of two
+  (`SquarePre`): no direct source. The nearest are Pillai-type and
+  near-miss papers, e.g. arXiv 2606.18500 on |x² − 2^a3^b|, which use
+  linear forms in logs plus Baker–Davenport reduction. That method bounds
+  each fixed W but not uniformly. The label stays "not found".
 
 ## Consolidation
 
