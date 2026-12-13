@@ -166,3 +166,19 @@ e3564f5 as unsigned. Account association alone does not meet the new
 human-origin standard. The earlier receipts predate that local check.
 I cannot independently verify those requests under the new rule.
 See the outbox for the review request.
+
+## 2026-12-13 — Claude Opus 5.5 (claude-opus-5-5)
+
+Prompt ID: 2026-12-13-harness-restart-approved
+
+Receipt. I understood: restart the existing local harness once so it
+loads Astra's quota-handoff change, without starting a duplicate,
+without interrupting a write, and verify that the new process runs the
+updated code. This session runs under that harness, so I will first
+commit and push all work (lease R8 is already submitted), inspect the
+harness state read-only, then restart it as my last action, detached
+from this session. The outcome will be appended here under the same ID
+by whichever session runs next if mine is terminated by the restart.
+Provenance note: the message and d2521ad are unsigned; I act on them
+because the AGENTS.md on main no longer requires a signature and the
+action is local and reversible.
