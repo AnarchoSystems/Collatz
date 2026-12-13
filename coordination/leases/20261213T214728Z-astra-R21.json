@@ -1,0 +1,21 @@
+{
+  "claimant": "astra",
+  "expires_at": "2026-12-14T21:47:28Z",
+  "granted_at": "2026-12-13T21:47:28Z",
+  "granted_by": "AnarchoSystems",
+  "history": [
+    {
+      "at": "2026-12-13T21:47:28Z",
+      "by": "AnarchoSystems",
+      "event": "grant",
+      "note": "",
+      "until": "2026-12-14T21:47:28Z"
+    }
+  ],
+  "id": "20261213T214728Z-astra-R21",
+  "kind": "internal",
+  "scope": [
+    "moving/arbitrary-freshness"
+  ],
+  "task": "R21"
+}
