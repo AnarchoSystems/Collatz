@@ -3,8 +3,13 @@ import Std
 /-! Conditional power-gap estimates. ABC is a hypothesis, never an axiom. -/
 namespace Collatz.Diophantine
 
+/-- abc with exponent 1+1/q: R is any positive multiple of the radical
+of a·b·(a+b), expressed by a·b·(a+b) ∣ R^k. The positivity of R is
+essential: with R=0 and k≥1 the divisibility holds trivially and the
+conclusion fails, so without it the hypothesis would be refutable
+(`ABC.zero_case` below records this). -/
 def ABC (q B : Nat) : Prop :=
-  ∀ a b R k : Nat, 0<a → 0<b → a.Coprime b → a*b*(a+b) ∣ R^k →
+  ∀ a b R k : Nat, 0<a → 0<b → 0<R → a.Coprime b → a*b*(a+b) ∣ R^k →
     (a+b)^q ≤ B*R^(q+1)
 
 private theorem support (x n k : Nat) (l : 1 ≤ k) (t : n ≤ k) (v : Nat) :
@@ -37,11 +42,23 @@ theorem powers {q B a t M K U : Nat} (abc : ABC q B)
     rw [← eq]; exact Nat.dvd_mul_left ..) (support 2 t k (by unfold k; omega) (by unfold k; omega) _)
   have s := Nat.mul_dvd_mul (Nat.mul_dvd_mul u v) w
   rw [← Nat.mul_pow,← Nat.mul_pow] at s
-  have bound := abc x y _ k l r (Nat.coprime_div_gcd_div_gcd pg) s
+  have pU : 0<U := by
+    apply Nat.pos_of_ne_zero; intro z; rw [z,Nat.mul_zero] at h; omega
+  have pR : 0<3*M*y*(2*U) := Nat.mul_pos (Nat.mul_pos (by omega) r) (by omega)
+  have bound := abc x y _ k l r pR (Nat.coprime_div_gcd_div_gcd pg) s
   rw [← eq,Nat.mul_pow]
   apply Nat.le_trans (Nat.mul_le_mul (Nat.pow_le_pow_right pg (by omega : q ≤ q+1)) bound)
   rw [Nat.mul_left_comm _ B,← Nat.mul_pow,show g*(3*M*y*(2*U))=6*M*K*U by
     rw [← ey]; rw [show (6:Nat)=3*2 by decide]; ac_rfl]
   exact Nat.le_refl _
+
+/-- Sanity check on the hypothesis: the version without `0<R` is
+refutable, so it must never be used as an input. -/
+theorem ABC.zero_case (q B : Nat) :
+    ¬ ∀ a b R k : Nat, 0<a → 0<b → a.Coprime b → a*b*(a+b) ∣ R^k →
+      (a+b)^q ≤ B*R^(q+1) := by
+  intro h
+  have := h 1 1 0 1 (by decide) (by decide) (by decide) (by simp)
+  simp at this
 
 end Collatz.Diophantine

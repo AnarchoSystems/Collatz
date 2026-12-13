@@ -202,6 +202,7 @@ import Collatz.Mirror
 #print axioms Collatz.Grouping.stripped
 #print axioms Collatz.Grouping.obstruction
 #print axioms Collatz.Grouping.radical
+#print axioms Collatz.Diophantine.ABC.zero_case
 #print axioms Collatz.Plane.resonance
 #print axioms Collatz.Joint.union_bound
 #print axioms Collatz.Joint.cover

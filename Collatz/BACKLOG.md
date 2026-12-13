@@ -18,6 +18,16 @@ other continues from here.
 
 ## Review and quality
 
+* Vacuity audit of every named external hypothesis: for each of
+  `Sparse.Subspace`, `Moving.MovingBound`, `Spacing.PowerGap`,
+  `Range.LogBound`, `Combined.Sieve`/`SieveCount`, try degenerate
+  instances (zero, empty lists, r ≤ 1, extreme parameters) and add a Lean
+  sanity lemma where useful. ABC failed this test (fixed 2026-12-13).
+  Quick checks by Claude found no refutation for the others: Sieve is
+  proved in optional Mathlib; PowerGap and LogBound follow from Rhin;
+  MovingBound with r ≤ 1 is trivial and otherwise matches Langevin's
+  exponent; Subspace singletons are excluded once B ≥ q·log₂K.
+
 * Deep review of every module added since commit 99529e8, one module at a
   time. Compare the exact Lean statements with the Markdown claims. Look for
   quantifier gaps, vacuous premises (instantiate them on a small example),
@@ -74,6 +84,9 @@ with citations. Read the primary sources where they are available.
   test a joint budget for many displacements before trying to force them.
 
 ## Done
+
+* Review: `Diophantine.ABC` was refutable (missing 0<R), making all
+  abc-conditional results vacuous; fixed and audited (Claude).
 
 * Consolidation: moved the escape-diagnostic chain Observation,
   Magnification, OddWindows, Record, Ceiling, Shadow, Spacing and

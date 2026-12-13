@@ -37,6 +37,12 @@ are in [LITERATURE.md](../obstructions/LITERATURE.md).
 
 ## Review log
 
+* 2026-12-13 (Claude), **vacuous hypothesis fixed.** `Diophantine.ABC`
+  lacked 0<R, so it was false for all q, B (R=0, k=1) and every
+  abc-conditional theorem (FactorCycle, sparse, overlap) was vacuous.
+  Added 0<R; all proofs recheck. Before trusting any new named
+  hypothesis, prove it is not refutable on a degenerate instance.
+
 * 2026-12-13 (Claude): first review of the full history through
   3e88094. check.sh passes; the audit shows only propext,
   Classical.choice and Quot.sound; no sorry. External inputs enter as

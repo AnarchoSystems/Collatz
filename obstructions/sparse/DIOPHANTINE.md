@@ -68,7 +68,15 @@ agree with 5 and 41 respectively for exactly three parity bits.
 
 For q ≥ 1, use abc with epsilon 1/q. The Lean predicate `ABC q B`
 asks for (a+b)^q ≤ B R^(q+1) for coprime positive a,b whenever
-a b (a+b) divides a power of R. Such an R contains all prime factors.
+a b (a+b) divides a power of a **positive** R. Such an R contains all
+prime factors.
+
+**Audit fix (Claude, 2026-12-13).** Until this date the predicate omitted
+0<R. Then R=0, k=1 satisfies the divisibility and the conclusion fails,
+so `ABC q B` was refutable for every q and B (`ABC.zero_case` checks the
+old form) and every theorem taking it as input was vacuous. With 0<R
+added all dependent proofs still check unchanged except for supplying
+positivity; `Grouping.radical` now takes 0<R explicitly.
 Theorem A of the abc manuscript would supply B by raising its
 threshold to the qth power. This hypothesis remains explicit.
 

@@ -94,7 +94,7 @@ theorem obstruction (x : Nat) (esc : Escapes x) :
 /-- Even counting each prime of the offset only once cannot save a
 fixed fraction of the bit length under abc. R can be the radical. -/
 theorem radical {q B x t R j : Nat} (abc : Diophantine.ABC q B)
-    (px : 0<x) (odd : 0<odds x t) (supp : offset x t ∣ R^j) :
+    (px : 0<x) (pR : 0<R) (odd : 0<odds x t) (supp : offset x t ∣ R^j) :
     (2^t)^(q+1) ≤ B*(6*x*R)^(q+1)*(3^t*(x+1)) := by
   let C := offset x t
   let g := x.gcd C
@@ -128,7 +128,8 @@ theorem radical {q B x t R j : Nat} (abc : Diophantine.ABC q B)
     (show A+v ∣ 2^t*run x t by rw [← eq]; exact Nat.dvd_mul_left ..) (p1 _ _ _ (by unfold k; omega))
   have h := Nat.mul_dvd_mul (Nat.mul_dvd_mul da dv) ds
   rw [← Nat.mul_pow,← Nat.mul_pow] at h
-  have b := abc _ _ _ _ (Nat.mul_pos (Nat.pow_pos (by decide)) pu) pv cop h
+  have b := abc _ _ _ _ (Nat.mul_pos (Nat.pow_pos (by decide)) pu) pv
+    (Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (by decide) pu) pR) (Nat.mul_pos (by decide) (run_pos x t px))) cop h
   have c := Nat.mul_le_mul (Nat.pow_le_pow_right pg (by omega : q≤q+1)) b
   rw [← Nat.mul_pow,eq,Nat.mul_left_comm _ B,← Nat.mul_pow,
     show g*(3*u*R*(2*run x t))=6*x*R*run x t by
