@@ -88,10 +88,12 @@ All of these are for affine branches, hence also for polynomial ones.
   weak affine Collatz maps holds. The conjecture is proved for modulus 2.
 
 **Consequence (folklore, informal).** For the class of all
-residue-polynomial maps, the uniform problems TOT and ALLPER are
-Π₂-complete, as for affine maps. Allowing degree ≥ 2 does not raise the
-arithmetical complexity, because the upper bounds above hold for every
-computable step. For a fixed map, PER can be Σ₁-complete. To see this,
+residue-polynomial maps, TOT is Π₂-complete, as for affine maps
+(Kurtz–Simon). ALLPER is in Π₂; we have not checked a hardness proof for
+it, since the Kurtz–Simon reduction controls reaching 1, not cycling
+elsewhere. Allowing degree ≥ 2 does not raise the arithmetical
+complexity, because the upper bounds above hold for every computable
+step. For a fixed map, PER can be Σ₁-complete. To see this,
 add to a universal Minsky machine a step-counter register that
 increments every step and send the halting configuration to a fixed
 point, then apply Conway's encoding. Non-halting orbits are then
