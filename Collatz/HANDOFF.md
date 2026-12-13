@@ -16,6 +16,11 @@ this to all late starts of an escaping orbit. Open: force a
 counterexample to produce many highly repeated prime factors. See the
 end of MOVING.md for why smoothness or parity averages do not suffice.
 
+**R23, Astra.** [Prime supply](MOVING.md#whole-cycle-prime-supply)
+in optional Mathlib. Under ABC 1 B, m>exclusiveCost B (2n+1) R forces
+n primes with product ≥(R+1)^n on a lap with minimum m. Escape gives
+arbitrarily late windows with this supply. No conflicting upper bound.
+
 **R21, Astra.** [Exclusive primes](MOVING.md#exclusive-primes-in-arbitrary-windows)
 in Std. Under ABC 1 B, at most one selected value in a sufficiently high
 window lacks an exclusive prime outside a prescribed product. Applies

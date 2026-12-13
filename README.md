@@ -50,7 +50,9 @@ wave heights. [Whole-run support](Collatz/MOVING.md#whole-run-support) bounds pr
 uniformly in the starting cofactor and under abc forces a product of
 distinct primes ≥ 2^(n²) for n odd steps starting at x+1 ≥ 36B·2^(12n). In [arbitrary windows](Collatz/MOVING.md#exclusive-primes-in-arbitrary-windows),
 abc forces an exclusive prime at all but at most one selected position
-at sufficiently large heights. Can the dynamics force two exceptions?
+at sufficiently large heights. [Whole-cycle prime supply](Collatz/MOVING.md#whole-cycle-prime-supply)
+bounds both the number and product of distinct primes at a cycle
+minimum. Can the dynamics force two exceptions?
 
 [Residue graph certificates](Collatz/polymaps/COMPUTABILITY.md#residue-graphs-and-rank-certificates)
 decide periodicity and reachability for a subclass with bounded runs

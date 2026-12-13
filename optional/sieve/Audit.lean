@@ -82,3 +82,8 @@ import Sieve
 #print axioms Collatz.Waves.wave_overlap
 #print axioms Collatz.Waves.wave_union
 #print axioms Collatz.Waves.wave_union_large
+#print axioms Collatz.Moving.pool_size
+#print axioms Collatz.Moving.lap_size
+#print axioms Collatz.Moving.minimum_support
+#print axioms Collatz.Moving.shifted_lap
+#print axioms Collatz.Moving.escape_supply

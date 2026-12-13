@@ -26,3 +26,4 @@ import Sieve.Uniform
 import Sieve.ReferenceCollatz
 import Sieve.PowerChains
 import Sieve.WaveUnion
+import Sieve.CycleSupport

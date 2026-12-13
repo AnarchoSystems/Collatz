@@ -170,7 +170,9 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
-* **R23** (`moving/whole-cycle`): Test whether R21 gives a lower
+## Leased or blocked reserve
+
+* **R23** [in progress: Astra, 2026-12-13] (`moving/whole-cycle`): Test whether R21 gives a lower
   bound on the number of distinct primes across a full cycle in terms
   of its minimum m, independent of period. Use N ≍ √log m and
   shifted values to get N distinct primes. For actual inputs, choose
@@ -178,8 +180,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   Compare with the stronger product bounds from R19 and MovingBound.
   Test mirror and +5. Check whether scaling examples in the family
   rule out an upper bound from cycle closure alone.
-
-## Leased or blocked reserve
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.

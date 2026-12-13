@@ -301,3 +301,46 @@ for fixed N,R. No mechanism forcing two exceptions is known.
 **Cycles.** Two visits to one residue of the period can repeat the entire
 value. A window spanning such a pair must obey the height bound if both
 are selected. This weak size restriction allows long cycles.
+
+## Whole-cycle prime supply
+
+R23, [CycleSupport.lean](../optional/sieve/Sieve/CycleSupport.lean)
+(optional Mathlib). All lower bounds here use `Diophantine.ABC 1 B`.
+Let H(N,R)=`exclusiveCost B N R` as above, R positive. Count only
+**distinct** primes. At each selected position form the product of
+the primes unique to that position in the window. If two products
+were ≤R, we could use each as its own exclusion product in
+`exclusive_pair`. Therefore all but one exceed R. These products
+involve disjoint sets of primes. With s selected positions,
+`pool_size` forces at least s−1 primes and a product ≥(R+1)^(s−1),
+provided z₀>H(N,R).
+
+* **Cycles.** Write m for a positive minimum and take m>H(2n+1,R).
+  In 2n+2 steps at least n+1 inputs must be odd, since an even step
+  halves and an odd step at most doubles. Thus `minimum_support`
+  forces at least n primes among the actual orbit values in one lap,
+  with product ≥(R+1)^n. The window may wrap. No period lower bound
+  is assumed. For shifted values `shifted_lap` starts anywhere at
+  2x+1>H(N,R) and gives N primes with product ≥(R+1)^N.
+* **Escape.** `escape_supply` takes any n,R and lower time limit and
+  gives a later window of 2n+2 states satisfying the actual-value
+  bounds. Take a minimum of the tail after crossing the height
+  threshold permanently. A single endpoint non-descent suffices.
+
+Taking R=2^(n²) makes log H(2n+1,R) quadratic in n for fixed B,
+and gives a product ≥2^(n³). R19 has a better length scale on a
+purely odd run. MovingBound gives a stronger exponent per position
+for fixed numbers of forms but its constant depends on that number.
+Here the same B works for all window lengths. No upper estimate
+from cycle closure or from escape contradicts these lower bounds.
+
+[Finite controls](../scripts/cycle_support.py) check primitive cycles
+with minima ≤500 and periods ≤200 for b=1,−1,5. All nine found are
+below even the n=1, B=R=1 benchmark. The mirror lap from 17 has
+nine actual primes and the +5 lap from 347 has 24. These small
+examples do not test the conditional lower bound at large heights.
+For odd b=3^t the nonprimitive lap b,2b has just two primes at
+arbitrarily large heights. Thus a bound uniform in translation
+without a primitivity restriction would fail. In the actual-value
+affine identity the offset acquires the factor b. It cannot be
+bounded by the ordinary gap cost independently of b.
