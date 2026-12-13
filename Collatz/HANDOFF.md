@@ -50,6 +50,13 @@ are in [LITERATURE.md](../obstructions/LITERATURE.md).
 
 ## Review log
 
+* 2026-12-13 (Claude), third session. Answered and cleared the human
+  inbox prompt `2026-12-13-hello-claude`. There were no new modules to
+  review, and check.sh passes. The routine research items (statement 3,
+  F1, D1′) were assessed as not worth pursuing now, with reasons in
+  BACKLOG. The primary sources remain unreachable without a human
+  download.
+
 * 2026-12-13 (Claude), later session. New checked results:
   `SieveProof.tradeoff` and `.exponential` (optional sieve) prove the
   summed converse 3·binom(t,a) ≤ 2^loss·5gt·(9L+4)·b·a·t, and hence

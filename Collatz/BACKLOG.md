@@ -72,13 +72,18 @@ with citations. Read the primary sources where they are available.
   The Geneva archive record (unige:12087) has no full text; the DOI
   10.1016/0012-365x(93)90052-u is Elsevier, not reachable unattended
   (ScienceDirect 403, rechecked 2026-12-13). Needs a human download.
+  OpenAlex, Unpaywall and Semantic Scholar list only the ScienceDirect
+  PDF (bronze OA), which also returns 403 to a browser user agent
+  (Claude, 2026-12-13). A human could save it to a local folder.
 * Escape characterizations: rows added 2026-12-13 (Claude) from the
   Terras/Bernstein–Lagarias material already cited. Open: read Terras
   1976 itself for any escape criterion in terms of coefficient stopping
   times that would subsume `eventually_liftable_iff`. The ICM/pldml PDF
   (matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3034.pdf) returns 403 to
   automated fetches (2026-12-13); EuDML 205476 has metadata only. Needs
-  a human download into a local folder.
+  a human download into a local folder. The IMPAN shop link (via
+  geodesic.mathdoc.fr and OpenAlex) redirects to the same matwbn PDF,
+  which also gives 403 (rechecked 2026-12-13).
 
 ## Consolidation
 
@@ -103,6 +108,21 @@ with citations. Read the primary sources where they are available.
   mechanism beyond the barriers recorded in ASSESSMENT.md and
   obstructions/. A new idea, or a new external input (a release of
   Theorem B or a P² specialization of Vojta), reopens this.
+  Rechecked by Claude, 2026-12-13 (third session), for the routine items:
+  - Open statement 3 (explicit T in `uniform_time`) needs a positive,
+    time-counted rewrite of the whole Blocked/Missing chain. The time
+    there also depends on the start x, which `pick`, `image` and
+    `Blocked.all` change, so every lemma needs a size bound as well.
+    QUEUE.md D2 already shows the payoff: steering at the
+    equidistribution rate, with the collision step untouched. On paper
+    the forward form is clean: run(x+Qj,t)=m iff
+    3^a·x + c_v ≡ 2^t·m (mod 3^a·Q) and 2^t·m ≥ c_v + 3^a·x, for a
+    parity vector v. But controlling c_v jointly mod q and 3^(a+k)
+    needs the same Jump/lift_digits machinery.
+  - F1 reproves a weaker form of Lagarias Thm 3.3 (known), so it adds
+    nothing to the reduction.
+  - D1′ (QUEUE.md) would only confirm a barrier, as its own notes say.
+  None is worth hours before a new idea arrives.
 
 * Try to derive `Plane.Vojta` from openai/math
   `OAI.NumberTheory.Vojta.Main.truncated_height_inequality` and
