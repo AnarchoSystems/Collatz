@@ -104,3 +104,42 @@ a negative correction, so the ratio bound for two odd inputs can
 increase. The +5 factory has a positive correction, but the small
 cycle through 23 fails the size assumption and the correction charge
 would need a factor of five.
+
+## The range exceeds 3.005 times the minimum
+
+[Ratio.lean](Ratio.lean) checks the following implication in Lean.
+Given the external estimate LogBound, a nontrivial ordinary cycle
+of the shortcut map must satisfy **1000M > 3005m**. The unaccelerated
+map that sends odd x to 3x+1 has maximum 2M, since the shortcut
+maximum comes from an odd input. This statement concerns cycles only.
+
+**Checked without any external estimate.** Suppose M≤3.005m and let
+t be the least period. The small-start check gives m≥65536 and
+the existing cycle check gives t≥485. Taking q=1 in the coding
+bound therefore forces m>2^65. Write a for the number of odd inputs
+and d=2^t−3^a>0. The correction estimate gives 3md≤t·2^t.
+
+* Through t=1856, the inequality 3^665>2^1054 forces
+  a≤floor((665t−1)/1054). The kernel verifies at this upper exponent
+  that 100000d>2^t for each t. This contradicts the correction
+  estimate. Thus t>1856.
+* Choose q with 2^(65q)<m≤2^(65(q+1)). Necessarily q≥3 since
+  232·2^3=1856. By the coding bound,
+  t^16 ≤ (232·2^(q+1))^16 ≤ 2^(65q) < m.
+  The middle inequality holds at q=3 and improves at each step.
+
+**External step on paper.** LogBound asks for 2^t≤t^15 d whenever
+t>1856 and 3^a+d=2^t with d positive. This follows from the explicit
+bound of Rhin quoted in [Siefken, Proposition 31](https://www.math.toronto.edu/siefkenj/homepage/papers/kc-minimality.pdf#page=27).
+The positive difference Λ=t log 2−a log 3 is at least t^(-13.3),
+since a<t. Hence d/2^t=1−exp(−Λ)≥Λ/(1+Λ)≥1/(1+t^13.3)≥1/t^15.
+This also follows with the more conservative constant in
+[de Weger's account](https://math.deweger.net/papers/%5B55%5DdW-Coll-NAW%5B2014%5D.pdf#page=7)
+for positive a. The integer inequality is a hypothesis in Lean.
+The final cancellation 3md≤t·2^t≤t^16 d contradicts m>t^16.
+
+The obstruction to iterating this improvement is quantitative. At
+larger M/m the interval of possible parity disagreements widens.
+Short returns become possible and a single block bit can lose the
+position of a disagreement. A proof for unrestricted cycles would
+have to handle arbitrarily wide ranges.

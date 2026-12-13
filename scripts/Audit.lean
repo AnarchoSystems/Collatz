@@ -1,3 +1,4 @@
+import Collatz.Ratio
 import Collatz.Branch
 import Collatz.Spacing
 import Collatz.Shadow
@@ -430,3 +431,8 @@ import Collatz.Mirror
 #print axioms Collatz.Range.Strip.decode
 #print axioms Collatz.Range.Strip.inject
 #print axioms Collatz.Range.Strip.period
+#print axioms Collatz.Range.finite_gap
+#print axioms Collatz.Range.Strip.long
+#print axioms Collatz.Range.Strip.sparse
+#print axioms Collatz.Range.Strip.impossible
+#print axioms Collatz.Range.ratio
