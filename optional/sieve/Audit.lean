@@ -10,3 +10,4 @@ import Sieve
 #print axioms Collatz.SieveProof.combined
 #print axioms Collatz.SieveProof.uniform
 #print axioms Collatz.SieveProof.census
+#print axioms Collatz.SieveProof.fiber_count

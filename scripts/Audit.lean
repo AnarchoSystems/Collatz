@@ -1,5 +1,6 @@
 import Collatz.Combined
 import Collatz.Census
+import Collatz.Fiber
 import Collatz.Exclusion
 import Collatz.Invariants
 import Collatz.Pump
@@ -216,3 +217,5 @@ import Collatz.Mirror
 #print axioms Collatz.Imitate.parity_mod
 #print axioms Collatz.Imitate.imitate
 #print axioms Collatz.Exclusion.prefix_equiv
+#print axioms Collatz.Fiber.correction_inj
+#print axioms Collatz.Fiber.realize_reduced
