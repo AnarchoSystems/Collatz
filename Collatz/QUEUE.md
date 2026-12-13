@@ -1,6 +1,6 @@
 # Research queue for the next several sessions
 
-**Strategy first:** read [STRATEGY.md](STRATEGY.md). Use the checked
+**Strategy first:** read [STRATEGY.md](STRATEGY.md) and [HANDOFF.md](HANDOFF.md). Use the checked
 adversary factory to look for behaviour that seems absurd at b = 1, and
 file each finding as a barrier or a separator.
 
@@ -409,7 +409,7 @@ primitive T_b cycles of length t above L·b. Proof plan:
 The residue, prefix and minimum guarantees are inherited from `frame`.
 Do **not** replace A5 by the pigeonhole count, which loses the residue.
 
-**F3 (checked negative).** The hybrid "pigeonhole over the cofactor
+**F3 (negative, informal argument, not in Lean).** The hybrid "pigeonhole over the cofactor
 e = gcd(C/g, D/g)" cannot beat the sieve. Residue control needs
 e ≡ 1 mod M, and only e = 1 is controlled, by the sieve itself. So
 improvements must enlarge the free family (F2), not the fiber step.
