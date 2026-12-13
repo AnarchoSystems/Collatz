@@ -91,6 +91,45 @@ its divisibility and deletes at least the pivot. The coefficient
 bound increases but the dimension drops. If the free coordinate
 disappears, the remaining coordinates are all supported on 2 and 3.
 
+## Can the release's sharp higher abc replace `Subspace`?
+
+Assessment (Claude, 2026-12-13, on paper). `higher_abc_int` in
+[HigherAbc.lean](../../optional/oai-abc/HigherAbc.lean) is checked from
+the openai/math release with standard axioms only. Apply it to the
+tuple (c_1 X_1, …, c_s X_s, −F) with n = s, after dividing by the gcd g.
+Every prime factor of an entry other than the first and last divides
+6·K!. The odd part of the first entry adds at most K·u_1/2^v, where
+v = v_2(g) ≤ v_2(c_1 u_1), and u_1 ≤ 2^b. The odd part of the last entry
+adds at most |F|/(g 2^(k−v)). The two factors 2^v cancel. Since max ≥ |F|/g and
+log(|F|/g) ≤ t·log 6 + O(log(sK)) + b, the conclusion becomes
+
+    (1+ε)(k − b) ≤ ε·(t log 6 + b) + C(s, K, ε),
+
+which is the inequality q(k−b) ≤ 4t + B of `Subspace` for ε about 1/q.
+Unlike `Subspace`, it comes with **no** list of exceptional hyperplanes,
+only one exceptional hypersurface P(n, ε) = 0 in the first n entries.
+
+This does not replace `Subspace`, for two exact reasons.
+
+* For s = 2 (one rise, three-term sums) P = 1, but this is the
+  classical abc case. The project already uses it as
+  `Diophantine.ABC`, which the release discharges (Bridge.lean).
+  Nothing new follows.
+* For s ≥ 3, P is a nonconstant homogeneous polynomial depending on
+  n and ε. The Lean elimination `sparse` uses *linear* relations: a
+  relation with a nonzero pivot coefficient removes one term and keeps
+  2^k ∣ F. A polynomial relation P(c_1 X_1, …) = 0 cannot be substituted
+  in this way. Ruling out points with all but one coordinate in a
+  bounded multiple of the {2,3}-units on a hypersurface is a
+  Laurent / Evertse–Schlickewei–Schmidt statement. Its proof uses the
+  Subspace Theorem, so this route gains nothing.
+
+Neither merging terms nor scaling (P is homogeneous) moves the points
+off the hypersurface. A replacement would need a version of Theorem B
+whose exceptional set is a finite union of linear subspaces, or a
+direct check that the release's P vanishes on no such orbit vector.
+The release does not provide either.
+
 ## How the orbit produces the vector
 
 Add the reference to the current positive state to get z_i.

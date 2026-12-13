@@ -66,11 +66,15 @@ with citations. Read the primary sources where they are available.
   Halbeisen–Hungerbühler §4 and Siefken; still open: read Eliahou 1993
   itself (only secondhand) and check whether M/m bounds appear there.
   The Geneva archive record (unige:12087) has no full text; the DOI
-  10.1016/0012-365x(93)90052-u is Elsevier, not reachable unattended.
+  10.1016/0012-365x(93)90052-u is Elsevier, not reachable unattended
+  (ScienceDirect 403, rechecked 2026-12-13). Needs a human download.
 * Escape characterizations: rows added 2026-12-13 (Claude) from the
   Terras/Bernstein–Lagarias material already cited. Open: read Terras
   1976 itself for any escape criterion in terms of coefficient stopping
-  times that would subsume `eventually_liftable_iff`.
+  times that would subsume `eventually_liftable_iff`. The ICM/pldml PDF
+  (matwbn.icm.edu.pl/ksiazki/aa/aa30/aa3034.pdf) returns 403 to
+  automated fetches (2026-12-13); EuDML 205476 has metadata only. Needs
+  a human download into a local folder.
 
 ## Consolidation
 
@@ -98,14 +102,11 @@ with citations. Read the primary sources where they are available.
   F-dependent constants (Langevin), which `MovingBound` does not allow.
   Reuse optional/oai-abc if either becomes available.
 
-* Use `higher_abc_int` (optional/oai-abc/HigherAbc.lean, checked
-  2026-12-13): for n+1 nonzero coprime integers summing to 0, off one
-  hypersurface P(n,ε) (P = 1 when n = 2), log max|a_i| ≤ (1+ε)·log R + C
-  for every R divisible by all prime factors. Candidate consumers: the
-  sparse row (replace `Sparse.Subspace` for cycles with boundedly many
-  turns) and any argument whose number of terms stays bounded. P and C
-  depend on n, so it cannot by itself handle unboundedly many turns.
-  Expressing P in Std would need a monomial list as in `Plane.Exceptional`.
+* Use `higher_abc_int` for consumers other than the sparse row: any
+  argument whose number of terms stays bounded *and* whose points can be
+  kept off one polynomial hypersurface. For the sparse row this fails;
+  see "Can the release's sharp higher abc replace `Subspace`?" in
+  obstructions/sparse/SUBSPACE.md.
 * Open statement 1 (HANDOFF): force many distinct witnesses at one scale
   from one hypothetical bad orbit. The capacity converse (ASSESSMENT.md)
   shows the factory cannot supply them at small b.
@@ -114,6 +115,13 @@ with citations. Read the primary sources where they are available.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* Assessed `higher_abc_int` as a replacement for `Sparse.Subspace`:
+  off its hypersurface it gives the `Subspace` inequality with no
+  hyperplane list, but for s ≥ 3 terms the exceptional set is a
+  nonlinear hypersurface that the linear elimination `sparse` cannot
+  remove; for s = 2 it is classical abc, already used (Claude,
+  SUBSPACE.md).
 
 * Specialized the release's sharp higher abc to integer tuples:
   `higher_abc_int` in optional/oai-abc/HigherAbc.lean, standard axioms
