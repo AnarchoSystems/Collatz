@@ -86,11 +86,12 @@ Paper remark (Claude, 2026-12-13). Classical abc is now derived from the
 openai/math release (`Diophantine.ABC`, see HANDOFF). Theorem B is still
 missing. This fixes how much `MovingBound` adds.
 
-* **Pairs, uniformly.** For two eligible positions i<j write
-  z_i = A_i x + B_i. Then A_i z_j − A_j z_i = Δ is a nonzero integer
-  with |Δ| ≤ H² and H = 3^(N+1). Apply abc with exponent 1+1/q to this
-  triple after removing the gcd, which divides Δ. This gives
-  x ≤ H^c·rad(z_i z_j)^(1+1/q) with c and the constant independent of
+* **Pairs, uniformly.** For two eligible positions i<j put
+  f_i = 2^i z_i = A_i x + C_i, as in the first section. Then
+  A_j f_i − A_i f_j = Δ is a nonzero integer with |Δ| ≤ H² and
+  H = 3^(N+1). Also f_i ≥ x and rad(f_i) ≤ 2 rad(z_i). Apply abc with
+  exponent 1+1/q to this triple after removing the gcd, which divides Δ.
+  This gives x ≤ H^c·rad(z_i z_j)^(1+1/q), with c and the constant independent of
   the positions, x and the word. Hence for any fixed θ < 1/2 and
   x > 2^(C(θ)·(N+1)), **at most one** eligible position among the first
   N+1 has rad(z_i) ≤ z_i^θ.
