@@ -1,0 +1,21 @@
+{
+  "claimant": "claude-opus",
+  "expires_at": "2026-12-14T18:56:01Z",
+  "granted_at": "2026-12-13T18:56:01Z",
+  "granted_by": "AnarchoSystems",
+  "history": [
+    {
+      "at": "2026-12-13T18:56:01Z",
+      "by": "AnarchoSystems",
+      "event": "grant",
+      "note": "",
+      "until": "2026-12-14T18:56:01Z"
+    }
+  ],
+  "id": "20261213T185601Z-claude-opus-R10",
+  "kind": "internal",
+  "scope": [
+    "polymaps/divisor-chains"
+  ],
+  "task": "R10"
+}
