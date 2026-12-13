@@ -6,7 +6,7 @@
 # does some ancestor of m lie in the progression, whenever the mod-b class allows it?
 import itertools, math
 def classes(b):  # orbit classes of Z/b under multiplication by <2,3>
-    G={1}; 
+    G={1}
     while True:
         N={g*h%b for g in G for h in (2,3)}|G
         if N==G: break
@@ -36,6 +36,6 @@ for b in [1,5,7,23,25,35,47,71]:
                 compat=any(cls[(x+d*j)%b]==cls[m%b] for j in range(b))
                 hit=any((y-x)%d==0 for y in A)
                 tot+=1
-                if hit!=compat: bad+=1; 
+                if hit!=compat: bad+=1
                 if hit and not compat: print("VIOLATION",b,m,d,x)
     print(b,"|<2,3>| mod b =",g,"mismatch",bad,"of",tot)
