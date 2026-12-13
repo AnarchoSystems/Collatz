@@ -284,4 +284,19 @@ theorem ones_cls_drop : ∀ (xs : List (List Bool)) (j : Nat), j < xs.length →
     simp only [List.drop_succ_cons, List.getD_cons_succ]
     exact ones_cls_drop xs j (by simp at h; omega)
 
+theorem ones_cls_drop_le (c : Nat) (xs : List (List Bool)) (hc : ∀ x ∈ xs, x.length = c)
+    (i : Nat) : ∀ d, i + d ≤ xs.length →
+    ones (cls (xs.drop i)) ≤ d*(c+1) + ones (cls (xs.drop (i+d)))
+  | 0, _ => by simp
+  | d+1, h => by
+    have ih := ones_cls_drop_le c xs hc i d (by omega)
+    have e := ones_cls_drop xs (i+d) (by omega)
+    have cx : count (xs.getD (i+d) []) ≤ c := by
+      have hl : i + d < xs.length := by omega
+      have : xs.getD (i+d) [] ∈ xs := by
+        rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hl]; exact List.getElem_mem hl
+      exact Nat.le_trans (Combined.count_le _) (Nat.le_of_eq (hc _ this))
+    rw [show i + (d+1) = i + d + 1 by omega]
+    rw [Nat.succ_mul]; omega
+
 end Collatz.Slots
