@@ -28,7 +28,7 @@ for the arithmetic step. The first pair suffices. The unresolved step
 is to force repeated prime factors or restricted support. Infinitely
 many distinct primes give no positive density bound.
 
-**R10, Claude (done).** [Residue-polynomial maps](POLYMAPS.md)
+**R10, Claude (done).** [Residue-polynomial maps](../obstructions/polymaps/POLYMAPS.md) (archived)
 (prompt `2026-12-13-classify-residue-polynomial-maps`). For odd branches
 x·h(x), `Polymaps.dichotomy` gives eventual periodicity or escape to ∞,
 and `periodic_iff` gives the cycles. Mersenne, triangular-basin

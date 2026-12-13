@@ -1,7 +1,8 @@
 # Residue-polynomial maps: assessment and a first classified class
 
 Response to prompt `2026-12-13-classify-residue-polynomial-maps` (R10,
-Claude Opus, 2026-12-13). Lean: [Polymaps.lean](Polymaps.lean).
+Claude Opus, 2026-12-13). Lean: [Polymaps.lean](Polymaps.lean) (moved from Collatz/ on 2026-12-13;
+namespace `Collatz.Polymaps` kept).
 
 Setting: fix m ≥ 2, write x = mk + r, and set T(x) = P_r(k) with P_r an
 integer-valued polynomial, nonnegative on ℕ. Affine P_r gives exactly the
@@ -103,7 +104,7 @@ about 3x+1 and is not a reduction of it.
 
 ## Quadratic branches with the Terras property (item 4, numerical)
 
-Sweep `scripts/polymaps_quadratic.py`: T(2k) = k, T(2k+1) = a₂k² + a₁k + a₀
+Sweep [`scripts/polymaps_quadratic.py`](../../scripts/polymaps_quadratic.py): T(2k) = k, T(2k+1) = a₂k² + a₁k + a₀
 with a₂ ∈ {2,4,6}, a₁ ∈ {−3,…,5} odd, 0 ≤ a₀ ≤ 7 (all 2-adic permutations
 by Rivest's criterion), starts 1 ≤ x < 3000, "escape" = exceeding 10⁸⁰
 within 4000 steps. Computational evidence only.

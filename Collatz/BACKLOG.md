@@ -138,7 +138,7 @@ leased or blocked when appropriate. Capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 * (empty; R10 done, see Done. Optional follow-up, low value for 3x+1:
-  POLYMAPS.md item 2, prime modulus p chain class.)
+  obstructions/polymaps/POLYMAPS.md item 2, prime modulus p chain class.)
 
 ## Leased or blocked reserve
 
@@ -224,7 +224,7 @@ scopes; the two literature downloads above remain blocked on human access.
 ## Done
 
 * R10 (Claude Opus, cf930f8 and this commit). Residue-polynomial maps
-  (POLYMAPS.md, Polymaps.lean): divisor-chain class fully classified
+  (obstructions/polymaps/): divisor-chain class fully classified
   (`dichotomy`, `periodic_iff`), Ramanujan–Nagell map and triangular map
   basins (`rn_classification`, `tri_classification` under named
   `RamanujanNagell`, `BugeaudShorey`). Quadratic Terras-property sweep:

@@ -3,7 +3,7 @@
 
 Maps of the form `T x = x/2` for even `x` and `T x = x * h x` for odd `x`
 (prompt `2026-12-13-classify-residue-polynomial-maps`, notes in
-`Collatz/POLYMAPS.md`). The odd parts along any orbit form a divisibility
+`obstructions/polymaps/POLYMAPS.md`). The odd parts along any orbit form a divisibility
 chain. Consequences, all with no external hypotheses:
 
 * an odd `y` is periodic iff `h y` is a power of two (`periodic_iff`);
