@@ -101,7 +101,8 @@ minimum above L·b, and one b serving all prefixes with a count.
   Exponent → the per-prefix cap ≈ 0.747 as c → ∞ (0.358 at c = 2,
   against A5's 1/8); one g serves all c. Explicit binomial form: `entropy_binom`. The stronger
   `SieveProof.fraction` gives the diagonal sequence directly by its
-  quantifiers. See also `Capacity.budget` for the reverse bound.
+  quantifiers. See also `Capacity.budget` for the reverse bound;
+  `SieveProof.tradeoff` combines both: 3·binom(t,a) ≤ 2^loss·5gt·(9L+4)·b·a·t.
 * **F1 (routine).** The asymptotic form of `fiber_count`.
 * **Separators.** Use the fiber view in STRATEGY.md. A b = 1 property
   counts only if some fiber b < D lacks it. The open target is a

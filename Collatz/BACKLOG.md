@@ -116,6 +116,11 @@ with citations. Read the primary sources where they are available.
 
 ## Done
 
+* Checked the summation step of ASSESSMENT.md's converse:
+  `SieveProof.tradeoff` (optional/sieve/Sieve/Tradeoff.lean) sums
+  `fraction` over all prefixes against `Capacity.capacity`, giving
+  3·binom(t,a) ≤ 2^loss·5gt·(9L+4)·b·a·t for the factory output (Claude).
+
 * Consolidation: moved DigitGrid.lean, PrefixFlow.lean and DIGITS.md
   (exact digit transport identities; doc ends in a barrier) to
   obstructions/digits/ and widened the prefix-weight row. The paper

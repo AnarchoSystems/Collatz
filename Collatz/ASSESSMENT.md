@@ -61,8 +61,11 @@ to binom(t,a). Hence
 The two-sided power window forces a/t → log₃ 2. Thus by the usual
 binomial asymptotics the uniform fraction target in this window
 requires log₂ b ≥ (H₂(log₃ 2)−o(1))t along the sequence above.
-The finite inequalities are checked. Summation and this asymptotic
-interpretation are on paper.
+The summed inequality is checked as `SieveProof.tradeoff` in
+[Tradeoff.lean](../optional/sieve/Sieve/Tradeoff.lean) (optional Mathlib):
+for the factory's own parameters
+3·binom(t,a) ≤ 2^loss·5gt·(9L+4)·b·a·t with loss·R ≤ t. Only the
+asymptotic interpretation is on paper.
 
 Even outside the window, `Capacity.small_translation` accepts
 (2^t)^q ≤ K D^(q+1) as an explicit input. This is the shape obtained
