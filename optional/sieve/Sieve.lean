@@ -19,4 +19,5 @@ import Sieve.Tradeoff
 import Sieve.Steer
 import Sieve.Composite
 import Sieve.Floating
+import Sieve.Mixed
 import Sieve.ReferenceCollatz

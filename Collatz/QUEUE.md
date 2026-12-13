@@ -297,7 +297,9 @@ second ingredient sensitive to the sign.
 **Explicit partial bounds.** See [H1](../obstructions/HORIZON.md#composite-steering)
 for checked prime and composite cases, including the obstruction for
 two fixed affine maps. [R2](../obstructions/HORIZON.md#exceptional-primes)
-handles prime moduli with ord_q(4) a power of three. The general Std
+handles prime moduli with ord_q(4) a power of three.
+[R7](../obstructions/HORIZON.md#all-moduli-coprime-to-six) gives
+24q² + 10q + 2 log₄ x for every q coprime to six. The general Std
 theorem remains nonconstructive.
 
 **Partial (computational).** [steer.py](../scripts/steer.py) computes

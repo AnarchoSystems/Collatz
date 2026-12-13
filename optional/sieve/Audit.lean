@@ -52,3 +52,15 @@ import Sieve
 #print axioms Collatz.Steer.floating73
 #print axioms Collatz.Steer.floating163
 #print axioms Collatz.Steer.floating1387
+#print axioms Collatz.Steer.affine_full_seeded
+#print axioms Collatz.Steer.affine_cover_seeded
+#print axioms Collatz.Steer.composite_seeded
+#print axioms Collatz.Steer.floating_seeded
+#print axioms Collatz.Steer.coset_dvd
+#print axioms Collatz.Steer.mixedCost_mono
+#print axioms Collatz.Steer.mixed_ready
+#print axioms Collatz.Steer.mixedCost_le
+#print axioms Collatz.Steer.mixed_period
+#print axioms Collatz.Steer.coprime_ready
+#print axioms Collatz.Steer.uniform_time_coprime
+#print axioms Collatz.Steer.mixed133

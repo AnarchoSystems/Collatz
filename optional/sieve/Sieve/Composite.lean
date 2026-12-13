@@ -5,25 +5,24 @@ namespace Collatz.Steer
 
 variable {q : ℕ} [NeZero q]
 
-/-- A nonempty set closed under translation by a unit is the whole ring. -/
-private theorem translates {S : Finset (ZMod q)} (ne : S.Nonempty)
-    {d : ZMod q} (hd : IsUnit d) (add : ∀ x ∈ S, x+d ∈ S) :
+/-- One seed in each coset suffices when translation may be a nonunit. -/
+private theorem translates {S : Finset (ZMod q)} {d : ZMod q}
+    (seed : ∀ y, ∃ x ∈ S, d ∣ y-x) (add : ∀ x ∈ S, x+d ∈ S) :
     S = Finset.univ := by
-  obtain ⟨x,hx⟩ := ne
+  apply Finset.eq_univ_of_forall
+  intro y
+  obtain ⟨x,hx,z,hz⟩ := seed y
   have iter (n : ℕ) : x + d*n ∈ S := by
     induction n with
     | zero => simpa
     | succ n ih => simpa [mul_add,add_assoc] using add _ ih
-  obtain ⟨u,hu⟩ := hd.exists_right_inv
-  apply Finset.eq_univ_of_forall
-  intro y
-  have h := iter (u*(y-x)).val
-  rwa [ZMod.natCast_zmod_val, ← mul_assoc, hu, one_mul, add_sub_cancel] at h
+  have h := iter z.val
+  rwa [ZMod.natCast_zmod_val, ← hz, add_sub_cancel] at h
 
 /-- Two affine maps with a common intercept. Swapping their order
 produces a constant difference, even over rings with zero divisors. -/
-theorem affine_full {a b c : ZMod q} (ha : IsUnit a) (hb : IsUnit b)
-    (diff : IsUnit ((a-b)*c)) {S : Finset (ZMod q)} (ne : S.Nonempty)
+theorem affine_full_seeded {a b c : ZMod q} (ha : IsUnit a) (hb : IsUnit b)
+    {S : Finset (ZMod q)} (seed : ∀ y, ∃ x ∈ S, (a-b)*c ∣ y-x)
     (f : ∀ x ∈ S, a*x+c ∈ S) (g : ∀ x ∈ S, b*x+c ∈ S) :
     S = Finset.univ := by
   have inj : Function.Injective (fun x => b*(a*x+c)+c) := by
@@ -34,34 +33,47 @@ theorem affine_full {a b c : ZMod q} (ha : IsUnit a) (hb : IsUnit b)
     Finset.eq_of_subset_of_card_le
       (Finset.image_subset_iff.mpr (fun x hx => g _ (f x hx)))
       (by rw [Finset.card_image_of_injective _ inj])
-  apply translates ne diff
+  apply translates seed
   intro x hx
   rw [← eq] at hx
   obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hx
   convert f _ (g y hy) using 1
   ring
 
+theorem affine_full {a b c : ZMod q} (ha : IsUnit a) (hb : IsUnit b)
+    (diff : IsUnit ((a-b)*c)) {S : Finset (ZMod q)} (ne : S.Nonempty)
+    (f : ∀ x ∈ S, a*x+c ∈ S) (g : ∀ x ∈ S, b*x+c ∈ S) :
+    S = Finset.univ := by
+  obtain ⟨x,hx⟩ := ne
+  exact affine_full_seeded ha hb (fun _ => ⟨x,hx,diff.dvd⟩) f g
+
 /-- If each round permits either affine map, q−1 rounds suffice. -/
-theorem affine_cover {a b c : ZMod q} (ha : IsUnit a) (hb : IsUnit b)
-    (diff : IsUnit ((a-b)*c)) (P : ℕ → ZMod q → Prop)
-    (start : ∃ x, P 0 x) (keep : ∀ k x, P k x → P (k+1) x)
+theorem affine_cover_seeded {a b c : ZMod q} (ha : IsUnit a) (hb : IsUnit b)
+    (P : ℕ → ZMod q → Prop)
+    (start : ∀ y, ∃ x, P 0 x ∧ (a-b)*c ∣ y-x) (keep : ∀ k x, P k x → P (k+1) x)
     (f : ∀ k x, P k x → P (k+1) (a*x+c))
     (g : ∀ k x, P k x → P (k+1) (b*x+c)) (y : ZMod q) :
     P (q-1) y := by
   classical
   let S (k : ℕ) := Finset.univ.filter (P k)
   have mem (k x) : x ∈ S k ↔ P k x := by simp [S]
+  have seed (k : ℕ) (y : ZMod q) : ∃ x ∈ S k, (a-b)*c ∣ y-x := by
+    obtain ⟨x,hx,d⟩ := start y
+    refine ⟨x,(mem _ _).mpr ?_,d⟩
+    induction k with
+    | zero => exact hx
+    | succ k ih => exact keep _ _ ih
   have size (k : ℕ) (hk : k < q) : k+1 ≤ (S k).card := by
     induction k with
     | zero =>
-      obtain ⟨x,h⟩ := start
+      obtain ⟨x,h,_⟩ := start 0
       exact Finset.card_pos.mpr ⟨x,(mem _ _).mpr h⟩
     | succ k ih =>
       have lower := ih (by omega)
       have sub : S k ⊆ S (k+1) := fun x hx =>
         (mem _ _).mpr (keep _ _ ((mem _ _).mp hx))
       by_cases eq : S k = S (k+1)
-      · have full := affine_full ha hb diff (S := S k) (Finset.card_pos.mp (by omega))
+      · have full := affine_full_seeded ha hb (seed k)
           (fun x hx => by rw [eq]; exact (mem _ _).mpr (f _ _ ((mem _ _).mp hx)))
           (fun x hx => by rw [eq]; exact (mem _ _).mpr (g _ _ ((mem _ _).mp hx)))
         rw [← eq,full,Finset.card_univ,ZMod.card]
@@ -73,6 +85,15 @@ theorem affine_cover {a b c : ZMod q} (ha : IsUnit a) (hb : IsUnit b)
   have eq := Finset.eq_of_subset_of_card_le (Finset.subset_univ (S (q-1)))
     (by rw [Finset.card_univ,ZMod.card]; omega)
   exact (mem _ _).mp (by rw [eq]; simp)
+
+theorem affine_cover {a b c : ZMod q} (ha : IsUnit a) (hb : IsUnit b)
+    (diff : IsUnit ((a-b)*c)) (P : ℕ → ZMod q → Prop)
+    (start : ∃ x, P 0 x) (keep : ∀ k x, P k x → P (k+1) x)
+    (f : ∀ k x, P k x → P (k+1) (a*x+c))
+    (g : ∀ k x, P k x → P (k+1) (b*x+c)) (y : ZMod q) :
+    P (q-1) y := by
+  obtain ⟨x,hx⟩ := start
+  exact affine_cover_seeded ha hb P (fun _ => ⟨x,hx,diff.dvd⟩) keep f g y
 
 /-- Match a ternary digit while prescribing one of two exponents mod n. -/
 private theorem digit {n r j : ℕ} (hn : n%3 ≠ 0) (hr : r<3) (hj : j≤1) :
@@ -112,17 +133,17 @@ theorem choose_step {i n : ℕ} (period : ((4 : ZMod q)^(3^i))^n = 1)
     unfold e
     rw [pow_mul,pow_add,pow_mul _ n,period,one_pow,mul_one]
 
-theorem composite_ready {i n : ℕ} (period : ((4 : ZMod q)^(3^i))^n = 1)
+theorem composite_seeded {i n : ℕ} (period : ((4 : ZMod q)^(3^i))^n = 1)
     (hn : n%3 ≠ 0) (hn2 : 2≤n) (h2 : IsUnit (2 : ZMod q)) (h3 : IsUnit (3 : ZMod q))
-    (sep : IsUnit (1-(4 : ZMod q)^(3^i)))
-    {m : ℕ} (hm : (m+1)%3^(i+1)=0) (x : ZMod q) :
+    {m B : ℕ} (seed : ∀ y : ZMod q, ∃ z t : ℕ,
+      (1-(4 : ZMod q)^(3^i)) ∣ y-z ∧ (z+1)%3^(i+1)=0 ∧ t ≤ B ∧ run z t=m) (x : ZMod q) :
     ∃ z t : ℕ, (z : ZMod q)=x ∧ (z+1)%3^(i+1)=0 ∧
-      t ≤ (q-1)*(2*3^(i+1)*n) ∧ run z t=m := by
+      t ≤ B + (q-1)*(2*3^(i+1)*n) ∧ run z t=m := by
   obtain ⟨u,hu⟩ := h3.exists_left_inv
   have unit : IsUnit u := IsUnit.of_mul_eq_one _ hu
   let G := (4 : ZMod q)^(3^i)
   let P (k : ℕ) (v : ZMod q) := ∃ z t : ℕ, (z : ZMod q)=v ∧ (z+1)%3^(i+1)=0 ∧
-      t ≤ k*(2*3^(i+1)*n) ∧ run z t=m
+      t ≤ B + k*(2*3^(i+1)*n) ∧ run z t=m
   have stepP (j : ℕ) (hj : j≤1) (k : ℕ) (v : ZMod q) (h : P k v) :
       P (k+1) (u*2*G^j*v + -u) := by
     obtain ⟨y,t,rfl,ready,ht,runy⟩ := h
@@ -134,15 +155,26 @@ theorem composite_ready {i n : ℕ} (period : ((4 : ZMod q)^(3^i))^n = 1)
       _ = _ := by rw [eq]; ring
   have ug : IsUnit G := ((show IsUnit (4 : ZMod q) by
     convert h2.mul h2 using 1; norm_num).pow _)
-  have diff : IsUnit ((u*2-u*2*G)*(-u)) := by
-    rw [show (u*2-u*2*G)*(-u) = u*2*(1-G)*(-u) by ring]
-    exact ((unit.mul h2).mul sep).mul unit.neg
-  refine affine_cover (unit.mul h2) ((unit.mul h2).mul ug) diff P
-    ⟨m,m,0,rfl,hm,by simp,rfl⟩ ?_ ?_ ?_ x
+  refine affine_cover_seeded (c := -u) (unit.mul h2) ((unit.mul h2).mul ug) P ?_ ?_ ?_ ?_ x
+  · intro y
+    obtain ⟨z,t,d,r,h,e⟩ := seed y
+    refine ⟨_,⟨z,t,rfl,r,by simpa using h,e⟩,?_⟩
+    rw [show (u*2-u*2*G)*(-u) = (1-G)*(u*2*(-u)) by ring]
+    exact dvd_trans (mul_dvd_mul dvd_rfl (isUnit_iff_dvd_one.mp ((unit.mul h2).mul unit.neg)))
+      (by rw [mul_one]; exact d)
   · rintro k v ⟨z,t,e,r,h,a⟩
     exact ⟨z,t,e,r,by rw [Nat.succ_mul]; omega,a⟩
   · simpa using stepP 0 (by decide)
   · simpa using stepP 1 (by decide)
+
+theorem composite_ready {i n : ℕ} (period : ((4 : ZMod q)^(3^i))^n = 1)
+    (hn : n%3 ≠ 0) (hn2 : 2≤n) (h2 : IsUnit (2 : ZMod q)) (h3 : IsUnit (3 : ZMod q))
+    (sep : IsUnit (1-(4 : ZMod q)^(3^i)))
+    {m : ℕ} (hm : (m+1)%3^(i+1)=0) (x : ZMod q) :
+    ∃ z t : ℕ, (z : ZMod q)=x ∧ (z+1)%3^(i+1)=0 ∧
+      t ≤ (q-1)*(2*3^(i+1)*n) ∧ run z t=m := by
+  simpa using composite_seeded period hn hn2 h2 h3 (m := m) (B := 0)
+    (fun _ => ⟨m,0,sep.dvd,hm,le_rfl,rfl⟩) x
 
 def compositeBound (q i n x : ℕ) :=
   2*(3^i*n*x) + (q-1)*(2*3^(i+1)*n) + 2*3^(i+1)

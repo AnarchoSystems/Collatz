@@ -72,17 +72,17 @@ theorem floating_step (period : (4 : ZMod q)^(3^(i+1)) = 1)
 
 variable [NeZero q]
 
-theorem floating_ready (period : (4 : ZMod q)^(3^(i+1)) = 1)
+theorem floating_seeded (period : (4 : ZMod q)^(3^(i+1)) = 1)
     (h2 : IsUnit (2 : ZMod q)) (h3 : IsUnit (3 : ZMod q))
-    (sep : IsUnit (1-(4 : ZMod q)^(3^i)))
-    {m : ℕ} (hm : (m+1)%3^(i+2)=0) (x : ZMod q) :
+    {m B : ℕ} (seed : ∀ y : ZMod q, ∃ z t : ℕ,
+      (1-(4 : ZMod q)^(3^i)) ∣ y-z ∧ (z+1)%3^(i+2)=0 ∧ t ≤ B ∧ run z t=m) (x : ZMod q) :
     ∃ z t : ℕ, (z : ZMod q)=x ∧ (z+1)%3^(i+2)=0 ∧
-      t ≤ (q-1)*(20*3^i+1) ∧ run z t=m := by
+      t ≤ B + (q-1)*(20*3^i+1) ∧ run z t=m := by
   obtain ⟨u,hu⟩ := h3.exists_left_inv
   have unit : IsUnit u := IsUnit.of_mul_eq_one _ hu
   let G := (4 : ZMod q)^(3^i)
   let P (k : ℕ) (v : ZMod q) := ∃ z t : ℕ, 2*(z : ZMod q)-1=v ∧ (z+1)%3^(i+2)=0 ∧
-      t ≤ k*(20*3^i+1) ∧ run z t=m
+      t ≤ B + k*(20*3^i+1) ∧ run z t=m
   have stepP (j : ℕ) (hj : j≤1) (k : ℕ) (v : ZMod q) (h : P k v) :
       P (k+1) (u*2*G^j*v + -1) := by
     obtain ⟨y,t,rfl,ready,ht,runy⟩ := h
@@ -93,16 +93,33 @@ theorem floating_ready (period : (4 : ZMod q)^(3^(i+1)) = 1)
     linear_combination -2*(z : ZMod q)*hu
   have ug : IsUnit G := ((show IsUnit (4 : ZMod q) by
     convert h2.mul h2 using 1; norm_num).pow _)
-  have diff : IsUnit ((u*2-u*2*G)*(-1)) := by
-    rw [show (u*2-u*2*G)*(-1) = -(u*2*(1-G)) by ring]
-    exact ((unit.mul h2).mul sep).neg
-  have all := affine_cover (unit.mul h2) ((unit.mul h2).mul ug) diff P
-    ⟨_,m,0,rfl,hm,by simp,rfl⟩ (by
+  have seeds (v : ZMod q) : ∃ w, P 0 w ∧ (u*2-u*2*G)*(-1) ∣ v-w := by
+    obtain ⟨r,hr⟩ := h2.exists_right_inv
+    obtain ⟨z,t,d,ready,ht,e⟩ := seed (r*(v+1))
+    refine ⟨_,⟨z,t,rfl,ready,by simpa using ht,e⟩,?_⟩
+    rw [show (u*2-u*2*G)*(-1) = -(u*2)*(1-G) by ring]
+    obtain ⟨w,hw⟩ := ((unit.mul h2).neg).exists_right_inv
+    obtain ⟨l,hl⟩ := d
+    change r*(v+1)-z = (1-G)*l at hl
+    refine ⟨w*(2*l),?_⟩
+    calc
+      _ = 2*(r*(v+1)-z) := by rw [mul_sub,← mul_assoc,hr]; ring
+      _ = _ := by rw [hl]; linear_combination -2*(1-G)*l*hw
+  have all := affine_cover_seeded (unit.mul h2) ((unit.mul h2).mul ug) P seeds (by
       rintro k v ⟨z,t,e,r,h,a⟩
       exact ⟨z,t,e,r,by rw [Nat.succ_mul]; omega,a⟩)
     (by simpa using stepP 0 (by decide)) (by simpa using stepP 1 (by decide)) (2*x-1)
   obtain ⟨z,t,eq,r,h,a⟩ := all
   exact ⟨z,t,h2.mul_left_cancel (sub_left_inj.mp eq),r,h,a⟩
+
+theorem floating_ready (period : (4 : ZMod q)^(3^(i+1)) = 1)
+    (h2 : IsUnit (2 : ZMod q)) (h3 : IsUnit (3 : ZMod q))
+    (sep : IsUnit (1-(4 : ZMod q)^(3^i)))
+    {m : ℕ} (hm : (m+1)%3^(i+2)=0) (x : ZMod q) :
+    ∃ z t : ℕ, (z : ZMod q)=x ∧ (z+1)%3^(i+2)=0 ∧
+      t ≤ (q-1)*(20*3^i+1) ∧ run z t=m := by
+  simpa using floating_seeded period h2 h3 (m := m) (B := 0)
+    (fun _ => ⟨m,0,sep.dvd,hm,le_rfl,rfl⟩) x
 
 def floatingBound (q i x : ℕ) :=
   2*(3^(i+1)*x) + (q-1)*(20*3^i+1) + 2*3^(i+1)

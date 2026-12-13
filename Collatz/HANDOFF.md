@@ -38,11 +38,17 @@ many distinct primes give no positive density bound.
 
 ## Other checked lines, newest first
 
+* [All moduli coprime to six](../obstructions/HORIZON.md#all-moduli-coprime-to-six)
+  (R7, Astra). Optional Mathlib `Steer.uniform_time_coprime` gives
+  24q² + 10q + 2 log₄ x for every such q. For R5 use `coprime_ready`
+  and preserve q while raising the level by lifts with exponents
+  divisible by the period from `mixed_period`. R6 handles the prefix.
+  The same-integer collision in D2 remains open.
+
 * [Exceptional primes](../obstructions/HORIZON.md#exceptional-primes)
   (R2, Astra). `Steer.uniform_time_exceptional` covers prime q ≥ 5
   with ord_q(4) = 3^(i+1). The intermediate inverse need not be ready.
-  An extra block of doublings restores readiness. Mixed exceptional
-  orders and powers of 2 and 3 remain open for explicit steering.
+  An extra block of doublings restores readiness. R7 combines the orders.
 
 * [Composite steering](../obstructions/HORIZON.md#composite-steering)
   (R1, Astra). Optional Mathlib `Steer.uniform_time_composite` uses two

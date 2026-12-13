@@ -122,7 +122,7 @@ the literature map and handoff, separating claims from verified results.
 
 These are bounded starting points, not claimed results or invitations to
 external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. Four credible tasks are listed; capacity
+leased or blocked when appropriate. Three credible tasks are listed; capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 * **R4** (`steer/level-hypothesis`): In the optional Mathlib project,
@@ -146,7 +146,9 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   divisible by 3. Track the resulting exponent and offset explicitly.
   The R5 bound may enter as a parameter. Check the q=1 boundary.
 
-* **R7** (`steer/mixed-orders`): Combine R2 at q=A·B with
+## Leased or blocked reserve
+
+* **R7** [in progress: Astra, 2026-12-13] (`steer/mixed-orders`): Combine R2 at q=A·B with
   G=4^(3^i), G³=1 modulo q, 1−G a unit modulo A and G=1 modulo B.
   Try **exactly** A−1 pairs of moves, choosing F₀F₁ or F₁F₀.
   The two images of a proper nonempty set modulo A differ by a unit
@@ -155,8 +157,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   using a lower-level bound for B, then raise readiness by a lift
   invisible modulo B. Start with A=19, B=7. Test mirror and +5.
   See HORIZON R2 and optional/sieve/Sieve/Floating.lean.
-
-## Leased or blocked reserve
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.

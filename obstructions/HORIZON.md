@@ -20,6 +20,7 @@ connections give something concrete:
   primes. [Two affine maps](#composite-steering) give a separate bound
   for composite moduli under a unit condition. [R2](#exceptional-primes)
   handles the exceptional primes by restoring one ternary digit.
+  [R7](#all-moduli-coprime-to-six) combines the moves for all q coprime to six.
 * **H2, wave primes.** [The first pair](../Collatz/MOVING.md#wave-primes)
   excludes finite support on escape under abc at arbitrary wave heights.
 
@@ -210,8 +211,55 @@ The Lean instances at all five moduli use B = 1 and the proved q−1
 round bound. The other maps and smaller diameters are computational
 controls. Mirror and +5 calculations have the same swap argument
 when B is a unit. No cycle or escape contradiction follows. The
-integer collision in D2 remains open, as does combining factors of
-different exceptional orders in one explicit time bound.
+integer collision in D2 remains open. R7 below combines the orders.
+
+### All moduli coprime to six
+
+R7, Astra, 2026-12-13. In [Mixed.lean](../optional/sieve/Sieve/Mixed.lean),
+`Steer.uniform_time_coprime` proves that for every q > 0 coprime to
+6, x ≥ 0 and m prime to 3, some j ≥ 0 satisfies T^t(x+qj) = m with
+
+    t ≤ 24q² + 10q + 2 floor(log₄ x)
+
+using zero for the logarithm at x = 0. No condition on the order of
+four remains. This includes q = 1 and q = 133 = 7·19.
+
+**How the exceptional factors combine.** For two affine permutations
+with common intercept, the two compositions in opposite orders differ
+by a constant D. A set of residues closed under both is closed under
+translation by D. Thus it suffices to start with one representative
+of every coset modulo D. The set reached in at most k rounds then grows
+strictly until full, within q−1 rounds (`affine_cover_seeded`). This
+uses variable path lengths. No synchronization of exact arrival times
+is implied.
+
+For both R1 and R2 the difference D is a unit multiple of 1−G, where
+G = 4^(3^i). Bézout shows that equality modulo b = gcd(q,4^(3^i)−1)
+supplies the required divisibility in ℤ/q (`coset_dvd`). First suppose
+4^(3^(i+1)) = 1 mod q. Recurse at level i modulo b, where 4^(3^i) = 1.
+A lift by 4^(r·3^i) with r < 3 preserves the chosen class modulo b and
+restores readiness modulo 3^(i+2). The R2 moves now fill the cosets.
+At level zero 4 = 1 forces q = 1. This proves `mixed_ready` by induction
+on the exponent level, even when b = q. Its time at level i is bounded
+by 12q·3^i.
+
+**General period.** Write φ(q) = 3^i k with 3 ∤ k and take n = 2k.
+Euler's theorem gives G^n = 1, n ≥ 2 and 3^i n ≤ 2q. Use `mixed_ready`
+modulo b to seed R1 at level i. The seeds cost at most 12q² and the
+R1 rounds at most another 12q². Preparing m costs at most 6q. Raising
+the final ancestor above x costs at most twice the base-four logarithm
+plus 4q by rounding the exponent up to a multiple of 3^i n.
+
+**Scope.** [Residue controls](../scripts/steer_mixed.py) test all shifts
+of consecutive coset representatives. For q = 133 the R2 level i = 1
+uses b = 7. All shifts cover in at most ten rounds for the ordinary,
+mirror and +5 maps. This is finite evidence for those particular seed
+sets. The general Lean theorem is for +1. For a signed translation B
+the swap difference acquires a factor B, preserving the cosets when B
+is a unit. Shared factors can obstruct +5 as in R1. For both cycles and
+escape the bound still permits distinct ancestors in one progression.
+It supplies no collision or contradiction. The powers of 2 and 3 in
+the progression modulus still require separate arguments.
 
 ## H2. Divergence and S-unit equations (Verger-Gaugry)
 
