@@ -321,3 +321,22 @@ numerical inequality. The cycle through 17 passes through bands
 starting at 17 and 51. The small factory cycles do not have t≥485.
 The minimum and period estimates use the ordinary map, beyond the
 finite coding argument.
+
+## Exits from one fixed interval
+
+[Dwell.lean](Dwell.lean) works at **any** m, whether or not it is
+the minimum. Choose k with 2m<2^k. Let P count the states of a
+simple lap in [m,3m] and E count steps from inside to outside. Then
+
+    P ≤ k+1 + k E.
+
+Indeed among all positive integers in this interval at most k+1
+can stay in it for the next k steps. This is the unconditional
+`residents` bound for any finite list without duplicates. Every other
+visit sees an exit within k steps. Each exit can serve at most k
+visits. This argument also applies on an escape if exits up to k
+steps past the sample are included. When m is the cycle minimum,
+all exits are upward through 3m. Thus many visits to the bottom
+interval force many separate trips, but a cycle could spend little
+time there. The small mirror and factory cycles are consistent with
+the estimate because their periods fit within k+1 at their minima.

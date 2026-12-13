@@ -1,3 +1,4 @@
+import Collatz.Dwell
 import Collatz.Crossings
 import Collatz.Tracking
 import Collatz.Prediction
@@ -469,3 +470,6 @@ import Collatz.Mirror
 #print axioms Collatz.Range.Level.travel
 #print axioms Collatz.Range.Level.long_travel
 #print axioms Collatz.Range.Level.cycle_travel
+#print axioms Collatz.Range.residents
+#print axioms Collatz.Range.charge
+#print axioms Collatz.Range.dwell
