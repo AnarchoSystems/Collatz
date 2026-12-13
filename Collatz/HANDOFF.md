@@ -2,6 +2,7 @@
 
 Single entry point. Read this section, then the linked note for the
 active lead. Everything below "Established" is older background.
+Open work, and who is doing it, is tracked in [BACKLOG.md](BACKLOG.md).
 
 ## Active lead
 
