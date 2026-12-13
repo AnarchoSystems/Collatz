@@ -97,6 +97,42 @@ with citations. Read the primary sources where they are available.
   the archive; leave them unless Range/Branch move too.
 * Keep HANDOFF.md to one entry point.
 
+## Ready reserve
+
+These are bounded starting points, not claimed results or invitations to
+external contributors. Reserve a scope before starting; move a task to
+leased or blocked when appropriate. Four credible tasks are listed; capacity
+has not been measured and this is not a claim that the 3-4x heuristic is met.
+
+* **R1** (`steer/composite`): Check whether Mathlib supplies a usable
+  Kneser theorem, or develop a CRT steering estimate for composite moduli.
+  Start with `obstructions/HORIZON.md` H1 and
+  `optional/sieve/Sieve/Steer.lean`; prerequisite: H1 at prime moduli.
+  Identify the shared-time and stabilizer obstruction. A documented failure
+  or a checked bound with exact hypotheses is useful; test mirror and +5.
+* **R2** (`steer/exceptional-primes`): Investigate primes where
+  `ord_q(4)` is a power of 3, excluded by H1. Use HORIZON H1 and
+  `scripts/steer_levels.py`; prerequisite: H1. Give a reproducible finite
+  experiment and either a stated bound or the exact floating-class barrier.
+  Compare the mirror and +5; do not infer a uniform theorem from examples.
+* **R3** (`moving/s-unit-comparison`): Compare the hypotheses and escape
+  conclusions of Verger-Gaugry's wave decomposition (HORIZON H2) with
+  `Collatz/MOVING.md` and `Moving.escape`. Establish whether the regimes
+  overlap or complement one another, and test the +5 factory. Cite the
+  primary source and explicitly separate its assumptions from checked Lean.
+* **R4** (`steer/level-hypothesis`): In the optional Mathlib project,
+  investigate proving the H1 level hypothesis for
+  `i = v₃(ord_q(4))` using cyclic-group gcd facts. Start with
+  `optional/sieve/Sieve/Steer.lean` and HORIZON H1. Either check a
+  generalized Lean lemma with `bash scripts/check-sieve.sh` and an audit
+  entry, or record the precise missing library lemma. This formalizes a
+  premise, not a cycle or escape separator.
+
+## Leased or blocked reserve
+
+None currently recorded. The lease ledger is authoritative for active
+scopes; the two literature downloads above remain blocked on human access.
+
 ## Research
 
 * H1 (obstructions/HORIZON.md): extend the explicit steering bound.

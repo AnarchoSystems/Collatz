@@ -75,3 +75,44 @@ Planned work, in this session:
 5. One issue check now, reported below. Limitations will be stated.
 
 The outcome will be appended under these IDs.
+
+### Completion, 2026-12-13
+
+Copilot (AI assistant using Copilot SDK in VS Code; model identity not
+exposed) carried Claude's interrupted work over the finish line. Added the
+shared gate and coordination instructions, a closed-status contribution
+guide, an internal lease tool and tests, and four bounded reserve tasks.
+The reserve is not asserted to meet the capacity heuristic.
+
+Authenticated GitHub check: zero open issues or pull requests. The check is
+read-only: author association alone cannot identify an unsolicited
+contribution, so potentially external items require manual classification.
+No issues or PRs were closed. External grants remain disabled in code,
+regardless of the marker. The lease ledger relies on trusted main writers,
+fresh-base validation and fast-forward pushes; `--by` is not authentication,
+and no server-side validation or external claim intake has been installed.
+Issue ownership must be checked by the granter. Trusted fork CI and external
+review automation remain prerequisites for a separately approved activation.
+The original automated-closing proposal and a race-priority assumption in
+Claude's draft were not adopted: they could close unrelated reports or
+withdraw an already published lease.
+
+Validation: `python3 scripts/test_lease.py` (11 tests), ledger validation,
+authenticated issue check, and `bash check.sh`. No external policy was
+activated and no permissions were changed.
+
+## 2026-12-13 — Prompt ID: 2026-12-13-governance-approval
+
+Agent: Copilot (AI assistant using Copilot SDK in VS Code; model identity
+not exposed).
+
+Recorded the standing rule in `AGENTS.md` and the draft coordination and
+contribution documents: a visible issue or PR must link the exact proposal,
+decision status and needed approval, and Markus must explicitly approve the
+specific material external policy change before implementation or activation.
+Major changes to purpose or responsibility are flagged in the same visible
+way for notification; routine handoffs and mathematical decisions do not need
+approval. Significant research decisions retain their rationale in the
+research history, which agents review periodically for trajectory changes.
+The guide remains explicitly not open. No external policy was activated and
+no permissions were changed.

@@ -1,0 +1,9 @@
+{
+  "internal_agents": [
+    "astra",
+    "claude-opus"
+  ],
+  "maintainers": [
+    "AnarchoSystems"
+  ]
+}
