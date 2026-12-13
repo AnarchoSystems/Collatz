@@ -1,3 +1,4 @@
+import Collatz.Combined
 import Collatz.Exclusion
 import Collatz.Invariants
 import Collatz.Pump
@@ -201,3 +202,7 @@ import Collatz.Mirror
 #print axioms Collatz.Exclusion.divides
 #print axioms Collatz.Exclusion.swap
 #print axioms Collatz.Exclusion.ordinary_swap
+#print axioms Collatz.Family.high_cycle
+#print axioms Collatz.Combined.setup
+#print axioms Collatz.Combined.window
+#print axioms Collatz.Combined.combined

@@ -109,6 +109,10 @@ ordinary cycle assumes the very object under investigation.
 
 ### A5. The ambitious combined target
 
+**Lean (conditional).** `Combined.combined` proves the combined target
+from the single hypothesis `Combined.Sieve` (the counting estimate).
+Discharging Sieve, optionally with Mathlib, is the remaining work.
+
 **Update.** A [paper proof](A5.md) gives the combined target and a stronger
 simultaneous version. A second review found no error, and sampled exact
 cycles from `scripts/a5check.py` pass every assertion. Lean covers only
@@ -331,9 +335,8 @@ dimension-uniform exponent. The second is known false in general
 
 ## Suggested handoff order
 
-0. A5 is solved on paper and audited (see A5.md). Remaining A5 Lean work:
-   prefix/suffix concatenation for corrections, rotation, and the
-   arithmetic of section 1. The analytic sieve stays on paper.
+0. A5 is proved in Lean modulo `Combined.Sieve` (see A5.md checkpoint 3).
+   Next: prove Sieve in an optional Mathlib check.
 1. A1–A3 are done in Pump.lean, and the word algebra of A5 in PairSums.
    Next A4, or the section 1 arithmetic of A5.
 2. B1 and B2 can run independently.

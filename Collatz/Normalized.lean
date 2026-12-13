@@ -159,6 +159,30 @@ private theorem append_bit {b x y z : Nat} {h : Bool} (w : List Bool)
     obtain ⟨r,s⟩ := ih p.2
     exact ⟨⟨p.1,r⟩,by rw [List.cons_append,count,s,count,Nat.add_assoc]⟩
 
+/-- Every point of a return lies above L b once 2^t/3^a ≤ (3L+2)/(3L+1). -/
+theorem high_cycle {b x L : Nat} (o : b%2=1) (pb : 0<b) (w : List Bool) (p : 0<count w)
+    (h : trace b x w x) (small : (3*L+1)*2^w.length ≤ (3*L+2)*3^count w) :
+    ∀ k, L*b < runB b x k := by
+  intro k
+  suffices ∃ v, List.length v=w.length ∧ count v=count w ∧ trace b (runB b x k) v (runB b x k) by
+    obtain ⟨v,r,s,f⟩ := this
+    exact floor_cycle o pb v (by omega) f (by rwa [r,s])
+  induction k with
+  | zero => exact ⟨_,rfl,rfl,h⟩
+  | succ k ih =>
+    obtain ⟨v,r,s,f⟩ := ih
+    cases v with
+    | nil => simp [count] at s; omega
+    | cons j v =>
+      have next (y : Nat) (i : Nat) : runB b y (i+1)=stepB b (runB b y i) := by
+        induction i generalizing y with
+        | zero => rfl
+        | succ i ih => exact ih _
+      rw [next]
+      obtain ⟨a1,a2⟩ := append_bit (h:=j) v f.2 f.1 rfl
+      rw [count] at s
+      exact ⟨_,by simpa using r,by omega,a1⟩
+
 theorem normalized (w : List Bool) (L : Nat) :
     ∃ b x : Nat, ∃ tail : List Bool, L<b ∧ b%2=1 ∧ b%3≠0 ∧ x.Coprime b ∧
       trace b x (w++tail) x ∧ 0<(w++tail).length ∧

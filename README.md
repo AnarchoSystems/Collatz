@@ -53,6 +53,8 @@ reusable near-equality estimates for powers of two and three.
 [Pump.lean](Collatz/Pump.lean) checks the two-insertion construction:
 `Pump.two_insertions` gives b ≡ 1 mod any M with a primitive cycle whose
 unique minimum per lap exceeds any L. A [reviewed paper proof](Collatz/A5.md)
-combines b ≡ r mod M, minimum above Lb and a prescribed prefix. The
+combines b ≡ r mod M, minimum above Lb and a prescribed prefix.
+[Combined.lean](Collatz/Combined.lean) checks it in Lean, assuming only
+the counting estimate `Combined.Sieve`. The
 [research queue](Collatz/QUEUE.md) lists the remaining assignments,
 including results conditional on recently claimed abc and Vojta proofs.

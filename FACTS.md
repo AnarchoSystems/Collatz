@@ -79,8 +79,8 @@ Prior work on proof strategies is in [obstructions/LITERATURE.md](obstructions/L
   steps to 1 at most about 41.677647 log n (Lagarias–Weiss,
   Kontorovich–Lagarias). [L10]
 * A divergent orbit would need the fraction of odd steps of T to stay at
-  least log 2/log 3 ≈ 0.6309 in the limit. This is elementary. In Lean:
-  `Growth.multiplier_diverges`.
+  least log 2/log 3 ≈ 0.6309 in the limit. This is elementary. Lean has the
+  related `Growth.multiplier_diverges` (the multiplier tends to infinity).
 
 ## Extensions
 
