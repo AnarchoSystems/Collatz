@@ -234,3 +234,26 @@ m=1,3,2^k+1 and gcd(m,B')=1. All 255 ordinary, 255 mirror and 237
 +5 tests pass. Coprimality removes the factor B' from the signed gap
 bound here. For +5 it matters because a factor 5 could otherwise persist.
 This estimate alone excludes neither a cycle nor escape.
+
+Under the explicit hypothesis `Diophantine.ABC 1 B`, `wave_union` gives
+
+    (x+1)^n ≤ (36B)^n · (R · 3^(n²))^4.
+
+Apply abc to 3yᵢ+1=2yᵢ₊₁ at each of the n odd steps. The left side
+of each bound dominates x+1. The right side uses 6 times the two
+radicals for support. Multiplying counts each radical at most twice
+before squaring. Combining with the overlap theorem and using 3≤4
+gives `wave_union_large` for every l:
+
+    36B · 2^(8n+4l) ≤ x+1   implies   2^(nl) ≤ R.
+
+In particular l=n gives a quadratic exponent without bounding m.
+For k large relative to log₂(36B), take n about k/12 with enough
+slack for the constant. This is a lower bound for the product of
+distinct primes, not their number. The same finite controls satisfy
+the displayed product inequality even with the benchmark B=1.
+This computation says nothing about the global abc constant. In the
+mirror and +5 maps the adjacent identity changes, but these tests
+show no separation. A cycle could draw the required primes from one
+lap and reuse them. Escape need not contain arbitrarily long odd runs,
+and no upper bound conflicting with this supply is known.

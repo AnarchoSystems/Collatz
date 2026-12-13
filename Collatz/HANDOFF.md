@@ -18,7 +18,9 @@ end of MOVING.md for why smoothness or parity averages do not suffice.
 
 **R19, Astra.** [Whole-run support](MOVING.md#whole-run-support) in optional
 Mathlib bounds repeated prime costs by 3^(n²) across n odd steps.
-The argument uses no abc input.
+The overlap estimate is unconditional (64d281f). Under ABC 1 B,
+`wave_union_large` forces support ≥ 2^(nl) for x+1 ≥ 36B·2^(8n+4l)
+without bounding the cofactor. This does not exclude cycles or escape.
 
 **R9, Astra (d0463a0).** [New wave primes](MOVING.md#new-primes-in-a-long-odd-run).
 Under abc at q=3 and x+1=2^k m with m ≤ 2^k, `Waves.isolated_prime`

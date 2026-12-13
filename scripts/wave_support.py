@@ -47,6 +47,7 @@ def overlap(b):
         for m in (1, 3, 2**k + 1):
             if gcd(b, m) != 1:
                 continue
+            x = 2**k*m-b
             seen = set()
             total = 1
             for n in range(k + 1):
@@ -55,6 +56,8 @@ def overlap(b):
                 seen.update(factors)
                 total *= prod(factors)
                 assert total <= prod(seen)*3**(n*n)
+                # Numerical benchmark B=1 only, no assumption about abc.
+                assert (x+1)**n <= 36**n*(prod(seen)*3**(n*n))**4
                 tested += 1
     return tested
 

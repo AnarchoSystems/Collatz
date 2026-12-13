@@ -46,7 +46,9 @@ the whole run accumulate when distant positions may reuse primes?
 
 [Wave primes](Collatz/MOVING.md#wave-primes) rule out fixed finite prime
 support on escape under the explicit abc hypothesis, even for unbounded
-wave heights. [Whole-run support](Collatz/MOVING.md#whole-run-support) bounds prime overlap uniformly in the starting cofactor. Can the dynamics force a conflicting upper bound on support?
+wave heights. [Whole-run support](Collatz/MOVING.md#whole-run-support) bounds prime overlap
+uniformly in the starting cofactor and under abc forces a product of
+distinct primes ≥ 2^(n²) for n odd steps starting at x+1 ≥ 36B·2^(12n). Can the dynamics force a conflicting upper bound on support?
 
 [Moving binary forms](Collatz/MOVING.md) constrain the union of prime factors along an orbit under an explicit manuscript hypothesis. Can a counterexample force a large loss from repeated factors? [Arithmetic tensor geometry](obstructions/tensors/README.md) records the source audit and why the first matrix comparison loses the corrections.
 

@@ -80,3 +80,5 @@ import Sieve
 #print axioms Collatz.Steer.uniform_height
 #print axioms Collatz.Steer.time_lower_one
 #print axioms Collatz.Waves.wave_overlap
+#print axioms Collatz.Waves.wave_union
+#print axioms Collatz.Waves.wave_union_large
