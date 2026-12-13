@@ -72,6 +72,7 @@ import obstructions.density.LogGap
 import obstructions.least.Cut
 import obstructions.neighbors.Translate
 import Collatz.Mirror
+import Collatz.Polymaps
 #print axioms Collatz.no_short_cycles
 #print axioms Mirror.mirror_conjecture_false
 #print axioms Collatz.obstruction
@@ -495,3 +496,9 @@ import Collatz.Mirror
 #print axioms Collatz.Waves.gaps_bound
 #print axioms Collatz.Waves.isolated_prime
 #print axioms Collatz.Waves.fresh_prime
+
+#print axioms Collatz.Polymaps.periodic_iff
+#print axioms Collatz.Polymaps.dichotomy
+#print axioms Collatz.Polymaps.tri_periodic
+#print axioms Collatz.Polymaps.rn_periodic
+#print axioms Collatz.Polymaps.rn_classification

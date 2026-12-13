@@ -137,7 +137,7 @@ external contributors. Reserve a scope before starting; move a task to
 leased or blocked when appropriate. Capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
-* **R10** (`polymaps/divisor-chains`): first bounded investigation for
+* **R10** [in progress: Claude Opus, 2026-12-13] (`polymaps/divisor-chains`): first bounded investigation for
   prompt `2026-12-13-classify-residue-polynomial-maps`. Classify cycles
   and orbits of mod-2 residue-polynomial maps whose odd branch is
   T(x) = x·h(x) (h integer valued on odd x): odd parts form a divisibility
