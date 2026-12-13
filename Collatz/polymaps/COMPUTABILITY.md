@@ -645,3 +645,39 @@ the level keeps increasing. For ordinary, mirror and +5 there are
 arbitrarily large odd inputs whose next odd value is fixed. Indeed
 take x=(2^(j+1)−b)/3, choosing the parity of j so 2^(j+1) ≡ b
 modulo 3 (b=1,−1,5). The next odd return is 1.
+
+## The four equality cases
+
+R24 (Astra), [ThreeBits.lean](ThreeBits.lean), Std. These are the
+remaining reducible cases in the permutation sweep. For odd x=2k+1
+the odd update is x times one of k, k+1, k+2, 3k+1. The middle two
+periodicity tests are already covered by `tri_classification`
+(RamanujanNagell and BugeaudShorey) and `lin3_classification`
+(BugeaudShorey and BugeaudShoreyUnique). See the named inputs above.
+
+For k and 3k+1 set h(x)=(ax−1)/2 with a=1 or 3. Let d=oddPart(x).
+Under the explicit input `Szalay`, `ThreeBits.classification` gives
+eventual periodicity exactly when x=0, d=1 or oddPart(h(d))=1.
+This includes the transition 1→0 when a=1. The proof uses a positive
+replacement for h at 1. Divisibility ensures that an orbit starting
+with d>1 never encounters the changed branch.
+
+For d>1 odd, write h(d)=2^w v with v odd. If the next odd state dv
+has h(dv)=2^n, then
+
+    (4h(d)+1)² = 2^(w+3+n+1) + 2^(w+3) + 1.
+
+[László Szalay, 2002, Theorem 1](https://doi.org/10.1016/S0019-3577(02)90011-X)
+classifies these squares. Neither exceptional root 7 or 23 is 1
+modulo 4. In the infinite family the root is 2^(w+2)+1, giving v=1.
+Thus there is no nontrivial preimage of a periodic odd state.
+Lean checks the reduction and uses the published classification as
+a named hypothesis. It does not formalize the paper.
+
+The 14 large-factor and two decreasing-factor counts use the exact
+factor script together with R22. Taken with the four cases here
+they give periodicity tests for all 20 reducible examples under the
+listed inputs. This is a synthesis, not a Lean theorem enumerating
+the sweep. The 99 irreducible examples remain outside this argument.
+The odd shortcut for translation b=1,−1,5 cannot have x as a factor
+at every odd x since it would require x to divide b.

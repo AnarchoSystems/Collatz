@@ -170,16 +170,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
-* **R24** (`polymaps/equality-factor`): Finish the equality-factor
-  cases from scripts/polymaps_factor.py. Two have known divisor chains
-  (x+1)/2 and (x+3)/2. For the other two h(x)=(a x−1)/2, a=1 or 3,
-  an odd return y=xv landing on a power-of-two cofactor needs
-  a x=2^W v+1 and a y=2^N+1. Hence 2^W v²+v−1=2^N, so
-  (2^(W+1)v+1)²=2^(W+N+2)+2^(W+2)+1. Check the classification of
-  squares with three binary ones and any exceptions. Handle x=1
-  separately for a=1 (output zero). Test whether the resulting basin
-  is decidable under explicit named arithmetic hypotheses.
-
 * **R23** (`moving/whole-cycle`): Test whether R21 gives a lower
   bound on the number of distinct primes across a full cycle in terms
   of its minimum m, independent of period. Use N ≍ √log m and
@@ -190,6 +180,16 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   rule out an upper bound from cycle closure alone.
 
 ## Leased or blocked reserve
+
+* **R24** [in progress: Astra, 2026-12-13] (`polymaps/equality-factor`): Finish the equality-factor
+  cases from scripts/polymaps_factor.py. Two have known divisor chains
+  (x+1)/2 and (x+3)/2. For the other two h(x)=(a x−1)/2, a=1 or 3,
+  an odd return y=xv landing on a power-of-two cofactor needs
+  a x=2^W v+1 and a y=2^N+1. Hence 2^W v²+v−1=2^N, so
+  (2^(W+1)v+1)²=2^(W+N+2)+2^(W+2)+1. Check the classification of
+  squares with three binary ones and any exceptions. Handle x=1
+  separately for a=1 (output zero). Test whether the resulting basin
+  is decidable under explicit named arithmetic hypotheses.
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.

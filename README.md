@@ -56,8 +56,9 @@ at sufficiently large heights. Can the dynamics force two exceptions?
 decide periodicity and reachability for a subclass with bounded runs
 of halvings. [Surviving odd factors](Collatz/polymaps/COMPUTABILITY.md#unbounded-stripping-with-a-surviving-odd-factor)
 handle some branches with binary roots. [Growing levels](Collatz/polymaps/COMPUTABILITY.md#allowing-occasional-decreases)
-allow occasional decreases. Can one decide cases in which the odd
-return can stay fixed at arbitrarily large inputs?
+allow occasional decreases. [Three-bit squares](Collatz/polymaps/COMPUTABILITY.md#the-four-equality-cases)
+give conditional periodicity tests in the remaining reducible cases.
+Which irreducible branches admit such tests?
 
 [Moving binary forms](Collatz/MOVING.md) constrain the union of prime factors along an orbit under an explicit manuscript hypothesis. Can a counterexample force a large loss from repeated factors? [Arithmetic tensor geometry](obstructions/tensors/README.md) records the source audit and why the first matrix comparison loses the corrections.
 

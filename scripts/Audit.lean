@@ -1,3 +1,4 @@
+import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
 import Collatz.polymaps.Rank
 import Collatz.Exclusive
@@ -554,3 +555,5 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.OddFactor.lift_certificate
 #print axioms Collatz.Polymaps.OddFactor.by_level
 #print axioms Collatz.Polymaps.OddFactor.drop_cert
+#print axioms Collatz.Polymaps.ThreeBits.preimage
+#print axioms Collatz.Polymaps.ThreeBits.classification
