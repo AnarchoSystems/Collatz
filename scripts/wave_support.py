@@ -28,8 +28,40 @@ def check(b, k, m):
     return sum(outside(y, excluded) for y in wave), len(wave)
 
 
+def primes(y):
+    factors = set()
+    d = 2
+    while d*d <= y:
+        while y % d == 0:
+            factors.add(d)
+            y //= d
+        d += 1
+    if y > 1:
+        factors.add(y)
+    return factors
+
+
+def overlap(b):
+    tested = 0
+    for k in range(3, 13):
+        for m in (1, 3, 2**k + 1):
+            if gcd(b, m) != 1:
+                continue
+            seen = set()
+            total = 1
+            for n in range(k + 1):
+                y = 2**(k-n)*3**n*m - b
+                factors = primes(y)
+                seen.update(factors)
+                total *= prod(factors)
+                assert total <= prod(seen)*3**(n*n)
+                tested += 1
+    return tested
+
+
 if __name__ == "__main__":
     for b in (1, -1, 5):
+        print(f"b={b}: {overlap(b)} prefix overlap checks passed")
         cases = [check(b, k, m) for k in (16, 32, 64, 128)
                  for m in (1, 3, 2**k-1)]
         print(f"b={b}: {sum(a for a, _ in cases)}/{sum(n for _, n in cases)} "

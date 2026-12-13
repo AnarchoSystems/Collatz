@@ -170,14 +170,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
-* **R19** (`moving/wave-union`): Remove the cofactor restriction for a
-  whole run. For x+1=2^k m, n≤k, try to bound the product of radicals of
-  y₀,…,yₙ by R·3^(n²), where R supports all positions. Charge each
-  repeated prime to its smallest gap d using Waves.shared_gap, with
-  multiplicity loss ≤ n/d. Combine adjacent ABC 1 B bounds to force
-  R ≥ 2^(n²) when k is sufficiently large relative to n. Test mirror,
-  +5 and ordinary runs. Separate support growth from escape exclusion.
-
 * **R20** (`polymaps/residue-graph`): Test a sufficient decision procedure
   for PER and REACH on the quadratic sweep. Refine modulo powers of 2.
   Require closed growing components (all simple cycle compositions
@@ -187,6 +179,14 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   even x ↦ x/2 modulo 4. Check why ordinary, mirror and +5 fail.
 
 ## Leased or blocked reserve
+
+* **R19** [in progress: Astra, 2026-12-13] (`moving/wave-union`): Remove the cofactor restriction for a
+  whole run. For x+1=2^k m, n≤k, try to bound the product of radicals of
+  y₀,…,yₙ by R·3^(n²), where R supports all positions. Charge each
+  repeated prime to its smallest gap d using Waves.shared_gap, with
+  multiplicity loss ≤ n/d. Combine adjacent ABC 1 B bounds to force
+  R ≥ 2^(n²) when k is sufficiently large relative to n. Test mirror,
+  +5 and ordinary runs. Separate support growth from escape exclusion.
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.

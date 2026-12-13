@@ -16,6 +16,10 @@ this to all late starts of an escaping orbit. Open: force a
 counterexample to produce many highly repeated prime factors. See the
 end of MOVING.md for why smoothness or parity averages do not suffice.
 
+**R19, Astra.** [Whole-run support](MOVING.md#whole-run-support) in optional
+Mathlib bounds repeated prime costs by 3^(n²) across n odd steps.
+The argument uses no abc input.
+
 **R9, Astra (d0463a0).** [New wave primes](MOVING.md#new-primes-in-a-long-odd-run).
 Under abc at q=3 and x+1=2^k m with m ≤ 2^k, `Waves.isolated_prime`
 forces a prime absent within a radius of order √k at every position

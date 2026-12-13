@@ -213,3 +213,24 @@ finite runs from 2^k−1 pass. For cycles the statement is local to
 one run and permits reuse around the lap. For escape neither the
 cofactor bound nor arbitrarily long runs follow from injectivity.
 There is no conflicting upper bound on the available primes.
+
+## Whole-run support
+
+[WaveUnion.lean](../optional/sieve/Sieve/WaveUnion.lean) (optional Mathlib)
+counts overlap without a bound on m. Write yᵢ = run x i, x+1=2^k m,
+x>0 and n≤k. If R>0 contains every prime in y₀,…,yₙ, then
+`wave_overlap` gives unconditionally
+
+    ∏ᵢ rad(yᵢ) ≤ R · 3^(n²).
+
+For each prime p take the smallest d in [1,n] for which p divides
+3^d−2^d, using n+1 if none exists. Positions sharing p have distinct
+quotients on division by d, so at most floor(n/d) copies remain after
+the one covered by R. For each d the product of primes charged there
+divides 3^d−2^d. Thus the extra copies cost at most 3^n per gap.
+
+The [script](../scripts/wave_support.py) checks every prefix for k=3,…,12,
+m=1,3,2^k+1 and gcd(m,B')=1. All 255 ordinary, 255 mirror and 237
++5 tests pass. Coprimality removes the factor B' from the signed gap
+bound here. For +5 it matters because a factor 5 could otherwise persist.
+This estimate alone excludes neither a cycle nor escape.

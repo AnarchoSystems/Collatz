@@ -25,3 +25,4 @@ import Sieve.Ternary
 import Sieve.Uniform
 import Sieve.ReferenceCollatz
 import Sieve.PowerChains
+import Sieve.WaveUnion
