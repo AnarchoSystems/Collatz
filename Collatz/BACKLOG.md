@@ -170,16 +170,23 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
-## Leased or blocked reserve
+* **R19** (`moving/wave-union`): Remove the cofactor restriction for a
+  whole run. For x+1=2^k m, n≤k, try to bound the product of radicals of
+  y₀,…,yₙ by R·3^(n²), where R supports all positions. Charge each
+  repeated prime to its smallest gap d using Waves.shared_gap, with
+  multiplicity loss ≤ n/d. Combine adjacent ABC 1 B bounds to force
+  R ≥ 2^(n²) when k is sufficiently large relative to n. Test mirror,
+  +5 and ordinary runs. Separate support growth from escape exclusion.
 
-* **R9** [in progress: Astra, 2026-12-13] (`moving/wave-freshness`): For a long wave from μ+1=2^k m,
-  write y_j+1=2^(k−j)3^j m. If y_i and y_j share a prime, it divides
-  3^(j−i)−2^(j−i). Test whether abc on y_j+1 forces a fresh prime at
-  every j ≤ c√k when m ≤ 2^k. If no fresh prime occurs, try the support
-  6m times the product of those differences over gaps ≤ j, whose log
-  costs O(j²). Start with Waves.first_pair and Diophantine.ABC. Test
-  ordinary finite runs from 2^k−1, mirror and +5. State precisely why
-  any bound on fresh factors does or does not constrain escape.
+* **R20** (`polymaps/residue-graph`): Test a sufficient decision procedure
+  for PER and REACH on the quadratic sweep. Refine modulo powers of 2.
+  Require closed growing components (all simple cycle compositions
+  eventually strictly increase at every rotation) and strictly decreasing
+  simple cycles elsewhere. Prove a threshold by erasing simple cycles
+  using eventual monotonicity on all short paths. Start with odd x ↦ x²+1,
+  even x ↦ x/2 modulo 4. Check why ordinary, mirror and +5 fail.
+
+## Leased or blocked reserve
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
@@ -252,6 +259,10 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R9 (Astra, d0463a0). Under ABC 3 B, every position of a sufficiently
+  long odd run with m ≤ 2^k has a prime unique within radius c√k
+  (WaveSupport.lean). Mirror and +5 controls pass. No escape exclusion.
 
 * R18 (Claude Opus, this commit). `pow_classification` for h = ((y+1)/2)^n
   under `PowPre n` (`not_powPre_one`, `powPre_two`); scripts/polymaps_powers.py
