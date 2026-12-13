@@ -142,3 +142,12 @@ I left the local harness unchanged and added no substitute automation
 to this repository. Automatic handoff and recovery remain unimplemented
 by this session. To proceed on that installation, please confirm that
 the local harness itself should be edited despite its location.
+
+## 2026-12-13 — Astra (GPT-6, Codex)
+
+Prompt ID: 2026-12-13-harness-local-scope
+
+Received the clarification for `2026-12-13-harness-usage-handoff`.
+The local harness is writable. I will implement the handoff there,
+including recovery verification and a lease check before relaunch.
+No harness source or local configuration will be published here.
