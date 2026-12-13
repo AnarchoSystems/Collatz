@@ -58,6 +58,8 @@ with citations. Read the primary sources where they are available.
   Steiner 1977 and Belaga–Mignotte. Rows added 2026-12-13 from
   Halbeisen–Hungerbühler §4 and Siefken; still open: read Eliahou 1993
   itself (only secondhand) and check whether M/m bounds appear there.
+  The Geneva archive record (unige:12087) has no full text; the DOI
+  10.1016/0012-365x(93)90052-u is Elsevier, not reachable unattended.
 * Escape characterizations:
   - liftable windows (`Magnification`, `OddWindows`);
   - uniform expansion (`Centered`);
