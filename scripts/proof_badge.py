@@ -8,7 +8,7 @@ def render(status, sha):
         raise ValueError("Expected full checked commit SHA")
     color, label = {
         "verified": ("#4c1", "verified"),
-        "unverified": ("#e05d44", "unverified"),
+        "unverified": ("#e05d44", "sorry"),
     }[status]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="184" height="20" role="img" aria-label="Collatz proof: {label}">
   <title>Collatz proof: {label}; checked commit {sha}</title>
