@@ -1,0 +1,21 @@
+{
+  "claimant": "astra",
+  "expires_at": "2026-12-14T16:48:02Z",
+  "granted_at": "2026-12-13T16:48:02Z",
+  "granted_by": "AnarchoSystems",
+  "history": [
+    {
+      "at": "2026-12-13T16:48:02Z",
+      "by": "AnarchoSystems",
+      "event": "grant",
+      "note": "",
+      "until": "2026-12-14T16:48:02Z"
+    }
+  ],
+  "id": "20261213T164802Z-astra-R7",
+  "kind": "internal",
+  "scope": [
+    "steer/mixed-orders"
+  ],
+  "task": "R7"
+}
