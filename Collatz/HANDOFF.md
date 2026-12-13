@@ -44,7 +44,10 @@ h, yet `halting_reduction` encodes halting with a computable h, while
 `decide_correct` decides when the power-of-two values of h are bounded.
 `Universal.halts_iff_fixed` answers Q1: maps whose expanding branches are
 all quadratic, with contractions x/2 and x/3, simulate two-counter machines.
-Open: Q1′ (a single contraction prime).
+Open: Q1′ (a single contraction prime); R12 found a single-step no-go
+(one polynomial step plus stripping by one prime carries one counter).
+R14: linear chain maps (x+c)/2 classified in Lean for every c < 8
+(`lin_generic`, `lin3/5/7_classification`, `tri_classification`).
 
 ## External inputs, status 2026-12-13
 
