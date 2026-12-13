@@ -28,8 +28,8 @@ for the arithmetic step. The first pair suffices. The unresolved step
 is to force repeated prime factors or restricted support. Infinitely
 many distinct primes give no positive density bound.
 
-**R10, Claude (done).** [Residue-polynomial maps](polymaps/POLYMAPS.md) (active again for the computability classification, R11)
-(prompt `2026-12-13-classify-residue-polynomial-maps`). For odd branches
+**R10, Claude (done).** [Residue-polynomial maps](polymaps/POLYMAPS.md) (active again for the computability classification, R11).
+For odd branches
 x·h(x), `Polymaps.dichotomy` gives eventual periodicity or escape to ∞,
 and `periodic_iff` gives the cycles. Mersenne, triangular-basin
 (`tri_classification`, named `BugeaudShorey`) and Ramanujan–Nagell
@@ -37,7 +37,7 @@ examples are classified. Quadratic sweep: multi-odd cycles exist outside
 the chain class. Nothing transfers to 3x+1 (its odd branch has F(0) ≠ 0).
 
 **R11, Claude (done; follow-ups R12–R14 in the reserve).** [Computability classification](polymaps/COMPUTABILITY.md)
-of residue-polynomial maps (prompt `2026-12-13-computability-perspective`).
+of residue-polynomial maps.
 Affine hardness (Conway, Kurtz–Simon Π₂) transfers and degree adds no
 arithmetical complexity. In the chain class the dichotomy holds for every
 h, yet `halting_reduction` encodes halting with a computable h, while
@@ -48,6 +48,9 @@ Open: Q1′ (a single contraction prime); R12 found a single-step no-go
 (one polynomial step plus stripping by one prime carries one counter).
 R14: linear chain maps (x+c)/2 classified in Lean for every c < 8
 (`lin_generic`, `lin3/5/7_classification`, `tri_classification`).
+R13 (done): `OnePrime.decidable_mulMap` decides PER and DIV for
+multiplicative maps x ↦ a_r·x/p^(j_r) with one contraction prime, via
+multiplicative-recurrence certificates x_(t+P) = λ·x_t.
 
 ## External inputs, status 2026-12-13
 

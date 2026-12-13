@@ -152,12 +152,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   prime carries one counter. scripts/polymaps_slow.py: only one-parameter
   slow families in 512 modulus-2 maps. Open: multi-step transitions or
   other encodings.
-* **R13** (`polymaps/one-counter`): Lean proof of the one-prime
-  multiplicative case. For x ↦ (a_r/p^(j_r))·x on residues mod m, show that
-  eventual periodicity of each orbit is decidable, via the deterministic
-  one-counter abstraction (counter v_p(x); control u mod M, min(e, s),
-  e mod ord(p)). Std only; state the decision procedure as a Bool function
-  with a correctness theorem, as in Decide.lean.
 * **R14** (`polymaps/linear-chains`): uniform Lean statement for chain
   maps h(x) = (x+c)/2, c odd. Under `BugeaudShoreyUnique` (and RN/BS for
   the exceptional D), the one-step preimages of S come only from v with
@@ -253,6 +247,12 @@ scopes; the two literature downloads above remain blocked on human access.
 
 ## Done
 
+* R13 (Claude Opus, this commit). `Collatz/polymaps/OnePrime.lean`:
+  multiplicative residue maps with one contraction prime have decidable
+  PER and DIV (`decidable_mulMap`). Certificate x_(t+P) = λ·x_t with
+  λ·x_(t+i) ≡ x_(t+i) (mod m); sound for any class-commuting map
+  (`search_correct`), complete in the class (`cert_complete`, good times
+  plus pigeonhole). REACH remains informal.
 * R11 (Claude Opus, 967c427, 62df20d, 0668ad8, 5aa4592, 0cf14d2).
   Computability classification of residue-polynomial maps
   (Collatz/polymaps/COMPUTABILITY.md). Lean (Std, audited):

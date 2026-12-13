@@ -1,6 +1,6 @@
 # Residue-polynomial maps as a computational model
 
-R11 (Claude Opus, 2026-12-13), prompt `2026-12-13-computability-perspective`.
+R11 (Claude Opus, 2026-12-13).
 Companion to [POLYMAPS.md](POLYMAPS.md). Lean: [Polymaps.lean](Polymaps.lean),
 [Decide.lean](Decide.lean), [Universal.lean](Universal.lean), [Linear.lean](Linear.lean) (Std only, audited).
 
@@ -163,7 +163,7 @@ halvings, because P(2^(j−1)) = 2^(j−1)(2^(j+1)+1). These orbits provably
 diverge, with log x ≈ √(2t). The same cofactor mechanism here gives a
 one-counter machine (informal).
 
-### One contraction prime (informal)
+### One contraction prime
 
 Conway's universality needs at least two primes in the denominators, and
 so does `Universal.lean`, one per counter. With a single prime p the
@@ -186,6 +186,19 @@ classification splits.
   periodic and its cycle multiplies u by 1. **PER, DIV and REACH are
   decidable** in this class (informal; standard one-counter argument,
   likely folklore for FRACTRAN with one denominator prime; no source found).
+  **Lean (PER and DIV): `Collatz/polymaps/OnePrime.lean`.** The checked
+  version uses a certificate instead of the control automaton: a
+  multiplicative recurrence x_(t+P) = λ·x_t with λ·x_(t+i) ≡ x_(t+i)
+  (mod m) for i < P. Such a certificate forces x_(t+nP+i) = λ^n·x_(t+i),
+  so λ = 1 means periodic and λ ≥ 2 means unbounded (`search_correct`,
+  valid for every map commuting with class-preserving multiplications).
+  Every orbit in the class has a certificate (`cert_complete`): take times
+  at which e is minimal on the future and pigeonhole on
+  (u mod m, e if e < s, else s + (e − s) mod o), where p^(s+o) ≡ p^s
+  (mod m). `decidable_mulMap`: the Bool search over (t, P) terminates on
+  every positive start and its answers are correct. Hypotheses: a_r > 0,
+  p^(j_r) | a_r·x on class r, and p prime-like (p ∤ u, p ∤ v ⇒ p ∤ uv).
+  REACH remains informal.
 * **Affine branches** (additive constants allowed). This class contains
   3x+1 and all modulus-2 maps. We know of neither a universal example nor
   a decision procedure. Carelli 2026 proves his reachability conjecture

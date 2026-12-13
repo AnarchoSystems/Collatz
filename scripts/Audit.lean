@@ -76,6 +76,7 @@ import Collatz.polymaps.Polymaps
 import Collatz.polymaps.Decide
 import Collatz.polymaps.Universal
 import Collatz.polymaps.Linear
+import Collatz.polymaps.OnePrime
 #print axioms Collatz.no_short_cycles
 #print axioms Mirror.mirror_conjecture_false
 #print axioms Collatz.obstruction
@@ -520,3 +521,6 @@ import Collatz.polymaps.Linear
 #print axioms Collatz.Polymaps.lin_generic
 #print axioms Collatz.Polymaps.lin3_classification
 #print axioms Collatz.Polymaps.lin5_classification
+#print axioms Collatz.Polymaps.OnePrime.search_correct
+#print axioms Collatz.Polymaps.OnePrime.cert_complete
+#print axioms Collatz.Polymaps.OnePrime.decidable_mulMap
