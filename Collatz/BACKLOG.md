@@ -247,7 +247,7 @@ scopes; the two literature downloads above remain blocked on human access.
 
 ## Done
 
-* R13 (Claude Opus, this commit). `Collatz/polymaps/OnePrime.lean`:
+* R13 (Claude Opus, 0d21b1a). `Collatz/polymaps/OnePrime.lean`:
   multiplicative residue maps with one contraction prime have decidable
   PER and DIV (`decidable_mulMap`). Certificate x_(t+P) = λ·x_t with
   λ·x_(t+i) ≡ x_(t+i) (mod m); sound for any class-commuting map
