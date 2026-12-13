@@ -173,8 +173,9 @@ classification splits.
   Its residue u mod M (M the p-free part of the modulus, enlarged to see
   every exponent up to the modulus) evolves deterministically. Exponents
   of primes q ≠ p never decrease, so the information "v_q(u) ≥ s" is
-  monotone. The branch depends only on (u mod M, min(e, s)), and e moves
-  by bounded amounts. The orbit is therefore the run of a **deterministic
+  monotone. The branch depends only on (u mod M, min(e, s), e mod ord(p)),
+  where ord(p) is the order of p modulo the p-free part of the modulus, and
+  e moves by bounded amounts known to the control. The orbit is therefore the run of a **deterministic
   one-counter machine** with counter e. Such a run either revisits a
   configuration with e ≤ s (periodic), or eventually keeps e > s. In the
   latter case the control becomes periodic with drift δ ≥ 0 per period,
