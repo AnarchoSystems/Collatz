@@ -513,3 +513,4 @@ import Collatz.polymaps.Universal
 #print axioms Collatz.Polymaps.Universal.simulate
 #print axioms Collatz.Polymaps.Universal.halts_iff_fixed
 #print axioms Collatz.Polymaps.Universal.k_affine
+#print axioms Collatz.Polymaps.Universal.transfer_fixed

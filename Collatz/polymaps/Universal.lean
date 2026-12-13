@@ -430,4 +430,22 @@ theorem halts_iff_fixed {prog : Nat → Instr} {Q : Nat} (wf : WF prog Q) {c : C
             simp only [Nat.pow_zero, Nat.one_mul] at ht
             exact ⟨n, step_fixed wf v (enc_inj v' v ht)⟩
 
+/-! ## A concrete instance (non-vacuity of the hypotheses) -/
+
+/-- Move counter `a` into counter `b`, then halt. -/
+def transfer : Nat → Instr
+  | 0 => .dec false 1 2
+  | 1 => .inc true 0
+  | _ => .halt
+
+theorem transfer_wf : WF transfer 3 := by
+  intro q hq
+  rcases q with _ | _ | _ | q <;> simp [transfer] <;> omega
+
+/-- From `(0, 3, 0)` the machine halts, so the orbit of `enc 3 (0,3,0) = 145`
+under the quadratic-expansion map reaches a fixed point (it is `499`). -/
+theorem transfer_fixed :
+    ∃ t, T transfer 3 (iter (T transfer 3) (enc 3 (0, 3, 0)) t) = iter (T transfer 3) (enc 3 (0, 3, 0)) t :=
+  (halts_iff_fixed transfer_wf (c := (0, 3, 0)) (show 0 < 3 by decide)).1 ⟨7, rfl⟩
+
 end Collatz.Polymaps.Universal
