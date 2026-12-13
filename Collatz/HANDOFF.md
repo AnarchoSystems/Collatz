@@ -38,9 +38,15 @@ many distinct primes give no positive density bound.
 
 ## Other checked lines, newest first
 
+* **Question 3 closed** (R6, Astra). [Every progression](../obstructions/HORIZON.md#every-progression)
+  has a witness within 48d² + floor(log₂ x) steps for every target
+  prime to 3. Optional Mathlib `Collatz.Steer.uniform_time_all` and
+  `uniform_height` have no external hypotheses. Next test the minimum
+  height as depth increases (R8). Separate witnesses need not merge.
+
 * [Ternary unit classes](../obstructions/HORIZON.md#ternary-unit-classes)
   (R5, Astra). `Steer.uniform_time_ternary` handles q·3^k and x prime
-  to 3 with a logarithmic offset cost. R6 can apply it after forcing
+  to 3 with a logarithmic offset cost. R6 applies it after forcing
   one odd step, since the image of an odd input is prime to 3.
 
 * [All moduli coprime to six](../obstructions/HORIZON.md#all-moduli-coprime-to-six)
@@ -61,7 +67,7 @@ many distinct primes give no positive density bound.
 * [Explicit steering, H1](../obstructions/HORIZON.md#h1-steering-by-sumsets-of-a-multiplicative-subgroup):
   `Collatz.Steer.uniform_time_level` (optional Mathlib) gives an explicit
   T in `uniform_time` for prime d = q ≥ 5, unless ord_q(4) is a power
-  of 3, via Cauchy–Davenport at 3-adic level v₃(ord_q 4). Partial progress on open statement 3; not a separator.
+  of 3, via Cauchy–Davenport at 3-adic level v₃(ord_q 4). R6 supersedes the restriction on q.
 
 * [Ternary bands and ordered cycle states](RANGE.md): M ≥ 3m+5 for
   nontrivial cycles unconditionally; M > 3.005m, √t upward crossings
@@ -185,7 +191,7 @@ minimum above L·b, and one b serving all prefixes with a count.
 * **Least-b search.** Brute force for t ≤ 20 only shows b ≤ 233. The
   heuristic growth 2^(0.05t) is out of reach.
 * **D2 steering.** τ ≈ log_{4/3} q, at the equidistribution rate.
-  `uniform_time` is non-constructive.
+  The explicit R6 bound still permits distinct ancestors.
 
 ## Strongest open statements
 
@@ -193,7 +199,6 @@ minimum above L·b, and one b serving all prefixes with a count.
 2. A property P of words with D ∣ C(w) that is false for some word in
    every fiber b < D, for infinitely many (t,a). It must survive the
    3x−1 mirror test, where complete cancellation happens at b = −1.
-3. An explicit T in `uniform_time`, via a constructive `no_block`.
 
 ## Delegation
 

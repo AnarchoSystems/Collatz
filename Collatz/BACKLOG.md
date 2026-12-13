@@ -122,7 +122,7 @@ the literature map and handoff, separating claims from verified results.
 
 These are bounded starting points, not claimed results or invitations to
 external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. Three credible tasks are listed; capacity
+leased or blocked when appropriate. Two credible tasks are listed; capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 * **R4** (`steer/level-hypothesis`): In the optional Mathlib project,
@@ -132,13 +132,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   generalized Lean lemma with `bash scripts/check-sieve.sh` and an audit
   entry, or record the precise missing library lemma. This formalizes a
   premise, not a cycle or escape separator.
-
-* **R6** (`steer/prefix-extension`): Given a time bound for unit
-  starting classes modulo q·3^k as in R5, reduce general progressions
-  2^a·3^k·q to these by a fixed forward prefix. Use `Core.lean` affine
-  transport through a steps, then force an odd input if the class is
-  divisible by 3. Track the resulting exponent and offset explicitly.
-  The R5 bound may enter as a parameter. Check the q=1 boundary.
 
 * **R8** (`steer/height-time`): Measure the smallest ancestor in
   each residue class as a function of depth, including later improvements
@@ -150,13 +143,12 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 ## Leased or blocked reserve
 
-* **R5** [in progress: Astra, 2026-12-13] (`steer/ternary-extension`): Extend R7 to progressions of
-  modulus q·3^k with starting class prime to 3. Raise the ready level
-  to at least k, then prepend a prescribed number of doublings to match
-  the unit class modulo 3^k, compensating modulo q before steering.
-  Use `coprime_ready` and `mixed_period` in Mixed.lean. At levels j ≥ i
-  choose the lift exponent divisible by n·3^j to preserve q. Include
-  the final lift above x in the time bound.
+* **R6** [in progress: Astra, 2026-12-13] (`steer/prefix-extension`): Given a time bound for unit
+  starting classes modulo q·3^k as in R5, reduce general progressions
+  2^a·3^k·q to these by a fixed forward prefix. Use `Core.lean` affine
+  transport through a steps, then force an odd input if the class is
+  divisible by 3. Track the resulting exponent and offset explicitly.
+  The R5 bound may enter as a parameter. Check the q=1 boundary.
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
@@ -165,7 +157,7 @@ scopes; the two literature downloads above remain blocked on human access.
 
 * H1 (obstructions/HORIZON.md): extend the explicit steering bound.
   R7 handles all q coprime to six in optional Mathlib. Open items include
-  - R5 and R6 for extra powers of 3 and 2,
+  - R6 for the forward prefix after R5,
   - a Lean proof that i = v₃(ord_q 4) satisfies the level hypothesis
     (cyclic-group gcd argument; only paper and decide instances so far).
   Not a separator: it holds for the mirror and +5 too.
@@ -223,6 +215,9 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R5 (Astra, d1919b0). [Ternary unit classes](../obstructions/HORIZON.md#ternary-unit-classes)
+  via `uniform_time_ternary`, including pure powers of three.
 
 * R7 (Astra, 7a16256). [All moduli coprime to six](../obstructions/HORIZON.md#all-moduli-coprime-to-six)
   via `uniform_time_coprime`. Seeding each gcd class avoids synchronizing

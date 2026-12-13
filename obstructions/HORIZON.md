@@ -21,6 +21,7 @@ connections give something concrete:
   for composite moduli under a unit condition. [R2](#exceptional-primes)
   handles the exceptional primes by restoring one ternary digit.
   [R7](#all-moduli-coprime-to-six) combines the moves for all q coprime to six.
+  [R6](#every-progression) gives an explicit bound for every progression.
 * **H2, wave primes.** [The first pair](../Collatz/MOVING.md#wave-primes)
   excludes finite support on escape under abc at arbitrary wave heights.
 
@@ -115,8 +116,8 @@ readiness constraint couples the choices.
 prime and, at level 0, 3 ∤ ord_q(4) (the level-i version removes this
 except when ord_q(4) is a power of 3). For 3 | ord_q(4) the coset depends on y mod 9,
 and the unrolled set is not a plain sumset. The data still cover all
-residues (q = 7, 13, 19, …). The 2- and 3-parts of d still need
-the existing `strip`/`strip3` handling. (3) The mirror shares the
+residues (q = 7, 13, 19, …). R5 and R6 below handle
+the 2- and 3-parts of d. (3) The mirror shares the
 residue argument. For +5 see the coprimality qualification below.
 
 ### Composite steering
@@ -290,6 +291,51 @@ They check the lifting and doubling arithmetic only. For +5 at q = 25
 the supplied residue need not be reachable from the target, as R1
 explains. The unit constraint on x is needed by the doubling step.
 No conclusion about cycles or escape follows from hitting a class.
+
+### Every progression
+
+R6, Astra, 2026-12-13. [Uniform.lean](../optional/sieve/Sieve/Uniform.lean)
+closes handoff question 3 in optional Mathlib. For **every** x ≥ 0,
+d > 0 and m with 3 ∤ m, `Collatz.Steer.uniform_time_all` gives j,t ≥ 0
+with
+
+    T^t(x + dj) = m,     t ≤ 48d² + floor(log₂ x).
+
+Lean sets log₂ 0 = 0. No period, coprimality condition on d or conjectural
+input remains. This supplies a formula for the time in the Std existence
+theorem without changing its proof. The construction uses classical
+existence arguments and does not provide an efficient search algorithm.
+
+Write d = 2^a q 3^k with gcd(q,6) = 1. The images of x and x+d after
+a steps differ by an odd number, by `Collatz.affine`. Choose b in {0,1}
+so y = x+db has odd image. One more step gives u = T^(a+1)(y) prime
+to three. For s the number of odd inputs in those a+1 steps,
+
+    T^(a+1)(x + d(b+2j)) = u + q 3^(k+s) j.
+
+Apply R5 to this last progression. To bound its time use s ≤ a+1,
+q·3^k·3^a ≤ d² and a+1 ≤ d. The prefix grows by at most 2 per step,
+so floor(log₂ u) ≤ floor(log₂ x)+d+a+1. Together these give the
+displayed bound. This includes d = 1, x = 0 and pure powers of either
+two or three.
+
+**Height and limitations.** Each inverse step at most doubles, hence
+`uniform_height` bounds the same witness by 2^(48d²)·max(x,1)·m.
+For target 1, `time_lower_one` gives floor(log₂ x) ≤ t for every
+witness. Thus the dependence on the offset is sharp up to an additive
+constant for fixed d. The dependence on d leaves a large gap to D2's
+finite data. Reaching a good target and reaching a hypothetical bad
+target may use different j. This allows both a disjoint cycle and an
+escaping component. There is no forced merger.
+
+[Prefix controls](../scripts/steer_prefix.py) check x = 0,…,64,
+d = 1,…,128, j in {0,1,2,17} for translations +1, −1 and +5. The
+prefix identity passes in all cases. For the mirror the odd image is
+still prime to three, and the same residue operations work on paper.
+For +5, taking d = 5 and x = 0 preserves divisibility by 5 forever,
+so the full conclusion fails for m = 1. The distinction occurs in
+steering modulo 5, where the swap difference loses its unit factor.
+The Lean time theorem concerns +1 alone.
 
 ## H2. Divergence and S-unit equations (Verger-Gaugry)
 

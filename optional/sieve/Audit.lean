@@ -67,3 +67,9 @@ import Sieve
 #print axioms Collatz.Steer.raise_ready
 #print axioms Collatz.Steer.turn_unit
 #print axioms Collatz.Steer.uniform_time_ternary
+#print axioms Collatz.Steer.prefix_unit
+#print axioms Collatz.Steer.prefix_cost
+#print axioms Collatz.Steer.uniform_time_all
+#print axioms Collatz.Steer.ancestor_height
+#print axioms Collatz.Steer.uniform_height
+#print axioms Collatz.Steer.time_lower_one

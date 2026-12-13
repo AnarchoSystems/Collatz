@@ -294,7 +294,11 @@ second ingredient sensitive to the sign.
 
 ### D2. Quantify steering in a growing modulus
 
-**Explicit partial bounds.** See [H1](../obstructions/HORIZON.md#composite-steering)
+**Explicit time solved in optional Mathlib.** [R6](../obstructions/HORIZON.md#every-progression)
+gives 48d² + floor(log₂ x) for every progression, including x = 0
+with Lean's convention. The height bound is exponential in d².
+
+**Intermediate bounds.** See [H1](../obstructions/HORIZON.md#composite-steering)
 for checked prime and composite cases, including the obstruction for
 two fixed affine maps. [R2](../obstructions/HORIZON.md#exceptional-primes)
 handles prime moduli with ord_q(4) a power of three.
@@ -309,14 +313,10 @@ reverse BFS. Results for 5 ≤ q < 3000 coprime to 6 and m ∈ {1,5,7}:
 τ − log_{4/3} q lies in [−17, +9.3] with mean in [−1.7, 0.5]. The smallest
 multiple at that first depth has size at most q^2.75 for q > 100. So steering costs about
 the depth at which the inverse tree has q elements: equidistribution,
-not better. `uniform_time` gives no explicit T, because `family` argues
-by contradiction. R7 bypasses `no_block` for q coprime to six. The collision step (same integer, not just the same residue)
-is untouched.
+not better. The general upper bound for x = 0 is 48q².
 
-Fix a target m coprime to 3. Define the first time a multiple of q
-can reach m. Extract an explicit upper bound from uniform_time
-and compare with reverse breadth-first search for small q. Keep
-the maximum ancestor size as a second cost. Try steering one bad
+R8 will measure when later hits reduce the minimum ancestor height.
+Try steering one bad
 ancestor and one known good ancestor into the same short interval.
 Reaching the same residue is insufficient. A useful collision must
 force the same integer or a proved merger before the budget expires.
