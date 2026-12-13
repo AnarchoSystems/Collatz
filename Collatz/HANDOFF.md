@@ -29,16 +29,10 @@ minimum above L·b, and one b serving all prefixes with a count.
 
 ## Promising
 
-* **F2, entropy A5 (frontier).** Classes of mixed 2-slots with bounded
-  gaps plus a generalized `block_large` would raise A5's exponent from
-  1/8 to a 2^(−o(t)) fraction of each prefix's completions (uniform
-  exponent ≈ 0.747; per-prefix H₂(φ) is impossible, see QUEUE F2) while
-  keeping its quantifiers. Checked: the chain lemma
-  (`chain_large`), the affine slot formula (`Slots.correction_fill`)
-  the class hit bound (`class_hits`), the class large-prime count
-  (`class_large`), `core_abstract` and the per-class sieve
-  (`class_sieve`). Next: step 2 (most completions lie in classes with
-  many bounded-gap runs) and the sum over classes via `frame`.
+* **F2, entropy A5: checked per block length c** (`SieveProof.entropy`).
+  Exponent → the per-prefix cap ≈ 0.747 as c → ∞ (0.358 at c = 2,
+  against A5's 1/8). Open: c growing with t (c-uniform constants), and a
+  Lean proof that #classes is the binomial C(Nc, a−s−N).
 * **F1 (routine).** The asymptotic form of `fiber_count`.
 * **Separators.** Use the fiber view in STRATEGY.md. A b = 1 property
   counts only if some fiber b < D lacks it. The open target is a
@@ -70,6 +64,5 @@ minimum above L·b, and one b serving all prefixes with a count.
 
 * **Weaker models:** F1, F2 step 2 (counting classes with many runs), bridging to the Merle statements, B-section
   scripts, doc maintenance, the constructive rewrite of `no_block`.
-* **Frontier reasoning:** F2 final assembly (sum of `class_sieve` over the
-  pair classes of each prefix, parameters as in `Final.parameters`), and
+* **Frontier reasoning:** F2 with c growing with t, and
   separator search (open statement 2).

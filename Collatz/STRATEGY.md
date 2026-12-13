@@ -31,6 +31,7 @@ in the [obstruction index](../obstructions/README.md).
 | b ≡ r mod M, prefix, all values above L·b | `Combined.combined` (+ optional sieve) |
 | One b for **every** prefix of length ⌊t/8⌋ | `Combined.uniform` (+ sieve) |
 | …with at least 2^⌊t/8⌋/(5gt) distinct starts per prefix | `Combined.census`, `SieveProof.census` |
+| …with at least 2^N·C(Nc, a−s−N)/(5gt) starts per prefix (blocks of c+2; exponent → cap as c → ∞) | `SieveProof.entropy` |
 | Copy any cycle's residue data mod 2^(k−i)·m through k steps, from the same start | `Imitate.imitate` |
 | Append an arbitrarily long even tail keeping b mod M | `Pump.pump`, `Pump.increment` |
 

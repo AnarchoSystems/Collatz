@@ -299,4 +299,28 @@ theorem ones_cls_drop_le (c : Nat) (xs : List (List Bool)) (hc : ∀ x ∈ xs, x
     rw [show i + (d+1) = i + d + 1 by omega]
     rw [Nat.succ_mul]; omega
 
+theorem fill_bits (y : List Bool) (r : List Blk) (cs : List Bool) :
+    fill (y.map bit ++ r) cs = y ++ fill r cs := by
+  induction y with
+  | nil => rfl
+  | cons a y ih => simp [fill, ih]
+
+theorem len_bits (y : List Bool) (r : List Blk) : len (y.map bit ++ r) = y.length + len r := by
+  induction y with
+  | nil => simp
+  | cons a y ih => simp only [List.map, List.cons_append, len, ih, List.length_cons]; omega
+
+theorem len_cls (c : Nat) : ∀ xs : List (List Bool), (∀ x ∈ xs, x.length = c) →
+    len (cls xs) = xs.length*(c+2)
+  | [], _ => by simp [cls, len]
+  | x :: xs, h => by
+    simp only [cls, len, len_bits, List.length_cons]
+    rw [len_cls c xs (fun y hy => h y (List.mem_cons_of_mem _ hy)), h x (List.mem_cons_self ..),
+      Nat.succ_mul]; omega
+
+theorem count_zeros (k : Nat) : count (List.replicate k false) = 0 := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp [List.replicate_succ, count, ih]
+
 end Collatz.Slots

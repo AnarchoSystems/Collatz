@@ -209,6 +209,7 @@ import Collatz.Mirror
 #print axioms Collatz.Slots.correction_fill_inj
 #print axioms Collatz.Slots.slots_cls_getD
 #print axioms Collatz.Slots.fill_cls_inj
+#print axioms Collatz.Slots.len_cls
 #print axioms Collatz.Invariants.unit_denominator
 #print axioms Collatz.Exclusion.divides
 #print axioms Collatz.Exclusion.swap

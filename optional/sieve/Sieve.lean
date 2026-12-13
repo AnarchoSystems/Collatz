@@ -12,3 +12,4 @@ import Sieve.Abstract
 import Sieve.ClassSieve
 import Sieve.BlockSieve
 import Sieve.Positive
+import Sieve.Entropy
