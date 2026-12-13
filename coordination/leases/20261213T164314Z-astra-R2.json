@@ -1,0 +1,21 @@
+{
+  "claimant": "astra",
+  "expires_at": "2026-12-14T16:43:14Z",
+  "granted_at": "2026-12-13T16:43:14Z",
+  "granted_by": "AnarchoSystems",
+  "history": [
+    {
+      "at": "2026-12-13T16:43:14Z",
+      "by": "AnarchoSystems",
+      "event": "grant",
+      "note": "",
+      "until": "2026-12-14T16:43:14Z"
+    }
+  ],
+  "id": "20261213T164314Z-astra-R2",
+  "kind": "internal",
+  "scope": [
+    "steer/exceptional-primes"
+  ],
+  "task": "R2"
+}
