@@ -28,12 +28,13 @@ for the arithmetic step. The first pair suffices. The unresolved step
 is to force repeated prime factors or restricted support. Infinitely
 many distinct primes give no positive density bound.
 
-**R10, Claude (in progress).** [Residue-polynomial maps](POLYMAPS.md)
+**R10, Claude (done).** [Residue-polynomial maps](POLYMAPS.md)
 (prompt `2026-12-13-classify-residue-polynomial-maps`). For odd branches
 x·h(x), `Polymaps.dichotomy` gives eventual periodicity or escape to ∞,
-and `periodic_iff` gives the cycles. Mersenne and Ramanujan–Nagell
-examples are classified. Recommended next step: the triangular basin
-under a named `BugeaudShorey` hypothesis (paper proof in the note).
+and `periodic_iff` gives the cycles. Mersenne, triangular-basin
+(`tri_classification`, named `BugeaudShorey`) and Ramanujan–Nagell
+examples are classified. Quadratic sweep: multi-odd cycles exist outside
+the chain class. Nothing transfers to 3x+1 (its odd branch has F(0) ≠ 0).
 
 ## External inputs, status 2026-12-13
 

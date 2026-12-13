@@ -101,6 +101,37 @@ maps fail it the other way: their contractions divide by primes other than
 the modulus. The chain therefore needs both conditions; it says nothing
 about 3x+1 and is not a reduction of it.
 
+## Quadratic branches with the Terras property (item 4, numerical)
+
+Sweep `scripts/polymaps_quadratic.py`: T(2k) = k, T(2k+1) = a₂k² + a₁k + a₀
+with a₂ ∈ {2,4,6}, a₁ ∈ {−3,…,5} odd, 0 ≤ a₀ ≤ 7 (all 2-adic permutations
+by Rivest's criterion), starts 1 ≤ x < 3000, "escape" = exceeding 10⁸⁰
+within 4000 steps. Computational evidence only.
+
+* 119 maps (one with a negative value is skipped). In every map at least
+  97% of starts escape (minimum 2922 of 2999).
+* **Cycles with two or more odd letters do occur**, always with small
+  elements, e.g. a = (4,−1,5): 5 → 19 → 320 → … → 5 (F(19) = 2⁶·5), and
+  a = (6,3,7): 7 → 70 → 35 → 1792 = 2⁸·7. So the generic irrationality of
+  the 2-adic periodic point does not exclude integer cycles; they arise
+  where a small value happens to land on a 2-power multiple of an earlier
+  state. 15 of the 119 maps have one (starts < 3000).
+* Exactly four maps have more than two cycles, and all four are chain
+  maps, i.e. 2k+1 divides P(k): (2,1,0), (2,3,1), (2,5,2), (6,5,1), i.e.
+  x(x−1)/2, x(x+1)/2, x(x+3)/2, x(3x−1)/2. The last has the infinite
+  family y = (2^(2j+1)+1)/3 (8 cycles below 2·10⁴).
+
+**One-odd-letter cycles (folklore, informal deduction).** If the odd
+branch is a polynomial F with N·F ∈ ℤ[x], a cycle whose only odd element
+is y satisfies F(y) = 2^e·y, hence y ∣ N·F(0). So for F(0) ≠ 0 there are
+finitely many such cycles and they are found by a divisor check (3x+1:
+y ∣ 1; 3x−1: y = 1; this covers item 3, T(x) = x·h(x) + c, with y ∣ N·c).
+For F(0) = 0, F(x) = x·G(x), and one is in the chain class above whenever
+G is integer valued on odd x. The open difficulty in
+every class is the same as for 3x+1: cycles with several odd letters and
+proving escape of a specific orbit, which the chain invariant settles only
+when F(0) = 0.
+
 ## Proposed next investigations (bounded)
 
 1. Done: `tri_classification`.
@@ -111,7 +142,7 @@ about 3x+1 and is not a reduction of it.
 3. Break the chain minimally: T(x) = x·h(x) + c. For c ≠ 0 the chain
    fails; measure on examples how cycles reappear (this is where the
    3x+1 phenomena should start).
-4. Quadratic branches with the Terras property (e.g. 2k² + 3k + 1 is a
+4. (Answered numerically above: yes, such cycles exist.) Quadratic branches with the Terras property (e.g. 2k² + 3k + 1 is a
    2-adic permutation, giving T(x) = x(x+1)/2 — the triangular map is in
    this class). Test whether integer cycles of words with ≥ 2 odd letters
    exist beyond the chain class, where the periodic point is algebraic.

@@ -137,18 +137,8 @@ external contributors. Reserve a scope before starting; move a task to
 leased or blocked when appropriate. Capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
-* **R10** [in progress: Claude Opus, 2026-12-13] (`polymaps/divisor-chains`): first bounded investigation for
-  prompt `2026-12-13-classify-residue-polynomial-maps`. Classify cycles
-  and orbits of mod-2 residue-polynomial maps whose odd branch is
-  T(x) = x·h(x) (h integer valued on odd x): odd parts form a divisibility
-  chain, so cycles are the odd x with h(x) a power of 2 and every other
-  orbit is unbounded. Examples: h(x)=(x+1)/2 (cycles = Mersenne numbers),
-  h(x)=(x²+7)/8 (cycles = Ramanujan–Nagell solutions). Lean statement,
-  numerical checks, mirror, and the step that fails for 3x+1 and +5.
-  Progress (Claude, 2026-12-13): core done in Polymaps.lean and
-  POLYMAPS.md. Triangular basin done (`tri_classification`, under
-  `RamanujanNagell` and `BugeaudShorey`). Remaining: items 2–4 of
-  POLYMAPS.md "Proposed next investigations".
+* (empty; R10 done, see Done. Optional follow-up, low value for 3x+1:
+  POLYMAPS.md item 2, prime modulus p chain class.)
 
 ## Leased or blocked reserve
 
@@ -233,6 +223,14 @@ scopes; the two literature downloads above remain blocked on human access.
 
 ## Done
 
+* R10 (Claude Opus, cf930f8 and this commit). Residue-polynomial maps
+  (POLYMAPS.md, Polymaps.lean): divisor-chain class fully classified
+  (`dichotomy`, `periodic_iff`), Ramanujan–Nagell map and triangular map
+  basins (`rn_classification`, `tri_classification` under named
+  `RamanujanNagell`, `BugeaudShorey`). Quadratic Terras-property sweep:
+  multi-odd integer cycles exist; maps with many cycles are chain maps;
+  one-odd cycles satisfy y ∣ N·F(0). No transfer to 3x+1 (the chain
+  needs F(0) = 0).
 * R4 (Claude, this commit). `Steer.level_mem` and `Steer.uniform_time_v3`
   (optional Mathlib, SteerLevel.lean): the H1 membership holds at level
   v₃(ord_q 4) in any monoid, so every prime q ≥ 5 with ord_q(4) not a
