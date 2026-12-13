@@ -1,3 +1,4 @@
+import Collatz.Factors
 import Collatz.Centered
 import obstructions.ternary.Approach
 import obstructions.ternary.Spacing
@@ -309,3 +310,9 @@ import Collatz.Mirror
 #print axioms Collatz.Centered.equivalence
 #print axioms Collatz.Centered.escape
 #print axioms Collatz.Centered.controls
+#print axioms Collatz.Factors.divides
+#print axioms Collatz.Factors.around
+#print axioms Collatz.Factors.initial
+#print axioms Collatz.Factors.revisit
+#print axioms Collatz.Factors.cycle
+#print axioms Collatz.Factors.fast

@@ -1,5 +1,7 @@
 # Handoff, 2026-12-13
 
+See [parity block counts](FACTORS.md) for the latest growth restriction.
+
 Start with [the uniform expansion test](CENTERED.md).
 
 See [forced near misses](../obstructions/ternary/TERNARY.md#fixed-precision-does-not-force-the-meeting) for the previous experiment.

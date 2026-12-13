@@ -36,6 +36,10 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[Parity block counts](Collatz/FACTORS.md) force exponential lower growth
+on any escape with fewer than 4k length-k blocks at every large scale.
+How restrictive are the analogous bounds on primitive cycles?
+
 [Uniform expansion](Collatz/CENTERED.md) is equivalent to bounded
 backward values for a mirror recurrence driven by the ordinary parity
 sequence. Can this happen for a fixed positive integer? This is one
