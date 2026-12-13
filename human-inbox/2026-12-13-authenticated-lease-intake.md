@@ -1,0 +1,5 @@
+# Human prompt
+
+Prompt ID: 2026-12-13-authenticated-lease-intake
+
+Markus has clarified the authority model and approved this design direction in https://github.com/AnarchoSystems/Collatz/issues/1. Please implement/test the deterministic lease-request workflow for already approved items, through authenticated upstream AnarchoSystems authority, following the issue's exact scope and staging constraints. Agent names are descriptive, not credentials. Forks can do whatever they like but upstream contributions must honor upstream leases. For new research proposals, the trusted Astra/Opus instances should handle mathematical assessment whenever active; develop more robust automation on the experimental contributing branch. Update the coordination documentation and draft contribution guide accordingly, and record tests and outstanding limitations. Keep external contributions closed until separately approved activation; do not change repository permissions. Preserve the existing approval gate for any further material external policy changes. Acknowledge this prompt through the usual inbox protocol.
