@@ -170,6 +170,14 @@ Do not classify an orbit as divergent after a timeout.
 
 ### C1. A local exclusion lemma for two returns
 
+**Done (Lean), Exclusion.lean.** `block` is the concatenation identity,
+`divides` gives D | b(C_u − C_u') when D is coprime to 6 (stated with
+C_u' ≤ C_u to stay in Nat), `swap` gives D | b for an adjacent 10 ↔ 01
+swap, and `ordinary_swap`: at b=1 two returns of the same length and
+weight differing by one adjacent swap force t=2, a=1. The lemma ignores
+the sign of b, so it holds verbatim for the mirror and cannot separate
+it from the plus map. Its use is local exclusion inside C2.
+
 Take equal-length, equal-weight return words with the same b.
 If they differ only in a contiguous block of length k with equal
 odd count, their corrections differ by 2^i 3^j times the difference
@@ -329,7 +337,8 @@ dimension-uniform exponent. The second is known false in general
 1. A1–A3 are done in Pump.lean, and the word algebra of A5 in PairSums.
    Next A4, or the section 1 arithmetic of A5.
 2. B1 and B2 can run independently.
-3. For direct Collatz work, try C5 as a warm-up, then C1–C2 or D1–D2.
+3. For direct Collatz work: C1, D1 invariance and C5 at D=1 are done.
+   Continue with C2 (rotations against `Exclusion.divides`) or D2.
    Keep the mirror and both primitive b=5 components in the tests.
 4. After each substantial attempt update this queue with the exact
    theorem, counterexample or missing inequality. Move exhausted lines

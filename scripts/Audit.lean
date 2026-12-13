@@ -1,3 +1,4 @@
+import Collatz.Exclusion
 import Collatz.Invariants
 import Collatz.Pump
 import Collatz.PairSums
@@ -197,3 +198,6 @@ import Collatz.Mirror
 #print axioms Collatz.PairSums.coefficients
 #print axioms Collatz.Invariants.gcd_run
 #print axioms Collatz.Invariants.unit_denominator
+#print axioms Collatz.Exclusion.divides
+#print axioms Collatz.Exclusion.swap
+#print axioms Collatz.Exclusion.ordinary_swap
