@@ -36,6 +36,15 @@ and `periodic_iff` gives the cycles. Mersenne, triangular-basin
 examples are classified. Quadratic sweep: multi-odd cycles exist outside
 the chain class. Nothing transfers to 3x+1 (its odd branch has F(0) ≠ 0).
 
+**R11, Claude (in progress).** [Computability classification](polymaps/COMPUTABILITY.md)
+of residue-polynomial maps (prompt `2026-12-13-computability-perspective`).
+Affine hardness (Conway, Kurtz–Simon Π₂) transfers and degree adds no
+arithmetical complexity. In the chain class the dichotomy holds for every
+h, yet `halting_reduction` encodes halting with a computable h, while
+`decide_correct` decides when the power-of-two values of h are bounded.
+Open question Q1: can maps whose expanding branches are all superlinear
+be universal?
+
 ## External inputs, status 2026-12-13
 
 * `Diophantine.ABC q B`: **derived for every q** from the openai/math

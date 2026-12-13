@@ -132,6 +132,13 @@ every class is the same as for 3x+1: cycles with several odd letters and
 proving escape of a specific orbit, which the chain invariant settles only
 when F(0) = 0.
 
+## Computability classification
+
+See [COMPUTABILITY.md](COMPUTABILITY.md) (R11): arithmetical complexity,
+known undecidability, decidable subclasses, and the Lean contrast between
+the chain dichotomy and decision procedures (`halting_reduction`,
+`decide_correct`).
+
 ## Proposed next investigations (bounded)
 
 1. Done: `tri_classification`.

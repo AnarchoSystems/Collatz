@@ -73,6 +73,7 @@ import obstructions.least.Cut
 import obstructions.neighbors.Translate
 import Collatz.Mirror
 import Collatz.polymaps.Polymaps
+import Collatz.polymaps.Decide
 #print axioms Collatz.no_short_cycles
 #print axioms Mirror.mirror_conjecture_false
 #print axioms Collatz.obstruction
@@ -504,3 +505,7 @@ import Collatz.polymaps.Polymaps
 #print axioms Collatz.Polymaps.rn_classification
 #print axioms Collatz.Polymaps.tri_preimage
 #print axioms Collatz.Polymaps.tri_classification
+#print axioms Collatz.Polymaps.periodic_iff_chain
+#print axioms Collatz.Polymaps.decide_correct
+#print axioms Collatz.Polymaps.rn_decidable
+#print axioms Collatz.Polymaps.halting_reduction
