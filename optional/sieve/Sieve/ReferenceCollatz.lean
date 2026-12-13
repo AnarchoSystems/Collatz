@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Data.Nat.Parity
+import Mathlib.Logic.Function.Iterate
 import Collatz.Core
 
 /- Reference: google-deepmind/formal-conjectures, FormalConjectures/Wikipedia/CollatzConjecture.lean,
@@ -34,10 +35,10 @@ theorem forward (n : ℕ) (h : Collatz.ReachesOne n) :
     obtain ⟨m, hm⟩ := ih
     by_cases he : n % 2 = 0
     · refine ⟨m+1, ?_⟩
-      rw [Function.iterate_succ_apply', even_step n he]
+      rw [Function.iterate_succ_apply, even_step n he]
       exact hm
     · refine ⟨m+1+1, ?_⟩
-      rw [Function.iterate_succ_apply', Function.iterate_succ_apply', odd_step n he]
+      rw [Function.iterate_succ_apply, Function.iterate_succ_apply, odd_step n he]
       exact hm
 
 theorem backward (m n : ℕ) (h : collatzStep^[m] n = 1) :
@@ -51,17 +52,17 @@ theorem backward (m n : ℕ) (h : collatzStep^[m] n = 1) :
       exact .one
     | succ k =>
       by_cases he : n % 2 = 0
-      · rw [Function.iterate_succ_apply', even_step n he] at h
+      · rw [Function.iterate_succ_apply, even_step n he] at h
         exact .back (ih k (by omega) _ h)
       · cases k with
         | zero =>
           have hn : ¬ Even n := by
             rintro ⟨j, hj⟩
             omega
-          simp [Function.iterate_succ_apply', collatzStep, hn] at h
+          simp [collatzStep, hn] at h
           omega
         | succ k =>
-          rw [Function.iterate_succ_apply', Function.iterate_succ_apply', odd_step n he] at h
+          rw [Function.iterate_succ_apply, Function.iterate_succ_apply, odd_step n he] at h
           exact .back (ih k (by omega) _ h)
 
 theorem equivalent : Collatz.Conjecture ↔ Statement := by
