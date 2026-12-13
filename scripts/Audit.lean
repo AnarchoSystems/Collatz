@@ -502,3 +502,5 @@ import Collatz.Polymaps
 #print axioms Collatz.Polymaps.tri_periodic
 #print axioms Collatz.Polymaps.rn_periodic
 #print axioms Collatz.Polymaps.rn_classification
+#print axioms Collatz.Polymaps.tri_preimage
+#print axioms Collatz.Polymaps.tri_classification

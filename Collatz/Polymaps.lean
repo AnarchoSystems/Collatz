@@ -12,7 +12,10 @@ chain. Consequences, all with no external hypotheses:
 * the triangular map `h x = (x+1)/2` has exactly the Mersenne cycles;
 * the map `h x = (x^2+7)/8` has exactly five cycles and the orbit of `x`
   is bounded iff the odd part of `x` is 1, 3, 5, 11 or 181, under the
-  named hypothesis `RamanujanNagell` (Nagell 1948).
+  named hypothesis `RamanujanNagell` (Nagell 1948);
+* the orbit of `x` under the triangular map is bounded iff the odd part of
+  `x` is a Mersenne number or 5 (`tri_classification`), under
+  `RamanujanNagell` and the named hypothesis `BugeaudShorey` (2001).
 -/
 
 namespace Collatz.Polymaps
@@ -344,6 +347,142 @@ theorem rn_classification (RN : RamanujanNagell) {x : Nat} (pos : 0 < x) :
       rcases small_divisors per dv with h1 | h2
       · exact hc (Or.inl h1)
       · exact hc (by rw [show c = orbit rn x n from h2]; exact per)
+    · exact esc
+
+/-! ## The basin of the triangular map
+
+Under the named inputs `RamanujanNagell` and `BugeaudShorey`, the orbit of
+`x > 0` under `T x = x(x+1)/2` (odd `x`) is eventually periodic iff the odd
+part of `x` is a Mersenne number or 5; every other orbit tends to infinity.
+-/
+
+/-- Bugeaud–Shorey (J. reine angew. Math. 539, 2001; Le–Soydan survey,
+arXiv 2001.09617, Thm 2.1(iv)): for `D = 2^r - 1` with `r ≥ 4` the
+equation `x^2 + D = 2^n` has only the solutions `x = 1` and
+`x = 2^(r-1) - 1`. Stated with `r = k + 4` and without subtraction. -/
+def BugeaudShorey : Prop :=
+  ∀ k x n : Nat, x^2 + 2^(k+4) = 2^n + 1 → x = 1 ∨ x + 1 = 2^(k+3)
+
+/-- The two listed solutions do solve the equation (so the hypothesis
+is not vacuous in its conclusion). -/
+theorem bugeaudShorey_solutions (k : Nat) :
+    1^2 + 2^(k+4) = 2^(k+4) + 1 ∧
+    (2^(k+3) - 1)^2 + 2^(k+4) = 2^(2*k+6) + 1 := by
+  refine ⟨by omega, ?_⟩
+  have p : 0 < 2^(k+3) := Nat.two_pow_pos _
+  have e1 : 2^(k+4) = 2 * 2^(k+3) := by rw [Nat.pow_succ]; omega
+  have e2 : 2^(2*k+6) = 2^(k+3) * 2^(k+3) := by rw [← Nat.pow_add]; congr 1; omega
+  rw [e1, e2, Nat.pow_two]
+  obtain ⟨a, ha⟩ : ∃ a, 2^(k+3) = a + 1 := ⟨2^(k+3) - 1, by omega⟩
+  rw [ha, Nat.add_sub_cancel]
+  simp only [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul]; omega
+
+/-- `n` is a Mersenne number (including `0 = 2^0 - 1`). -/
+def Mersenne (n : Nat) : Prop := ∃ e, n + 1 = 2^e
+
+/-- The algebraic identity behind the reduction: if `d + 1 = P u` and
+`d u + 1 = 2^E` then `(2d+1)^2 + 4P = 4P·2^E + 1`. -/
+theorem tri_identity {d P u E : Nat} (hd : d + 1 = P * u) (hE : d * u + 1 = 2^E) :
+    (2*d+1)^2 + 4*P = 4*P*2^E + 1 := by
+  rw [← hE, Nat.pow_two]
+  have : 4*P*(d*u+1) = 4*d*(P*u) + 4*P := by
+    rw [Nat.mul_add, Nat.mul_one, Nat.mul_comm d u, ← Nat.mul_assoc, Nat.mul_assoc 4 P u,
+      Nat.mul_comm (4*(P*u)) d, ← Nat.mul_assoc d 4, Nat.mul_comm d 4]
+  rw [this, ← hd]
+  simp only [Nat.add_mul, Nat.mul_add, Nat.mul_one, Nat.one_mul]
+  have : 2*d*(2*d) = 4*d*d := by
+    rw [Nat.mul_mul_mul_comm, Nat.mul_assoc 4]
+  have h2 : 2*d*1 = 2*d := Nat.mul_one _
+  omega
+
+/-- **Key step.** If an odd non-Mersenne `d` is mapped to a point with Mersenne
+odd part, then `d = 5`. -/
+theorem tri_preimage (RN : RamanujanNagell) (BS : BugeaudShorey) {d : Nat}
+    (hd : d % 2 = 1) (nm : ¬ Mersenne d) (hm : Mersenne (oddPart (T tri d))) : d = 5 := by
+  obtain ⟨E, hE⟩ := hm
+  rw [oddPart_T_odd tri hd] at hE
+  have tpos : 0 < tri d := tri_pos d hd
+  obtain ⟨w, hw, hu⟩ := decomp (tri d) tpos
+  have t2 : tri d * 2 = d + 1 := by unfold tri; omega
+  have d1 : d + 1 = 2^(w+1) * oddPart (tri d) := by
+    rw [Nat.pow_succ, Nat.mul_comm (2^w) 2, Nat.mul_assoc]; omega
+  have id := tri_identity d1 hE
+  rcases w with _ | w
+  · -- 4P = 8: the Ramanujan–Nagell equation
+    have : (2*d+1)^2 + 7 = 2^(E+3) := by
+      have a : 4 * 2^(0+1) = 8 := by decide
+      have b : 2^(E+3) = 8 * 2^E := by rw [Nat.pow_add]; omega
+      rw [a] at id; omega
+    rcases RN _ _ this with h | h | h | h | h
+    · omega
+    · exfalso; apply nm; exact ⟨1, by omega⟩
+    · omega
+    · omega
+    · omega
+  · -- 4P = 2^(w+4) with w + 4 ≥ 4: Bugeaud–Shorey
+    have e : 4 * 2^(w+1+1) = 2^(w+4) := by
+      rw [show w + 4 = (w+1+1) + 1 + 1 from rfl, Nat.pow_succ, Nat.pow_succ]; omega
+    rw [e, Nat.mul_comm (2^(w+4)), ← Nat.pow_add] at id
+    rcases BS w _ _ id with h | h
+    · omega
+    · exfalso; apply nm
+      refine ⟨w+2, ?_⟩
+      rw [show w + 3 = (w+2) + 1 by omega, Nat.pow_succ] at h; omega
+
+theorem divisors_five {d : Nat} (hd : d ∣ 5) : d = 1 ∨ d = 5 :=
+  (by decide : ∀ d < 6, 5 % d = 0 → d = 1 ∨ d = 5) d
+    (Nat.lt_succ_of_le (Nat.le_of_dvd (by decide) hd)) (Nat.mod_eq_zero_of_dvd hd)
+
+/-- Any point of the orbit with Mersenne odd part forces the start to have
+Mersenne odd part or odd part 5. -/
+theorem tri_backward (RN : RamanujanNagell) (BS : BugeaudShorey) {x : Nat} (n : Nat)
+    (hm : Mersenne (oddPart (orbit tri x n))) :
+    Mersenne (oddPart x) ∨ oddPart x = 5 := by
+  induction n with
+  | zero => exact Or.inl hm
+  | succ n ih =>
+    by_cases prev : Mersenne (oddPart (orbit tri x n))
+    · exact ih prev
+    · rw [orbit] at hm
+      by_cases ev : orbit tri x n % 2 = 0
+      · rw [T_even tri ev, oddPart_even ev] at hm; exact absurd hm prev
+      · have od : orbit tri x n % 2 = 1 := by omega
+        rw [oddPart_odd od] at prev
+        have five := tri_preimage RN BS od prev hm
+        have dv := chain_orbit tri x 0 n (Nat.zero_le _)
+        rw [oddPart_odd od, five] at dv
+        rcases divisors_five dv with h | h
+        · exact Or.inl ⟨1, by simp [orbit] at h; omega⟩
+        · exact Or.inr h
+
+/-- **Complete orbit classification of the triangular map** under
+`RamanujanNagell` and `BugeaudShorey`: the orbit of `x > 0` is eventually
+periodic iff the odd part of `x` is a Mersenne number or 5; otherwise it
+tends to infinity. -/
+theorem tri_classification (RN : RamanujanNagell) (BS : BugeaudShorey) {x : Nat}
+    (pos : 0 < x) :
+    let c := oddPart x
+    ((Mersenne c ∨ c = 5) → ∃ n p, 0 < p ∧ orbit tri x (n + p) = orbit tri x n) ∧
+    (¬ (Mersenne c ∨ c = 5) → ∀ B, ∃ N, ∀ m, N ≤ m → B < orbit tri x m) := by
+  intro c
+  obtain ⟨e, he, ho⟩ := decomp x pos
+  have reach : orbit tri x e = c := by
+    conv => lhs; rw [he]
+    exact halvings tri _ e
+  constructor
+  · rintro (hc | hc)
+    · obtain ⟨p, pp, hpp⟩ := (tri_periodic ho).2 hc
+      exact ⟨e, p, pp, by rw [orbit_add, reach, hpp]⟩
+    · -- 5 ↦ 15 = 2^4 - 1
+      have : orbit tri c 1 = 15 := by rw [hc]; decide
+      obtain ⟨p, pp, hpp⟩ := (tri_periodic (y := 15) (by decide)).2 ⟨4, by decide⟩
+      exact ⟨e + 1, p, pp, by rw [orbit_add, orbit_add tri x e 1, reach, this, hpp]⟩
+  · intro hc
+    rcases dichotomy tri_pos pos with ⟨n, f, hy, hf⟩ | esc
+    · exfalso
+      have per := (tri_periodic hy).1 ⟨1 + f, by omega, returns tri hy hf⟩
+      rw [← oddPart_odd hy] at per
+      exact hc (tri_backward RN BS n per)
     · exact esc
 
 end Collatz.Polymaps

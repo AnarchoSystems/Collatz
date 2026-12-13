@@ -146,9 +146,9 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   h(x)=(x²+7)/8 (cycles = Ramanujan–Nagell solutions). Lean statement,
   numerical checks, mirror, and the step that fails for 3x+1 and +5.
   Progress (Claude, 2026-12-13): core done in Polymaps.lean and
-  POLYMAPS.md. Remaining: the triangular basin `oddPart x` Mersenne or 5
-  in Lean, under a `BugeaudShorey` hypothesis (algebra in POLYMAPS.md),
-  then items 2–4 of POLYMAPS.md "Proposed next investigations".
+  POLYMAPS.md. Triangular basin done (`tri_classification`, under
+  `RamanujanNagell` and `BugeaudShorey`). Remaining: items 2–4 of
+  POLYMAPS.md "Proposed next investigations".
 
 ## Leased or blocked reserve
 

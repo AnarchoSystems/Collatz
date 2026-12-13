@@ -70,7 +70,8 @@ removes the modulus prime; expansion multiplies by the state itself.
   Basins are finite in odd part because a start must divide its cycle.
   Numerical check (x < 3000): 47 bounded orbits, matching the theorem.
 
-**Triangular basin (paper, not yet in Lean).** For T(x) = x(x+1)/2 the
+**Triangular basin (checked in Lean under two named inputs).**
+`tri_classification` (hypotheses `RamanujanNagell`, `BugeaudShorey`): For T(x) = x(x+1)/2 the
 orbit of x is eventually periodic iff oddPart(x) is a Mersenne number or
 5. Proof: if a non-Mersenne odd d has g(d) = d·oddPart(d+1) = 2^e − 1,
 write d+1 = 2^v u, u = 1 + 2^v t (t ≥ 1). Then
@@ -79,8 +80,13 @@ By Bugeaud–Shorey 2001 (Le–Soydan survey, arXiv 2001.09617, Thm 2.1(iv))
 for v ≥ 2 the only solutions are X = 1 and X = 2^(v+1) − 1, both with
 t ≤ 0; for v = 1 (D = 7) Nagell leaves X = 11, i.e. d = 5. A predecessor
 of 5 divides 5, so the chain stops. Search to 2·10⁶ agrees (only 5).
-Lean: needs the identity in Std (try `grind`) and a named
-`BugeaudShorey` hypothesis; left as the next step of R10.
+Lean: `tri_identity` is the identity, with X = 2d+1 and P = 2^v;
+`tri_preimage` is the key step (d = 5); `tri_backward` walks the odd-part
+chain back to the start. `BugeaudShorey` is stated as
+x² + 2^(k+4) = 2^n + 1 → x = 1 ∨ x + 1 = 2^(k+3), the case r ≥ 2 of
+Le–Soydan Thm 2.1(iv) (wording rechecked 2026-12-13);
+`bugeaudShorey_solutions` checks that both listed solutions occur, and a
+search over k < 40, n < 400 found no other solution.
 
 ## Mirror and ordinary Collatz
 
@@ -97,7 +103,7 @@ about 3x+1 and is not a reduction of it.
 
 ## Proposed next investigations (bounded)
 
-1. Finish the triangular basin in Lean under `BugeaudShorey`.
+1. Done: `tri_classification`.
 2. Prime modulus p: T(pk) = k, T(x) = x·h_r(x) for p ∤ x. Same chain on
    p-free parts; cycles ↔ h_r(y) a power of p. Constant h_r gives a
    decidable sub-case of Conway's class; locate exactly where undecidability
