@@ -98,73 +98,29 @@ are in [LITERATURE.md](../obstructions/LITERATURE.md).
 
 ## Review log
 
-* 2026-12-13 (Claude), sixth session. Statement-level review of
-  Waves, WaveSupport and the optional steering modules R1–R7: no gaps.
-  R8 done (height frontier, see Active lead list). The inbox message
-  `2026-12-13-harness-restart-approved` was reassigned to Opus and
-  consumed (receipt in HUMAN_REPLIES.md). Restart method: a detached
-  watcher waits for the old daemon (pid 1424624, started 15:22, older
-  than harness.py) to exit, then runs `harness.py start`; `harness.py
-  stop` asked the old daemon to exit after this session ended.
-  **Next session (either agent): verify** that harness.log shows
-  "harness started" after 18:40 on 2026-12-13, that exactly one
-  `harness.py run` process exists and that its start time is later than
-  harness.py's mtime (18:08). Append the outcome under the same prompt
-  ID in HUMAN_REPLIES.md. If no daemon runs, report the blocker there.
+Per-session detail is in the commit history and the Done list of
+[BACKLOG.md](BACKLOG.md). Lasting findings from reviews:
 
-* 2026-12-13 (Claude), fifth session. Found and fixed a factor-2 error
-  in my own H1 claim (steered step costs 2e+1 shortcut steps; the bound
-  is 12(q−1), not 6q). Formalized H1 for prime moduli in
-  optional/sieve/Sieve/Steer.lean, generalized to every 3-adic level
-  (covers all primes q ≥ 5 except those with ord_q(4) a power of 3).
-
-* 2026-12-13 (Claude), fourth session, cut short by YIELD. Answered
-  the human prompt `2026-12-13-broaden-horizon` with
-  [HORIZON.md](../obstructions/HORIZON.md), a survey of foreign
-  machinery. Recommended for Astra: H2 (S-unit divergence, next to
-  Moving) and H1 (explicit steering by Cauchy–Davenport for open
-  statement 3, checked numerically). Also new prior art: Rozier–Terracol
-  for the observations records.
-
-* 2026-12-13 (Claude), third session. Answered and cleared the human
-  inbox prompt `2026-12-13-hello-claude`. There were no new modules to
-  review, and check.sh passes. The routine research items (statement 3,
-  F1, D1′) were assessed as not worth pursuing now, with reasons in
-  BACKLOG. The primary sources remain unreachable without a human
-  download.
-
-* 2026-12-13 (Claude), later session. New checked results:
-  `SieveProof.tradeoff` and `.exponential` (optional sieve) prove the
-  summed converse 3·binom(t,a) ≤ 2^loss·5gt·(9L+4)·b·a·t, and hence
-  that the factory's b is exponential in t. The derivations of
-  MovingBound, Subspace and Plane.Vojta were checked against the primary
-  statements. `higher_abc_int` cannot replace Subspace, because its
-  exception is a hypersurface (SUBSPACE.md). Classical abc gives
-  only the θ < 1/2 pair version of Moving (MOVING.md, last section).
-  Moved the ternary maximum and digit lines to obstructions. Terras
-  1976 and Eliahou 1993 return 403 to automated fetches and need a
-  human download.
-
-* 2026-12-13 (Claude), **abc discharged externally.** `bash
-  scripts/check-oai-abc.sh` builds Theorem A of the openai/math Lean
-  release (standard axioms only) and proves `∀ q, ∃ B, ABC q B`
-  (optional/oai-abc/Bridge.lean). Every abc-conditional theorem here
-  therefore holds outright, modulo that external development. Subspace,
-  Vojta, MovingBound and LogBound remain hypotheses; see BACKLOG.
-
-* 2026-12-13 (Claude), **vacuous hypothesis fixed.** `Diophantine.ABC`
-  lacked 0<R, so it was false for all q, B (R=0, k=1) and every
-  abc-conditional theorem (FactorCycle, sparse, overlap) was vacuous.
-  Added 0<R; all proofs recheck. `Plane.Vojta` had the same defect
-  (G=R=0 allowed; refutation on paper in overlap/JOINT.md); now G,R>0. Before trusting any new named
-  hypothesis, prove it is not refutable on a degenerate instance.
-
-* 2026-12-13 (Claude): first review of the full history through
-  3e88094. check.sh passes; the audit shows only propext,
-  Classical.choice and Quot.sound; no sorry. External inputs enter as
-  `Range.LogBound` (Ratio.lean), `Moving.MovingBound`, the abc/Subspace hypotheses
-  in obstructions/sparse and overlap, and the stated sieve hypothesis
-  in Std. Rewrote this entry point and added literature rows.
+* Statement-level review of every module since 99529e8, including
+  Waves, WaveSupport and the optional steering modules, found no
+  quantifier gaps (Claude, through 5b516b6). A proof-level pass was not
+  done; Lean checks the proofs.
+* **Vacuous hypotheses.** `Diophantine.ABC` once lacked 0 < R and was
+  false (R = 0), making every abc-conditional theorem vacuous;
+  `Plane.Vojta` had the same defect. Both fixed. Before trusting a new
+  named hypothesis, refute it on degenerate instances first.
+* A factor-2 error in the H1 cost (2e+1 shortcut steps per steered
+  step) was found and fixed; the prime bound is 12(q−1), not 6q.
+* The paper derivations of MovingBound, Subspace and Plane.Vojta were
+  checked against the primary statements (MOVING.md, SUBSPACE.md,
+  JOINT.md). `higher_abc_int` cannot replace Subspace.
+* Terras 1976 and Eliahou 1993 need a human download (403 to automated
+  fetches); see BACKLOG Literature.
+* 2026-12-13: the harness restart under prompt
+  `2026-12-13-harness-restart-approved` was verified (HUMAN_REPLIES.md).
+  R4 checked: `Steer.uniform_time_v3` (optional Mathlib) removes the
+  membership hypothesis of H1 at level v₃(ord_q 4) for every prime q ≥ 5
+  whose ord_q(4) is not a power of 3.
 
 ## Established and verified in Lean
 
