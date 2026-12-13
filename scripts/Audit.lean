@@ -1,3 +1,4 @@
+import Collatz.Maximal
 import Collatz.NearBudget
 import Collatz.Scale
 import Collatz.Combined
@@ -240,3 +241,12 @@ import Collatz.Mirror
 #print axioms Collatz.NearBudget.joint
 #print axioms Collatz.NearBudget.depth_cap
 #print axioms Collatz.NearBudget.escape
+#print axioms Collatz.Maximal.no_cross
+#print axioms Collatz.Maximal.lift
+#print axioms Collatz.Maximal.necessary
+#print axioms Collatz.Maximal.cost
+#print axioms Collatz.Maximal.maximal_prefix
+#print axioms Collatz.Maximal.violated
+#print axioms Collatz.Maximal.factory_example
+#print axioms Collatz.Maximal.minimal47
+#print axioms Collatz.Maximal.separator
