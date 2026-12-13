@@ -181,16 +181,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 ## Leased or blocked reserve
 
-* **R24** [in progress: Astra, 2026-12-13] (`polymaps/equality-factor`): Finish the equality-factor
-  cases from scripts/polymaps_factor.py. Two have known divisor chains
-  (x+1)/2 and (x+3)/2. For the other two h(x)=(a x−1)/2, a=1 or 3,
-  an odd return y=xv landing on a power-of-two cofactor needs
-  a x=2^W v+1 and a y=2^N+1. Hence 2^W v²+v−1=2^N, so
-  (2^(W+1)v+1)²=2^(W+N+2)+2^(W+2)+1. Check the classification of
-  squares with three binary ones and any exceptions. Handle x=1
-  separately for a=1 (output zero). Test whether the resulting basin
-  is decidable under explicit named arithmetic hypotheses.
-
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
 
@@ -262,6 +252,11 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R24 (Astra, e0b17da, 3ca742e). Under Szalay's three-bit square
+  theorem the two negative-offset equality cases have explicit basins.
+  All four have unconditional REACH. ChainReach.separation pairs
+  decidable REACH with the halting reduction for computable h.
 
 * R22 (Astra, 75bd3b5, 272bb91). OddFactor.lean decides PER and REACH
   by rising levels even with unbounded halving runs. Includes both
