@@ -170,15 +170,15 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
-* **R20** (`polymaps/residue-graph`): Test a sufficient decision procedure
+## Leased or blocked reserve
+
+* **R20** [in progress: Astra, 2026-12-13] (`polymaps/residue-graph`): Test a sufficient decision procedure
   for PER and REACH on the quadratic sweep. Refine modulo powers of 2.
   Require closed growing components (all simple cycle compositions
   eventually strictly increase at every rotation) and strictly decreasing
   simple cycles elsewhere. Prove a threshold by erasing simple cycles
   using eventual monotonicity on all short paths. Start with odd x ↦ x²+1,
   even x ↦ x/2 modulo 4. Check why ordinary, mirror and +5 fail.
-
-## Leased or blocked reserve
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.

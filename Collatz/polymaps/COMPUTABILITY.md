@@ -483,3 +483,103 @@ number and computable when F(0) ≠ 0. For 3x+1 this gives y ∣ 1.
    expansions. Open in Lean: a formal residue-class presentation of T
    (now the definition plus `k_affine`, `class_data`) and the machine-level
    undecidability itself.
+
+## Residue graphs and rank certificates
+
+R20 (Astra). [Rank.lean](Rank.lean) is checked with Std. The general
+graph argument below is informal. No undecidability claim follows from
+failure of a certificate.
+
+### A finite test for eventual growth or descent
+
+For unbounded positive-leading branches, put an edge r→s whenever a
+number in class r can have its image in class s. Use a refinement M
+of the dispatch modulus. For rational polynomial branches clear a
+common denominator D and enumerate input residues modulo MD. On each
+edge use the branch as a rational polynomial in the original input.
+Paths may be spurious. The following sufficient test allows this.
+
+* Mark a forward-closed set of growing vertices. At every rotation of
+  every simple directed cycle within the set, require the composite
+  F(X) to satisfy F(X)>X for all sufficiently large real X.
+* Require F(X)<X for every simple cycle in the complement, again at
+  every rotation. Acyclic vertices need no test.
+
+Choose L above the target for REACH, large enough for these comparisons
+and for strict monotonicity of every edge function on [L,∞). These
+are finite polynomial tests. For example, each required positive
+polynomial with leading coefficient a>0 is positive for X greater than
+1 plus the sum of absolute lower coefficients divided by a. Apply the
+same test to derivatives. Choose H≥L making every simple path image,
+including the empty path, exceed L above H.
+
+A growing start above H stays above L. To see this, induct on path
+length and erase a simple cycle if a vertex repeats. All prefixes of
+the shorter path stay above L by induction. Reinserting the cycle raises
+the value at the repeated vertex, and strict monotonicity propagates
+the gain through the suffix. This compares polynomial evaluations,
+without asserting the shortened path is executable. In particular any
+nonempty closed walk on the resulting orbit strictly raises the value
+(erase down to the empty walk). Thus no integer repeats and the orbit
+tends to infinity. In the complement a path staying above H cannot
+continue forever. Between repeated visits to a vertex, erasing a simple
+cycle increases the endpoint, and the shortened path still stays above
+H since its suffix only increases. Erasing to the empty walk proves
+strict descent between consecutive visits. Some vertex would have to
+descend infinitely often. Consequently simulation stops at a repeat
+or a growing vertex above H. For reachability test the target along
+the simulation. A repeated integer closes the orbit and a growing exit
+keeps it strictly above the target.
+
+### A checked implementation for bounded runs of halvings
+
+`Rank.Certificate T r K` asks for r(x)≥x and persistence of every
+strict rank increase ending above K. Set M≥max(K,r(x),r(y)), omitting
+y for PER. Inspect at most M+2 points. If a rank first exceeds M it
+must strictly increase forever. Otherwise two values in [0,M] coincide.
+`periodic_correct` and `reach_correct` prove correctness of the two Bool
+tests. The latter stops before evaluating an unbounded tail. The bound
+counts points, not bit operations.
+
+Suppose even x maps to x/2. For odd x assume
+
+    2^(d+1) ∤ T(x)     and     x>H ⇒ T(x)>3^d x.
+
+Then `of_no_root` gives a certificate with K=3^d H. Give x weight
+3^(d−v₂(x)) if v₂(x)≤d and weight 1 otherwise, including x=0.
+Use weight times x as rank. An increase can only end in the nonzero
+residues modulo 2^(d+1). There an even step triples the weight while
+halving x, and above the threshold an odd step increases rank by the
+growth assumption. This proof works for arbitrary odd updates. The
+example `square_cert` uses T(x)=x²+1 on odds, d=1 and H=3.
+
+### Where the graph test stops
+
+For an odd update P(k) at x=2k+1 with integer coefficients and degree
+at least two, a root modulo 2^h gives an odd edge to residue 0. From
+0 every residue is graph-reachable by h halvings (start at 2^h times
+the desired representative). Thus 0 lies on both a contracting self-loop
+and a nonlinear simple cycle. It cannot be placed on either side of
+the test. Without a root, nonzero residues are closed, and every cycle
+there uses a nonlinear edge since repeated halvings of nonzero residues
+strictly decrease the valuation. This proves the equivalence of the
+graph test with absence of roots at that depth for this class.
+
+[Finite enumeration](../../scripts/polymaps_rank.py) through h=8:
+all 119 nonnegative maps of the original quadratic sweep fail. For
+P(k)=ak²+bk+c with a even and b odd, the difference P(u)−P(v)
+is (u−v) times an odd number. Hence every binary modulus gives a
+permutation and a root. The extended sweep 1≤a≤6, −3≤b≤5, 0≤c≤7
+contains 428 nonnegative maps (the minimum lies before k=50).
+Of these 107, 60, 21, 16, 2 and 1 first pass at depths 1 through 6,
+respectively. The remaining 221 are uncertified through depth 8.
+
+For the ordinary, mirror and +5 affine updates, the odd shortcut is
+3k+(3+b)/2 with b=1,−1,5. It is also a permutation. More directly,
+residues 0 and −b give contracting even and expanding odd self-loops.
+The expanding vertex reaches 0 by h odd steps in the graph modulo
+2^h. Indeed start at −b+2^h t, whose h-th iterate is −b+3^h t,
+and choose t large with 3^h t ≡ b modulo 2^h. Thus the expanding
+vertex cannot be assigned to a closed growing set. Neither kind of loop
+distinguishes a genuine integer cycle from a spurious path. An escape
+proof would need to control which long paths lift from one fixed start.

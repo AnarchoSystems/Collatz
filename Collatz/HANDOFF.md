@@ -68,6 +68,10 @@ optional Mathlib file.
     and PER (`per_iff`) are then Σ₁-complete for a fixed map.
   - One contraction prime with multiplicative branches is decidable
     (`OnePrime.decidable_mulMap`, `decidable_mulMap_reach`).
+  - R20 (Astra), [rank certificates](polymaps/COMPUTABILITY.md#residue-graphs-and-rank-certificates):
+    PER and REACH are decidable for odd updates with bounded stripping
+    and sufficient growth. All 119 original sweep maps have roots at
+    every binary depth, so the certificate misses the hard cases.
   - Open, Q1′: one contraction prime with nonlinear branches. Single
     polynomial steps carry one counter, including repeated roots;
     multi-step transitions do too through squarefree branches. The
