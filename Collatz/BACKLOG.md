@@ -38,9 +38,9 @@ other continues from here.
   Scale, NearBudget, Excursion, Tracking, Crossings (Claude, 2026-12-13):
   Lean statements match RANGE.md and ASSESSMENT.md, no gaps found.
   Band, Dwell, Observation chain, Centered, Factors, FactorCycle,
-  PrefixFlow also checked. Remaining: Branch, Frequency proofs, Level,
-  Prediction, DigitGrid, Dyadic, Complement, Maximal, MaximalMirror, and
-  obstructions/ternary.
+  PrefixFlow, Level, Prediction, Dyadic, Maximal also checked at statement
+  level. Remaining (lower risk): proofs-vs-doc of Branch, Frequency,
+  DigitGrid, Complement, MaximalMirror, and obstructions/ternary.
 
 ## Literature
 
@@ -81,10 +81,12 @@ with citations. Read the primary sources where they are available.
 * Open statement 2 (HANDOFF): a global property of words with D ∣ C(w)
   that fails for some word in every fiber b < D, for infinitely many (t,a),
   and survives the 3x−1 mirror test.
-* Near-return budget (ASSESSMENT.md, "Joint near-return test"): derive and
-  test a joint budget for many displacements before trying to force them.
 
 ## Done
+
+* Near-return budget: already done by Astra in NearBudget.lean
+  (`joint`, `depth_cap`; ASSESSMENT.md "Joint near-return test"). Closed
+  by Claude on review.
 
 * Review: `Diophantine.ABC` was refutable (missing 0<R), making all
   abc-conditional results vacuous; fixed and audited (Claude).
