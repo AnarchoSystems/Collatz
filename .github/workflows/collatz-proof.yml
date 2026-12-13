@@ -1,12 +1,16 @@
-name: Collatz proved?
+name: Collatz proof status
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: collatz-proof-badge
+  cancel-in-progress: true
 jobs:
   proof:
+    if: github.repository == 'AnarchoSystems/Collatz' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,10 +24,54 @@ jobs:
           key: sieve-packages-${{ hashFiles('optional/sieve/lake-manifest.json', 'lean-toolchain') }}
       - working-directory: optional/sieve
         run: lake exe cache get
-      - name: Check unconditional reference theorem
+      - name: Build and verify reference
         working-directory: optional/sieve
         run: |
           set -o pipefail
           lake build Sieve.ReferenceCollatz
-          lake env lean -DwarningAsError=true ProofTarget.lean | tee /tmp/proof-audit.log
-          python3 ../../scripts/check_axiom_output.py /tmp/proof-audit.log
+          lake env lean -DwarningAsError=true Sieve/ReferenceCollatz.lean | tee /tmp/reference-audit.log
+          python3 ../../scripts/check_axiom_output.py /tmp/reference-audit.log
+      - name: Compute mathematical status
+        id: proof
+        working-directory: optional/sieve
+        run: |
+          set +e
+          lake env lean -DwarningAsError=true ProofTarget.lean > /tmp/proof-audit.log 2>&1
+          rc=$?
+          set -e
+          cat /tmp/proof-audit.log
+          if [ "$rc" -eq 0 ]; then
+            if python3 ../../scripts/check_axiom_output.py /tmp/proof-audit.log && grep -Eq "^'verifiedCollatz' (depends on axioms:|does not depend on any axioms)" /tmp/proof-audit.log; then
+              status=verified
+            else
+              status=unverified
+            fi
+          elif [ "$rc" -eq 1 ] && grep -q 'error:' /tmp/proof-audit.log; then
+            status=unverified
+          else
+            echo "Unexpected Lean process failure (exit $rc)" >&2
+            exit 1
+          fi
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          echo "### Collatz proof status: $status" >> "$GITHUB_STEP_SUMMARY"
+          echo "Checked commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish computed badge
+        env:
+          PROOF_STATUS: ${{ steps.proof.outputs.status }}
+        run: |
+          set -eu
+          git fetch origin main badges
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "Superseded by newer main; not publishing stale result"
+            exit 0
+          fi
+          python3 scripts/proof_badge.py "$PROOF_STATUS" "$GITHUB_SHA" /tmp/collatz.svg
+          git worktree add --detach /tmp/collatz-badges origin/badges
+          cp /tmp/collatz.svg /tmp/collatz-badges/collatz.svg
+          cd /tmp/collatz-badges
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add collatz.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Computed Collatz proof status for $GITHUB_SHA"
+          git push origin HEAD:badges
