@@ -28,6 +28,9 @@ other continues from here.
   proved in optional Mathlib; PowerGap and LogBound follow from Rhin;
   MovingBound with r ≤ 1 is trivial and otherwise matches Langevin's
   exponent; Subspace singletons are excluded once B ≥ q·log₂K.
+  Vojta was then found refutable as well and fixed. Remaining idea:
+  no further degenerate refutations found; reopen only for new
+  hypotheses.
 
 * Deep review of every module added since commit 99529e8, one module at a
   time. Compare the exact Lean statements with the Markdown claims. Look for

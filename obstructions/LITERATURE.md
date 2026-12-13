@@ -125,6 +125,16 @@ have to avoid.
 
 ## Sources
 
+* openai/math Lean release, commit 0a7d702 (Apache-2.0),
+  [github.com/openai/math](https://github.com/openai/math). Checked here
+  on 2026-12-13 with Lean v4.34.1 and Mathlib d13f23b: effective abc
+  (`ABC.Effective.explicit_abc_bound`), Vojta Theorem A
+  (`Vojta.Main.truncated_height_inequality`) and sharp higher abc
+  (`Vojta.Unbounded.sharp_higher_abc`) depend only on propext,
+  Classical.choice and Quot.sound, and their import closures contain no
+  sorry or custom axiom. The manuscripts are unrefereed; the Lean proofs
+  are kernel-checked. See optional/oai-abc.
+
 * Lagarias, *The 3x+1 problem: an overview* (2010), [arXiv:2111.02635](https://arxiv.org/abs/2111.02635).
 * Lagarias, annotated bibliographies, [arXiv:math/0309224](https://arxiv.org/abs/math/0309224) and [arXiv:math/0608208](https://arxiv.org/abs/math/0608208).
 * Lagarias, *The set of rational cycles for the 3x+1 problem*, Acta Arith. 56 (1990) 33–53. *Secondhand only.*
