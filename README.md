@@ -36,6 +36,12 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[The ternary maximum test](Collatz/MAXIMAL.md) gives a necessary
+condition on every prefix of a least counterexample. A primitive
+3x+47 component fails it. The mirror cycle through 5 passes at every
+depth. [NearBudget.lean](Collatz/NearBudget.lean) bounds mixed near
+returns and records why branching alone cannot supply enough witnesses.
+
 [Assessment and next steps](Collatz/ASSESSMENT.md) explains the checked
 F2 fraction theorem and a converse. A single translation supports a
 subexponential loss against the available completions of every prefix.

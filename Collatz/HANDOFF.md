@@ -1,6 +1,7 @@
 # Handoff, 2026-12-13
 
-Read [the current assessment](ASSESSMENT.md) first, then STRATEGY.md.
+Read [the ternary maximum test](MAXIMAL.md) for the latest experiment
+and the last section of [the current assessment](ASSESSMENT.md) first, then STRATEGY.md.
 
 ## Established and verified in Lean
 

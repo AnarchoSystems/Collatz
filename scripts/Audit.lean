@@ -1,3 +1,4 @@
+import Collatz.MaximalMirror
 import Collatz.Maximal
 import Collatz.NearBudget
 import Collatz.Scale
@@ -250,3 +251,5 @@ import Collatz.Mirror
 #print axioms Collatz.Maximal.factory_example
 #print axioms Collatz.Maximal.minimal47
 #print axioms Collatz.Maximal.separator
+#print axioms Collatz.Maximal.mirror_passes
+#print axioms Collatz.Maximal.long_survivors

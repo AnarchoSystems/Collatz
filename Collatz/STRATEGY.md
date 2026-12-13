@@ -44,6 +44,7 @@ Neither supplies a mechanism for multiplying ordinary counterexamples.
 
 | Fact at b = 1 | Adversary behaviour it excludes | Mirror? | Where |
 | --- | --- | --- | --- |
+| Every prefix at a component minimum maximizes C at its length, weight and residue mod 3^a | b=47, component minimum 5, fails at nine steps | Mirror 5 passes at all depths | [Maximal](MAXIMAL.md) |
 | D = 1 only for the cycle 1 → 2 → 1 | — (b = 1 means D ∣ C) | — | `Invariants.unit_denominator` |
 | ~~Every progression contains ancestors of every target prime to 3~~ **not a separator (computational)**: the only b > 1 defect is the class of x in ℤ/b modulo ⟨2,3⟩, which `class_run` makes invariant and which is vacuous at b = 1. For b ≤ 71 the ancestors hit exactly the compatible progressions (`scripts/basin_classes.py`). So the b = 1 statement is the b = 1 case of a uniform statement | — | passes | `Progressions.uniform_time`, `Invariants.gcd_run`, `Invariants.class_run` |
 | ~~An adjacent 10 ↔ 01 swap between two returns forces t=2, a=1~~ **not a separator**: `Exclusion.swap` gives D ∣ b, so every fiber with b < D is swap-independent | — | passes | `Exclusion.swap` |
