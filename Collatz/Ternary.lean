@@ -134,11 +134,20 @@ private theorem tiny {r w j : Nat} (p : 0<w)
   have := Nat.mul_le_mul_left (2^r) (by omega : 3≤w)
   omega
 
-/-- The extra odd steps can be stripped from a hypothetical shortcut
-when their power of three divides the original start. -/
-theorem strip_extra {x z j r v : Nat} (meet : run z j=2^r*x+v)
-    (small : v+5≤2^r*5) (d : 0<odds z j) (dv : 3^odds z j ∣ x) : x≤z := by
-  obtain ⟨q,hq⟩ := dv
+theorem trace_count {x y : Nat} {w : List Bool} (h : trace 1 x w y) :
+    odds x w.length=count w := by
+  induction w generalizing x with
+  | nil => rfl
+  | cons b w ih =>
+    rw [List.length_cons,odds,count,h.1]
+    exact congrArg (b.toNat+·) (ih h.2)
+
+/-- Pull the suffix back across the multiple of 3^d while preserving
+its entire parity word. -/
+theorem peel {x z j r v q : Nat} (meet : run z j=2^r*x+v)
+    (d : 0<odds z j) (hq : x=3^odds z j*q) :
+    ∃ w, 0<w ∧ run w j=v ∧ odds w j=odds z j ∧ 2^j*2^r*q+w=z ∧
+      3^odds z j*w ≤ 2^j*v := by
   have pv : 0<v := by
     have e := terminal d
     have m : 3∣3^odds z j := by simpa using Nat.pow_dvd_pow 3 d
@@ -165,12 +174,22 @@ theorem strip_extra {x z j r v : Nat} (meet : run z j=2^r*x+v)
   rw [f,← Nat.add_assoc,← Nat.mul_add] at a
   have e := Nat.eq_of_mul_eq_mul_left (Nat.pow_pos (by decide : 0<3))
     (Nat.add_right_cancel a)
+  have ret := returns _ g
+  rw [len,NearBudget.one] at ret
+  have cnt := trace_count g
+  rw [len,wt] at cnt
+  exact ⟨w,p,ret,cnt,e,by omega⟩
+
+/-- The extra odd steps can be stripped from a hypothetical shortcut
+when their power of three divides the original start. -/
+theorem strip_extra {x z j r v : Nat} (meet : run z j=2^r*x+v)
+    (small : v+5≤2^r*5) (d : 0<odds z j) (dv : 3^odds z j ∣ x) : x≤z := by
+  obtain ⟨q,hq⟩ := dv
+  obtain ⟨w,p,ret,_,e,f⟩ := peel meet d hq
   by_cases b : 3^odds z j ≤ 2^j*2^r
   · rw [hq]
     exact Nat.le_trans (Nat.mul_le_mul_right q b) (by omega)
   have l := Nat.mul_lt_mul_of_pos_right (Nat.lt_of_not_ge b) p
-  have ret := returns _ g
-  rw [len,NearBudget.one] at ret
   apply False.elim
   apply tiny (j:=j) (r:=r) p _ (by rwa [ret])
   apply Nat.lt_of_mul_lt_mul_left (a:=2^j)

@@ -1,3 +1,4 @@
+import Collatz.Excess
 import Collatz.Ternary
 import Collatz.Competitors
 import Collatz.MaximalMirror
@@ -265,3 +266,14 @@ import Collatz.Mirror
 #print axioms Collatz.Maximal.strip_extra
 #print axioms Collatz.Maximal.protected_start
 #print axioms Collatz.Maximal.arbitrary_budget
+#print axioms Collatz.Maximal.peel
+#print axioms Collatz.Maximal.small_seed
+#print axioms Collatz.Maximal.seed_from_meeting
+#print axioms Collatz.Maximal.late_seed
+#print axioms Collatz.Maximal.gain
+#print axioms Collatz.Maximal.bounded_seed
+#print axioms Collatz.Maximal.escape_from_shortcuts
+#print axioms Collatz.Maximal.shortcut_refutes
+#print axioms Collatz.Maximal.halves16
+#print axioms Collatz.Maximal.halving_time
+#print axioms Collatz.Maximal.extra23

@@ -34,3 +34,40 @@ shows that no observed point is below x.
   preserving the odd count difference. The two congruences on x are
   compatible for arbitrary finite t,D, but not simultaneously for all
   t,D on any one positive integer. No counterexample follows.
+
+## What happens above D?
+
+[Excess.lean](Excess.lean) treats an extra allowance H. If a smaller
+start meets the last endpoint using at most 2n+D+H odd steps, with D>0,
+`seed_from_meeting` produces a positive ordinary Collatz seed w and time i
+with
+
+    2^H w < 5·3^H,    odds(w,i) = D,    2^i < 3^(D+H).
+
+Cut off the last 2n odd steps as above. Write the remaining count as
+D+h, with 0<h≤H. Peel only the last D odds of this remaining segment.
+The state before those D odds is 2^(i+r)(x/3^D)+w. Each of the first h
+odd steps multiplies the state plus one by 3/2, and even steps cannot
+increase it. This gives 2^(i+r+h)<3^(D+h). The peeled word carries w
+to v≤5·2^r, giving the seed bound.
+
+* **Finite consequence.** `extra23` excludes every competitor with ≤D+23
+  extra odd steps at every endpoint through time 3n when D≥12440.
+  `halves16` checks that every integer from 2 through 65535 reaches
+  at most half its value within 154 steps. Hence w reaches 1 by time
+  16·154. The 1,2 tail violates the time bound above by `late_seed`.
+* **Escape.** `Frequent H` asks for such meetings for unbounded D at
+  fixed H. All other data may vary. By `escape_from_shortcuts` this
+  would give a single escaping w in the displayed range, refuting
+  Collatz. Indeed every bounded seed has a finite cutoff by `gain`
+  and `bounded_seed`. Each odd step contributes a positive correction.
+* **Cycles.** Even an unknown nontrivial ordinary cycle would have a
+  finite cutoff. The escape implication cannot exclude such cycles.
+  The mirror supplies the cycle through 5 in the construction. Changing
+  the sign in the seed dynamics reverses the correction in `gain`.
+
+The converse is open. An escape would still need to supply a complementary
+mirror path. The endpoint v after i steps must be 5·2^r−u where u reaches
+mirror 5 in 3n+r steps with exactly 2n odd steps. The small seed bounds
+alone discard that constraint. Focus on the possible u before increasing
+the numerical constants.

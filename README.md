@@ -36,6 +36,11 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[Unequal competitors](Collatz/TERNARY.md) gives a checked obstruction
+to finding smaller starts. Repeated successes within a fixed excess
+of the odd-step budget would imply escape. Can an escaping orbit
+supply the required complementary paths to mirror 5?
+
 [The ternary maximum test](Collatz/MAXIMAL.md) gives a necessary
 condition on every prefix of a least counterexample. A primitive
 3x+47 component fails it. The mirror cycle through 5 passes at every
@@ -93,6 +98,3 @@ MIT (see [LICENSE](LICENSE)) for code and notes in this repository.
 Material adapted from third-party sources keeps its own license and
 attribution. For example, the CC BY 4.0 Merle stack must be credited if
 any of it is adapted (see obstructions/PRIMARY_SOURCES.md).
-
-[Unequal competitors](Collatz/TERNARY.md) tracks the current test of
-minimality against earlier starts with different odd counts and lengths.

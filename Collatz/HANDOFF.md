@@ -1,5 +1,7 @@
 # Handoff, 2026-12-13
 
+Start with [the bounded excess result](TERNARY.md#what-happens-above-d).
+
 Read [the ternary maximum test](MAXIMAL.md) for the latest experiment
 and the last section of [the current assessment](ASSESSMENT.md) first, then STRATEGY.md.
 
