@@ -49,7 +49,8 @@ index (for example C2 in [rotations](../obstructions/rotations/)).
 
 * **Count.** One b carries exponentially many cycles of length t, with
   any prefix. A counting argument that ignores the size of b against 2^t
-  cannot bound the number of cycles at b = 1. How small can b be while
+  cannot bound the number of cycles at b = 1. (Known in stronger form:
+  Lagarias 1990 has k^(1−ε) cycles for infinitely many k.) How small can b be while
   the count stays exponential? The Fourier step suggests g up to
   about 2^(c√t) is tolerable (an unchecked estimate). Pushing g toward
   D is the A5 stress test and moves b toward 1.
