@@ -37,7 +37,7 @@ end of MOVING.md for why smoothness or parity averages do not suffice.
 * [Observation quotients](../obstructions/observations/OBSERVATIONS.md) (moved to obstructions): exact finite tests for
   escape through late windows; ceiling crossings; mirror shadows under
   uniform expansion; sparse crossing origins on every escape.
-* [Binary/ternary digit transport](DIGITS.md), [parity block
+* [Binary/ternary digit transport](../obstructions/digits/DIGITS.md) (moved to obstructions), [parity block
   counts](FACTORS.md), [uniform expansion](CENTERED.md).
 * Older: [ternary maximum](../obstructions/ternary/MAXIMAL.md) (moved to obstructions), [assessment](ASSESSMENT.md),
   [strategy](STRATEGY.md), [ternary competitors](../obstructions/ternary/TERNARY.md).

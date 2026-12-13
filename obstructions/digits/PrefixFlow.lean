@@ -1,5 +1,5 @@
 import Collatz.Powers
-import Collatz.DigitGrid
+import obstructions.digits.DigitGrid
 import Collatz.Growth
 
 namespace Collatz.PrefixFlow

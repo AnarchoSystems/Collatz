@@ -15,8 +15,8 @@ import obstructions.observations.OddWindows
 import obstructions.observations.Magnification
 import obstructions.observations.Observation
 import Collatz.Band
-import Collatz.PrefixFlow
-import Collatz.DigitGrid
+import obstructions.digits.PrefixFlow
+import obstructions.digits.DigitGrid
 import Collatz.Range
 import Collatz.FactorCycle
 import Collatz.Factors

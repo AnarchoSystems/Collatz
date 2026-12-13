@@ -45,8 +45,8 @@ survives when the initial absolute scale is forgotten? [An exact finite test](ob
 Under uniform expansion, [repeated crossings](obstructions/observations/OBSERVATIONS.md#when-the-mirror-becomes-necessary) force arbitrarily long matches with a single eventually periodic mirror orbit. Can such matches recur on one ordinary trajectory?
 On every escape, [crossing origins become sparse](obstructions/observations/OBSERVATIONS.md#separation-of-crossing-origins) in odd count, even when the horizon for detecting a crossing is unlimited.
 
-[Binary and ternary digits](Collatz/DIGITS.md) obey an exact transport
-identity at every cut of the orbit. An [averaging argument](Collatz/DIGITS.md#a-barrier-for-nonnegative-prefix-weights) rules out bounded nonnegative prefix weights for pointwise descent. Can we impose a sign restriction
+[Binary and ternary digits](obstructions/digits/DIGITS.md) obey an exact transport
+identity at every cut of the orbit. An [averaging argument](obstructions/digits/DIGITS.md#a-barrier-for-nonnegative-prefix-weights) rules out bounded nonnegative prefix weights for pointwise descent. Can we impose a sign restriction
 on the accumulated digit sums for one fixed positive start?
 
 ## Other active tests

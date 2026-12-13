@@ -116,6 +116,12 @@ with citations. Read the primary sources where they are available.
 
 ## Done
 
+* Consolidation: moved DigitGrid.lean, PrefixFlow.lean and DIGITS.md
+  (exact digit transport identities; doc ends in a barrier) to
+  obstructions/digits/ and widened the prefix-weight row. The paper
+  barrier proof in DIGITS.md was rechecked: M(N) must diverge, so the
+  exceptional constant is absorbed (Claude).
+
 * Consolidation: moved Maximal.lean, MaximalMirror.lean and MAXIMAL.md
   (ternary maximum test; its doc says no uniform finite certificate) to
   obstructions/ternary/ with an obstruction row; namespaces kept (Claude).
