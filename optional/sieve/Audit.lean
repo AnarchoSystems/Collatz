@@ -1,0 +1,10 @@
+import Sieve
+
+/-! Optional Mathlib audit: the sieve input of A5 and the unconditional combined target. -/
+#print axioms Collatz.SieveProof.hits_close
+#print axioms Collatz.SieveProof.large_count
+#print axioms Collatz.SieveProof.trunc_lower
+#print axioms Collatz.SieveProof.sieve_count
+#print axioms Collatz.SieveProof.core
+#print axioms Collatz.SieveProof.sieve
+#print axioms Collatz.SieveProof.combined

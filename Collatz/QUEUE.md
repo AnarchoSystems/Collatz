@@ -109,9 +109,10 @@ ordinary cycle assumes the very object under investigation.
 
 ### A5. The ambitious combined target
 
-**Lean (conditional).** `Combined.combined` proves the combined target
-from the single hypothesis `Combined.Sieve` (the counting estimate).
-Discharging Sieve, optionally with Mathlib, is the remaining work.
+**Done in Lean.** `Combined.combined` (Std) proves the combined target
+from `Combined.Sieve`. The optional Mathlib check
+(`bash scripts/check-sieve.sh`) proves Sieve, so `Collatz.SieveProof.combined`
+is unconditional. See A5.md, checkpoint 4.
 
 **Update.** A [paper proof](A5.md) gives the combined target and a stronger
 simultaneous version. A second review found no error, and sampled exact
@@ -335,8 +336,8 @@ dimension-uniform exponent. The second is known false in general
 
 ## Suggested handoff order
 
-0. A5 is proved in Lean modulo `Combined.Sieve` (see A5.md checkpoint 3).
-   Next: prove Sieve in an optional Mathlib check.
+0. A5 is fully checked: Std modulo `Combined.Sieve`, and Sieve proved in
+   the optional Mathlib check (A5.md checkpoint 4).
 1. A1–A3 are done in Pump.lean, and the word algebra of A5 in PairSums.
    Next A4, or the section 1 arithmetic of A5.
 2. B1 and B2 can run independently.
