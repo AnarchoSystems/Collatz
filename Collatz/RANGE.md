@@ -288,3 +288,36 @@ The +5 cycle through 23 likewise repeats too soon for short_stay.
 This test controls finite pieces and does not settle either kind of
 counterexample. The earlier unsigned change code still has a distinct
 use because a change alone does not specify which direction was taken.
+
+## Counting upward crossings
+
+[Crossings.lean](Crossings.lean) starts a trajectory at m>0, with
+m<2^h. Suppose the first t inputs are distinct and all states
+through time t are ≥m. Count U upward changes among the bands
+[m·3^j,m·3^(j+1)). No growth or Diophantine assumption is needed
+for `travel`.
+
+    t < (2h + 4U + 7)(2U + 1).
+
+No step can jump over a band. Hence there are at most 2U changes
+in all, and the states stay below m·3^(U+1). Take k=h+2U+3.
+Twice any state is less than 2^k. Every block of 2k+1 steps must
+then change bands by short_stay. The claim follows by counting
+disjoint blocks. Thus a nonrepeating escape, observed from its
+global minimum, needs at least order √t upward crossings. They
+may accumulate during one climb through many bands.
+
+For a simple nontrivial ordinary cycle started at its minimum, the
+number of downward changes equals U. The checked `cycle_travel`
+gives **t < 100(U+1)²** under the same external LogBound used above.
+For t>2,000,000 the checked bound is t<36(U+1)². Here m≤t^16
+bounds the initial bit length in terms of √t. For smaller periods
+the integer gap argument alone gives h=66 and the bound follows
+from t≥485. Neither rising and falling through many bands nor
+repeatedly crossing the same boundary has been excluded.
+
+The mirror cycle through 5 has U=0 and t=3, consistent with the
+numerical inequality. The cycle through 17 passes through bands
+starting at 17 and 51. The small factory cycles do not have t≥485.
+The minimum and period estimates use the ordinary map, beyond the
+finite coding argument.

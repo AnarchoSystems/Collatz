@@ -1,3 +1,4 @@
+import Collatz.Crossings
 import Collatz.Tracking
 import Collatz.Prediction
 import Collatz.Frequency
@@ -462,3 +463,9 @@ import Collatz.Mirror
 #print axioms Collatz.Range.separation
 #print axioms Collatz.Range.short_stay
 #print axioms Collatz.Range.sharp
+#print axioms Collatz.Range.Level.balance
+#print axioms Collatz.Range.Level.must_change
+#print axioms Collatz.Range.Level.pace
+#print axioms Collatz.Range.Level.travel
+#print axioms Collatz.Range.Level.long_travel
+#print axioms Collatz.Range.Level.cycle_travel

@@ -50,6 +50,7 @@ on the accumulated digit sums for one fixed positive start?
 ## Other active tests
 
 [Tracking ternary bands](Collatz/RANGE.md#changes-of-ternary-band) records when an orbit changes scale. For [histories within a factor three](Collatz/RANGE.md#a-factor-of-three-preserves-almost-all-parity-information), just one more integer from 0 to k determines the entire k-step parity word.
+A simple cycle requires [at least order √t upward crossings](Collatz/RANGE.md#counting-upward-crossings) over all ternary boundaries, using the same external logarithm bound as the range estimate.
 
 [Ordering the cycle states](Collatz/RANGE.md) forces M ≥ 3m+5 on any
 nontrivial ordinary cycle. The [surplus estimate](Collatz/RANGE.md#the-surplus-has-a-large-power-of-two-in-its-predecessor) gives m ≤ R(R−1) for R=M−3m.
