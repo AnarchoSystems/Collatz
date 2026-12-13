@@ -275,7 +275,10 @@ odd d < 4·10⁶ (computational) gives the one-step preimages:
 Their origins: c = 1 and c = 7 come from D = 7 (11² + 7 = 2^7 and
 181² + 7 = 2^15); c = 5 from D = 15; c = 9 from D = 63 (31² + 63 = 2^10);
 c = 11 from the negative case D = −33 (17² − 33 = 2^8). Checked in Lean:
-`tri_classification` (c = 1) and `lin7_classification` (c = 7, under
+`tri_classification` (c = 1), `lin3_classification` (c = 3, basin exactly
+S), `lin5_classification` (c = 5, S ∪ {1}), via the generic step
+`lin_generic` (non-exceptional positive D forces u = 1), and
+`lin7_classification` (c = 7, under
 `RamanujanNagell`, `BugeaudShorey` and the uniqueness statement
 `BugeaudShoreyUnique`, numerically confirmed for odd D < 20000). For
 c = 7 the orbit of x is bounded iff oddPart(x) + 7 is a power of 2 or
@@ -297,7 +300,7 @@ number and computable when F(0) ≠ 0. For 3x+1 this gives y ∣ 1.
    decidability. Test cases: the 2^j+1 family and the sweep's slowest
    orbits.
 2. **Single-root chain maps.** Linear h = (x+c)/2 is done above (finite
-   exceptional sets, Lean for c = 1, 7). Remaining: h = c(y−a)^n/N with
+   exceptional sets, Lean for c = 1, 3, 5, 7). Remaining: h = c(y−a)^n/N with
    n ≥ 2, and a uniform Lean statement for all c with D_v > 0. State
    the preimage equations and decide which instances follow from
    Bugeaud–Shorey or Ljunggren–Nagell type theorems. Each solved family is

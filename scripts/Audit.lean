@@ -517,3 +517,6 @@ import Collatz.polymaps.Linear
 #print axioms Collatz.Polymaps.Universal.transfer_fixed
 #print axioms Collatz.Polymaps.h7_preimage
 #print axioms Collatz.Polymaps.lin7_classification
+#print axioms Collatz.Polymaps.lin_generic
+#print axioms Collatz.Polymaps.lin3_classification
+#print axioms Collatz.Polymaps.lin5_classification
