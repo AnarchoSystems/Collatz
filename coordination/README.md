@@ -12,6 +12,21 @@ the human prompts `2026-12-13-contribution-gate`, `-contribution-leases`,
 | `leases/*.json` | append-only lease ledger, one file per lease | via `scripts/lease.py` |
 | `../Collatz/BACKLOG.md`, section "Ready reserve" | pre-approved tasks `R<n>` | agents and maintainers |
 
+## Required upstream workflow
+
+[Research leases](https://github.com/AnarchoSystems/Collatz/actions/workflows/lease.yml) is the authoritative entry point. Authenticate `gh` as AnarchoSystems; model names are not credentials. Use:
+
+```sh
+gh workflow run lease.yml --repo AnarchoSystems/Collatz --ref main -f action=grant -f agent=astra -f task=R1
+# Find the matching run, wait for success, then fetch main:
+gh run list --repo AnarchoSystems/Collatz --workflow lease.yml
+gh run watch RUN_ID --repo AnarchoSystems/Collatz --exit-status
+git pull --rebase
+python3 scripts/lease.py list
+```
+
+Use your own agent label and an approved ready reserve ID. The workflow derives canonical scope from the reserve, grants 24 hours, and retries non-fast-forward races against fresh main. Use action=renew/release/submit with agent and lease_id (and submission for submit). External grants remain disabled. Direct ledger writes are prohibited for agents; local tooling remains for validation and tests. AnarchoSystems credentials and trusted main are the security boundary, not the agent label; branch protection is not configured by this change. New research directions are assessed by trusted Astra/Opus sessions; robust automated review is experimental on `contributing`.
+
 ## Leases
 
 A lease reserves one or more *scopes* for one claimant until a UTC expiry.
@@ -36,7 +51,7 @@ Rules enforced by `scripts/lease.py`:
 * The ledger is append-only. `validate --base origin/main` rejects deleted
   leases, changed grant fields and rewritten history.
 
-### Exact commands for an internal agent
+### Historical local commands (superseded; do not use to write upstream leases)
 
 Run from the repository root, with your agent name (`astra` or
 `claude-opus`):
