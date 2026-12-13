@@ -240,7 +240,7 @@ scopes; the two literature downloads above remain blocked on human access.
 
 ## Done
 
-* R16 (Claude Opus, this commit). h = ((y+1)/2)²: `sq_pre` reduces
+* R16 (Claude Opus, 223d91d). h = ((y+1)/2)²: `sq_pre` reduces
   preimages to v³ − oddPart(v² − 1) = 2^m; `sq_classification` under the
   named `SquarePre` (bounded iff oddPart(x) + 1 is a power of two).
   No solution with v < 10⁹ (scripts/polymaps_square.py); uniform
