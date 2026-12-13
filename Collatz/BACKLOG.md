@@ -100,15 +100,23 @@ with citations. Read the primary sources where they are available.
 ## Research
 
 * H1 (obstructions/HORIZON.md): extend the explicit steering bound.
-  Done for prime q ≥ 5 with 4 ∈ ⟨64⟩ mod q: `Collatz.Steer.uniform_time_prime`
-  (optional/sieve/Sieve/Steer.lean), T ≤ 2·ord_q(4)·x + ~12q. Open: the
-  3 | ord_q(4) case (the coset 4^e₀·⟨64⟩ depends on y mod 9, so the
-  unrolled set is not a plain sumset; scripts/steer_cd.py could be
-  extended to test it), composite q (Kneser's theorem, or CRT across
-  prime factors with a common step budget), and the 2- and 3-parts of d
-  (as `strip`/`strip3` in Progressions.lean), so that an explicit
-  `uniform_time` follows for every d. Not a separator: it holds for the
-  mirror and +5 too.
+  Done for prime q ≥ 5 unless ord_q(4) is a power of 3:
+  `Collatz.Steer.uniform_time_level` (optional/sieve/Sieve/Steer.lean).
+  Open, in order of value:
+  - composite d. One option is Kneser's theorem in ℤ/d, if Mathlib has
+    it; check first. Another is CRT, with one step budget shared across
+    the prime factors. The sumset is then a sum of dilates of a subgroup
+    of (ℤ/d)ˣ, and the gain per step can stall on a coset of a
+    stabilizer.
+  - the 2- and 3-parts of d (`strip`/`strip3` in Progressions.lean).
+    These two items together give an explicit `uniform_time` for every d
+    (open statement 3).
+  - the primes with ord_q(4) a power of 3 (7, 19, 73, 163, …): the
+    3-adic class must float, so no plain sumset. A finite check per q
+    is possible.
+  - a Lean proof that i = v₃(ord_q 4) satisfies the level hypothesis
+    (cyclic-group gcd argument; only paper and decide instances so far).
+  Not a separator: it holds for the mirror and +5 too.
 * H2 (HORIZON.md): compare Verger-Gaugry's wave decomposition
   (arXiv:2611.14569; bounded all-odd runs on a divergent orbit force
   infinitely many primes) with `Moving.escape`. Is it the complementary
@@ -169,8 +177,9 @@ with citations. Read the primary sources where they are available.
 
 ## Done
 
-* H1 for prime moduli: `Collatz.Steer.level`, `every_class`,
-  `uniform_time_prime` (optional Mathlib, Cauchy–Davenport). Also fixed
+* H1 for prime moduli at every 3-adic level: `Collatz.Steer.level`,
+  `every_class`, `uniform_time_level`, `uniform_time_prime`
+  (optional Mathlib, Cauchy–Davenport), scripts/steer_levels.py. Also fixed
   the step count in HORIZON.md and scripts/steer_cd.py (2e+1 per steered
   step; 12(q−1), not 6q) (Claude, 5ac4494 and this commit).
 

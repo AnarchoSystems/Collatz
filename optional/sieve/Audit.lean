@@ -31,3 +31,6 @@ import Sieve
 #print axioms Collatz.Steer.uniform_time_prime
 #print axioms Collatz.Steer.uniform_time_explicit
 #print axioms Collatz.Steer.five
+#print axioms Collatz.Steer.lift_all
+#print axioms Collatz.Steer.uniform_time_level
+#print axioms Collatz.Steer.thirteen

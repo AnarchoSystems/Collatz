@@ -71,22 +71,39 @@ Cauchy–Davenport count at every level and the time bound for all primes
 5 ≤ q < 200 with 3 ∤ ord_q(4), for b = 1, −1 and 5 (about a minute).
 
 *Lean (optional Mathlib).* [Steer.lean](../optional/sieve/Sieve/Steer.lean),
-standard axioms only, built by `bash scripts/check-sieve.sh`. For a prime
-q ≥ 5 with 4 ∈ ⟨64⟩ mod q (equivalent to 3 ∤ ord_q(4)) and n = ord_q(64):
+standard axioms only, built by `bash scripts/check-sieve.sh`. The proof
+works at any 3-adic level i. Keep every ancestor in the class
+z ≡ −1 (mod 3^(i+1)) and use exponents e = 3^i·r + 3^(i+1)·s, where r < 3
+is fixed by one 3-adic lift (`lift`) and s is free. Modulo q the
+multipliers then fill K = ⟨4^(3^(i+1))⟩, of order n, provided
+4^(3^i) ∈ K. For i = v₃(ord_q 4) this always holds, and n ≥ 2 unless
+ord_q(4) is a power of 3 (paper argument). Level 0 is the case 3 ∤ ord_q(4)
+described above.
 
 * `Collatz.Steer.level`: the Cauchy–Davenport induction. After k steered
-  steps the residues of ready ancestors of a ready m with q ∤ m contain an
-  H-invariant set D (shifted by some β) with |D| ≥ min(q, k(n−1)+1), each
-  reached within k(6n−1) shortcut steps.
-* `Collatz.Steer.every_class`: if q ≤ K(n−1)+1, every class mod q holds a
-  ready ancestor of m within K(6n−1) steps.
-* `Collatz.Steer.uniform_time_prime` / `uniform_time_explicit`: the
-  explicit form of `Progressions.uniform_time` for d = q: every m with
-  3 ∤ m is reached from some x+qj within
-  `bound q x` = 2·ord_q(4)·x + (⌊(q−2)/(n−1)⌋+1)(6n−1) + 6 steps.
-  The x-dependent term only lifts the ancestor above x (multiply by
-  4^(ord_q(4)·x)); it is crude, and a lift by 4^(ord_q(4)·⌈log₄ x⌉)
-  would do. `Collatz.Steer.five` instantiates q = 5 (non-vacuity).
+  steps the residues of i-ready ancestors of an i-ready m with q ∤ m
+  contain a K-invariant set D (shifted by some β), with
+  |D| ≥ min(q, k(n−1)+1). Each is reached within k·(2·3^(i+1)·n − 1)
+  shortcut steps.
+* `Collatz.Steer.every_class`: if q ≤ K(n−1)+1, every class mod q holds an
+  i-ready ancestor of m within K·(2·3^(i+1)·n − 1) steps.
+* `Collatz.Steer.uniform_time_level` / `uniform_time_explicit`: the
+  explicit form of `Progressions.uniform_time` for d = q, assuming
+  4^(3^i) ∈ ⟨4^(3^(i+1))⟩ and 4^(3^i) ≠ 1 mod q: every m with 3 ∤ m is
+  reached from some x+qj within `bound q i x` =
+  2·ord_q(4)·x + (⌊(q−2)/(n−1)⌋+1)(2·3^(i+1)·n − 1) + 4·3^(i+1) steps.
+  Since 3^(i+1)·n = 3·ord_q(4), this is about 6·ord_q(4)·q/(n−1)
+  (≤ 12(q−1) at level 0). The x-dependent term only lifts the ancestor
+  above x (multiply by 4^(ord_q(4)·x)). It is crude: a lift by
+  4^(ord_q(4)·⌈log₄ x⌉) would do.
+* `uniform_time_prime` is level 0 (hypothesis 4 ∈ ⟨64⟩). The
+  non-vacuity instances are `five` (q = 5, level 0) and `thirteen`
+  (q = 13, level 1, where ord_13(4) = 6).
+* [scripts/steer_levels.py](../scripts/steer_levels.py) checks the
+  count, the cost and the cover at level v₃(ord_q 4) for all primes
+  5 ≤ q < 200, in seconds. It also passed for q < 400. The theorem
+  does not cover 7, 19, 73 and 163 (ord_q(4) is a power of 3, so K is
+  trivial). `uniform_time` still holds there, non-constructively.
 
 *Use.* This is the first explicit, constructive bound of the
 `uniform_time` type that we know of here. Compare QUEUE.md D2, where the
@@ -97,7 +114,8 @@ log q, but only for i.i.d. random multipliers, whereas here the 3-adic
 readiness constraint couples the choices.
 
 *Obstructions.* (1) The bound is O(q), not O(log q). (2) It needs q
-prime and 3 ∤ ord_q(4). For 3 | ord_q(4) the coset depends on y mod 9,
+prime and, at level 0, 3 ∤ ord_q(4) (the level-i version removes this
+except when ord_q(4) is a power of 3). For 3 | ord_q(4) the coset depends on y mod 9,
 and the unrolled set is not a plain sumset. The data still cover all
 residues (q = 7, 13, 19, …). Composite q needs Kneser's theorem, and
 the 2- and 3-parts of d need the existing `strip`/`strip3` handling.
