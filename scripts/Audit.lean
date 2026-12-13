@@ -2,6 +2,7 @@ import Collatz.Combined
 import Collatz.Exclusion
 import Collatz.Invariants
 import Collatz.Pump
+import Collatz.Imitate
 import Collatz.PairSums
 import Collatz.Normalized
 import Collatz.Family
@@ -206,3 +207,6 @@ import Collatz.Mirror
 #print axioms Collatz.Combined.setup
 #print axioms Collatz.Combined.window
 #print axioms Collatz.Combined.combined
+#print axioms Collatz.Imitate.run_mod
+#print axioms Collatz.Imitate.parity_mod
+#print axioms Collatz.Imitate.imitate

@@ -99,6 +99,15 @@ relative to the minimum. A proof using x/b can survive this test.
 
 ### A4. Preserve a whole finite computation modulo m
 
+**Done in Lean.** [Imitate.lean](Imitate.lean): `run_mod` (states agree
+mod 2^j m after i steps when b and x agree mod 2^(j+i) m), `parity_mod`
+(parities agree before step k), and `imitate`. For any T_b cycle through
+x and any k, m>0, N, `imitate` gives a T_b' cycle through the same x with
+b' ≡ b mod 2^k m and b' > N. Its word begins with the old cycle repeated
+2^k m times, and its states agree mod 2^(k−i) m for i ≤ k. The seed caveat
+below is unchanged: the theorem copies the data of a cycle one already
+has, so it gives no information about an unknown ordinary b=1 cycle.
+
 If two translations agree modulo 2^k m, and starts do too, then
 the states at step i≤k agree modulo 2^(k−i)m. Prove by induction.
 Use A1 with modulus enlarged by 2^k m after repeating the seed word
@@ -339,7 +348,7 @@ dimension-uniform exponent. The second is known false in general
 0. A5 is fully checked: Std modulo `Combined.Sieve`, and Sieve proved in
    the optional Mathlib check (A5.md checkpoint 4).
 1. A1–A3 are done in Pump.lean, and the word algebra of A5 in PairSums.
-   Next A4, or the section 1 arithmetic of A5.
+   A4 is done in Imitate.lean.
 2. B1 and B2 can run independently.
 3. For direct Collatz work: C1, D1 invariance and C5 at D=1 are done.
    Continue with C2 (rotations against `Exclusion.divides`) or D2.
