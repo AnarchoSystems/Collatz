@@ -52,3 +52,40 @@ because E(x)≥k+1 whenever x≥2^k (`lower`). This telescoping fact does
 not supply a sign bound on the cumulative increments. To make
 progress one needs constraints on the joint histories of the two
 digit systems beyond these scalar sums.
+
+## The whole distribution of leading strings
+
+[PrefixFlow.lean](PrefixFlow.lean) works with any integer weight f≥0
+on positive integers, extended by f(0)=0. Let P_b(x) sum f on the
+nonempty leading strings of x in base b, interpreted as integers.
+Let G_f(x) sum f(floor(x/(2^i 3^j))) over i,j≥0. The grid in this
+section includes j=0. Both signs satisfy
+
+    G_f(Tx) + P_3(x) = G_f(x) + (x mod 2) P_2(Tx).
+
+Delete the row i=0. On odd steps add a column j=0. The remaining
+rectangles agree entry for entry by floor(Tx/3)=floor(x/2) for
+odd inputs. The ordinary and mirror formulas use different Tx.
+
+* `cycle` says the ternary prefixes of all states in a lap form
+  exactly the same multiset of integers as the binary prefixes of
+  the odd-step outputs. Use the indicator of each q≥1 as f.
+* `escape` says that on an escape the cumulative binary count minus
+  the cumulative ternary count tends to **positive infinity** for
+  each fixed q≥1, and more generally for any fixed nonzero weight.
+  Arbitrarily late times are covered, not just a subsequence.
+  This statement concerns the difference of counts, with no division
+  by elapsed time.
+* The key arithmetic lemma `hit` finds q as a mixed truncation of
+  every sufficiently large x with a bounded number of ternary
+  deletions. Approximate 1 from above by 2^e/3^j and cross the
+  interval from q to q+1 using its successive powers. More disjoint
+  ranges of ternary deletions become available as x grows. Thus
+  `cofinal` gives G_f(x) tending to infinity.
+
+This transport identity is exact and telescopes. The discrepancy for
+one finite segment equals G_f(end)−G_f(start). In particular a proof
+of growth from it alone would be circular. An application must exploit
+a property of which prefixes actually occur together. The unsigned
+formula works for both signs and even for arbitrary choices of the
+last ternary digit on odd steps, as captured by `Local`.

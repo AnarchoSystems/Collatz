@@ -1,3 +1,4 @@
+import Collatz.PrefixFlow
 import Collatz.DigitGrid
 import Collatz.Range
 import Collatz.FactorCycle
@@ -348,3 +349,12 @@ import Collatz.Mirror
 #print axioms Collatz.DigitGrid.cycle
 #print axioms Collatz.DigitGrid.mirror_cycle
 #print axioms Collatz.DigitGrid.lower
+#print axioms Collatz.PrefixFlow.ordinary
+#print axioms Collatz.PrefixFlow.mirror
+#print axioms Collatz.PrefixFlow.move
+#print axioms Collatz.PrefixFlow.flow
+#print axioms Collatz.PrefixFlow.cycle
+#print axioms Collatz.PrefixFlow.hit
+#print axioms Collatz.PrefixFlow.layers
+#print axioms Collatz.PrefixFlow.cofinal
+#print axioms Collatz.PrefixFlow.escape
