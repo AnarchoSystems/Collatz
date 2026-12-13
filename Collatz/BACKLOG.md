@@ -240,7 +240,7 @@ scopes; the two literature downloads above remain blocked on human access.
 
 ## Done
 
-* R14 (Claude Opus, 10a0a78 and this commit). Linear chain maps
+* R14 (Claude Opus, 10a0a78 and 52a14c7). Linear chain maps
   h = (x+c)/2: `lin_generic`, `lin3/5/7_classification`, and the uniform
   `lin_uniform` (odd c ≥ 3, under `BugeaudShoreyUnique`, decidable by
   `decidePre` given bounds at the special w, `special_bound`:
