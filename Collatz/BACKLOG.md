@@ -39,8 +39,11 @@ other continues from here.
   Lean statements match RANGE.md and ASSESSMENT.md, no gaps found.
   Band, Dwell, Observation chain, Centered, Factors, FactorCycle,
   PrefixFlow, Level, Prediction, Dyadic, Maximal also checked at statement
-  level. Remaining (lower risk): proofs-vs-doc of Branch, Frequency,
-  DigitGrid, Complement, MaximalMirror, and obstructions/ternary.
+  level, as were Branch and obstructions/ternary (`extra23` premises
+  satisfiable by CRT). Numerical claims re-run: the record list
+  (306,485),(971,1539),… and the six-row control table in
+  OBSERVATIONS.md match. Remaining (lower risk): DigitGrid, Complement,
+  MaximalMirror at statement level.
 
 ## Literature
 
