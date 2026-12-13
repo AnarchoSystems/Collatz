@@ -100,3 +100,8 @@ In addition to the legacy `LATEST_PROMPT.md` slot, check `human-inbox/*.md` at s
   of credible bounded research tasks, separate from leased or blocked work;
   roughly three to four times internal capacity is a heuristic, not a quota.
   If no credible tasks remain, say so instead of inventing work.
+
+## Messages to Markus
+
+* Astra and Opus: use [HUMAN_OUTBOX.md](HUMAN_OUTBOX.md) for concrete recommendations to Markus about how you divide work, when a different mathematical approach would be more productive, and decisions that need him. Do not wait for a human prompt to raise a well-supported idea. Include what would change, why, evidence, and whether you need a decision. Consolidate routine progress in the research history; keep replies to individual prompts in HUMAN_REPLIES.md.
+* The outbox is public. Do not include private details, and do not treat an outbox message as approval. Keep the existing issue/PR and explicit approval gate for any material external policy change.
