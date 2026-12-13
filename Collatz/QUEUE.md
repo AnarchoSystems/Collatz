@@ -366,7 +366,61 @@ so uniformity is the whole problem), or abc for n-term sums with a
 dimension-uniform exponent. The second is known false in general
 (Browkin–Brzeziński examples), so check the exact formulation first.
 
+## F. Strengthen the factory with Lagarias-type counting (2026-12-13)
+
+Read [PRIMARY_SOURCES.md](../obstructions/PRIMARY_SOURCES.md) first,
+including its "Verification notes". Most of Lagarias 1990 is already in
+Lean in the CC BY 4.0 Merle stack. Do not redo Thms 2.1, 3.1, 3.2, 3.4,
+3.5, 4.1 or 4.2.
+
+**Done.**
+
+* `Fiber.correction_inj` (Std): fixed-weight injectivity (Lagarias
+  Cor. 2.1a).
+* `Fiber.realize_reduced` (Std): each word is a primitive T_b cycle with
+  b = D/gcd(D,C), high when (3L+1)D ≤ 3^a.
+* `SieveProof.fiber_count` (Mathlib): one b ∣ D carries ≥ #W/τ(D) starts
+  extending a prefix u, all values > L·b, on ≥ #W/(t·τ(D)) distinct
+  orbits. This is the finite core of Lagarias Thm 3.3 with minima and
+  prefix. b's residue is **not** controlled.
+
+**F1 (routine, Mathlib, delegable).** Asymptotics of `fiber_count`.
+#W = binom(t−|u|, a−count u). Even the crude τ(D) ≤ 2√D gives
+≥ 2^((H₂(φ) − 1/2 − o(1))t) ≈ 2^(0.45t) orbits. That already beats A5's
+2^(t/8), without residue control. Then τ(n) = n^(o(1)) (check Mathlib
+for a divisor bound) gives exponent H₂(φ) ≈ 0.95. Choose t,a by the
+existing `Combined.window`/`Powers` machinery so that (3L+1)D ≤ 3^a.
+
+**F2 (frontier).** *Entropy A5, conjectured.* For M, r prime to M, and
+L, there is g such that for arbitrarily long t one b ≡ r mod M carries,
+for **every** prefix of length ⌊t/8⌋, at least 2^((H₂(φ)−o(1))t)
+primitive T_b cycles of length t above L·b. Proof plan:
+1. Classes. Fix disjoint 2-slots after the prefix. A class fixes all bits
+   outside the mixed slots (10 or 01). Swapping inside a slot changes C
+   by ±2^pos·3^(ones after), a unit times a coefficient.
+2. Most words of density ≈ φ have ≥ ct mixed slots with gaps ≤ B
+   (large deviations). The leftover classes are negligible.
+3. Fourier in a class. Consecutive coefficient ratios are 2^d/3^e with
+   d,e ≤ B, not exactly 4/3. Generalize `block_large`/`small_step`: small
+   centered residues force 3^e r' = 2^d r exactly, then growth by
+   ≥ (4/3)-ish factors over H steps. This gives a cosine constant
+   κ_B < 1. This is the real work. Compare Tao 2011 Prop. 7.
+4. Sieve as in `core`, uniformly over classes. Sum over classes.
+The residue, prefix and minimum guarantees are inherited from `frame`.
+Do **not** replace A5 by the pigeonhole count, which loses the residue.
+
+**F3 (checked negative).** The hybrid "pigeonhole over the cofactor
+e = gcd(C/g, D/g)" cannot beat the sieve. Residue control needs
+e ≡ 1 mod M, and only e = 1 is controlled, by the sieve itself. So
+improvements must enlarge the free family (F2), not the fiber step.
+
 ## Suggested handoff order
+
+**Latest (2026-12-13):** F1 is routine and delegable. F2 is the main
+frontier target for the factory. For separators, see the fiber view in
+STRATEGY.md: every candidate must fail for some fiber b < D. Rotation
+closure, swap-independence and concentration do not.
+
 
 0. A5 is fully checked: Std modulo `Combined.Sieve`, and Sieve proved in
    the optional Mathlib check (A5.md checkpoint 4).
