@@ -1,6 +1,6 @@
 # Sweep of quadratic odd branches T(2k+1) = a2 k^2 + a1 k + a0 (a2 even, a1 odd:
 # 2-adic permutations, Terras property), T(2k) = k. Starts 1..2999, escape = above 10^80
-# within 4000 steps. Prints cycle count and cycles with >= 2 odd elements. See obstructions/polymaps/POLYMAPS.md.
+# within 4000 steps. Prints cycle count and cycles with >= 2 odd elements. See Collatz/polymaps/POLYMAPS.md.
 import itertools, sys
 CAP=10**80
 def run(P,x,maxsteps=4000):

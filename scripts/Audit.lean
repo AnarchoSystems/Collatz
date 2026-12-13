@@ -72,7 +72,7 @@ import obstructions.density.LogGap
 import obstructions.least.Cut
 import obstructions.neighbors.Translate
 import Collatz.Mirror
-import obstructions.polymaps.Polymaps
+import Collatz.polymaps.Polymaps
 #print axioms Collatz.no_short_cycles
 #print axioms Mirror.mirror_conjecture_false
 #print axioms Collatz.obstruction

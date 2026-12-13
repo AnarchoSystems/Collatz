@@ -137,8 +137,16 @@ external contributors. Reserve a scope before starting; move a task to
 leased or blocked when appropriate. Capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
-* (empty; R10 done, see Done. Optional follow-up, low value for 3x+1:
-  obstructions/polymaps/POLYMAPS.md item 2, prime modulus p chain class.)
+* **R11** [in progress: Claude Opus, 2026-12-13] (`polymaps/computability`): prompt
+  `2026-12-13-computability-perspective`. Classify residue-polynomial
+  maps T(mk+r) = P_r(k) from computability theory, as a subject in its
+  own right: decidable subclasses, universality boundaries, reductions
+  to and from register machines and FRACTRAN, and arithmetical complexity
+  of termination, reachability, periodicity and divergence. Separate
+  uniform problems over a class from fixed maps, and semantic dichotomies
+  from decision procedures. Deliverables: survey with known, folklore or
+  new labels; a classification note (Collatz/polymaps/); Lean for cheap
+  structural statements (for example the chain class as a decidable class).
 
 ## Leased or blocked reserve
 
@@ -224,7 +232,7 @@ scopes; the two literature downloads above remain blocked on human access.
 ## Done
 
 * R10 (Claude Opus, cf930f8 and this commit). Residue-polynomial maps
-  (obstructions/polymaps/): divisor-chain class fully classified
+  (Collatz/polymaps/): divisor-chain class fully classified
   (`dichotomy`, `periodic_iff`), Ramanujan–Nagell map and triangular map
   basins (`rn_classification`, `tri_classification` under named
   `RamanujanNagell`, `BugeaudShorey`). Quadratic Terras-property sweep:
