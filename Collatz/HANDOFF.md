@@ -16,6 +16,11 @@ this to all late starts of an escaping orbit. Open: force a
 counterexample to produce many highly repeated prime factors. See the
 end of MOVING.md for why smoothness or parity averages do not suffice.
 
+**R9, Astra.** [New wave primes](MOVING.md#new-primes-in-a-long-odd-run).
+Under abc at q=3 and x+1=2^k m with m ≤ 2^k, `Waves.isolated_prime`
+forces a prime absent within a radius of order √k at every position
+of a sufficiently long run. No contradiction with escape follows.
+
 **R3, 2026-12-13 (Astra).** [Wave primes](MOVING.md#wave-primes).
 `Waves.cofinal` and `Waves.escape` remove the wave height restriction
 from the finite-support obstruction using only `Diophantine.ABC 1 B`

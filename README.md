@@ -40,6 +40,10 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[New primes in long odd runs](Collatz/MOVING.md#new-primes-in-a-long-odd-run)
+are forced by abc under a cofactor bound. How much prime support must
+the whole run accumulate when distant positions may reuse primes?
+
 [Wave primes](Collatz/MOVING.md#wave-primes) rule out fixed finite prime
 support on escape under the explicit abc hypothesis, even for unbounded
 wave heights. Can the dynamics force a conflicting upper bound on support?

@@ -1,0 +1,36 @@
+"""Exact finite controls for wave support. Run python3 scripts/wave_support.py.
+
+Remove every prime dividing the excluded product by repeated gcd. This
+tests existence of an outside prime without factoring the large values.
+"""
+from math import gcd, isqrt, prod
+
+
+def outside(y, excluded):
+    while (d := gcd(y, excluded)) > 1:
+        y //= d
+    return y > 1
+
+
+def check(b, k, m):
+    x = 2**k*m-b
+    wave = [x]
+    for j in range(1, k+1):
+        assert x % 2 == 1
+        x = (3*x+b)//2
+        assert x+b == 2**(k-j)*3**j*m
+        for i, y in enumerate(wave):
+            assert b*(3**(j-i)-2**(j-i)) % gcd(x, y) == 0
+        wave.append(x)
+    assert x % 2 == 0
+    r = isqrt(k)//2
+    excluded = 6*abs(b)*prod(3**h-2**h for h in range(1, r+1))
+    return sum(outside(y, excluded) for y in wave), len(wave)
+
+
+if __name__ == "__main__":
+    for b in (1, -1, 5):
+        cases = [check(b, k, m) for k in (16, 32, 64, 128)
+                 for m in (1, 3, 2**k-1)]
+        print(f"b={b}: {sum(a for a, _ in cases)}/{sum(n for _, n in cases)} "
+              "positions have a prime outside the excluded product")

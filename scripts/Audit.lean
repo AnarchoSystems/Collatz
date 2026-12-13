@@ -1,3 +1,4 @@
+import Collatz.WaveSupport
 import Collatz.Waves
 import Collatz.Moving
 import Collatz.Dwell
@@ -487,3 +488,10 @@ import Collatz.Mirror
 #print axioms Collatz.Waves.cofinal
 #print axioms Collatz.Waves.first_pair
 #print axioms Collatz.Waves.escape
+#print axioms Collatz.Waves.wave_value
+#print axioms Collatz.Waves.shared_gap
+#print axioms Collatz.Waves.support_of_primes
+#print axioms Collatz.Waves.wave_budget
+#print axioms Collatz.Waves.gaps_bound
+#print axioms Collatz.Waves.isolated_prime
+#print axioms Collatz.Waves.fresh_prime

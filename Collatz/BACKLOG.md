@@ -122,7 +122,7 @@ the literature map and handoff, separating claims from verified results.
 
 These are bounded starting points, not claimed results or invitations to
 external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. Three credible tasks are listed; capacity
+leased or blocked when appropriate. Two credible tasks are listed; capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 * **R4** (`steer/level-hypothesis`): In the optional Mathlib project,
@@ -141,7 +141,9 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   (astra-20261213-height-frontier). Identify the exact height or merger
   estimate that a D2 collision argument would need.
 
-* **R9** (`moving/wave-freshness`): For a long wave from μ+1=2^k m,
+## Leased or blocked reserve
+
+* **R9** [in progress: Astra, 2026-12-13] (`moving/wave-freshness`): For a long wave from μ+1=2^k m,
   write y_j+1=2^(k−j)3^j m. If y_i and y_j share a prime, it divides
   3^(j−i)−2^(j−i). Test whether abc on y_j+1 forces a fresh prime at
   every j ≤ c√k when m ≤ 2^k. If no fresh prime occurs, try the support
@@ -149,8 +151,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   costs O(j²). Start with Waves.first_pair and Diophantine.ABC. Test
   ordinary finite runs from 2^k−1, mirror and +5. State precisely why
   any bound on fresh factors does or does not constrain escape.
-
-## Leased or blocked reserve
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.

@@ -174,3 +174,42 @@ have height two and repeat their finite supports. The latter wave gives
 cycle has none either. The [factory](FAMILY.md) varies b between
 instances and each periodic instance fails injectivity. There is no
 cycle exclusion or sign separation.
+
+## New primes in a long odd run
+
+R9, Astra. [WaveSupport.lean](WaveSupport.lean) works with x+1=2^k m,
+y_j=T^j(x), and 0 ≤ j ≤ k, including the endpoint. Maximality is
+unnecessary. The exact identity y_j+1=2^(k−j)3^j m implies that a common
+divisor of y_i and y_j for i<j divides 3^(j−i)−2^(j−i) (`shared_gap`).
+This part is unconditional.
+
+Under `Diophantine.ABC 3 B`, every positive R supporting all prime
+factors of y_j satisfies
+
+    2^(3k) ≤ B (6R)^4 m
+
+for x>0 (`wave_budget`). Apply abc to y_j and 1, using 6m for the
+support of their sum, then cancel m³. Let B ≤ 2^b and m ≤ 2^k. For
+any positive exclusion product R ≤ 2^a, if
+
+    b + 4(3 + a + r(r+1)) < 2k,
+
+then **every position** has a prime outside R absent from all other
+positions at distance ≤ r in this run (`isolated_prime`). Indeed the
+product of the first r power differences is at most 2^(r(r+1)).
+Adjoining it to R still falls short of the support budget. The Std
+proof uses the elementary divisor definition of primality. Setting
+R=1 and r=j gives `fresh_prime`, a new prime relative to the entire
+preceding part of the run. The two-sided result allows any window of
+r+1 positions, even at the end of the run.
+
+[Finite controls](../scripts/wave_support.py) use x=2^k m−B' for
+translations B'=1,−1,5, k=16,32,64,128 and m=1,3,2^k−1. For each
+translation all 732 positions have a prime outside 6|B'| times the
+first floor(√k/2) gap factors. These are direct gcd tests, independent
+of the unknown abc constant. In the signed calculation the common
+divisor divides B' times the same power difference. Even ordinary
+finite runs from 2^k−1 pass. For cycles the statement is local to
+one run and permits reuse around the lap. For escape neither the
+cofactor bound nor arbitrarily long runs follow from injectivity.
+There is no conflicting upper bound on the available primes.
