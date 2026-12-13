@@ -21,7 +21,7 @@ end of MOVING.md for why smoothness or parity averages do not suffice.
 * [Ternary bands and ordered cycle states](RANGE.md): M ≥ 3m+5 for
   nontrivial cycles unconditionally; M > 3.005m, √t upward crossings
   and lap fractions under the external Rhin-type `Range.LogBound` (Ratio.lean).
-* [Observation quotients](OBSERVATIONS.md): exact finite tests for
+* [Observation quotients](../obstructions/observations/OBSERVATIONS.md) (moved to obstructions): exact finite tests for
   escape through late windows; ceiling crossings; mirror shadows under
   uniform expansion; sparse crossing origins on every escape.
 * [Binary/ternary digit transport](DIGITS.md), [parity block

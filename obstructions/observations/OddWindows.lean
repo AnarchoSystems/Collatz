@@ -1,4 +1,4 @@
-import Collatz.Magnification
+import obstructions.observations.Magnification
 
 namespace Collatz.Observation
 

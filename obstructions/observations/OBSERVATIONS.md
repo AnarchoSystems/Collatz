@@ -1,5 +1,10 @@
 # Which information survives both observations?
 
+Moved from Collatz/ on 2026-12-13 (consolidation): every result here is
+an exact reformulation of escape or a sparsity statement, and none forces
+a contradiction by itself. Namespaces are unchanged; import the modules as
+`obstructions.observations.<Name>`.
+
 [Observation.lean](Observation.lean) works on positive integers. Put
 h(x)=floor(log₂ x), and observe h(x),…,h(T^t x). The other observation
 is x mod 2^k. This is the shortcut map with one halving on odd inputs.
@@ -219,7 +224,7 @@ multiplier divergence and gives no exclusion of escape by itself.
 
 ## When the mirror becomes necessary
 
-[Shadow.lean](Shadow.lean) and [Complement.lean](Complement.lean)
+[Shadow.lean](Shadow.lean) and [Complement.lean](../../Collatz/Complement.lean)
 give a restriction on the other branch. Suppose z+u=2^h, u positive.
 Write M for the mirror and a for the number of odd inputs before s.
 Through s≤h the two parity words agree and
@@ -233,7 +238,7 @@ growth from z ever strictly exceeds z+u. It transfers **exactly**
 to Cross(T^s z,M^s u) for each s≤h, since the reflected distance
 prevents an earlier crossing. This transfer needs no growth assumption.
 
-Now suppose the [backward values](CENTERED.md) are bounded by B at
+Now suppose the [backward values](../../Collatz/CENTERED.md) are bounded by B at
 all cuts, equivalently there is uniform doubling for some window W.
 This is a special escape hypothesis. The Lean theorem `dichotomy`
 gives two alternatives.

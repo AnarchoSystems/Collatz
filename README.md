@@ -38,12 +38,12 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 [Moving binary forms](Collatz/MOVING.md) constrain the union of prime factors along an orbit under an explicit manuscript hypothesis. Can a counterexample force a large loss from repeated factors? [Arithmetic tensor geometry](obstructions/tensors/README.md) records the source audit and why the first matrix comparison loses the corrections.
 
-[Observation quotients](Collatz/OBSERVATIONS.md) identify precisely what
+[Observation quotients](obstructions/observations/OBSERVATIONS.md) identify precisely what
 binary magnitude histories and residue classes have in common. What
-survives when the initial absolute scale is forgotten? [An exact finite test](Collatz/OBSERVATIONS.md#forget-the-initial-scale) characterizes escape through all late windows.
-[For one fixed start](Collatz/OBSERVATIONS.md#one-fixed-start), all horizons lift exactly when normalized growth stays under every binary ceiling. Can a hypothetical escape keep crossing these ceilings arbitrarily late?
-Under uniform expansion, [repeated crossings](Collatz/OBSERVATIONS.md#when-the-mirror-becomes-necessary) force arbitrarily long matches with a single eventually periodic mirror orbit. Can such matches recur on one ordinary trajectory?
-On every escape, [crossing origins become sparse](Collatz/OBSERVATIONS.md#separation-of-crossing-origins) in odd count, even when the horizon for detecting a crossing is unlimited.
+survives when the initial absolute scale is forgotten? [An exact finite test](obstructions/observations/OBSERVATIONS.md#forget-the-initial-scale) characterizes escape through all late windows.
+[For one fixed start](obstructions/observations/OBSERVATIONS.md#one-fixed-start), all horizons lift exactly when normalized growth stays under every binary ceiling. Can a hypothetical escape keep crossing these ceilings arbitrarily late?
+Under uniform expansion, [repeated crossings](obstructions/observations/OBSERVATIONS.md#when-the-mirror-becomes-necessary) force arbitrarily long matches with a single eventually periodic mirror orbit. Can such matches recur on one ordinary trajectory?
+On every escape, [crossing origins become sparse](obstructions/observations/OBSERVATIONS.md#separation-of-crossing-origins) in odd count, even when the horizon for detecting a crossing is unlimited.
 
 [Binary and ternary digits](Collatz/DIGITS.md) obey an exact transport
 identity at every cut of the orbit. An [averaging argument](Collatz/DIGITS.md#a-barrier-for-nonnegative-prefix-weights) rules out bounded nonnegative prefix weights for pointwise descent. Can we impose a sign restriction

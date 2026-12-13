@@ -1,4 +1,4 @@
-import Collatz.Shadow
+import obstructions.observations.Shadow
 
 namespace Collatz.Observation
 

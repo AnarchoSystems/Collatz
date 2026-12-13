@@ -26,8 +26,8 @@ other continues from here.
   review of Range, Ratio (LogBound checked against Siefken Prop. 31),
   Scale, NearBudget, Excursion, Tracking, Crossings (Claude, 2026-12-13):
   Lean statements match RANGE.md and ASSESSMENT.md, no gaps found.
-  Remaining: Band, Branch, Frequency proofs, Level, Prediction, Dwell,
-  Observation, Magnification, OddWindows, Record, Shadow, Spacing,
+  Band, Dwell, Observation chain also checked. Remaining: Branch,
+  Frequency proofs, Level, Prediction,
   DigitGrid, Dyadic, FactorCycle, Factors, Complement, PrefixFlow,
   Maximal, MaximalMirror, Centered, and obstructions/ternary.
 
@@ -74,6 +74,12 @@ with citations. Read the primary sources where they are available.
   test a joint budget for many displacements before trying to force them.
 
 ## Done
+
+* Consolidation: moved the escape-diagnostic chain Observation,
+  Magnification, OddWindows, Record, Ceiling, Shadow, Spacing and
+  OBSERVATIONS.md to obstructions/observations/ with an obstruction row
+  (Claude). Statements of these modules were also reviewed against the
+  Markdown (PowerGap justification via Rhin 7.616 checked).
 
 * Literature rows: charge estimate = Crandall's lemma (known), capacity
   count, coding bounds, order rule; Rhin bound checked (Claude).

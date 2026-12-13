@@ -1,5 +1,5 @@
 import Collatz.Dyadic
-import Collatz.Observation
+import obstructions.observations.Observation
 
 namespace Collatz.Observation
 

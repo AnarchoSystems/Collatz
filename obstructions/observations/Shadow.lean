@@ -1,4 +1,4 @@
-import Collatz.Ceiling
+import obstructions.observations.Ceiling
 import Collatz.Complement
 
 namespace Collatz.Observation

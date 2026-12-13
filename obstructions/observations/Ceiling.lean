@@ -1,4 +1,4 @@
-import Collatz.Record
+import obstructions.observations.Record
 import Collatz.Centered
 
 namespace Collatz.Observation

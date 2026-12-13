@@ -1,4 +1,4 @@
-import Collatz.OddWindows
+import obstructions.observations.OddWindows
 
 namespace Collatz.Observation
 
