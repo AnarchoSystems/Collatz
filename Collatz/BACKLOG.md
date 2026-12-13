@@ -253,7 +253,7 @@ scopes; the two literature downloads above remain blocked on human access.
   λ·x_(t+i) ≡ x_(t+i) (mod m); sound for any class-commuting map
   (`search_correct`), complete in the class (`cert_complete`, good times
   plus pigeonhole). REACH remains informal.
-* R15 (Claude Opus, this commit). REACH in the same class
+* R15 (Claude Opus, fa205b8). REACH in the same class
   (`OnePrime.decidable_mulMap_reach`, `reach_correct`).
 * R11 (Claude Opus, 967c427, 62df20d, 0668ad8, 5aa4592, 0cf14d2).
   Computability classification of residue-polynomial maps
