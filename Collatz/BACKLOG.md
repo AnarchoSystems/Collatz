@@ -99,15 +99,16 @@ with citations. Read the primary sources where they are available.
 
 ## Research
 
-* H1 (obstructions/HORIZON.md): formalize the constructive steering
-  bound. For prime q > 3 with 3 ∤ ord_q(4), every ready m has ancestors
-  in every class mod q within 6|H|·⌈(q−1)/(|H|−1)⌉ ≤ 12(q−1) steps, where
-  H = ⟨64⟩ mod q. The proof is a change of variables plus
-  `ZMod.cauchy_davenport` (optional Mathlib), and
-  scripts/steer_cd.py checks it for q < 200. Open: the 3 | ord_q(4)
-  case, composite q (Kneser), and the 2- and 3-parts of d, so that an
-  explicit `uniform_time` follows. This is not a separator: it holds for
-  the mirror and +5 too.
+* H1 (obstructions/HORIZON.md): extend the explicit steering bound.
+  Done for prime q ≥ 5 with 4 ∈ ⟨64⟩ mod q: `Collatz.Steer.uniform_time_prime`
+  (optional/sieve/Sieve/Steer.lean), T ≤ 2·ord_q(4)·x + ~12q. Open: the
+  3 | ord_q(4) case (the coset 4^e₀·⟨64⟩ depends on y mod 9, so the
+  unrolled set is not a plain sumset; scripts/steer_cd.py could be
+  extended to test it), composite q (Kneser's theorem, or CRT across
+  prime factors with a common step budget), and the 2- and 3-parts of d
+  (as `strip`/`strip3` in Progressions.lean), so that an explicit
+  `uniform_time` follows for every d. Not a separator: it holds for the
+  mirror and +5 too.
 * H2 (HORIZON.md): compare Verger-Gaugry's wave decomposition
   (arXiv:2611.14569; bounded all-odd runs on a divergent orbit force
   infinitely many primes) with `Moving.escape`. Is it the complementary
@@ -167,6 +168,11 @@ with citations. Read the primary sources where they are available.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* H1 for prime moduli: `Collatz.Steer.level`, `every_class`,
+  `uniform_time_prime` (optional Mathlib, Cauchy–Davenport). Also fixed
+  the step count in HORIZON.md and scripts/steer_cd.py (2e+1 per steered
+  step; 12(q−1), not 6q) (Claude, 5ac4494 and this commit).
 
 * Calibrated the Moving lead against classical abc (MOVING.md, last
   section): abc alone gives the pair version (θ < 1/2, one position) and

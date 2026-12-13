@@ -26,3 +26,8 @@ import Sieve
 #print axioms Collatz.SieveProof.fraction
 #print axioms Collatz.SieveProof.tradeoff
 #print axioms Collatz.SieveProof.exponential
+#print axioms Collatz.Steer.level
+#print axioms Collatz.Steer.every_class
+#print axioms Collatz.Steer.uniform_time_prime
+#print axioms Collatz.Steer.uniform_time_explicit
+#print axioms Collatz.Steer.five

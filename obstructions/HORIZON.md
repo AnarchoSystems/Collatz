@@ -16,7 +16,7 @@ inherit dead ends 1, 6 and 10 of [LITERATURE.md](LITERATURE.md).
 Two sources are close prior art for rows we already have, and two
 connections give something concrete:
 
-* **H1, sum-product steering (checked numerically).** Cauchy–Davenport,
+* **H1, sum-product steering (checked in Lean for prime q).** Cauchy–Davenport,
   and for small subgroups Bourgain–Glibichuk–Konyagin, give an explicit
   constructive steering time ≤ 12q for prime q. This bears on open
   statement 3 (explicit T in `uniform_time`). It is not a separator,
@@ -69,6 +69,24 @@ ord_q(64), which handles the requirement j ≥ 0 in `uniform_time`.
 *Check.* [scripts/steer_cd.py](../scripts/steer_cd.py) verifies the
 Cauchy–Davenport count at every level and the time bound for all primes
 5 ≤ q < 200 with 3 ∤ ord_q(4), for b = 1, −1 and 5 (about a minute).
+
+*Lean (optional Mathlib).* [Steer.lean](../optional/sieve/Sieve/Steer.lean),
+standard axioms only, built by `bash scripts/check-sieve.sh`. For a prime
+q ≥ 5 with 4 ∈ ⟨64⟩ mod q (equivalent to 3 ∤ ord_q(4)) and n = ord_q(64):
+
+* `Collatz.Steer.level`: the Cauchy–Davenport induction. After k steered
+  steps the residues of ready ancestors of a ready m with q ∤ m contain an
+  H-invariant set D (shifted by some β) with |D| ≥ min(q, k(n−1)+1), each
+  reached within k(6n−1) shortcut steps.
+* `Collatz.Steer.every_class`: if q ≤ K(n−1)+1, every class mod q holds a
+  ready ancestor of m within K(6n−1) steps.
+* `Collatz.Steer.uniform_time_prime` / `uniform_time_explicit`: the
+  explicit form of `Progressions.uniform_time` for d = q: every m with
+  3 ∤ m is reached from some x+qj within
+  `bound q x` = 2·ord_q(4)·x + (⌊(q−2)/(n−1)⌋+1)(6n−1) + 6 steps.
+  The x-dependent term only lifts the ancestor above x (multiply by
+  4^(ord_q(4)·x)); it is crude, and a lift by 4^(ord_q(4)·⌈log₄ x⌉)
+  would do. `Collatz.Steer.five` instantiates q = 5 (non-vacuity).
 
 *Use.* This is the first explicit, constructive bound of the
 `uniform_time` type that we know of here. Compare QUEUE.md D2, where the
