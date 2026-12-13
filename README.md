@@ -69,3 +69,10 @@ unconditionally there, including one b for all prefixes of length
 ⌊t/8⌋ with at least 2^⌊t/8⌋/(5gt) cycle starts per prefix. The
 [research queue](Collatz/QUEUE.md) lists the remaining assignments,
 including results conditional on recently claimed abc and Vojta proofs.
+
+## License
+
+MIT (see [LICENSE](LICENSE)) for code and notes in this repository.
+Material adapted from third-party sources keeps its own license and
+attribution. For example, the CC BY 4.0 Merle stack must be credited if
+any of it is adapted (see obstructions/PRIMARY_SOURCES.md).
