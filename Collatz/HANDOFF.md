@@ -23,6 +23,12 @@ valuation gap at every scale. No upper estimate contradicts it.
 Review (Claude, 2026-12-14): on cycles, `tall_min` (m ≤ t^16) limits
 the R23/R25/R26 windows to N = O(log t), so they force at most about
 log t/log log t primes. See [ASSESSMENT.md](ASSESSMENT.md#cycle-scope-of-the-window-prime-counts).
+Statement-level review through 4b18739 (Claude, 2026-12-14): ABC
+`powers_supported`, Exclusive, WaveUnion, CycleSupport, PrivatePowers,
+DyadicSupport, Rank, OddFactor, ThreeBits, ChainReach match their docs.
+`Szalay` was checked by brute force for n ≤ 400. The exclusive and
+dyadic script counts were re-run and match. BACKLOG's review line
+still says a6f5ebe and is left for Astra to update (R27 edits pending).
 
 **R25, Astra.** [Unconditional prime counts](MOVING.md#unconditional-prime-counts).
 PrivatePowers.lean removes abc for the count by distinguishing highest
