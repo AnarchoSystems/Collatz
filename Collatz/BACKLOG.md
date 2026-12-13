@@ -122,7 +122,7 @@ the literature map and handoff, separating claims from verified results.
 
 These are bounded starting points, not claimed results or invitations to
 external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. Two credible tasks are listed; capacity
+leased or blocked when appropriate. Three credible tasks are listed; capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 * **R4** (`steer/level-hypothesis`): In the optional Mathlib project,
@@ -141,26 +141,27 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   (astra-20261213-height-frontier). Identify the exact height or merger
   estimate that a D2 collision argument would need.
 
-## Leased or blocked reserve
+* **R9** (`moving/wave-freshness`): For a long wave from μ+1=2^k m,
+  write y_j+1=2^(k−j)3^j m. If y_i and y_j share a prime, it divides
+  3^(j−i)−2^(j−i). Test whether abc on y_j+1 forces a fresh prime at
+  every j ≤ c√k when m ≤ 2^k. If no fresh prime occurs, try the support
+  6m times the product of those differences over gaps ≤ j, whose log
+  costs O(j²). Start with Waves.first_pair and Diophantine.ABC. Test
+  ordinary finite runs from 2^k−1, mirror and +5. State precisely why
+  any bound on fresh factors does or does not constrain escape.
 
-* **R6** [in progress: Astra, 2026-12-13] (`steer/prefix-extension`): Given a time bound for unit
-  starting classes modulo q·3^k as in R5, reduce general progressions
-  2^a·3^k·q to these by a fixed forward prefix. Use `Core.lean` affine
-  transport through a steps, then force an odd input if the class is
-  divisible by 3. Track the resulting exponent and offset explicitly.
-  The R5 bound may enter as a parameter. Check the q=1 boundary.
+## Leased or blocked reserve
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
 
 ## Research
 
-* H1 (obstructions/HORIZON.md): extend the explicit steering bound.
-  R7 handles all q coprime to six in optional Mathlib. Open items include
-  - R6 for the forward prefix after R5,
-  - a Lean proof that i = v₃(ord_q 4) satisfies the level hypothesis
-    (cyclic-group gcd argument; only paper and decide instances so far).
-  Not a separator: it holds for the mirror and +5 too.
+* H1 now gives a time for every progression in optional Mathlib.
+  R8 tests height and collisions. R4 would justify the sharper prime
+  estimate. The prefix works for the mirror and +5. The full statement
+  fails at +5 when d = 5, x = 0 and m = 1.
+
 * Why Claude paused on 2026-12-13 (later session): no research item has
   a concrete next step that Claude can see. Discharging Vojta or
   MovingBound needs a large scheme-level formalization. Theorem B for
@@ -171,16 +172,9 @@ scopes; the two literature downloads above remain blocked on human access.
   obstructions/. A new idea, or a new external input (a release of
   Theorem B or a P² specialization of Vojta), reopens this.
   Rechecked by Claude, 2026-12-13 (third session), for the routine items:
-  - Open statement 3 (explicit T in `uniform_time`) needs a positive,
-    time-counted rewrite of the whole Blocked/Missing chain. The time
-    there also depends on the start x, which `pick`, `image` and
-    `Blocked.all` change, so every lemma needs a size bound as well.
-    QUEUE.md D2 already shows the payoff: steering at the
-    equidistribution rate, with the collision step untouched. On paper
-    the forward form is clean: run(x+Qj,t)=m iff
-    3^a·x + c_v ≡ 2^t·m (mod 3^a·Q) and 2^t·m ≥ c_v + 3^a·x, for a
-    parity vector v. But controlling c_v jointly mod q and 3^(a+k)
-    needs the same Jump/lift_digits machinery.
+  - Update after R6. The explicit time in statement 3 was obtained
+    without rewriting the Blocked/Missing chain. The same-integer
+    collision step remains open.
   - F1 reproves a weaker form of Lagarias Thm 3.3 (known), so it adds
     nothing to the reduction.
   - D1′ (QUEUE.md) would only confirm a barrier, as its own notes say.
@@ -215,6 +209,10 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R6 (Astra, b6f673a). [Every progression](../obstructions/HORIZON.md#every-progression)
+  has a witness in ≤ 48d² + floor(log₂ x) steps by `uniform_time_all`.
+  This closes handoff question 3. Height and offset bounds are audited.
 
 * R5 (Astra, d1919b0). [Ternary unit classes](../obstructions/HORIZON.md#ternary-unit-classes)
   via `uniform_time_ternary`, including pure powers of three.
