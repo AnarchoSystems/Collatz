@@ -8,6 +8,7 @@ import Collatz.Normalized
 import Collatz.Family
 import obstructions.overlap.JointCycles
 import obstructions.overlap.Grouping
+import obstructions.rotations.Rotations
 import obstructions.sparse.Diophantine
 import obstructions.neighbors.MeetingRate
 import obstructions.neighbors.Meeting
@@ -210,3 +211,4 @@ import Collatz.Mirror
 #print axioms Collatz.Imitate.run_mod
 #print axioms Collatz.Imitate.parity_mod
 #print axioms Collatz.Imitate.imitate
+#print axioms Collatz.Exclusion.prefix_equiv

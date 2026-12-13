@@ -4,7 +4,7 @@ Start with the row closest to the proposed proof. A failed bound rules out
 that bound under its stated quantifiers. Several other rows record a missing
 estimate or an equivalent reformulation, which could still be useful if
 someone supplies a genuinely new estimate. [Details](DETAILS.md) covers
-the first seven rows. The last two have separate notes.
+the first seven rows. The later rows have separate notes.
 
 | Folder | Attempt and useful result | Where it stops |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ the first seven rows. The last two have separate notes.
 | [sign](sign/) | Exploit the sign through invariant colourings, inverse corrections or near returns. | A reflected mirror boundary survives any fixed linear enlargement. Equal inverse splitting retains at least 5/12 on average. Arbitrary finite near-return directions and congruences occur even en route to 1. |
 | [sparse](sparse/) | [abc and two rises](sparse/DIOPHANTINE.md), then [linear forms](sparse/SUBSPACE.md) for few turns or bounded mirror errors. | The conditional bounds depend on the number of turns or errors. There is no uniform bound on that number for a putative counterexample. |
 | [overlap](overlap/) | [Charge shared prime factors once](overlap/JOINT.md) across two adjacent nonzero corrections. | For slow escape the gcd is subexponential uniformly over cuts. With abc the combined radical already costs t+o(t) bits. The plane bound has genuine cycle exceptions. Fast escape can make the height cost large. |
+| [rotations](rotations/) | Rotate a common part of two cycle rotations into a prefix and apply C1 to the differing blocks. Lean: `prefix_equiv`. | C1's divisibility, and its size estimate, are equivalent to the congruence of starts mod 2^prefix. Nothing new without a dynamical long-repeat premise. |
 
 [LITERATURE.md](LITERATURE.md) maps each row to prior work. Most rows
 rediscover known barriers, and ancestors is weaker than Krasikov–Lagarias.

@@ -39,6 +39,7 @@ in full.
 | [sign](sign/) | Lagarias 1985 and Bernstein–Lagarias 1996: on Z₂ the map is ergodic, measure preserving and conjugate to the shift. The negative integers form the 3n−1 mirror, which has cycles. | **Known barrier.** Any argument valid on Z₂, or insensitive to the sign of the translation, must fail. Our near-return and reflection results are concrete instances. |
 | [sparse](sparse/) | Baker's method for cycles with few local minima: Steiner 1977 (no 1-cycles), Simons–de Weger 2005 (m ≤ 68), Hercher 2023 (m ≤ 91). Rozier 2023 relates abc to rising Collatz sequences. | **Known barrier.** Bounds depend on the number m of turns or local minima, and no method bounds m. Our conditional abc and Subspace versions are formalizations of this type of argument. Effective abc changes only constants. |
 | [overlap](overlap/) | None found. | **Not found.** The subexponential gcd of adjacent corrections, and the t+o(t) radical cost under abc, are candidates for new, modest results. |
+| [rotations](rotations/) | Terras 1976 and Everett 1977: the parity vector of length h determines the residue mod 2^h (a bijection). Cycle words are studied up to rotation (Böhm–Sontacchi, Steiner). | **Folklore.** The equivalence of C1 with this congruence is a short identity. The Lean statement is ours. |
 
 ## Constructions in Collatz/
 

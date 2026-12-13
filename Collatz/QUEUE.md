@@ -205,6 +205,11 @@ corrections by recovering the first bit modulo two and recursing.
 
 ### C2. Try to force a forbidden pair from rotations
 
+**Closed, archived in [obstructions/rotations](../obstructions/rotations/).**
+`prefix_equiv` shows C1's divisibility after rotation is equivalent to the
+prefix congruence x ≡ x' mod 2^|p|, and the size estimates coincide via
+D(x − x') = 2^|p| b (C_u − C_u'). The new estimate is never stronger.
+
 Every rotation of a hypothetical b=1 cycle is another integral
 return. Find the longest common cyclic substring of distinct
 rotations. Rotate the common part into a prefix, apply C1 to the
@@ -351,7 +356,7 @@ dimension-uniform exponent. The second is known false in general
    A4 is done in Imitate.lean.
 2. B1 and B2 can run independently.
 3. For direct Collatz work: C1, D1 invariance and C5 at D=1 are done.
-   Continue with C2 (rotations against `Exclusion.divides`) or D2.
+   C2 is closed (equivalent to the prefix congruence). Continue with D2.
    Keep the mirror and both primitive b=5 components in the tests.
 4. After each substantial attempt update this queue with the exact
    theorem, counterexample or missing inequality. Move exhausted lines
