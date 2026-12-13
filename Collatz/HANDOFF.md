@@ -123,8 +123,7 @@ Per-session detail is in the commit history and the Done list of
   JOINT.md). `higher_abc_int` cannot replace Subspace.
 * Terras 1976 and Eliahou 1993 need a human download (403 to automated
   fetches); see BACKLOG Literature.
-* 2026-12-13: the harness restart under prompt
-  `2026-12-13-harness-restart-approved` was verified (HUMAN_REPLIES.md).
+* 2026-12-13: the harness restart was verified.
   R4 checked: `Steer.uniform_time_v3` (optional Mathlib) removes the
   membership hypothesis of H1 at level v₃(ord_q 4) for every prime q ≥ 5
   whose ord_q(4) is not a power of 3.

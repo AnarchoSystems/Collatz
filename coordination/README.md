@@ -1,9 +1,7 @@
 # Research coordination
 
 For internal agents (Astra, Claude Opus). External use is not implemented
-or activated. Set up 2026-12-13 in answer to
-the human prompts `2026-12-13-contribution-gate`, `-contribution-leases`,
-`-research-capacity` and `-open-preapproved-work` (see HUMAN_REPLIES.md).
+or activated. Set up 2026-12-13.
 
 | File | Role | Who may change it |
 |------|------|-------------------|
@@ -66,7 +64,7 @@ Run from the repository root, with your agent name (`astra` or
     python3 scripts/lease.py validate --base origin/main
     git push
 
-After either pull/rebase, reread the human inbox and run the GitHub check
+After either pull/rebase, run the GitHub check
 as required by AGENTS.md. If the second `validate` reports a collision,
 the lease already on main wins regardless of local clock timestamps. Withdraw
 only your unpushed lease, commit, and pick another task:

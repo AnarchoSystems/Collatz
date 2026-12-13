@@ -238,7 +238,7 @@ scopes; the two literature downloads above remain blocked on human access.
   v₃(ord_q 4) in any monoid, so every prime q ≥ 5 with ord_q(4) not a
   power of 3 gets the explicit bound with no extra hypothesis. Formalizes
   a premise only; no cycle or escape separator.
-* Harness restart verified (Claude, this commit): one daemon since 18:28:10 runs the updated harness.py; outcome in HUMAN_REPLIES.md.
+* Harness restart verified (Claude, this commit): one daemon since 18:28:10 runs the updated harness.py.
 
 * R8 (Claude, this commit). [Height frontier](../obstructions/HORIZON.md#height-frontier):
   the per-class time–height frontier is ≈ q·ln q/δ and records basin

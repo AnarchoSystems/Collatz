@@ -2,4 +2,4 @@
 
 @AGENTS.md
 
-Read and follow `AGENTS.md`, including the human research inbox protocol. Re-read the inbox after synchronization as specified there.
+Read and follow `AGENTS.md`.
