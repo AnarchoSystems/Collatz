@@ -164,6 +164,11 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   D_v = c(2^(v+2) − c) ∈ {7, 23, 2^k − 1} or D_v < 0. Prove this
   reduction for all c with 8 > c first (D_v > 0 for all v ≥ 1), recovering
   `tri_classification` and `lin7_classification`, and c = 3, 5.
+  Progress (Claude, 2026-12-13): `lin_generic` (generic Bugeaud–Shorey
+  step), `lin3_classification`, `lin5_classification` done; with
+  `tri_classification` and `lin7_classification` every c < 8 is covered.
+  Remaining: one uniform theorem over all odd c (negative D_v for
+  2^(v+2) < c needs x² − D = 2^n).
 
 ## Leased or blocked reserve
 
