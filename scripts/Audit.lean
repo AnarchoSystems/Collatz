@@ -1,3 +1,4 @@
+import Collatz.NearBudget
 import Collatz.Scale
 import Collatz.Combined
 import Collatz.Census
@@ -235,3 +236,7 @@ import Collatz.Mirror
 #print axioms Collatz.Capacity.small_translation
 #print axioms Collatz.Capacity.relative_gap
 #print axioms Collatz.Capacity.demand
+#print axioms Collatz.NearBudget.hit
+#print axioms Collatz.NearBudget.joint
+#print axioms Collatz.NearBudget.depth_cap
+#print axioms Collatz.NearBudget.escape

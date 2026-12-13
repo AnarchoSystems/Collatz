@@ -102,3 +102,26 @@ escape supplies expanding record segments. There D can be negative,
 so the capacity proof cannot be applied without new information.
 Slow escape remains subject to the [overlap barrier](../obstructions/overlap/JOINT.md).
 No proposed frontier theorem has been used as an axiom.
+
+## Joint near-return test
+
+[NearBudget.lean](NearBudget.lean) checks a joint upper bound. Set m=2^k,
+y=T^t(x) and a=odds(x,t). Either condition forces a visit below m
+within the segment, including both endpoints.
+
+* 3m(2^t−3^a) > (a + 3 max(x−y,0)) 2^t
+* m(3^a−2^t) > max(y−x,0) 2^t
+
+In particular an upward segment with contracting multiplier pays
+no displacement cost in the first test. For any collection of starts
+whose orbits stay at least 8 and never merge at a common time, if
+each has some such segment of duration ≤ T then the entire collection
+has size at most 3(T+1)(200/101)^k. This covers arbitrary observation
+times on one escaping trajectory. The second test alone forces x<m.
+The first uses the positive correction estimate.
+
+The hoped-for supply from an inverse tree has a precise limitation.
+By depth_cap, ancestors arriving at the same target in fewer than U
+steps can contribute at most U such starts, regardless of branching.
+This closes the direct use of tree width with this bound. A hypothetical
+bad component need not supply the required near returns.
