@@ -6,12 +6,12 @@ namespace Collatz.SieveProof
 open Finset
 
 /-- The sieve lower bound from abstract Fourier and large-prime estimates. -/
-theorem core_abstract {n : ℕ} (C : (Fin n → Bool) → ℕ) (g l R : ℕ) (S : Finset ℕ) (g0 : 0 < g)
+theorem core_abstract {n : ℕ} (C : (Fin n → Bool) → ℕ) (g Q R : ℕ) (S : Finset ℕ) (g0 : 0 < g)
     (hS : ∀ p ∈ S, p.Prime) (hR : Odd R) (E Λ : ℝ) (Λ0 : 0 ≤ Λ)
-    (four : ∀ J ⊆ S.filter (· < 4^l), J.card ≤ R →
+    (four : ∀ J ⊆ S.filter (· < Q), J.card ≤ R →
       |(#{ε | g * ∏ p ∈ J, p ∣ C ε} : ℝ) - 2^n/(g * ∏ p ∈ J, (p:ℝ))| ≤ E)
-    (large : ∀ p ∈ S, 4^l ≤ p → (#{ε | p ∣ C ε} : ℝ) ≤ Λ) :
-    let Small := S.filter (· < 4^l)
+    (large : ∀ p ∈ S, Q ≤ p → (#{ε | p ∣ C ε} : ℝ) ≤ Λ) :
+    let Small := S.filter (· < Q)
     let m := Small.card
     2^n/g * (1/((m:ℝ)+1) - Real.log ((m:ℝ)+1)^(R+1)/(R+1).factorial)
       - ((m:ℝ)+1)^R * E - S.card * Λ ≤
@@ -21,7 +21,7 @@ theorem core_abstract {n : ℕ} (C : (Fin n → Bool) → ℕ) (g l R : ℕ) (S 
   -- (a) large primes
   have large' : #{ε | g ∣ C ε ∧ ∀ p ∈ Small, ¬ g*p ∣ C ε} ≤
       #{ε | g ∣ C ε ∧ ∀ p ∈ S, ¬ g*p ∣ C ε} +
-        ∑ p ∈ S.filter (4^l ≤ ·), #{ε : Fin n → Bool | p ∣ C ε} := by
+        ∑ p ∈ S.filter (Q ≤ ·), #{ε : Fin n → Bool | p ∣ C ε} := by
     refine le_trans (card_le_card ?_) ((card_union_le _ _).trans
       (Nat.add_le_add_left card_biUnion_le _))
     intro ε hε
@@ -30,7 +30,7 @@ theorem core_abstract {n : ℕ} (C : (Fin n → Bool) → ℕ) (g l R : ℕ) (S 
     · exact mem_union_left _ (mem_filter.2 ⟨mem_univ _, hε.1, h⟩)
     · push Not at h
       obtain ⟨p, hp, hd⟩ := h
-      have : 4^l ≤ p := by
+      have : Q ≤ p := by
         by_contra lt
         exact hε.2 p (mem_filter.2 ⟨hp, by omega⟩) hd
       apply mem_union_right
@@ -38,18 +38,18 @@ theorem core_abstract {n : ℕ} (C : (Fin n → Bool) → ℕ) (g l R : ℕ) (S 
       exact ⟨p, ⟨hp, this⟩, Dvd.dvd.trans (Dvd.intro_left g rfl) hd⟩
   have largeR : (#{ε | g ∣ C ε ∧ ∀ p ∈ Small, ¬ g*p ∣ C ε} : ℝ) - S.card * Λ ≤
       #{ε | g ∣ C ε ∧ ∀ p ∈ S, ¬ g*p ∣ C ε} := by
-    have b : (∑ p ∈ S.filter (4^l ≤ ·), #{ε : Fin n → Bool | p ∣ C ε} : ℝ) ≤ S.card * Λ := by
-      have L0 : ∀ p ∈ S.filter (4^l ≤ ·), (#{ε : Fin n → Bool | p ∣ C ε} : ℝ) ≤ Λ :=
+    have b : (∑ p ∈ S.filter (Q ≤ ·), #{ε : Fin n → Bool | p ∣ C ε} : ℝ) ≤ S.card * Λ := by
+      have L0 : ∀ p ∈ S.filter (Q ≤ ·), (#{ε : Fin n → Bool | p ∣ C ε} : ℝ) ≤ Λ :=
         fun p hp => large p (mem_filter.1 hp).1 (mem_filter.1 hp).2
-      calc (∑ p ∈ S.filter (4^l ≤ ·), #{ε : Fin n → Bool | p ∣ C ε} : ℝ)
-          ≤ ∑ p ∈ S.filter (4^l ≤ ·), Λ := sum_le_sum L0
-        _ = (S.filter (4^l ≤ ·)).card * Λ := by simp
+      calc (∑ p ∈ S.filter (Q ≤ ·), #{ε : Fin n → Bool | p ∣ C ε} : ℝ)
+          ≤ ∑ p ∈ S.filter (Q ≤ ·), Λ := sum_le_sum L0
+        _ = (S.filter (Q ≤ ·)).card * Λ := by simp
         _ ≤ S.card * Λ := by
             gcongr; exact filter_subset _ _
     have := large'
     have : (#{ε | g ∣ C ε ∧ ∀ p ∈ Small, ¬ g*p ∣ C ε} : ℝ) ≤
         #{ε | g ∣ C ε ∧ ∀ p ∈ S, ¬ g*p ∣ C ε} +
-        (∑ p ∈ S.filter (4^l ≤ ·), #{ε : Fin n → Bool | p ∣ C ε} : ℝ) := by
+        (∑ p ∈ S.filter (Q ≤ ·), #{ε : Fin n → Bool | p ∣ C ε} : ℝ) := by
       exact_mod_cast large'
     linarith
   -- (b) Bonferroni over small primes

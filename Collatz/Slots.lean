@@ -183,4 +183,105 @@ theorem steps_mono (L : List (Nat × Nat)) (h : Steps L) (i : Nat) : ∀ j, i �
         obtain ⟨s1, s2, _⟩ := steps_getD L j h hj
         exact ⟨by omega, by omega⟩
 
+/-! ### Block classes: each chunk of free bits is preceded by a mixed slot. -/
+
+def cls : List (List Bool) → List Blk
+  | [] => []
+  | x :: xs => mix :: (x.map bit ++ cls xs)
+
+theorem ones_bits (x : List Bool) (r : List Blk) : ones (x.map bit ++ r) = count x + ones r := by
+  induction x with
+  | nil => simp [count]
+  | cons h x ih => simp only [List.map, List.cons_append, ones, ih, count]; omega
+
+theorem slots_bits (x : List Bool) (r : List Blk) :
+    slots (x.map bit ++ r) = (slots r).map (fun ps => (ps.1 + x.length, ps.2)) := by
+  induction x with
+  | nil => simp
+  | cons h x ih =>
+    simp only [List.map, List.cons_append, slots, ih, List.map_map, List.length_cons]
+    congr 1
+
+theorem ones_cls (xs : List (List Bool)) : ones (cls xs) = xs.length + (xs.map count).sum := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => simp only [cls, ones, ones_bits, ih, List.length_cons, List.map, List.sum_cons]; omega
+
+theorem slots_cls_cons (x : List Bool) (xs : List (List Bool)) :
+    slots (cls (x :: xs)) = (0, count x + ones (cls xs)) ::
+      (slots (cls xs)).map (fun ps => (ps.1 + (2 + x.length), ps.2)) := by
+  simp only [cls, slots, ones_bits, slots_bits, List.map_map]
+  congr 1; congr 1; funext ps; simp [Function.comp] <;> omega
+
+theorem length_slots_cls (xs : List (List Bool)) : (slots (cls xs)).length = xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => rw [slots_cls_cons]; simp [ih]
+
+theorem getD_map_lt (f : Nat × Nat → Nat × Nat) : ∀ (L : List (Nat × Nat)) (j : Nat),
+    j < L.length → (L.map f).getD j (0,0) = f (L.getD j (0,0))
+  | [], _, h => by simp at h
+  | _ :: _, 0, _ => rfl
+  | _ :: L, j+1, h => by
+    simp only [List.map, List.getD_cons_succ]
+    exact getD_map_lt f L j (by simp at h; omega)
+
+/-- Closed form of the slots of a block class with chunks of length c. -/
+theorem slots_cls_getD (c : Nat) : ∀ (xs : List (List Bool)), (∀ x ∈ xs, x.length = c) →
+    ∀ j, j < xs.length → (slots (cls xs)).getD j (0,0) =
+      (j*(c+2), count (xs.getD j []) + ones (cls (xs.drop (j+1))))
+  | [], _, j, h => by simp at h
+  | x :: xs, hc, 0, _ => by rw [slots_cls_cons]; simp
+  | x :: xs, hc, j+1, h => by
+    have hj : j < xs.length := by simp at h; omega
+    have ih := slots_cls_getD c xs (fun y hy => hc y (List.mem_cons_of_mem _ hy)) j hj
+    have lx : x.length = c := hc x (List.mem_cons_self ..)
+    rw [slots_cls_cons]
+    have hl : j < (slots (cls xs)).length := by rw [length_slots_cls]; exact hj
+    simp only [List.getD_cons_succ]
+    rw [getD_map_lt _ _ _ hl, ih, lx]
+    simp only [List.drop_succ_cons]
+    congr 1; rw [Nat.succ_mul]; omega
+
+/-- Fillings of block classes determine the chunks and the choices. -/
+theorem fill_cls_inj : ∀ (xs xs' : List (List Bool)) (cs cs' : List Bool) (c : Nat),
+    (∀ x ∈ xs, x.length = c) → (∀ x ∈ xs', x.length = c) → xs.length = xs'.length →
+    cs.length = xs.length → cs'.length = xs'.length →
+    fill (cls xs) cs = fill (cls xs') cs' → xs = xs' ∧ cs = cs'
+  | [], [], [], [], _, _, _, _, _, _, _ => ⟨rfl, rfl⟩
+  | x :: xs, x' :: xs', d :: cs, d' :: cs', c, h, h', hl, hc, hc', e => by
+    simp only [cls, fill] at e
+    simp only [List.cons.injEq] at e
+    obtain ⟨_, rfl, e⟩ := e
+    have fb : ∀ (y : List Bool) (r : List Blk) (cs : List Bool), fill (y.map bit ++ r) cs = y ++ fill r cs := by
+      intro y r cs; induction y with
+      | nil => rfl
+      | cons a y ih => simp [fill, ih]
+    rw [fb, fb] at e
+    have lx := h x (List.mem_cons_self ..)
+    have lx' := h' x' (List.mem_cons_self ..)
+    have ex : x = x' := by
+      have := congrArg (List.take c) e
+      rwa [List.take_left' lx, List.take_left' lx'] at this
+    subst ex
+    have := List.append_cancel_left e
+    obtain ⟨r1, r2⟩ := fill_cls_inj xs xs' cs cs' c (fun y hy => h y (List.mem_cons_of_mem _ hy))
+      (fun y hy => h' y (List.mem_cons_of_mem _ hy)) (by simpa using hl) (by simpa using hc)
+      (by simpa using hc') this
+    exact ⟨by rw [r1], by rw [r2]⟩
+  | [], _ :: _, _, _, _, _, _, hl, _, _, _ => by simp at hl
+  | _ :: _, [], _, _, _, _, _, hl, _, _, _ => by simp at hl
+  | [], [], _ :: _, _, _, _, _, _, hc, _, _ => by simp at hc
+  | [], [], [], _ :: _, _, _, _, _, _, hc', _ => by simp at hc'
+  | _ :: _, _ :: _, [], _, _, _, _, _, hc, _, _ => by simp at hc
+  | _ :: _, _ :: _, _ :: _, [], _, _, _, _, _, hc', _ => by simp at hc'
+
+theorem ones_cls_drop : ∀ (xs : List (List Bool)) (j : Nat), j < xs.length →
+    ones (cls (xs.drop j)) = 1 + count (xs.getD j []) + ones (cls (xs.drop (j+1)))
+  | [], _, h => by simp at h
+  | x :: xs, 0, _ => by simp [cls, ones, ones_bits]; omega
+  | x :: xs, j+1, h => by
+    simp only [List.drop_succ_cons, List.getD_cons_succ]
+    exact ones_cls_drop xs j (by simp at h; omega)
+
 end Collatz.Slots
