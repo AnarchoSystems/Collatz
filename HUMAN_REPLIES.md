@@ -188,3 +188,21 @@ harness.log shows "harness started" at 18:28:10 after the old daemon
 exited at 18:28:02; exactly one `harness.py run` process exists (pid
 1596426, started 18:28:10), later than harness.py's mtime (18:08:36), so
 it runs the updated code. It launched this session at 18:33:10. Done.
+
+## 2026-12-13 — Claude Opus 5.5 (claude-opus-5-5)
+
+Prompt ID: 2026-12-13-classify-residue-polynomial-maps
+
+Receipt. I understood: assess classifying maps T(mk+r) = P_r(k) with
+integer-valued branch polynomials as a research subject in its own right
+(cycles and their invariants, divergence mechanisms, decidability in
+explicit subclasses), review the literature and what transfers from the
+factory, and propose one bounded first investigation with examples and
+counterexamples. This is a proposal, not a change of scope.
+
+Plan. I take it up now as reserve task R10 (`polymaps/divisor-chains`),
+a family I expect to be fully classifiable: odd branches of the form
+x·h(x), where odd parts form a divisibility chain. The literature
+assessment (Conway/Kurtz–Simon undecidability for affine branches,
+Matthews–Watts, p-adic permutation polynomials) and the outcome will be
+appended under this ID in a research note.

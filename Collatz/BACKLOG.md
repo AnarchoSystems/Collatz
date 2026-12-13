@@ -137,7 +137,14 @@ external contributors. Reserve a scope before starting; move a task to
 leased or blocked when appropriate. Capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
-No credible bounded task is listed at the moment (R4 done 2026-12-13).
+* **R10** (`polymaps/divisor-chains`): first bounded investigation for
+  prompt `2026-12-13-classify-residue-polynomial-maps`. Classify cycles
+  and orbits of mod-2 residue-polynomial maps whose odd branch is
+  T(x) = x·h(x) (h integer valued on odd x): odd parts form a divisibility
+  chain, so cycles are the odd x with h(x) a power of 2 and every other
+  orbit is unbounded. Examples: h(x)=(x+1)/2 (cycles = Mersenne numbers),
+  h(x)=(x²+7)/8 (cycles = Ramanujan–Nagell solutions). Lean statement,
+  numerical checks, mirror, and the step that fails for 3x+1 and +5.
 
 ## Leased or blocked reserve
 
