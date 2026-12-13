@@ -121,7 +121,9 @@ ordinary cycle assumes the very object under investigation.
 **Done in Lean.** `Combined.combined` (Std) proves the combined target
 from `Combined.Sieve`. The optional Mathlib check
 (`bash scripts/check-sieve.sh`) proves Sieve, so `Collatz.SieveProof.combined`
-is unconditional. See A5.md, checkpoint 4.
+is unconditional, as is the prefix-uniform `uniform` (one b for all
+prefixes of length ⌊t/8⌋). The paper's count of cycles per prefix is
+not formalized. See A5.md, checkpoint 4.
 
 **Update.** A [paper proof](A5.md) gives the combined target and a stronger
 simultaneous version. A second review found no error, and sampled exact

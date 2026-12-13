@@ -61,6 +61,7 @@ combines b ≡ r mod M, minimum above Lb and a prescribed prefix.
 counting estimate `Combined.Sieve`. The optional Mathlib project
 [optional/sieve](optional/sieve) proves that estimate
 (`bash scripts/check-sieve.sh`), so the combined target is checked
-unconditionally there. The
+unconditionally there, including one b for all prefixes of length
+⌊t/8⌋. The per-prefix count of cycles is still paper only. The
 [research queue](Collatz/QUEUE.md) lists the remaining assignments,
 including results conditional on recently claimed abc and Vojta proofs.

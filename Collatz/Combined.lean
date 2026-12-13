@@ -289,18 +289,19 @@ theorem count_le (p : List Bool) : count p ≤ p.length := by
   | nil => simp [count]
   | cons h p ih => cases h <;> simp [count] <;> omega
 
-/-- **A5, conditional on `Sieve`.** For every modulus M, residue r prime to
-M, cutoff L and prescribed parity word q there is a translation b ≡ r mod M,
-coprime to 6, with a primitive cycle of T_b whose parity word begins with q
-and whose every value exceeds L·b. -/
-theorem combined (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (q : List Bool)
+/-- **A5, uniform in the prefix.** For arbitrarily long t one translation b
+serves every prefix of length t/8: each one begins the parity word of a
+primitive T_b cycle of length t whose values all exceed L·b. (The paper
+claim also counts the cycles per prefix; that needs a counting sieve.) -/
+theorem uniform (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (N0 : Nat)
     (sieve : ∀ g, 0<g → g.Coprime 6 → Sieve g) :
-    ∃ b x : Nat, ∃ tail : List Bool, L<b ∧ b%M = r%M ∧ b%2=1 ∧ b%3≠0 ∧ x.Coprime b ∧
-      trace b x (q++tail) x ∧ ∀ k, L*b < runB b x k := by
+    ∃ t b : Nat, N0 ≤ t ∧ L<b ∧ b%M = r%M ∧ b%2=1 ∧ b%3≠0 ∧
+      ∀ p : List Bool, p.length = t/8 → ∃ x : Nat, ∃ tail : List Bool, x.Coprime b ∧
+        trace b x (p++tail) x ∧ (p++tail).length = t ∧ ∀ k, L*b < runB b x k := by
   obtain ⟨k,g,P,G,k1,gpos,cg,pP,_,cong⟩ := setup M r pm cr
   obtain ⟨T,hT⟩ := sieve g gpos cg
   let c := 3*L+1
-  let N := T+8*q.length+8+3*c*g*(L+1)
+  let N := T+N0+8+3*c*g*(L+1)
   obtain ⟨I,J,lJ,w1,w2⟩ := window c k P N (by omega) k1 pP
   have eq := cong I J
   generalize ht : 2*k+P*I = t at w1 w2 eq
@@ -340,13 +341,8 @@ theorem combined (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (q : List Bool)
     have : 0 < 16^t := Nat.pow_pos (by decide)
     omega
   let n := t/8
-  let p := q ++ List.replicate (n-q.length) false
-  have pl : p.length = n := by simp [p]; omega
-  have cp := count_le p
-  let o := a-count p-n
-  let z := t-3*n-o
-  have split : p.length+2*(t/8)+o+z = t := by
-    change p.length+2*n+o+z = t; unfold z o; omega
+  let b := D/g
+  have eb : g*b = D := Nat.mul_div_cancel' gD
   have Dpos : D%2=1 := by
     have : 2^t%2=0 := Nat.mod_eq_zero_of_dvd (by simpa using Nat.pow_dvd_pow 2 (show 1 ≤ t by omega))
     have := odd_pow a; omega
@@ -354,14 +350,6 @@ theorem combined (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (q : List Bool)
     have := pow_unit t
     have : 3^a%3=0 := Nat.mod_eq_zero_of_dvd (by simpa using Nat.pow_dvd_pow 3 a1)
     omega
-  obtain ⟨w,wl,gC,cop⟩ := hT t D p o z (by omega) pl split (by omega) (coprime6 Dpos D3) gD
-  let C := Family.correction (word p w o z)
-  let b := D/g
-  let x := C/g
-  have eb : g*b = D := Nat.mul_div_cancel' gD
-  have ex : g*x = C := Nat.mul_div_cancel' gC
-  have len : (word p w o z).length = t := by rw [word_length,wl,pl]; omega
-  have cnt : count (word p w o z) = a := by rw [word_count,wl]; unfold o; omega
   have ob : b%2=1 := by
     rcases Nat.mod_two_eq_zero_or_one b with e|e
     · have : D%2=0 := by rw [← eb,Nat.mul_mod,e]; simp
@@ -384,15 +372,42 @@ theorem combined (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (q : List Bool)
     have := Nat.le_of_mul_le_mul_left this (show 0<3*c by omega)
     have := Nat.le_of_mul_le_mul_left this gpos
     omega
+  refine ⟨t,b,by omega,lb,bM,ob,b3,fun p pl => ?_⟩
+  have cp := count_le p
+  let o := a-count p-n
+  let z := t-3*n-o
+  have split : p.length+2*(t/8)+o+z = t := by
+    change p.length+2*n+o+z = t; unfold z o; omega
+  obtain ⟨w,wl,gC,cop⟩ := hT t D p o z (by omega) pl split (by omega) (coprime6 Dpos D3) gD
+  let C := Family.correction (word p w o z)
+  let x := C/g
+  have ex : g*x = C := Nat.mul_div_cancel' gC
+  have len : (word p w o z).length = t := by rw [word_length,wl,pl]; omega
+  have cnt : count (word p w o z) = a := by rw [word_count,wl]; unfold o; omega
   have tr : trace b x (word p w o z) x := by
     apply realize ob
     rw [len,cnt,eD,Nat.add_mul,← eb,show Family.correction (word p w o z) = g*x from ex.symm]; grind
   have high := high_cycle ob (by omega) _ (by omega) tr
     (by rw [len,cnt]; change c*2^t ≤ (c+1)*3^a; exact w2)
-  refine ⟨b,x,List.replicate (n-q.length) false ++ pairs w ++ List.replicate o true ++
-    List.replicate z false,lb,bM,ob,b3,cop,?_,high⟩
-  have : q ++ (List.replicate (n-q.length) false ++ pairs w ++ List.replicate o true ++
-      List.replicate z false) = word p w o z := by simp [word,p]
-  rw [this]; exact tr
+  refine ⟨x,pairs w ++ List.replicate o true ++ List.replicate z false,cop,?_,?_,high⟩
+  · have : p ++ (pairs w ++ List.replicate o true ++ List.replicate z false) = word p w o z := by
+      simp [word]
+    rw [this]; exact tr
+  · have : p ++ (pairs w ++ List.replicate o true ++ List.replicate z false) = word p w o z := by
+      simp [word]
+    rw [this]; exact len
+
+/-- **A5, conditional on `Sieve`.** For every modulus M, residue r prime to
+M, cutoff L and prescribed parity word q there is a translation b ≡ r mod M,
+coprime to 6, with a primitive cycle of T_b whose parity word begins with q
+and whose every value exceeds L·b. -/
+theorem combined (M L r : Nat) (pm : 0<M) (cr : r.Coprime M) (q : List Bool)
+    (sieve : ∀ g, 0<g → g.Coprime 6 → Sieve g) :
+    ∃ b x : Nat, ∃ tail : List Bool, L<b ∧ b%M = r%M ∧ b%2=1 ∧ b%3≠0 ∧ x.Coprime b ∧
+      trace b x (q++tail) x ∧ ∀ k, L*b < runB b x k := by
+  obtain ⟨t,b,lt,lb,bM,ob,b3,all⟩ := uniform M L r pm cr (8*q.length+8) sieve
+  obtain ⟨x,tail,cop,tr,_,high⟩ := all (q ++ List.replicate (t/8-q.length) false) (by simp; omega)
+  exact ⟨b,x,List.replicate (t/8-q.length) false ++ tail,lb,bM,ob,b3,cop,
+    by simpa using tr,high⟩
 
 end Collatz.Combined

@@ -8,3 +8,4 @@ import Sieve
 #print axioms Collatz.SieveProof.core
 #print axioms Collatz.SieveProof.sieve
 #print axioms Collatz.SieveProof.combined
+#print axioms Collatz.SieveProof.uniform

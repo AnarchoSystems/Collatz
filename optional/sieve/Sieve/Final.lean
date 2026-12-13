@@ -215,4 +215,13 @@ theorem combined (M L r : ℕ) (pm : 0 < M) (cr : r.Coprime M) (q : List Bool) :
       x.Coprime b ∧ Family.trace b x (q ++ tail) x ∧ ∀ k, L*b < Family.runB b x k :=
   Combined.combined M L r pm cr q sieve
 
+/-- **A5, uniform in the prefix, unconditional.** For arbitrarily long t one
+b serves every prefix of length t/8. The paper's per-prefix count of
+cycles is not formalized. -/
+theorem uniform (M L r : ℕ) (pm : 0 < M) (cr : r.Coprime M) (N0 : ℕ) :
+    ∃ t b : ℕ, N0 ≤ t ∧ L < b ∧ b % M = r % M ∧ b % 2 = 1 ∧ b % 3 ≠ 0 ∧
+      ∀ p : List Bool, p.length = t/8 → ∃ x : ℕ, ∃ tail : List Bool, x.Coprime b ∧
+        Family.trace b x (p ++ tail) x ∧ (p ++ tail).length = t ∧ ∀ k, L*b < Family.runB b x k :=
+  Combined.uniform M L r pm cr N0 sieve
+
 end Collatz.SieveProof
