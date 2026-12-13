@@ -1,5 +1,4 @@
-import Mathlib.Data.Nat.Parity
-import Mathlib.Logic.Function.Iterate
+import Mathlib
 import Collatz.Core
 
 /- Reference: google-deepmind/formal-conjectures, FormalConjectures/Wikipedia/CollatzConjecture.lean,
