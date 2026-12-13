@@ -260,3 +260,8 @@ minimum above L·b, and one b serving all prefixes with a count.
   scripts, doc maintenance and the constructive rewrite of `no_block`.
 * For a direct attack prioritize the missing amplification step or a
   separator that survives the mirror test. See ASSESSMENT.md.
+
+## Usage handoff 20261213T222030Z-8ccd9222
+
+astra went to sleep because its usage ran out. Branch `main`, task `R27`, lease `20261213T221734Z-astra-R27`, base `0b1a4083fd58`.
+Resume R27 from the verified private handoff `20261213T222030Z-8ccd9222` after checking the upstream lease and working tree.
