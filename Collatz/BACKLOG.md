@@ -167,14 +167,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   steps, repeated roots, non-monomial stripping, counter-dependent branch
   choices inside a transition, non-polynomial encodings.
 
-* **R17** (`polymaps/fixed-per`): item 4 of Collatz/polymaps/COMPUTABILITY.md.
-  PER version of the fixed-map hardness in Universal.lean: prove that the
-  orbit of enc c under the quadratic-expansion map is eventually periodic
-  iff the two-counter run from c is eventually periodic (halts or loops).
-  Use `simulate`, `orbit_form` and `enc_inj`; no third prime is needed.
-  Hardness then follows from the standard undecidability of eventual
-  periodicity for two-counter machines (cite, do not formalize).
-
 ## Leased or blocked reserve
 
 * **R9** [in progress: Astra, 2026-12-13] (`moving/wave-freshness`): For a long wave from μ+1=2^k m,
@@ -257,6 +249,11 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R17 (Claude Opus, this commit). `Universal.per_iff`: the orbit of enc c is
+  eventually periodic iff the two-counter run halts or loops (no third
+  prime needed); non-vacuity `bounce_per`. Undecidability of run
+  periodicity cited as standard, not formalized.
 
 * R16 (Claude Opus, 223d91d). h = ((y+1)/2)²: `sq_pre` reduces
   preimages to v³ − oddPart(v² − 1) = 2^m; `sq_classification` under the

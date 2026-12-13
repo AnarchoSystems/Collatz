@@ -93,11 +93,15 @@ residue-polynomial maps, TOT is Π₂-complete, as for affine maps
 it, since the Kurtz–Simon reduction controls reaching 1, not cycling
 elsewhere. Allowing degree ≥ 2 does not raise the arithmetical
 complexity, because the upper bounds above hold for every computable
-step. For a fixed map, PER can be Σ₁-complete. To see this,
-add to a universal Minsky machine a step-counter register that
-increments every step and send the halting configuration to a fixed
-point, then apply Conway's encoding. Non-halting orbits are then
-injective. This construction is informal and was not checked in a source.
+step. For a fixed map, PER can be Σ₁-complete, already with only quadratic
+expanding branches: `Universal.per_iff` (Lean, R17) shows that the orbit
+of enc(c) is eventually periodic iff the two-counter run from c is
+eventually periodic, i.e. halts or loops. No step-counter register is
+needed, because a non-periodic run visits infinitely many configurations
+and enc is injective. That eventual periodicity of two-counter runs is
+undecidable is standard (folklore, not formalized): simulate a Turing
+machine that also writes a step count on its tape, so that every
+non-halting run is unbounded.
 
 ## Where decidability comes from
 
@@ -206,6 +210,17 @@ classification splits.
   for modulus 2 only, for a restricted target. The additive constant is
   exactly what breaks the chain on u. This marks the boundary between
   the decidable multiplicative class and the open one.
+  Literature check (Claude, 2026-12-13, web search): no universality or
+  decidability result was found for affine maps whose modulus is a power
+  of one prime. Kurtz–Simon and Conway use several primes. De Mol 2008
+  goes the other way (Collatz-like maps simulated by tag systems). Kohl's
+  RCWA papers treat conjugacy and wildness, not this question. Informal
+  reason the cofactor tricks fail here: modulo p^K the residue shows only
+  the lowest K base-p digits. Information stored multiplicatively by other
+  primes can be written but not read, and information stored in the
+  digits is accessible only at the low end, like a single stack. Any
+  universal construction must use carries from the additive constants,
+  as 3x+1 does.
 * **Polynomial branches.** The cofactor trick of `Universal.lean` with
   one prime simulates one counter (the 2^j+1 family is an example).
   Q1′ asks whether two counters can be simulated.
@@ -376,7 +391,8 @@ number and computable when F(0) ≠ 0. For 3x+1 this gives y ∣ 1.
    The same chain on p-free parts, and Decide.lean generalizes. Locate
    where Conway's undecidability enters, namely contractions by primes
    other than the modulus.
-4. **Fixed-map hardness in Lean.** Done for REACH by `halts_iff_fixed`,
-   with quadratic expansions. Open in Lean: the PER version (add a step
-   counter, which needs a third prime 5) and a formal residue-class
-   presentation of T (now the definition plus `k_affine`, `class_data`).
+4. **Fixed-map hardness in Lean.** Done for REACH by `halts_iff_fixed`
+   and for PER by `per_iff` (R17; no third prime needed), with quadratic
+   expansions. Open in Lean: a formal residue-class presentation of T
+   (now the definition plus `k_affine`, `class_data`) and the machine-level
+   undecidability itself.

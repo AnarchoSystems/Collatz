@@ -44,6 +44,8 @@ h, yet `halting_reduction` encodes halting with a computable h, while
 `decide_correct` decides when the power-of-two values of h are bounded.
 `Universal.halts_iff_fixed` answers Q1: maps whose expanding branches are
 all quadratic, with contractions x/2 and x/3, simulate two-counter machines.
+`Universal.per_iff` (R17) gives the PER version: the orbit is eventually
+periodic iff the run halts or loops.
 Open: Q1′ (a single contraction prime); R12 found a single-step no-go
 (one polynomial step plus stripping by one prime carries one counter),
 extended to uniform multi-step transitions through nonlinear squarefree

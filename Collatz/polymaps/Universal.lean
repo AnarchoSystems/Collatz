@@ -1,3 +1,5 @@
+import Collatz.polymaps.OnePrime
+
 /-!
 # Superlinear expansion does not prevent universality
 
@@ -24,7 +26,9 @@ Main results (no external hypotheses):
 
 * `simulate`: the orbit of `enc c` passes through `enc (run n c)` for all `n`;
 * `halts_iff_fixed`: the machine reaches a `halt` instruction iff the orbit
-  of `enc c` reaches a fixed point of `T`.
+  of `enc c` reaches a fixed point of `T`;
+* `per_iff`: the orbit of `enc c` is eventually periodic iff the run from
+  `c` is eventually periodic (halts or loops).
 
 Since two-counter machines are universal (Minsky 1967), reachability of
 the fixed-point set is Σ₁-complete for a suitable fixed `T` of this form.
@@ -447,5 +451,100 @@ under the quadratic-expansion map reaches a fixed point (it is `499`). -/
 theorem transfer_fixed :
     ∃ t, T transfer 3 (iter (T transfer 3) (enc 3 (0, 3, 0)) t) = iter (T transfer 3) (enc 3 (0, 3, 0)) t :=
   (halts_iff_fixed transfer_wf (c := (0, 3, 0)) (show 0 < 3 by decide)).1 ⟨7, rfl⟩
+
+/-! ## Eventual periodicity (the PER version)
+
+The orbit of `enc c` is eventually periodic iff the machine's run from `c`
+is eventually periodic (it halts or loops). No third prime is needed:
+non-periodic runs visit infinitely many configurations, and `enc` is
+injective. Eventual periodicity of two-counter runs is undecidable
+(standard: simulate a Turing machine that also writes a step count, so
+non-halting runs are unbounded), hence PER for a suitable fixed map of
+this form is Σ₁-complete. -/
+
+/-- Eventual periodicity of an orbit. -/
+def EvPer (f : Nat → Nat) (x : Nat) : Prop := ∃ t P, 0 < P ∧ iter f x (t + P) = iter f x t
+
+/-- Eventual periodicity of a run. -/
+def RunPer (prog : Nat → Instr) (c : Config) : Prop :=
+  ∃ n P, 0 < P ∧ run prog c (n + P) = run prog c n
+
+theorem run_add (prog : Nat → Instr) (c : Config) (n m : Nat) :
+    run prog c (n + m) = run prog (run prog c n) m := by
+  induction m with
+  | zero => rfl
+  | succ m ih => show step prog (run prog c (n + m)) = step prog (run prog (run prog c n) m); rw [ih]
+
+/-- `simulate` with at least one map step per machine step. -/
+theorem simulate_ge {prog : Nat → Instr} {Q : Nat} (wf : WF prog Q) {c : Config}
+    (hc : Valid Q c) (n : Nat) :
+    ∃ t, n ≤ t ∧ iter (T prog Q) (enc Q c) t = enc Q (run prog c n) := by
+  induction n with
+  | zero => exact ⟨0, Nat.le_refl 0, rfl⟩
+  | succ n ih =>
+    obtain ⟨t, hn, ht⟩ := ih
+    obtain ⟨i, j, hT, _⟩ := T_enc (prog := prog) (run_valid wf hc n)
+    refine ⟨t + 1 + (i + j), by omega, ?_⟩
+    rw [iter_add _ _ (t + 1),
+      show iter (T prog Q) (enc Q c) (t + 1) = T prog Q (iter (T prog Q) (enc Q c) t) from rfl,
+      ht, hT, strip prog Q (enc_mod2 Q _)]
+    rfl
+
+/-- On an eventually periodic orbit every value occurs before time `t + P`. -/
+theorem ev_small (f : Nat → Nat) (x t P : Nat) (hP : 0 < P)
+    (h : iter f x (t + P) = iter f x t) : ∀ u, ∃ v, v < t + P ∧ iter f x u = iter f x v := by
+  intro u
+  induction u using Nat.strongRecOn with
+  | _ u ih =>
+    by_cases hu : u < t + P
+    · exact ⟨u, hu, rfl⟩
+    · obtain ⟨v, hv, e⟩ := ih (u - P) (by omega)
+      refine ⟨v, hv, ?_⟩
+      have : u = (t + P) + (u - P - t) := by omega
+      rw [this, iter_add, h, ← iter_add, ← e]
+      congr 1; omega
+
+/-- **PER version.** The orbit of `enc c` is eventually periodic iff the
+run of the machine from `c` is eventually periodic. -/
+theorem per_iff {prog : Nat → Instr} {Q : Nat} (wf : WF prog Q) {c : Config}
+    (hc : Valid Q c) : EvPer (T prog Q) (enc Q c) ↔ RunPer prog c := by
+  constructor
+  · rintro ⟨t, P, hP, h⟩
+    have hv : ∀ n, ∃ v, v < t + P ∧ iter (T prog Q) (enc Q c) v = enc Q (run prog c n) := by
+      intro n
+      obtain ⟨τ, _, hτ⟩ := simulate_ge wf hc n
+      obtain ⟨v, hv, e⟩ := ev_small _ _ t P hP h τ
+      exact ⟨v, hv, e ▸ hτ⟩
+    let g : Nat → Nat := fun n => Classical.choose (hv n)
+    have hg : ∀ n, n ≤ t + P → g n < t + P := fun n _ => (Classical.choose_spec (hv n)).1
+    obtain ⟨i, j, hij, _, he⟩ := OnePrime.pigeon (t + P) g hg
+    have ei := (Classical.choose_spec (hv i)).2
+    have ej := (Classical.choose_spec (hv j)).2
+    have : run prog c i = run prog c j :=
+      enc_inj (run_valid wf hc i) (run_valid wf hc j) (by
+        show enc Q (run prog c i) = enc Q (run prog c j)
+        rw [← ei, ← ej]; exact congrArg _ he)
+    exact ⟨i, j - i, by omega, by rw [show i + (j - i) = j by omega]; exact this.symm⟩
+  · rintro ⟨n, P, hP, h⟩
+    obtain ⟨t, _, ht⟩ := simulate_ge wf hc n
+    obtain ⟨s, hs, es⟩ := simulate_ge wf (run_valid wf hc n) P
+    refine ⟨t, s, by omega, ?_⟩
+    rw [iter_add, ht, es, ← run_add, h]
+
+/-- Non-vacuity: a halt-free machine whose run loops with period 2,
+`(0,0,0) → (1,1,0) → (0,0,0)`. -/
+def bounce : Nat → Instr
+  | 0 => .inc false 1
+  | 1 => .dec false 0 0
+  | _ => .halt
+
+theorem bounce_wf : WF bounce 2 := by
+  intro q hq
+  rcases q with _ | _ | q <;> simp [bounce] <;> omega
+
+/-- The machine `bounce` never halts but loops, so the orbit of
+`enc 2 (0,0,0)` is eventually periodic without reaching a fixed point. -/
+theorem bounce_per : EvPer (T bounce 2) (enc 2 (0, 0, 0)) :=
+  (per_iff bounce_wf (c := (0, 0, 0)) (show 0 < 2 by decide)).2 ⟨0, 2, by decide, rfl⟩
 
 end Collatz.Polymaps.Universal

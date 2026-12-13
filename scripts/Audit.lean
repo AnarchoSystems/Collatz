@@ -516,6 +516,8 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.Universal.halts_iff_fixed
 #print axioms Collatz.Polymaps.Universal.k_affine
 #print axioms Collatz.Polymaps.Universal.transfer_fixed
+#print axioms Collatz.Polymaps.Universal.per_iff
+#print axioms Collatz.Polymaps.Universal.bounce_per
 #print axioms Collatz.Polymaps.h7_preimage
 #print axioms Collatz.Polymaps.lin7_classification
 #print axioms Collatz.Polymaps.lin_generic
