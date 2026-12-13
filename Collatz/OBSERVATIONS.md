@@ -147,3 +147,39 @@ A positive translation b costs b/N in place of 1/N. The small
 factory example and the mirror controls do not meet the hypotheses.
 For b>1 at a correspondingly larger minimum, bounded windows may
 pass the same test. No exclusion of all factory cycles follows.
+
+## The shortest obstruction is an approximation record
+
+[Record.lean](Record.lean) gives a transfer rule. For a window of
+length s starting at x let J=s+h(T^s x)−h(x) and d=odds(x,s).
+Each even step contributes 0 to J and each odd step contributes 1 or 2.
+The positive correction guarantees 3^d < 2·2^J. The only possible
+obstruction points in the other direction.
+
+* `window_iff` says a history is liftable exactly when **no**
+  subwindow has 2^J > 2·3^d. Equality is impossible. The test only
+  needs the sequence of contributions at odd inputs.
+* Select any inclusion-minimal violating window (`Critical`). Each
+  nonempty proper prefix with e odd inputs has clock jump b satisfying
+  3^e < 2^b < 2·3^e by `cut`. Thus b is fixed by e. Neither an even
+  first step nor an even last step can belong to a minimal violation.
+* Write r=J−1 for the full window. Then 2^r > 3^d and for **every**
+  0<e<d and 2^b > 3^e we have 2^r / 3^d < 2^b / 3^e.
+  This is `best`. The proper suffix after e odd inputs must itself
+  be below the threshold. Cancelling its powers gives the strict
+  comparison. In particular at d>1 the comparison with e=1,b=2
+  forces r to be the smallest possible upper exponent.
+* `cycle_record` proves that every nontrivial ordinary cycle contains
+  such a window, possibly over multiple laps, with d≥306. These are
+  odd events in a window, **not** a new lower bound on least period.
+  For an escape a minimal violation need not exist. Any that recur
+  arbitrarily late must have unbounded odd counts by `odd_window_iff`.
+
+The first upper records at d≥306 are (306,485), (971,1539),
+(1636,2593), (2301,3647), determined by direct integer comparison.
+To reproduce, for each d from 1 upwards compare
+2^bit_length(3^d) / 3^d to the smallest ratio so far by cross
+multiplication. This short list is computational, not an input.
+The mirror's negative correction can cause a violation of the
+**lower** bound instead. At +5 the sign remains positive, but the
+verified floor for the ordinary map does not transfer.

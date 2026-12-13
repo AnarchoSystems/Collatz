@@ -1,5 +1,7 @@
 # Handoff, 2026-12-13
 
+The [minimal violation theorem](OBSERVATIONS.md#the-shortest-obstruction-is-an-approximation-record) constrains all recurring failures.
+
 See [observation quotients](OBSERVATIONS.md) for the latest checked results.
 
 Start with [the simultaneous binary and ternary identities](DIGITS.md).

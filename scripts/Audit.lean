@@ -1,3 +1,4 @@
+import Collatz.Record
 import Collatz.OddWindows
 import Collatz.Magnification
 import Collatz.Observation
@@ -397,3 +398,11 @@ import Collatz.Mirror
 #print axioms Collatz.Observation.counterexample
 #print axioms Collatz.Observation.separation
 #print axioms Collatz.Observation.odd_window_iff
+#print axioms Collatz.Observation.clock_pair
+#print axioms Collatz.Observation.over_iff
+#print axioms Collatz.Observation.cycle_over
+#print axioms Collatz.Observation.extract
+#print axioms Collatz.Observation.cut
+#print axioms Collatz.Observation.best
+#print axioms Collatz.Observation.cycle_record
+#print axioms Collatz.Observation.window_iff
