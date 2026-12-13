@@ -66,7 +66,11 @@ counting estimate `Combined.Sieve`. The optional Mathlib project
 [optional/sieve](optional/sieve) proves that estimate
 (`bash scripts/check-sieve.sh`), so the combined target is checked
 unconditionally there, including one b for all prefixes of length
-⌊t/8⌋ with at least 2^⌊t/8⌋/(5gt) cycle starts per prefix. The
+⌊t/8⌋ with at least 2^⌊t/8⌋/(5gt) cycle starts per prefix.
+`SieveProof.entropy_binom` raises this to 2^N·C(Nc, a−s−N)/(5gt) starts
+per prefix for every block length c, with one g for all c. As c grows,
+the exponent approaches the per-prefix maximum ≈ 0.747 (informal
+asymptotics, QUEUE F2). The
 [research queue](Collatz/QUEUE.md) lists the remaining assignments,
 including results conditional on recently claimed abc and Vojta proofs.
 
