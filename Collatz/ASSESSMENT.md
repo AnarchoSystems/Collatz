@@ -51,8 +51,8 @@ laps, different prefixes and nonprimitive starts are all allowed.
 If 2^t ≤ K D then `Capacity.relative_gap` gives 3|X| ≤ K b a t.
 The factory has K = 9L+4 by the left inequality of `Combined.Scale`.
 The inequality applies even to another construction with a different
-g retaining this relative gap. Combining the two estimates on paper
-forces exponential b for exponential demand. For instance, summing
+g retaining this relative gap. Combining the two estimates forces
+exponential b for exponential demand (checked below). Summing
 over prefixes counts disjoint starts, and the completion counts sum
 to binom(t,a). Hence
 
