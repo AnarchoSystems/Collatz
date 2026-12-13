@@ -277,3 +277,11 @@ import Collatz.Mirror
 #print axioms Collatz.Maximal.halves16
 #print axioms Collatz.Maximal.halving_time
 #print axioms Collatz.Maximal.extra23
+#print axioms Collatz.Maximal.first_factors
+#print axioms Collatz.Maximal.trim5
+#print axioms Collatz.Maximal.shift5_partner
+#print axioms Collatz.Maximal.partner_seed
+#print axioms Collatz.Maximal.partner_from_meeting
+#print axioms Collatz.Maximal.complement_run
+#print axioms Collatz.Maximal.complement_odds
+#print axioms Collatz.Maximal.revisit

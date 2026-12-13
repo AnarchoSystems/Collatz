@@ -38,7 +38,8 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 [Unequal competitors](Collatz/TERNARY.md) gives a checked obstruction
 to finding smaller starts. Repeated successes within a fixed excess
-of the odd-step budget would imply escape. Can an escaping orbit
+of the odd-step budget would imply escape. The [counting argument](Collatz/TERNARY.md#successful-thresholds-have-upper-banach-density-zero)
+limits how often this can happen. Can an escaping orbit
 supply the required complementary paths to mirror 5?
 
 [The ternary maximum test](Collatz/MAXIMAL.md) gives a necessary

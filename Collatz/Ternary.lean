@@ -12,7 +12,7 @@ theorem laps5 (n : Nat) :
       Mirror.cycle_5,show Mirror.odds 5 3=2 by rfl,Nat.mul_succ]
     exact ⟨rfl,rfl⟩
 
-private theorem phase {t : Nat} (h : Mirror.run 5 t=5) :
+theorem phase {t : Nat} (h : Mirror.run 5 t=5) :
     ∃ n, t=3*n ∧ Mirror.odds 5 t=2*n := by
   have e := Nat.div_add_mod t 3
   have m : Mirror.run 5 (t%3)=5 := by
@@ -81,9 +81,10 @@ theorem pairs5 {x t : Nat} (h : Mirror.run x t=5) (n : Nat) :
     rw [Nat.mul_left_comm,Nat.mul_left_comm _ 14] at g
     rw [Nat.mul_left_comm]; omega
 
-theorem shift5 {x k n z s : Nat} (hx : x+5=2^(3*n)*k)
+theorem shift5_partner {x k n z s : Nat} (hx : x+5=2^(3*n)*k)
     (meet : run z s=run x (3*n)) (od : odds z s=2*n) :
-    ∃ r v, s=3*n+r ∧ z=2^r*x+v ∧ v+5≤2^r*5 := by
+    ∃ r v, s=3*n+r ∧ z=2^r*x+v ∧ v+5≤2^r*5 ∧
+      ∃ u, u+v=2^r*5 ∧ Mirror.run u (3*n+r)=5 ∧ Mirror.odds u (3*n+r)=2*n := by
   obtain ⟨lap,wt⟩ := laps5 n
   have h := shadow hx
   rw [← meet] at h
@@ -100,7 +101,13 @@ theorem shift5 {x k n z s : Nat} (hx : x+5=2^(3*n)*k)
     Nat.mul_add] at g
   rw [Nat.pow_add,Nat.pow_mul,Nat.mul_assoc ((2^3)^n)] at p
   have ub : u≤2^r*5 := Nat.le_of_mul_le_mul_left p (Nat.pow_pos (by decide : 0<8))
-  exact ⟨r,2^r*5-u,rfl,by omega,by omega⟩
+  exact ⟨r,2^r*5-u,rfl,by omega,by omega,u,by omega,e,c.trans od⟩
+
+theorem shift5 {x k n z s : Nat} (hx : x+5=2^(3*n)*k)
+    (meet : run z s=run x (3*n)) (od : odds z s=2*n) :
+    ∃ r v, s=3*n+r ∧ z=2^r*x+v ∧ v+5≤2^r*5 := by
+  obtain ⟨r,v,a,b,c,_⟩ := shift5_partner hx meet od
+  exact ⟨r,v,a,b,c⟩
 
 private theorem low {w : Nat} (j : Nat) (p : 0<w) (h : w≤2) : run w j ≤ 2 := by
   induction j generalizing w with
@@ -242,10 +249,10 @@ theorem construct (T D : Nat) :
   have := Nat.mod_lt a pm
   exact ⟨k,2^T*k-5,by change 22*m≤k; unfold k; omega,by change k<23*m; unfold k; omega,by omega,(EqMod.diff u).mp z⟩
 
-theorem shadow_odds {x t k : Nat} (hx : x+5=2^t*k) :
-    odds x t=Mirror.odds 5 t := by
-  suffices ∀ z y i k, z+y=2^i*k → 0<y → odds z i=Mirror.odds y i from
-    this x 5 t k hx (by decide)
+theorem complement_odds {z y i k : Nat} (eq : z+y=2^i*k) (p : 0<y) :
+    odds z i=Mirror.odds y i := by
+  suffices ∀ z y i k, z+y=2^i*k → 0<y → odds z i=Mirror.odds y i from this z y i k eq p
+  clear eq p z y i k
   intro z y i
   induction i generalizing z y with
   | zero => intros; rfl
@@ -266,6 +273,10 @@ theorem shadow_odds {x t k : Nat} (hx : x+5=2^t*k) :
       · rw [show y%2=0 by omega] at f ⊢; omega
       rw [show y%2=1 by omega] at f ⊢; omega
     unfold Mirror.step; split <;> omega
+
+theorem shadow_odds {x t k : Nat} (hx : x+5=2^t*k) :
+    odds x t=Mirror.odds 5 t := by
+  exact complement_odds hx (by decide)
 
 /-- At every endpoint in the first 3n steps, a smaller positive
 ancestor requires more than D *additional* odd steps. The competitors

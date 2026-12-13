@@ -1,4 +1,4 @@
-import Collatz.Ternary
+import Collatz.Partners
 namespace Collatz.Maximal
 
 theorem rise_cap (z t : Nat) :
@@ -18,10 +18,10 @@ theorem rise_cap (z t : Nat) :
 /-- A competitor with h odd steps in excess of the ternary protection
 produces a small seed whose D-odd segment stays near or above critical
 slope. Both bounds are independent of the observation length. -/
-theorem small_seed {x z j r v q D h : Nat} (meet : run z j=2^r*x+v)
+theorem partner_seed {x z j r v q D h : Nat} (meet : run z j=2^r*x+v)
     (small : v+5≤2^r*5) (d : 0<D) (hq : x=3^D*q)
     (p : z<x) (a : odds z j=D+h) :
-    ∃ w i, 0<w ∧ 2^h*w < 5*3^h ∧ odds w i=D ∧ 2^i*2^h < 3^D*3^h := by
+    ∃ w i, 0<w ∧ 2^h*w < 5*3^h ∧ odds w i=D ∧ run w i=v ∧ 2^i*2^h*2^r < 3^D*3^h := by
   obtain ⟨l,u,b⟩ := suffix (z:=z) (s:=j) (a:=D) (by omega)
   let i := j-l
   have c := odds_add z l (j-l)
@@ -29,7 +29,7 @@ theorem small_seed {x z j r v q D h : Nat} (meet : run z j=2^r*x+v)
   have e : run (run z l) i=2^r*x+v := by
     unfold i; rw [← run_add,Nat.add_sub_of_le u,meet]
   have od : odds (run z l) i=D := b
-  obtain ⟨w,pw,_,cnt,f,g⟩ := peel (q:=q) e (by omega) (by rw [od,hq])
+  obtain ⟨w,pw,ret,cnt,f,g⟩ := peel (q:=q) e (by omega) (by rw [od,hq])
   rw [od] at cnt g
   have cap := rise_cap z l
   rw [show odds z l=h by omega] at cap
@@ -42,7 +42,7 @@ theorem small_seed {x z j r v q D h : Nat} (meet : run z j=2^r*x+v)
     rw [show 2^i*2^h*2^r*q=2^h*(2^i*2^r*q) by ac_rfl,
         show 3^D*3^h*q=3^h*(3^D*q) by ac_rfl]
     exact Nat.lt_of_lt_of_le m ub
-  refine ⟨w,i,pw,?_,cnt,Nat.lt_of_le_of_lt (Nat.le_mul_of_pos_right _ (Nat.pow_pos (by decide))) cost⟩
+  refine ⟨w,i,pw,?_,cnt,ret,cost⟩
   apply Nat.lt_of_mul_lt_mul_left (a:=3^D)
   have f1 := Nat.mul_le_mul_left (2^h) (Nat.le_trans g
     (Nat.mul_le_mul_left _ (by omega : v≤2^r*5)))
@@ -50,10 +50,21 @@ theorem small_seed {x z j r v q D h : Nat} (meet : run z j=2^r*x+v)
   rw [Nat.mul_left_comm _ 5]
   exact Nat.lt_of_le_of_lt f1 (Nat.mul_lt_mul_of_pos_left cost (by decide))
 
-theorem seed_from_meeting {x z k n s D H : Nat} (hx : x+5=2^(3*n)*k)
+theorem small_seed {x z j r v q D h : Nat} (meet : run z j=2^r*x+v)
+    (small : v+5≤2^r*5) (d : 0<D) (hq : x=3^D*q)
+    (p : z<x) (a : odds z j=D+h) :
+    ∃ w i, 0<w ∧ 2^h*w < 5*3^h ∧ odds w i=D ∧ 2^i*2^h < 3^D*3^h := by
+  obtain ⟨w,i,pw,sz,cnt,_,cost⟩ := partner_seed meet small d hq p a
+  exact ⟨w,i,pw,sz,cnt,Nat.lt_of_le_of_lt (Nat.le_mul_of_pos_right _
+    (Nat.pow_pos (by decide))) cost⟩
+
+theorem partner_from_meeting {x z k n s D H : Nat} (hx : x+5=2^(3*n)*k)
     (big : 22≤k) (d : 0<D) (dv : 3^D ∣ x) (p : z<x)
     (meet : run z s=run x (3*n)) (od : odds z s≤2*n+D+H) :
-    ∃ w i, 0<w ∧ 2^H*w < 5*3^H ∧ odds w i=D ∧ 2^i < 3^(D+H) := by
+    ∃ w i r u m h, 0<w ∧ h≤H ∧ 2^h*w<5*3^h ∧ odds w i=D ∧
+      2^i*2^h*2^r<3^D*3^h ∧ u+run w i=2^r*5 ∧
+      Mirror.run u (3*m+r)=5 ∧ Mirror.odds u (3*m+r)=2*m ∧
+      50^m*u≤49^m*(2^r*5) := by
   have large : 2*n+D<odds z s := by
     apply Nat.lt_of_not_ge
     intro no
@@ -62,13 +73,21 @@ theorem seed_from_meeting {x z k n s D H : Nat} (hx : x+5=2^(3*n)*k)
   obtain ⟨j,u,a⟩ := suffix (z:=z) (s:=s) (a:=2*n) (by omega)
   have f : run (run z j) (s-j)=run x (3*n) := by
     rw [← run_add,Nat.add_sub_of_le u,meet]
-  obtain ⟨r,v,_,m,c⟩ := shift5 hx f a
+  obtain ⟨r,v,_,m,c,y,eq,hit,wt⟩ := shift5_partner hx f a
   have e := odds_add z j (s-j)
   rw [Nat.add_sub_of_le u,a] at e
   obtain ⟨q,hq⟩ := dv
   obtain ⟨h,hh⟩ := Nat.exists_eq_add_of_le (by omega : D≤odds z j)
-  obtain ⟨w,i,pw,sz,cnt,g⟩ := small_seed m c d hq p hh
-  have hl : h≤H := by omega
+  obtain ⟨w,i,pw,sz,cnt,ret,g⟩ := partner_seed m c d hq p hh
+  obtain ⟨b,_,fin,o,_,bound⟩ := trim5 hit wt
+  exact ⟨w,i,r,y,b,h,pw,by omega,sz,cnt,g,by rw [ret,eq],fin,o,bound⟩
+
+theorem seed_from_meeting {x z k n s D H : Nat} (hx : x+5=2^(3*n)*k)
+    (big : 22≤k) (d : 0<D) (dv : 3^D ∣ x) (p : z<x)
+    (meet : run z s=run x (3*n)) (od : odds z s≤2*n+D+H) :
+    ∃ w i, 0<w ∧ 2^H*w < 5*3^H ∧ odds w i=D ∧ 2^i < 3^(D+H) := by
+  obtain ⟨w,i,r,_,_,h,pw,hl,sz,cnt,cost,_⟩ := partner_from_meeting hx big d dv p meet od
+  have g := Nat.lt_of_le_of_lt (Nat.le_mul_of_pos_right _ (Nat.two_pow_pos r)) cost
   refine ⟨w,i,pw,?_,cnt,?_⟩
   · obtain ⟨b,rfl⟩ := Nat.exists_eq_add_of_le hl
     rw [Nat.pow_add,Nat.pow_add,Nat.mul_right_comm,← Nat.mul_assoc 5]

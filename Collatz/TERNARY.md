@@ -71,3 +71,100 @@ mirror path. The endpoint v after i steps must be 5·2^r−u where u reaches
 mirror 5 in 3n+r steps with exactly 2n odd steps. The small seed bounds
 alone discard that constraint. Focus on the possible u before increasing
 the numerical constants.
+
+## Successful thresholds have upper Banach density zero
+
+**Status.** The integer input below is checked by
+[partner_from_meeting](Excess.lean) and [trim5](Partners.lean).
+The counting argument is a mathematical proof on paper, outside Lean.
+
+Call D>0 successful if the meeting in `Frequent H` exists for that D.
+For every interval of N consecutive positive integers, uniformly in its
+location and H≥0, the number of successful D is
+
+    O( N (3/2)^H (1+H) / log N ).
+
+Here N is sufficiently large, and all constants are absolute. In
+particular the proportion tends to zero even with H=floor(log₂(log N)).
+The statement allows independent choices of x,n,k,z,s for every D.
+Success at any earlier endpoint also gives success at the final endpoint
+by following the common tail. This restriction holds even if Collatz
+has an escaping orbit.
+
+### Integer input
+
+For each success choose the seed w, time i, slack r, excess h≤H and
+mirror ancestor u given by `partner_from_meeting`. Write v=T^i(w).
+Trim complete laps after the first visit to mirror 5. For some m≥0,
+
+    M^(3m+r)(u) = 5,     mirror odd count = 2m,
+    v + u = 5·2^r,       u/2^r ≤ 5(49/50)^m,
+    odds(w,i) = D,       2^(i+r+h) < 3^(D+h).
+
+Indeed before the first visit each odd mirror input is ≥7, so its
+undivided factor is ≥20/7. Each pair saves a factor 8/(20/7)^2.
+As v>0 we have m≥1 (a purely even path would give u=5·2^r).
+Thus y=v/2^r lies in [1/10,5]. The normalized value
+
+    A = 2^i v / 3^D
+
+lies between w and 5(3/2)^H. For fixed w it increases weakly with D
+among successful observations. More odds require a later time and each
+ordinary step preserves or increases the normalized value. On the circle,
+
+    D log₂ 3 = log₂ y − log₂ A     (mod 1).
+
+### Close pairs cost a definite amount
+
+Fix w. Choose one observation for each successful D using this seed.
+Write a(D)=log₂ A and B=log₂ 5 + H log₂(3/2). The a(D) are
+nondecreasing in [0,B]. Take an integer gap cutoff L≥1 and M=100L.
+
+1. **Small m.** The checked lemma `revisit` gives
+
+       T^(i+r)(w) ≤ 5·9^m,     odds(w,i+r) ≤ D+2m.
+
+   Indeed u and v have matching parities for r steps since their sum
+   starts divisible by 2^r. After those steps their sum is 5 times
+   3 raised to the shared odd count, which is at most 2m. If m≤M,
+   the next odd input is at most 5·9^M. Its contribution to log₂ A
+   is at least log₂(1+1/(15·9^M)), hence at least 1/(30·9^M).
+   This increase is included by any observation at D'≥D+2M+1.
+   In each residue class modulo 2M+1 the successive increases are
+   disjoint. Allowing one last observation per class, at most
+   (2M+1)(1+30 B·9^M) thresholds have m≤M over the entire half-line.
+
+2. **Large m.** For m>M, the distance of log₂ y from log₂ 5 is
+   at most 2(49/50)^M, by the logarithm bound for relative errors
+   below 1/2. For 1≤d≤L the distance of d log₂ 3 to the nearest
+   integer is at least 1/(2·3^L). Indeed 3^d and the nearest power
+   of two on the log scale differ by at least one, and their maximum
+   is at most 2·3^d. For L≥3 we have
+   2(49/50)^(100L) ≤ 1/(4·3^L), since (49/50)^100 < 1/7.
+   Thus two large-m observations at distance d≤L require an increase
+   of at least 1/(4·3^L) in a(D), by the circle identity. Among the
+   ordered large-m observations at most 4 B·3^L consecutive gaps
+   can be this short, globally.
+
+Consequently any interval of N consecutive integers contains at most
+
+    (2M+1)(1+30 B·9^M) + 1 + 4 B·3^L + N/L
+
+successes for this seed. Set L=floor((ln N)/500) for large N. Since
+100 ln 9 < 250, the first term is O((1+H)√N log N). Sum over the at
+most 5(3/2)^H seeds. This proves the claimed bound with absolute
+constants. In particular for each fixed gap cutoff only finitely many
+pairs for a fixed seed are that close. The finite union over seeds
+need not have gaps tending to infinity, but eventually every interval
+of any fixed length has at most one observation per seed.
+
+### What better Diophantine estimates would buy
+
+Assume a lower bound dist(d log₂ 3, ℤ) ≥ c d^(−K) for d≥1 with
+fixed c,K>0. Replace M by ceil(log(8L^K/c)/log(50/49)), for large L.
+The same proof costs O((1+H) log L · L^(K ln 9/ln(50/49))) small-m
+observations and O((1+H)L^K) short large-m gaps per seed. Taking
+L=floor(N^δ) for sufficiently small fixed δ>0 gives a power saving.
+Even that allows infinitely many isolated successes. No existence of
+a shortcut follows from the estimate. A missing ingredient is a way
+to turn one escape into a cluster of meetings for the same seed.

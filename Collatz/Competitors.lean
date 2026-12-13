@@ -161,12 +161,11 @@ theorem longer {z s t k : Nat} (l : t<s) (big : 22≤k)
   have := Nat.mul_le_mul_left (2^s) big
   omega
 
-theorem shadow {x k t : Nat} (h : x+5=2^t*k) :
-    run x t + Mirror.run 5 t = 3^Mirror.odds 5 t*k := by
-  suffices ∀ z y i, z+y=2^i*k → 0<y →
-      run z i + Mirror.run y i=3^Mirror.odds y i*k from this x 5 t h (by decide)
+theorem complement_run {z y i k : Nat} (eq : z+y=2^i*k) (p : 0<y) :
+    run z i + Mirror.run y i=3^Mirror.odds y i*k := by
+  suffices ∀ z y i, z+y=2^i*k → 0<y → run z i + Mirror.run y i=3^Mirror.odds y i*k from this z y i eq p
+  clear eq p z y i
   intro z y i
-  clear h
   induction i generalizing z y k with
   | zero => simp [run,Mirror.run,Mirror.odds]; omega
   | succ i ih =>
@@ -187,6 +186,10 @@ theorem shadow {x k t : Nat} (h : x+5=2^t*k) :
     rw [run,Mirror.run,Mirror.odds,Nat.pow_add,Nat.mul_comm (3^(y%2)),
       Nat.mul_assoc]
     exact ih _ _ f q
+
+theorem shadow {x k t : Nat} (h : x+5=2^t*k) :
+    run x t + Mirror.run 5 t = 3^Mirror.odds 5 t*k := by
+  exact complement_run h (by decide)
 
 theorem terminal {z i : Nat} (l : 0<odds z i) : run z i%3≠0 := by
   induction i generalizing z with
