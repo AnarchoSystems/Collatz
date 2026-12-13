@@ -9,3 +9,4 @@ import Sieve.Chain
 import Sieve.General
 import Sieve.Classes
 import Sieve.Abstract
+import Sieve.ClassSieve

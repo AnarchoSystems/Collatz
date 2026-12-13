@@ -437,10 +437,19 @@ natural target. Proof plan:
    `core_abstract` (`core` for any C, with the Fourier and large-prime
    estimates as hypotheses). So the per-class sieve is assembled from
    checked parts.
-   Remaining for F2: the per-class instantiation of `core_abstract`
-   (bookkeeping), step 2 (most completions lie in classes with m ≥ ct
+   **Checked:** `class_sieve` (Sieve/ClassSieve.lean), the per-class
+   instantiation: if g(4^l)^R < 3^H and the first l slots span < 4^l,
+   #{fillings with g ∣ C, g·p ∤ C ∀p∈S} ≥ 2^n/g·(1/(m'+1) − log(m'+1)^(R+1)/(R+1)!)
+   − (m'+1)^R 2^n cos(π/K)^m − |S| 2^(n−l), m' = #{p ∈ S, p < 4^l}.
+   Remaining for F2: step 2 (most completions lie in classes with m ≥ ct
    runs, B bounded), and the sum over classes with the prefix and the
-   high-minimum window from `frame`.
+   high-minimum window from `frame`. Natural classes: pair up the
+   positions after the prefix; a class fixes which pairs are mixed and
+   the bits of the unmixed pairs, so every completion lies in exactly
+   one class and all fillings of a class have the same weight
+   (`count_fill`). The slot gap is 2·(1 + unmixed pairs in between), so
+   bounded gaps mean no long runs of unmixed pairs; a pair is mixed with
+   probability ≈ 2φ(1−φ) ≈ 0.47 at density φ.
 2. Most words of density ≈ φ have ≥ ct mixed slots with gaps ≤ B
    (large deviations). The leftover classes are negligible.
 3. Fourier in a class. Consecutive coefficient ratios are 2^d/3^e with
