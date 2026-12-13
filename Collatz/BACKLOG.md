@@ -180,17 +180,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
 
 ## Leased or blocked reserve
 
-* **R21** [in progress: Astra, 2026-12-13] (`moving/arbitrary-freshness`): Replace R19's odd runs by
-  arbitrary orbit windows. For zᵢ = run x i at odd inputs or 2·run x i+1
-  at every step, a common divisor of two selected terms divides a
-  positive affine offset ≤ 3^N by Moving.affine and ordered. For each
-  i the product of those offsets costs ≤ 3^(N(N+1)). If two selected
-  terms lack an exclusive prime outside R, apply ABC 1 B to the affine
-  identity between them, cancelling the gcd as in Diophantine.powers.
-  Aim for at most one exception in windows of length c√log x, with no
-  MovingBound assumption. Test signed and +5 controls and explain cycle
-  and escape limitations.
-
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.
 
@@ -262,6 +251,10 @@ scopes; the two literature downloads above remain blocked on human access.
   and survives the 3x−1 mirror test.
 
 ## Done
+
+* R21 (Astra, fb9b204). Exclusive.lean uses ABC 1 B to force an
+  exclusive prime at all but one selected position in high arbitrary
+  windows. Two unconditional families show the exception is necessary.
 
 * R19 (Astra, 64d281f, 2aefc0b). Optional WaveUnion.lean bounds prime
   overlap unconditionally and forces R ≥ 2^(nl) for n odd steps at
