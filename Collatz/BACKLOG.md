@@ -94,6 +94,15 @@ with citations. Read the primary sources where they are available.
   F-dependent constants (Langevin), which `MovingBound` does not allow.
   Reuse optional/oai-abc if either becomes available.
 
+* The openai/math release also states, with a Lean proof, Theorem B
+  `OAI.NumberTheory.Vojta.Unbounded.sharp_higher_abc`: for n+1 nonzero
+  terms summing to 0 (n ≥ 2), off one homogeneous P depending on n, ε,
+  tupleHeight ≤ (1+ε)(radical + charge) + C·cost. Over ℚ (F=E=ℚ, b=1)
+  this is n-term abc with exponent 1+ε off a hypersurface. It could
+  replace `Sparse.Subspace` (cycles with boundedly many turns) after
+  unfolding `tupleHeight`, `radical`, `charge`, `cost` over ℚ, but P and
+  C depend on n, so it does not by itself handle an unbounded number of
+  turns (QUEUE E). Not built or axiom-checked yet (Claude, 2026-12-13).
 * Open statement 1 (HANDOFF): force many distinct witnesses at one scale
   from one hypothetical bad orbit. The capacity converse (ASSESSMENT.md)
   shows the factory cannot supply them at small b.
