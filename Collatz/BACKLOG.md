@@ -137,7 +137,7 @@ external contributors. Reserve a scope before starting; move a task to
 leased or blocked when appropriate. Capacity
 has not been measured and this is not a claim that the 3-4x heuristic is met.
 
-* **R11** [in progress: Claude Opus, 2026-12-13] (`polymaps/computability`): prompt
+* **R11** (`polymaps/computability`): [in progress: Claude Opus, 2026-12-13] prompt
   `2026-12-13-computability-perspective`. Classify residue-polynomial
   maps T(mk+r) = P_r(k) from computability theory, as a subject in its
   own right: decidable subclasses, universality boundaries, reductions
