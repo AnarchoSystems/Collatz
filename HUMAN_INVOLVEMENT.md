@@ -2,7 +2,7 @@
 
 *December 13, 2026 — ongoing*
 
-This note is an attempt to document the extent of human intervention and organization in this AI-assisted investigation of the Collatz conjecture. It records how research directions, methodological decisions, model handoffs, and mathematical contributions arose, independently of whether the project ultimately produces a proof. It is a retrospective account by the human participant, drafted with ChatGPT from our discussions and repository history, rather than a complete contemporaneous provenance log.
+This note is an attempt to document the extent of human intervention and organization in this AI-led investigation of the Collatz conjecture. It records how research directions, methodological decisions, model handoffs, and mathematical contributions arose, independently of whether the project ultimately produces a proof. It is a retrospective account by the human participant, drafted with ChatGPT from our discussions and repository history, rather than a complete contemporaneous provenance log.
 
 ## 1. Initial exploration
 
