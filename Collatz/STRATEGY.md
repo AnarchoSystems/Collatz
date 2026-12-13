@@ -39,7 +39,7 @@ in the [obstruction index](../obstructions/README.md).
 | Fact at b = 1 | Adversary behaviour it excludes | Mirror? | Where |
 | --- | --- | --- | --- |
 | D = 1 only for the cycle 1 → 2 → 1 | — (b = 1 means D ∣ C) | — | `Invariants.unit_denominator` |
-| Every progression contains ancestors of every target prime to 3 | Primitive b > 1 basins miss 0 mod p for p ∣ b (gcd invariance) | passes | `Progressions.uniform_time`, `Invariants.gcd_run` |
+| ~~Every progression contains ancestors of every target prime to 3~~ **not a separator (computational)**: the only b > 1 defect is the class of x in ℤ/b modulo ⟨2,3⟩, which `class_run` makes invariant and which is vacuous at b = 1. For b ≤ 71 the ancestors hit exactly the compatible progressions (`scripts/basin_classes.py`). So the b = 1 statement is the b = 1 case of a uniform statement | — | passes | `Progressions.uniform_time`, `Invariants.gcd_run`, `Invariants.class_run` |
 | ~~An adjacent 10 ↔ 01 swap between two returns forces t=2, a=1~~ **not a separator**: `Exclusion.swap` gives D ∣ b, so every fiber with b < D is swap-independent | — | passes | `Exclusion.swap` |
 
 **Fiber view (2026-12-13).** For fixed t, a, the words split into fibers

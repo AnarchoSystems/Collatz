@@ -265,7 +265,22 @@ dependence on D printed explicitly.
 ### D1. A basin that hits every progression yet avoids every scaled trap
 
 **Invariance done (Lean).** `Invariants.gcd_run`: for b coprime to 6,
-gcd(T_b^k x, b) = gcd(x, b). The comparison with uniform_time is open.
+gcd(T_b^k x, b) = gcd(x, b).
+
+**Outcome (2026-12-13): not a separator.** `Invariants.class_run` (Std,
+b odd): 2^k·T_b^k(x) ≡ 3^a·x mod b. So the class of x in ℤ/b modulo the
+subgroup ⟨2,3⟩ is invariant along orbits. This is finer than the gcd:
+for b = 23, 47, 71, where ⟨2,3⟩ has index 2, the Legendre symbol mod b is
+invariant too. `scripts/basin_classes.py` (b ∈ {1,5,7,23,25,35,47,71},
+moduli d ≤ 25, 14 targets, depth 34) finds that ancestors of m hit x mod d
+**exactly** when some x+dj is in the class of m: 0 mismatches in 9408
+cases. *Conjecture D1′:* for b coprime to 6, `uniform_time` holds for T_b
+for each target m prime to 3, restricted to the j with x+dj in the class
+of m. At b = 1 the restriction is empty, so the b = 1 property is a
+specialization, not an anomaly. The b > 1 defect is the reduction mod b
+of the affine identity, and every fiber shares it. Proving D1′
+(generalize `family`/`no_block` to T_b) is routine but long and can be
+delegated. It would only confirm the barrier.
 
 For any prime p dividing b, divisibility by p persists under T_b.
 In fact gcd(x,b) is invariant when gcd(b,6)=1. Prove this once.

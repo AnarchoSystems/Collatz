@@ -19,6 +19,7 @@ the first seven rows. The later rows have separate notes.
 | [overlap](overlap/) | [Charge shared prime factors once](overlap/JOINT.md) across two adjacent nonzero corrections. | For slow escape the gcd is subexponential uniformly over cuts. With abc the combined radical already costs t+o(t) bits. The plane bound has genuine cycle exceptions. Fast escape can make the height cost large. |
 | [rotations](rotations/) | Rotate a common part of two cycle rotations into a prefix and apply C1 to the differing blocks. Lean: `prefix_equiv`. | C1's divisibility, and its size estimate, are equivalent to the congruence of starts mod 2^prefix. Nothing new without a dynamical long-repeat premise. |
 | [concentration](concentration/) | Bound #{w : D ∣ C(w)} by numerator concentration (Lagarias 4.1–4.2, equidistribution). | Every such bound is ≥ 1 in the cycle range (D < 2^t < 3^t). Only partial cancellation is controlled. Complete cancellation needs an exact input. |
+| [basin classes](../Collatz/QUEUE.md#d1-a-basin-that-hits-every-progression-yet-avoids-every-scaled-trap) | D1: b = 1 basins meet every progression (`uniform_time`), b > 1 primitive basins miss 0 mod p. Lean: `Invariants.class_run`. | The b > 1 defect is the class of x in ℤ/b modulo ⟨2,3⟩, which is vacuous at b = 1. Ancestors hit exactly the compatible progressions for b ≤ 71 (`scripts/basin_classes.py`). Not a separator, unless D1′ fails. |
 
 [LITERATURE.md](LITERATURE.md) maps each row to prior work. Most rows
 rediscover known barriers, and ancestors is weaker than Krasikov–Lagarias.

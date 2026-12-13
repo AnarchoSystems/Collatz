@@ -202,6 +202,7 @@ import Collatz.Mirror
 #print axioms Collatz.PairSums.word_count
 #print axioms Collatz.PairSums.coefficients
 #print axioms Collatz.Invariants.gcd_run
+#print axioms Collatz.Invariants.class_run
 #print axioms Collatz.Invariants.unit_denominator
 #print axioms Collatz.Exclusion.divides
 #print axioms Collatz.Exclusion.swap
