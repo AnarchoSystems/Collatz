@@ -186,7 +186,7 @@ classification splits.
   periodic and its cycle multiplies u by 1. **PER, DIV and REACH are
   decidable** in this class (informal; standard one-counter argument,
   likely folklore for FRACTRAN with one denominator prime; no source found).
-  **Lean (PER and DIV): `Collatz/polymaps/OnePrime.lean`.** The checked
+  **Lean (PER, DIV and REACH): `Collatz/polymaps/OnePrime.lean`.** The checked
   version uses a certificate instead of the control automaton: a
   multiplicative recurrence x_(t+P) = λ·x_t with λ·x_(t+i) ≡ x_(t+i)
   (mod m) for i < P. Such a certificate forces x_(t+nP+i) = λ^n·x_(t+i),
@@ -198,7 +198,8 @@ classification splits.
   (mod m). `decidable_mulMap`: the Bool search over (t, P) terminates on
   every positive start and its answers are correct. Hypotheses: a_r > 0,
   p^(j_r) | a_r·x on class r, and p prime-like (p ∤ u, p ∤ v ⇒ p ∤ uv).
-  REACH remains informal.
+  REACH (`decidable_mulMap_reach`): with a certificate, y is hit iff it
+  is among the first t + P points or y = λ^k·x_(t+i) with k ≤ y.
 * **Affine branches** (additive constants allowed). This class contains
   3x+1 and all modulus-2 maps. We know of neither a universal example nor
   a decision procedure. Carelli 2026 proves his reachability conjecture

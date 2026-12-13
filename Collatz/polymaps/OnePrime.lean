@@ -34,7 +34,9 @@ Result (`decidable_mulMap`): the Bool search `search` over pairs
 `some b` it returns is correct: `b = true` iff the orbit is eventually
 periodic. An answer `false` comes from a certificate with `λ ≥ 2`, so
 the orbit is then unbounded (`recur_pow`): the search also decides
-divergence. Soundness (`search_correct`) needs only `Commutes` and
+divergence. REACH (R15, `decidable_mulMap_reach`): with a certificate,
+`y` is hit iff it is among the first `t + P` points or `y = λ^k · x_(t+i)`
+with `k ≤ y`. Soundness (`search_correct`) needs only `Commutes` and
 positivity; completeness is where the single prime enters. Collatz itself
 is not in the class (its odd branch is affine, not multiplicative), and
 Conway's maps, with several primes in the denominators, are where
@@ -167,14 +169,15 @@ def search (T : Nat → Nat) (m x n : Nat) : Option Bool :=
 
 theorem certAt_sound (T : Nat → Nat) (m x t P : Nat) (b : Bool)
     (h : certAt T m x t P = some b) :
-    ∃ l, Cert T m x t P l ∧ b = (l == 1) := by
+    Cert T m x t P (iter T (t + P) x / iter T t x) ∧
+      b = (iter T (t + P) x / iter T t x == 1) := by
   unfold certAt at h
   split at h
   · rename_i hc
     simp only [Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, List.all_eq_true,
       List.mem_range] at hc
     obtain ⟨⟨⟨hP, hy⟩, hz⟩, hall⟩ := hc
-    refine ⟨iter T (t + P) x / iter T t x, ⟨hP, ?_, hall⟩, (Option.some.inj h).symm⟩
+    refine ⟨⟨hP, ?_, hall⟩, (Option.some.inj h).symm⟩
     exact (Nat.div_mul_cancel (Nat.dvd_of_mod_eq_zero hz)).symm
   · cases h
 
@@ -193,8 +196,8 @@ theorem search_sound (T : Nat → Nat) (m x n : Nat) (b : Bool)
     (h : search T m x n = some b) : ∃ t P l, Cert T m x t P l ∧ b = (l == 1) := by
   obtain ⟨t, _, ht⟩ := List.exists_of_findSome?_eq_some h
   obtain ⟨P, _, hP⟩ := List.exists_of_findSome?_eq_some ht
-  obtain ⟨l, hc, hb⟩ := certAt_sound T m x t P b hP
-  exact ⟨t, P, l, hc, hb⟩
+  obtain ⟨hc, hb⟩ := certAt_sound T m x t P b hP
+  exact ⟨t, P, _, hc, hb⟩
 
 theorem search_complete (T : Nat → Nat) (m x t P l : Nat) (hc : Cert T m x t P l)
     (hy : 0 < iter T t x) : search T m x (t + P) ≠ none := by
@@ -211,6 +214,104 @@ theorem search_correct (T : Nat → Nat) (m x n : Nat) (b : Bool) (hT : Commutes
     (b = true ↔ EvPeriodic T x) := by
   obtain ⟨t, P, l, hc, rfl⟩ := search_sound T m x n b h
   rw [← cert_sound T m x t P l hT hpos hx hc, beq_iff_eq]
+
+/-! ## Reachability -/
+
+/-- The orbit of `x` hits `y`. -/
+def Reaches (T : Nat → Nat) (x y : Nat) : Prop := ∃ n, iter T n x = y
+
+/-- Search for a certificate and return its data. -/
+def findCert (T : Nat → Nat) (m x n : Nat) : Option (Nat × Nat × Nat) :=
+  (List.range (n + 1)).findSome? fun t =>
+    (List.range (n + 1)).findSome? fun P =>
+      (certAt T m x t P).map fun _ => (t, P, iter T (t + P) x / iter T t x)
+
+/-- Given a certificate `(t, P, λ)`: `y` is among the first `t + P` points,
+or `y = λ^k · x_(t+i)` with `k ≤ y` and `i < P`. -/
+def reachCert (T : Nat → Nat) (x y t P l : Nat) : Bool :=
+  (List.range (t + P)).any (fun i => iter T i x == y) ||
+    (List.range (y + 1)).any fun k => (List.range P).any fun i => l ^ k * iter T (t + i) x == y
+
+/-- REACH: `none` until the search finds a certificate. -/
+def reach (T : Nat → Nat) (m x y n : Nat) : Option Bool :=
+  (findCert T m x n).map fun c => reachCert T x y c.1 c.2.1 c.2.2
+
+theorem findCert_sound (T : Nat → Nat) (m x n t P l : Nat)
+    (h : findCert T m x n = some (t, P, l)) : Cert T m x t P l := by
+  obtain ⟨t', _, ht⟩ := List.exists_of_findSome?_eq_some h
+  obtain ⟨P', _, hP⟩ := List.exists_of_findSome?_eq_some ht
+  cases hb : certAt T m x t' P' with
+  | none => rw [hb] at hP; cases hP
+  | some b =>
+    rw [hb] at hP
+    simp only [Option.map_some, Option.some.injEq, Prod.mk.injEq] at hP
+    obtain ⟨rfl, rfl, rfl⟩ := hP
+    exact (certAt_sound T m x t' P' b hb).1
+
+theorem findCert_complete (T : Nat → Nat) (m x t P l : Nat) (hc : Cert T m x t P l)
+    (hy : 0 < iter T t x) : findCert T m x (t + P) ≠ none := by
+  intro h
+  unfold findCert at h
+  rw [List.findSome?_eq_none_iff] at h
+  have h1 := h t (List.mem_range.2 (by omega))
+  rw [List.findSome?_eq_none_iff] at h1
+  have h2 := h1 P (List.mem_range.2 (by omega))
+  cases hb : certAt T m x t P with
+  | none => exact certAt_complete T m x t P l hc hy hb
+  | some b => rw [hb] at h2; cases h2
+
+theorem reachCert_correct (T : Nat → Nat) (m x y t P l : Nat) (hT : Commutes T m)
+    (hpos : ∀ y, 0 < y → 0 < T y) (hx : 0 < x) (hc : Cert T m x t P l) :
+    (reachCert T x y t P l = true ↔ Reaches T x y) := by
+  have r := recur_pow T m x t P l hT hc
+  unfold reachCert
+  simp only [Bool.or_eq_true, List.any_eq_true, List.mem_range, beq_iff_eq]
+  constructor
+  · rintro (⟨i, _, hi⟩ | ⟨k, _, i, hi, he⟩)
+    · exact ⟨i, hi⟩
+    · exact ⟨t + k * P + i, by rw [r k i (by omega), he]⟩
+  · rintro ⟨N, rfl⟩
+    by_cases hN : N < t + P
+    · exact Or.inl ⟨N, hN, rfl⟩
+    · right
+      have hP := hc.1
+      have hdm := Nat.div_add_mod (N - t) P
+      have hN' : N = t + (N - t) / P * P + (N - t) % P := by
+        rw [Nat.mul_comm]; omega
+      have hi : (N - t) % P < P := Nat.mod_lt _ hP
+      have he := r ((N - t) / P) ((N - t) % P) (by omega)
+      rw [← hN'] at he
+      have hy0 := iter_pos T hpos (t + (N - t) % P) x hx
+      have hl0 : l ≠ 0 := by
+        intro h0
+        have := iter_pos T hpos (t + P) x hx
+        rw [hc.2.1, h0, Nat.zero_mul] at this
+        exact Nat.lt_irrefl 0 this
+      by_cases hl1 : l = 1
+      · refine ⟨0, by omega, (N - t) % P, hi, ?_⟩
+        simp [he, hl1]
+      · refine ⟨(N - t) / P, ?_, (N - t) % P, hi, he.symm⟩
+        have h2 : 2 ^ ((N - t) / P) ≤ l ^ ((N - t) / P) :=
+          Nat.pow_le_pow_left (by omega) _
+        have h3 : (N - t) / P < 2 ^ ((N - t) / P) := Nat.lt_two_pow_self
+        have h4 : l ^ ((N - t) / P) ≤ l ^ ((N - t) / P) * iter T (t + (N - t) % P) x :=
+          Nat.le_mul_of_pos_right _ hy0
+        rw [he]
+        omega
+
+/-- Every answer of the REACH search is correct, for any commuting positive map. -/
+theorem reach_correct (T : Nat → Nat) (m x y n : Nat) (b : Bool) (hT : Commutes T m)
+    (hpos : ∀ y, 0 < y → 0 < T y) (hx : 0 < x) (h : reach T m x y n = some b) :
+    (b = true ↔ Reaches T x y) := by
+  unfold reach at h
+  cases hf : findCert T m x n with
+  | none => rw [hf] at h; cases h
+  | some c =>
+    obtain ⟨t, P, l⟩ := c
+    rw [hf] at h
+    simp only [Option.map_some, Option.some.injEq] at h
+    subst h
+    exact reachCert_correct T m x y t P l hT hpos hx (findCert_sound T m x n t P l hf)
 
 /-! ## Completeness: the one-counter argument -/
 
@@ -501,6 +602,29 @@ theorem decidable_mulMap (x : Nat) (hx : 0 < x) :
     cert_complete _ p m s' (j' - s') x hm (by omega) hso E W hEW hd
   exact ⟨t + P, search_complete _ m x t P l hc (iter_pos _ hpos t x hx)⟩
 
+include hp hprime hm ha hdef in
+/-- **R15.** REACH in the same class: the search terminates on every
+positive start, and its answers are correct. -/
+theorem decidable_mulMap_reach (x y : Nat) (hx : 0 < x) :
+    (∃ n, reach (mulMap p m a j) m x y n ≠ none) ∧
+      ∀ n b, reach (mulMap p m a j) m x y n = some b →
+        (b = true ↔ Reaches (mulMap p m a j) x y) := by
+  have hpos := mulMap_pos p m a j hp ha hdef
+  refine ⟨?_, fun n b h =>
+    reach_correct _ m x y n b (mulMap_commutes p m a j hdef) hpos hx h⟩
+  obtain ⟨s', j', hsj, _, hpow⟩ :=
+    pigeon m (fun n => p ^ n % m) (fun n _ => Nat.mod_lt _ hm)
+  have hso : p ^ (s' + (j' - s')) % m = p ^ s' % m := by
+    rw [show s' + (j' - s') = j' by omega]; exact hpow.symm
+  obtain ⟨E, W, hEW, hd⟩ := mulMap_chain p m a j hp hprime ha hdef x hx
+  obtain ⟨t, P, l, hc⟩ :=
+    cert_complete _ p m s' (j' - s') x hm (by omega) hso E W hEW hd
+  refine ⟨t + P, fun h => findCert_complete _ m x t P l hc (iter_pos _ hpos t x hx) ?_⟩
+  unfold reach at h
+  cases hf : findCert (mulMap p m a j) m x (t + P) with
+  | none => rfl
+  | some c => rw [hf] at h; cases h
+
 end Class
 
 theorem prime_two (u v : Nat) (hu : u % 2 ≠ 0) (hv : v % 2 ≠ 0) : (u * v) % 2 ≠ 0 := by
@@ -510,6 +634,13 @@ theorem prime_two (u v : Nat) (hu : u % 2 ≠ 0) (hv : v % 2 ≠ 0) : (u * v) % 
 /-- `x/2` on evens, `3x` on odds: odd orbits grow (`λ = 3`). -/
 example : search (mulMap 2 2 (fun r => if r = 0 then 1 else 3)
     (fun r => if r = 0 then 1 else 0)) 2 6 2 = some false := by decide
+
+/-- In the `3x` example the orbit of `6` reaches `81` but not `30`. -/
+example : reach (mulMap 2 2 (fun r => if r = 0 then 1 else 3)
+    (fun r => if r = 0 then 1 else 0)) 2 6 81 2 = some true := by decide
+
+example : reach (mulMap 2 2 (fun r => if r = 0 then 1 else 3)
+    (fun r => if r = 0 then 1 else 0)) 2 6 30 2 = some false := by decide
 
 /-- `x/2` on evens, `2x` on odds: every orbit is eventually periodic. -/
 example : search (mulMap 2 2 (fun r => if r = 0 then 1 else 2)

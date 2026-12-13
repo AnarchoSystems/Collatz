@@ -50,7 +50,8 @@ R14: linear chain maps (x+c)/2 classified in Lean for every c < 8
 (`lin_generic`, `lin3/5/7_classification`, `tri_classification`).
 R13 (done): `OnePrime.decidable_mulMap` decides PER and DIV for
 multiplicative maps x ↦ a_r·x/p^(j_r) with one contraction prime, via
-multiplicative-recurrence certificates x_(t+P) = λ·x_t.
+multiplicative-recurrence certificates x_(t+P) = λ·x_t; R15 adds REACH
+(`decidable_mulMap_reach`).
 
 ## External inputs, status 2026-12-13
 

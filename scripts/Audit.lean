@@ -524,3 +524,5 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.OnePrime.search_correct
 #print axioms Collatz.Polymaps.OnePrime.cert_complete
 #print axioms Collatz.Polymaps.OnePrime.decidable_mulMap
+#print axioms Collatz.Polymaps.OnePrime.reach_correct
+#print axioms Collatz.Polymaps.OnePrime.decidable_mulMap_reach

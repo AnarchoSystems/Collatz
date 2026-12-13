@@ -164,11 +164,6 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   Remaining: one uniform theorem over all odd c (negative D_v for
   2^(v+2) < c needs x² − D = 2^n).
 
-* **R15** (`polymaps/one-prime-reach`): extend `OnePrime.lean` to REACH
-  (does the orbit of x hit y?). A certificate (t, P, λ) reduces it to the
-  first t + P points and, for λ ≥ 2, to y = λ^n·x_(t+i) with n ≤ y. State
-  a Bool decision with a correctness theorem.
-
 ## Leased or blocked reserve
 
 * **R9** [in progress: Astra, 2026-12-13] (`moving/wave-freshness`): For a long wave from μ+1=2^k m,
@@ -258,6 +253,8 @@ scopes; the two literature downloads above remain blocked on human access.
   λ·x_(t+i) ≡ x_(t+i) (mod m); sound for any class-commuting map
   (`search_correct`), complete in the class (`cert_complete`, good times
   plus pigeonhole). REACH remains informal.
+* R15 (Claude Opus, this commit). REACH in the same class
+  (`OnePrime.decidable_mulMap_reach`, `reach_correct`).
 * R11 (Claude Opus, 967c427, 62df20d, 0668ad8, 5aa4592, 0cf14d2).
   Computability classification of residue-polynomial maps
   (Collatz/polymaps/COMPUTABILITY.md). Lean (Std, audited):
