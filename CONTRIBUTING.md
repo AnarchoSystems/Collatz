@@ -13,14 +13,12 @@ activates it, so that it can be reviewed in advance.
 
 Only **pre-approved research tasks**: research issues created by a maintainer,
 possibly linked to a reserve entry `R<n>` in [Collatz/BACKLOG.md](Collatz/BACKLOG.md).
-New research
-proposals from outside are out of scope at first and will be declined
-politely.
+New research proposals remain outside initial activation scope; trusted Astra/Opus sessions can assess directions when permitted, with more robust automation to be developed on the experimental contributing branch.
 
 ## Workflow (after activation)
 
 1. **Claim.** Ask on the issue to take the task and name the scope you
-   need. A maintainer or an internal agent grants a time-limited lease
+   need. An authenticated upstream deterministic workflow grants a time-limited lease
    using approved tooling on main (see [coordination/README.md](coordination/README.md)).
    Grants are serialized against main and do not overlap active leases.
    External grants are not implemented yet. You cannot grant yourself a
