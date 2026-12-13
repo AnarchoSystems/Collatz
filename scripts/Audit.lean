@@ -1,3 +1,4 @@
+import Collatz.Branch
 import Collatz.Spacing
 import Collatz.Shadow
 import Collatz.Ceiling
@@ -425,3 +426,7 @@ import Collatz.Mirror
 #print axioms Collatz.Observation.sparse_crossings
 #print axioms Collatz.Observation.escape_spacing
 #print axioms Collatz.Observation.uniform_spacing
+#print axioms Collatz.Range.Strip.once
+#print axioms Collatz.Range.Strip.decode
+#print axioms Collatz.Range.Strip.inject
+#print axioms Collatz.Range.Strip.period

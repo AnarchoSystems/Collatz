@@ -51,6 +51,7 @@ on the accumulated digit sums for one fixed positive start?
 
 [Ordering the cycle states](Collatz/RANGE.md) forces M ≥ 3m+5 on any
 nontrivial ordinary cycle. The [surplus estimate](Collatz/RANGE.md#the-surplus-has-a-large-power-of-two-in-its-predecessor) gives m ≤ R(R−1) for R=M−3m.
+A [parity encoding](Collatz/RANGE.md#one-bit-per-65-steps) bounds the period using one bit per 65 steps in a narrow range.
 
 [Parity block counts](Collatz/FACTORS.md) force exponential lower growth
 on any escape with fewer than 4k length-k blocks at every large scale.

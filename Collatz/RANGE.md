@@ -62,3 +62,45 @@ Since N≤2(y−x)≤R, comparing 3A with 2N gives m≤NR. In the case
 argument to x=T(m), y=T(M). Their doubled difference is R−1.
 This argument uses `wide` to put the two distinct images in the band.
 It needs no Diophantine conjecture and has no implication for escape.
+
+## One bit per 65 steps
+
+[Branch.lean](Branch.lean) gives an unconditional coding bound.
+Assume m≥65536 and 1000M≤3005m. For any q with m≤2^(65q),
+the least shortcut period satisfies
+
+    t ≤ 232 · 2^q.
+
+The code records the following information about the initial state.
+
+1. Choose one of 232 intervals. In units of m, subdivide [1,1.25)
+   with width 1/180, [1.25,1.5) with width 1/144, [1.5,2) with
+   width 1/120 and [2,3.005] with width 1/90, truncating the last
+   interval. These use 45+36+60+91 bins. Two starts in the same bin
+   have ratio at most 181/180 in either direction and distance <m.
+2. For each successive block of 65 inputs, record one bit indicating
+   whether any odd input lies in [1.9889m,2.0145m].
+
+To see why it works, two starts with that ratio bound retain it as
+long as their parities agree. At their first disagreement the even
+input is ≥2m and the odd input is ≤2M/3. Hence both lie in the
+indicated interval. No orbit can hit it twice in a block. Indeed,
+for a return from x to y in s steps with a odd inputs, the affine
+identity and the previously checked correction bound give
+
+    3^a x ≤ 2^s y ≤ (1000/999) 3^a x.
+
+Here the correction is at most a/(3m) times 2^s y. Lean checks the
+power gaps for 1≤s≤64 and 0≤a≤64 by exact integer comparisons.
+None is compatible with both endpoints in the interval. Thus the
+two bits at the first disagreement differ. Equal codes imply equal
+65q-bit parity words, so the distance is divisible by 2^(65q).
+This forces equality and pigeonholing proves the period estimate.
+
+This argument also bounds the length of a repetition-free piece of
+a trajectory contained forever in such a strip. It gives no global
+upper bound on the range of an escaping trajectory. The mirror has
+a negative correction, so the ratio bound for two odd inputs can
+increase. The +5 factory has a positive correction, but the small
+cycle through 23 fails the size assumption and the correction charge
+would need a factor of five.
