@@ -232,6 +232,12 @@ def at_limit(usage, pr):
 
 # ---------------------------------------------------------------- planning
 
+def incomplete(status):
+    return status["state"] == "error" or status.get("description") in {
+        "the build did not complete", "the trusted check did not complete",
+        "the inventory did not complete", "policy check did not complete"}
+
+
 def plan(gh):
     base = main_sha(gh)
     since = day_ago()
@@ -251,8 +257,8 @@ def plan(gh):
         title = f"verify pr={n} head={head} base={base}"
         if not contains(gh, head, base):
             st = statuses(gh, head, "gate")
-            if st and st[0]["state"] in ("failure", "error") and not st[0]["description"].startswith("behind"):
-                continue  # the author has to fix something first
+            if st and st[0]["state"] in ("failure", "error") and not incomplete(st[0]) and not st[0]["description"].startswith("behind"):
+                continue  # recovery handles a substantive failure
             ups = [s for s in statuses(gh, head, "manager-update")]
             if len(ups) < MAX_UPDATES_PER_PR_DAY:
                 out["update"].append({"pr": n, "head": head})
@@ -263,11 +269,15 @@ def plan(gh):
             if st and st[0]["state"] in ("failure", "error") and st[0]["description"] != "behind main: update the branch" \
                     and GATE_DESC.fullmatch(st[0].get("description") or "") is None:
                 fresh = [r for r in mruns if r.get("display_title") == title]
-                if fresh:
-                    continue  # verified against this main and failed: the author acts
+                if fresh and not incomplete(st[0]):
+                    continue  # deterministic failure belongs to recovery
+                if fresh and st[0].get("created_at") and now() < retry.due(st[0]["created_at"], len(fresh)):
+                    continue
             if title in pending_titles:
                 continue
-            per_pr = sum(1 for r in mruns if r.get("display_title", "").startswith(f"verify pr={n} "))
+            per_pr = sum(1 for r in mruns if r.get("display_title", "").startswith(f"verify pr={n} ")
+                         and r.get("conclusion") != "cancelled"
+                         and not (r.get("conclusion") == "success" and r.get("head_sha", base) != base))
             if per_pr < MAX_VERIFY_PER_PR_DAY and len(mruns) + len(out["verify"]) < MAX_VERIFY_DAY:
                 out["verify"].append({"pr": n, "head": head, "base": base})
             else:
@@ -292,6 +302,11 @@ def plan(gh):
                 usage = merges_today(gh)
             if not at_limit(usage, pr):
                 out["merge"] = {"pr": n, "head": head}
+    # A merge invalidates every check against this base. Avoid starting work
+    # already known to be obsolete. Keep the global rolling budget intact.
+    if out["merge"]:
+        out["verify"] = []
+        out["update"] = []
     if out["review"]:
         mr = runs(gh, "manager-review.yml", since)
         if any(r.get("status") != "completed" for r in mr):
