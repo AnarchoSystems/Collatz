@@ -149,3 +149,12 @@ import Sieve
 #print axioms Collatz.CyclicDifferences.capacity
 #print axioms Collatz.CyclicDifferences.half_bound
 #print axioms Collatz.CyclicDifferences.squared_bound
+#print axioms Collatz.Range.FourLabels.return_table
+#print axioms Collatz.Range.FourLabels.returns
+#print axioms Collatz.Range.FourLabels.distinct
+#print axioms Collatz.Range.FourLabels.histories
+#print axioms Collatz.Range.FourLabels.population
+#print axioms Collatz.Range.FourLabels.period
+#print axioms Collatz.Range.FourLabels.sparse
+#print axioms Collatz.Range.FourLabels.cycle_exclusion
+#print axioms Collatz.Range.FourLabels.cycle_bound
