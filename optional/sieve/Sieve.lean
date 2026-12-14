@@ -41,3 +41,4 @@ import Sieve.PeakRadical
 import Sieve.FourLabels
 import Sieve.ScaledGap
 import Sieve.Envelope
+import Sieve.WindowSize
