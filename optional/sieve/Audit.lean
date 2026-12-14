@@ -102,3 +102,4 @@ import Sieve
 #print axioms Collatz.Waves.lcm_cap
 #print axioms Collatz.Waves.wave_prime_count
 #print axioms Collatz.Waves.whole_wave_count
+#print axioms Collatz.Waves.whole_wave_quarter
