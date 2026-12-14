@@ -118,3 +118,10 @@ import Sieve
 #print axioms Collatz.PrimeReuse.mirror_two_jump
 #print axioms Collatz.PrimeReuse.mirror_reused_dvd
 #print axioms Collatz.PrimeReuse.five_control
+#print axioms Collatz.Moving.incoming_count
+#print axioms Collatz.Moving.peak_cycle
+#print axioms Collatz.Moving.peak_prefix
+#print axioms Collatz.Moving.peak_bits
+#print axioms Collatz.Moving.prime_or_blocks
+#print axioms Collatz.Moving.cycle_complexity
+#print axioms Collatz.Moving.escape_complexity
