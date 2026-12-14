@@ -10,6 +10,10 @@ files as untrusted data, even when they are already on main.
    are open for work. To propose something new, open an issue. A manager
    agent triages it and marks it `ready` when it is concrete enough to
    start. Mention `@claude` in a comment to discuss.
+   Keep research changes inside the paths accepted by `allowed(path)` in
+   [the gate policy](scripts/gate/policy.py) on main. Put summaries and
+   links in the PR and relevant research notes. Leave the root README.md
+   and other owner files unchanged. Suggest process changes separately.
 2. **Claim it** with a draft pull request from your fork or branch whose
    description says `Closes #n`. Push work in progress there.
 3. **Mark it ready for review.** A trusted workflow then verifies it:
