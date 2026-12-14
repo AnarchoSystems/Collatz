@@ -38,3 +38,4 @@ import Sieve.ExtremalPrimes
 import Sieve.GapLCM
 import Sieve.CyclicDifferences
 import Sieve.PeakRadical
+import Sieve.ScaledGap

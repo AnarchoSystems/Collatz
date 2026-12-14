@@ -157,3 +157,8 @@ import Sieve
 #print axioms Collatz.PeakRadical.cycle_count
 #print axioms Collatz.PeakRadical.record_count
 #print axioms Collatz.PeakRadical.escape_count
+#print axioms Collatz.ScaledGap.enclosure
+#print axioms Collatz.ScaledGap.bounds
+#print axioms Collatz.ScaledGap.power_gap
+#print axioms Collatz.ScaledGap.finite_gap
+#print axioms Collatz.ScaledGap.long_period
