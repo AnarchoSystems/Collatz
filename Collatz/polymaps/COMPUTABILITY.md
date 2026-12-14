@@ -454,6 +454,8 @@ Wieferich primes, not a uniform-in-W Diophantine finiteness. The Lean
 proof avoids multiplicative orders: it applies lifting the exponent
 (`Nat.emultiplicity_pow_sub_pow`) to x = 2^(p−1), using Fermat for p | x − 1.
 
+For the single odd affine rule and the cost of a direct odd-prime decrement see [dyadic affine updates](DYADIC_COST.md).
+
 ### One odd letter (folklore)
 
 For any polynomial odd branch F with N·F ∈ ℤ[x], a cycle with one odd
