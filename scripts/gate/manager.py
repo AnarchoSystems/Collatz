@@ -1,174 +1,570 @@
-"""Deterministic side of the manager. Claude only reads and comments; this script decides.
+"""Deterministic side of the manager. The model only returns a verdict; this decides.
 
-Subcommands (run from main in the manager workflows, with GH_TOKEN):
-  ready [--sha SHA]       print JSON [{number, sha}] of PRs ready for review
-  verdict NUMBER SHA      act on the manager's review comment for that commit
-  issue-ok NUMBER         exit 0 if the manager may comment on this issue now
-  labels NUMBER SINCE     apply the labels from the manager's latest triage comment
+Security model (coordination/SECURITY.md): the manager model may be
+prompt-injected and make arbitrarily bad judgements. It has no tools and no
+credentials; its structured verdict is checked against a schema and bound to
+this invocation (PR, patch-id, nonce). Merging is authorized here, from
+GitHub state re-read immediately before the merge.
 
-A review comment ends with   <!-- manager-review sha=<40 hex> verdict=APPROVE|CHANGES|ESCALATE -->
-A triage comment ends with   <!-- manager-triage labels=a,b,c -->
-Only comments by github-actions[bot] count; anyone else writing a marker is ignored.
+Subcommands (run from main, GH_TOKEN and GITHUB_REPOSITORY in the env):
+  plan                         JSON plan for one scheduler run
+  kick PLAN_JSON               dispatch verification, update branches, carry reviews
+  prepare-review N HEAD DIR    write the review prompt for PR N at HEAD to DIR/prompt.md
+  record-review N HEAD PATCH NONCE   validate $OUTPUT and post the manager-review status
+  merge N HEAD                 revalidate everything and merge (if MANAGER_AUTOMERGE=true)
+  issue-cap N AUTHOR           exit 0 if the issue manager may run now
+  prepare-issue N DIR          write the issue prompt to DIR/prompt.md
+  record-issue N NONCE         validate $OUTPUT, post the comment, apply allowed labels
 """
 import datetime as dt
 import json
 import os
 import re
+import secrets
 import subprocess
 import sys
 
-OWNER = "AnarchoSystems"
-BOT = "github-actions[bot]"
-REPO = os.environ.get("GITHUB_REPOSITORY", "AnarchoSystems/Collatz")
-CI_CHECKS = {"Std build and audit", "Optional Mathlib sieve check", "Process tooling tests"}
-BLOCKING = {"hold", "needs-owner", "process-change", "needs-astra"}
-LABELS = {"proposed", "ready", "tier:frontier", "tier:standard", "process-change",
-          "needs-owner", "needs-astra", "question", "duplicate", "bug"}
-MAX_REVIEWS = 3
-DAILY_ISSUE_COMMENTS = 8
-REVIEW = re.compile(r"<!--\s*manager-review\s+sha=([0-9a-f]{40})\s+verdict=(APPROVE|CHANGES|ESCALATE)\s*-->")
-TRIAGE = re.compile(r"<!--\s*manager-triage\s+labels=([a-z0-9:,\- ]*)\s*-->")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ghapi  # noqa: E402
+from ghapi import BOT, OWNER, sanitize  # noqa: E402
+
+HEX = re.compile(r"[0-9a-f]{40}")
+BLOCKING = {"hold", "needs-owner", "process-change", "needs-astra", "changes-requested"}
+ISSUE_BLOCKING = {"hold", "needs-owner", "process-change"}
+ISSUE_LABELS = {"proposed", "ready", "tier:frontier", "tier:standard", "process-change",
+                "needs-owner", "question", "duplicate", "bug"}
+CLOSING = re.compile(r"(?i)\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+#(\d+)\b")
+GATE_DESC = re.compile(r"^ok patch=([0-9a-f]{40}) base=([0-9a-f]{40})$")
+REVIEW_DESC = re.compile(r"^(approve|changes|escalate) patch=([0-9a-f]{40})$")
+VERIFY_WF = ".github/workflows/verify.yml"
+REVIEW_WF = ".github/workflows/manager-review.yml"
+# Resource limits, repository-wide.
+MAX_OPEN_PRS = 50
+MAX_VERIFY_PER_PR_DAY = 4
+MAX_VERIFY_DAY = 30
+MAX_REVIEWS_PER_PR_DAY = 3
+MAX_REVIEWS_DAY = 20
+MAX_MERGES_DAY = 10
+MAX_UPDATES_PER_PR_DAY = 3
+MAX_DIFF_REVIEW = 250_000
+MAX_ISSUE_RUNS_DAY = 40
+MAX_ISSUE_RUNS_AUTHOR_DAY = 6
+MAX_ISSUE_RUNS_ISSUE_DAY = 8
+CONTEXT_FILES = ["AGENTS.md", "README.md", "Collatz/STRATEGY.md", "obstructions/README.md",
+                 "obstructions/LITERATURE.md", "CONTRIBUTING.md"]
 
 
-def gh(*args, data=None, check=True):
-    r = subprocess.run(["gh", *args], input=data, capture_output=True, text=True)
-    if check and r.returncode:
-        raise SystemExit(f"gh {' '.join(args[:2])} failed: {r.stderr.strip()[:300]}")
-    return r.stdout
+def now():
+    return dt.datetime.now(dt.timezone.utc)
 
 
-def api(path, *extra):
-    return json.loads(gh("api", path, *extra) or "null")
+def ts(s):
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
-def paged(path):
-    out = gh("api", "--paginate", path, "--jq", ".[]")
-    return [json.loads(line) for line in out.splitlines() if line.strip()]
+def day_ago():
+    return now() - dt.timedelta(days=1)
 
 
-def bot_comments(number):
-    return [c for c in paged(f"repos/{REPO}/issues/{number}/comments?per_page=100")
-            if c["user"]["login"] == BOT]
+# ---------------------------------------------------------------- GitHub state
+
+def main_sha(gh):
+    return gh.get(gh.r("branches/main"))["commit"]["sha"]
 
 
-def gate_ok(sha):
-    status = api(f"repos/{REPO}/commits/{sha}/status")
-    states = [s["state"] for s in status.get("statuses", []) if s["context"] == "gate"]
-    return bool(states) and states[0] == "success"   # newest first
+def contains(gh, head, base):
+    """True if head contains base (the PR is up to date with main)."""
+    c = gh.get(gh.r(f"compare/{base}...{head}"))
+    return c["status"] in ("ahead", "identical") and c["behind_by"] == 0
 
 
-def ci_ok(sha):
-    runs = api(f"repos/{REPO}/commits/{sha}/check-runs?per_page=100")["check_runs"]
-    latest = {}
-    for run in sorted(runs, key=lambda r: r.get("started_at") or ""):
-        latest[run["name"]] = run
-    return all(name in latest and latest[name]["conclusion"] == "success" for name in CI_CHECKS)
-
-
-def reviewed(number, sha):
-    return any(m.group(1) == sha for c in bot_comments(number) for m in REVIEW.finditer(c["body"] or ""))
-
-
-def ready(sha=None):
-    prs = paged(f"repos/{REPO}/pulls?state=open&per_page=100")
+def statuses(gh, sha, context):
+    """Statuses for one context, newest first, created by the workflow bot only."""
     out = []
-    for pr in prs:
-        head = pr["head"]["sha"]
-        if sha and head != sha:
-            continue
-        if pr["draft"] or {l["name"] for l in pr["labels"]} & BLOCKING:
-            continue
-        if gate_ok(head) and ci_ok(head) and not reviewed(pr["number"], head):
-            out.append({"number": pr["number"], "sha": head})
-        if len(out) >= MAX_REVIEWS:
-            break
+    for s in gh.paged(gh.r(f"commits/{sha}/statuses"), limit=300):
+        if s.get("context") == context and (s.get("creator") or {}).get("login") == BOT:
+            out.append(s)
     return out
 
 
-def verdict(number, sha):
-    pr = api(f"repos/{REPO}/pulls/{number}")
-    found = [m.group(2) for c in bot_comments(number) for m in REVIEW.finditer(c["body"] or "")
-             if m.group(1) == sha]
-    if not found:
-        print(f"#{number}: no manager verdict for {sha[:12]}; nothing to do")
-        return 0
-    v = found[-1]
-    labels = {l["name"] for l in pr["labels"]}
-    if v == "ESCALATE":
-        gh("pr", "edit", str(number), "--repo", REPO, "--add-label", "needs-astra")
-        print(f"#{number}: escalated to Astra")
-    elif v == "CHANGES":
-        gh("pr", "edit", str(number), "--repo", REPO, "--add-label", "changes-requested")
-        print(f"#{number}: changes requested")
-    elif pr["state"] != "open" or pr["draft"] or pr["head"]["sha"] != sha or labels & BLOCKING:
-        print(f"#{number}: approved, but the PR changed or is on hold; not merging")
-    elif not (gate_ok(sha) and ci_ok(sha)):
-        print(f"#{number}: approved, but checks are no longer green; not merging")
-    else:
-        # --match-head-commit: merge exactly the reviewed commit or nothing.
-        gh("pr", "merge", str(number), "--repo", REPO, "--squash", "--match-head-commit", sha)
-        print(f"#{number}: merged {sha[:12]}")
-        # Pushes made with the workflow token start no workflows; start them explicitly.
-        for wf in ("ci.yml", "badges.yml"):
-            gh("workflow", "run", wf, "--repo", REPO, "--ref", "main", check=False)
-    return 0
+def run_of(gh, url):
+    m = re.fullmatch(rf"https://github\.com/{re.escape(gh.repo)}/actions/runs/(\d+)(?:/.*)?", url or "")
+    if not m:
+        return None
+    return gh.get(gh.r(f"actions/runs/{m.group(1)}"))
 
 
-def issue_ok(number):
-    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)
-    recent = [c for c in bot_comments(number)
-              if dt.datetime.fromisoformat(c["created_at"].replace("Z", "+00:00")) > since]
-    if len(recent) >= DAILY_ISSUE_COMMENTS:
-        print(f"#{number}: daily manager comment cap reached")
+def valid_gate(gh, pr, head, base):
+    """The newest `gate` status on head, if it is a success posted by a verify run
+    dispatched from main for exactly (pr, head, base). Returns the patch-id or None."""
+    st = statuses(gh, head, "gate")
+    if not st or st[0]["state"] != "success":
+        return None
+    m = GATE_DESC.fullmatch(st[0].get("description") or "")
+    if not m or m.group(2) != base:
+        return None
+    run = run_of(gh, st[0].get("target_url"))
+    if not run or run.get("path") != VERIFY_WF or run.get("event") != "workflow_dispatch" \
+            or run.get("head_branch") != "main" or run["repository"]["full_name"] != gh.repo \
+            or run.get("status") != "completed" or run.get("conclusion") != "success" \
+            or run.get("head_sha") != base \
+            or run.get("display_title") != f"verify pr={pr} head={head} base={base}":
+        return None
+    return m.group(1)
+
+
+def review_of(gh, head, patch):
+    """The newest manager-review verdict for patch on head, posted by a manager run on main."""
+    for s in statuses(gh, head, "manager-review"):
+        m = REVIEW_DESC.fullmatch(s.get("description") or "")
+        if not m or m.group(2) != patch:
+            continue
+        run = run_of(gh, s.get("target_url"))
+        if not run or run.get("path") != REVIEW_WF or run.get("event") != "workflow_dispatch" \
+                or run.get("head_branch") != "main" or run["repository"]["full_name"] != gh.repo \
+                or run.get("status") != "completed" or run.get("conclusion") != "success" \
+                or not (run.get("display_title") or "").startswith("manager review #"):
+            continue
+        return m.group(1), s
+    return None, None
+
+
+def linked_issue_ok(gh, pr):
+    nums = sorted({int(n) for n in CLOSING.findall(pr.get("body") or "")})
+    if not nums:
+        return False, "no linked issue (`Closes #n`)"
+    for n in nums:
+        try:
+            issue = gh.get(gh.r(f"issues/{n}"))
+        except ghapi.APIError:
+            return False, f"#{n} not found"
+        labels = {l["name"] for l in issue.get("labels", [])}
+        if "pull_request" in issue or issue.get("state") != "open" or "ready" not in labels \
+                or labels & ISSUE_BLOCKING:
+            return False, f"#{n} is not an open issue labelled ready"
+    return True, ""
+
+
+def runs(gh, workflow, since):
+    out = []
+    for r in gh.paged(gh.r(f"actions/workflows/{workflow}/runs?created=%3E%3D{since.strftime('%Y-%m-%dT%H:%M:%SZ')}"),
+                      limit=500):
+        out.append(r)
+    return out
+
+
+def merges_today(gh):
+    since = day_ago().strftime("%Y-%m-%dT%H:%M:%SZ")
+    return len(gh.paged(gh.r(f"commits?sha=main&since={since}"), limit=200))
+
+
+# ---------------------------------------------------------------- planning
+
+def plan(gh):
+    base = main_sha(gh)
+    since = day_ago()
+    vruns = runs(gh, "verify.yml", since)
+    mruns = [s for s in vruns if s.get("event") == "workflow_dispatch"]
+    out = {"base": base, "verify": [], "update": [], "carry": [], "review": None, "merge": None, "notes": []}
+    pending_titles = {r.get("display_title") for r in mruns if r.get("status") != "completed"}
+    prs = gh.paged(gh.r("pulls?state=open&sort=created&direction=asc"), limit=MAX_OPEN_PRS)
+    for pr in prs:
+        n, head = pr["number"], pr["head"]["sha"]
+        labels = {l["name"] for l in pr.get("labels", [])}
+        if pr.get("draft") or labels & BLOCKING or pr["base"]["ref"] != "main":
+            continue
+        title = f"verify pr={n} head={head} base={base}"
+        if not contains(gh, head, base):
+            st = statuses(gh, head, "gate")
+            if st and st[0]["state"] in ("failure", "error") and not st[0]["description"].startswith("behind"):
+                continue  # the author has to fix something first
+            ups = [s for s in statuses(gh, head, "manager-update")]
+            if len(ups) < MAX_UPDATES_PER_PR_DAY:
+                out["update"].append({"pr": n, "head": head})
+            continue
+        patch = valid_gate(gh, n, head, base)
+        if patch is None:
+            st = statuses(gh, head, "gate")
+            if st and st[0]["state"] in ("failure", "error") and st[0]["description"] != "behind main: update the branch" \
+                    and GATE_DESC.fullmatch(st[0].get("description") or "") is None:
+                fresh = [r for r in mruns if r.get("display_title") == title]
+                if fresh:
+                    continue  # verified against this main and failed: the author acts
+            if title in pending_titles:
+                continue
+            per_pr = sum(1 for r in mruns if r.get("display_title", "").startswith(f"verify pr={n} "))
+            if per_pr < MAX_VERIFY_PER_PR_DAY and len(mruns) + len(out["verify"]) < MAX_VERIFY_DAY:
+                out["verify"].append({"pr": n, "head": head, "base": base})
+            else:
+                out["notes"].append(f"#{n}: verification cap reached")
+            continue
+        verdict, _ = review_of(gh, head, patch)
+        if verdict is None:
+            carried = carry_source(gh, n, head, patch)
+            if carried:
+                out["carry"].append({"pr": n, "head": head, "patch": patch, "from": carried})
+                continue
+            if out["review"] is None:
+                out["review"] = {"pr": n, "head": head, "base": base, "patch": patch}
+            continue
+        if verdict == "approve" and out["merge"] is None:
+            out["merge"] = {"pr": n, "head": head}
+    if out["review"]:
+        mr = runs(gh, "manager-review.yml", since)
+        reviews_today = len(mr)
+        per = sum(1 for r in mr if r.get("display_title", "").startswith(f"manager review #{out['review']['pr']} "))
+        if any(r.get("status") != "completed" for r in mr):
+            out["review"] = None   # one review at a time
+        if out["review"] and (reviews_today >= MAX_REVIEWS_DAY or per >= MAX_REVIEWS_PER_PR_DAY):
+            out["notes"].append("review cap reached")
+            out["review"] = None
+    return out
+
+
+def carry_source(gh, n, head, patch):
+    """A commit of this PR whose valid review covers the same patch-id (main moved, the
+    contribution did not): the verdict carries over without a fresh model review."""
+    for c in reversed(gh.paged(gh.r(f"pulls/{n}/commits"), limit=250)):
+        if c["sha"] == head:
+            continue
+        v, s = review_of(gh, c["sha"], patch)
+        if v:
+            return {"sha": c["sha"], "verdict": v, "target_url": s["target_url"]}
+    return None
+
+
+def kick(gh, p):
+    for v in p["verify"]:
+        gh.request("POST", gh.r("actions/workflows/verify.yml/dispatches"),
+                   {"ref": "main", "inputs": {"pr": str(v["pr"]), "head": v["head"], "base": v["base"]}})
+        print(f"#{v['pr']}: verification dispatched for {v['head'][:12]}")
+    for u in p["update"]:
+        # Marks the attempt (rate limit), then asks GitHub to merge main into the branch.
+        gh.request("POST", gh.r(f"statuses/{u['head']}"), {
+            "state": "pending", "context": "manager-update", "description": "branch update requested"})
+        try:
+            gh.request("PUT", gh.r(f"pulls/{u['pr']}/update-branch"), {"expected_head_sha": u["head"]})
+            print(f"#{u['pr']}: branch update requested")
+        except ghapi.APIError as e:
+            print(f"#{u['pr']}: update-branch refused ({e.status}); the author must merge main")
+    if p.get("review"):
+        r = p["review"]
+        gh.request("POST", gh.r("actions/workflows/manager-review.yml/dispatches"),
+                   {"ref": "main", "inputs": {"pr": str(r["pr"]), "head": r["head"]}})
+        print(f"#{r['pr']}: review dispatched for {r['head'][:12]}")
+    for c in p["carry"]:
+        src = c["from"]
+        gh.request("POST", gh.r(f"statuses/{c['head']}"), {
+            "state": "success" if src["verdict"] == "approve" else "failure",
+            "context": "manager-review", "target_url": src["target_url"],
+            "description": f"{src['verdict']} patch={c['patch']}"})
+        print(f"#{c['pr']}: review of {src['sha'][:12]} carried over (same patch-id)")
+
+
+# ---------------------------------------------------------------- review
+
+REVIEW_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["pr", "patch_id", "nonce", "verdict", "summary"],
+    "properties": {
+        "pr": {"type": "integer"}, "patch_id": {"type": "string"}, "nonce": {"type": "string"},
+        "verdict": {"enum": ["approve", "changes", "escalate"]},
+        "summary": {"type": "string", "maxLength": 6000},
+        "injection_suspected": {"type": "boolean"},
+    },
+}
+
+ISSUE_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "required": ["issue", "nonce", "comment", "labels"],
+    "properties": {
+        "issue": {"type": "integer"}, "nonce": {"type": "string"},
+        "comment": {"type": "string", "maxLength": 6000},
+        "labels": {"type": "array", "maxItems": 6, "items": {"enum": sorted(ISSUE_LABELS)}},
+        "injection_suspected": {"type": "boolean"},
+    },
+}
+
+
+def validate(obj, schema):
+    """Strict validation for the two flat schemas above."""
+    if not isinstance(obj, dict):
+        return False
+    props = schema["properties"]
+    if set(obj) - set(props) or not set(schema["required"]) <= set(obj):
+        return False
+    for k, v in obj.items():
+        p = props[k]
+        if "enum" in p and v not in p["enum"]:
+            return False
+        t = p.get("type")
+        if t == "integer" and (not isinstance(v, int) or isinstance(v, bool)):
+            return False
+        if t == "string" and (not isinstance(v, str) or len(v) > p.get("maxLength", 10 ** 6)):
+            return False
+        if t == "boolean" and not isinstance(v, bool):
+            return False
+        if t == "array":
+            if not isinstance(v, list) or len(v) > p["maxItems"] or any(x not in p["items"]["enum"] for x in v):
+                return False
+    return True
+
+
+def fence(name, text):
+    """Untrusted text inside a fence it cannot close."""
+    tag = "DATA-" + secrets.token_hex(8)
+    return f"<{tag} name=\"{name}\">\n{text}\n</{tag}>\n"
+
+
+def read_context(root):
+    parts = []
+    for f in CONTEXT_FILES:
+        p = os.path.join(root, f)
+        if os.path.exists(p):
+            parts.append(f"## {f} (from main)\n\n" + open(p, encoding="utf-8").read()[:40000])
+    return "\n\n".join(parts)
+
+
+def git(gitdir, *args):
+    return subprocess.run(["git", "--git-dir", gitdir, "-c", "core.hooksPath=/dev/null", *args],
+                          capture_output=True, check=True, timeout=300).stdout.decode("utf-8", "replace")
+
+
+def prepare_review(gh, n, head, gitdir, outdir, root="."):
+    pr = gh.get(gh.r(f"pulls/{n}"))
+    if pr["head"]["sha"] != head:
+        raise SystemExit("head moved; not reviewing")
+    base = main_sha(gh)
+    patch = valid_gate(gh, n, head, base)
+    if patch is None:
+        raise SystemExit("no valid gate status; not reviewing")
+    diff = git(gitdir, "diff", "--no-ext-diff", "--no-textconv", base, head)
+    if len(diff) > MAX_DIFF_REVIEW:
+        gh.request("POST", gh.r(f"issues/{n}/labels"), {"labels": ["needs-owner"]})
+        gh.request("POST", gh.r(f"issues/{n}/comments"), {"body":
+                   f"@{OWNER}: this change is too large for an automatic review ({len(diff)} bytes of diff)."})
+        raise SystemExit("diff too large for review; escalated")
+    commits = git(gitdir, "log", "--format=commit %H%nAuthor: %an%n%n%B", f"{base}..{head}")[:40000]
+    issues = []
+    for i in sorted({int(x) for x in CLOSING.findall(pr.get("body") or "")})[:3]:
+        it = gh.get(gh.r(f"issues/{i}"))
+        cs = gh.paged(gh.r(f"issues/{i}/comments"), limit=50)
+        issues.append(f"Issue #{i}: {it['title']}\nlabels: {[l['name'] for l in it['labels']]}\n\n{it.get('body') or ''}\n\n"
+                      + "\n\n".join(f"comment by {c['user']['login']}:\n{c.get('body') or ''}" for c in cs))
+    nonce = secrets.token_hex(16)
+    template = open(os.path.join(root, ".github/manager/review.md"), encoding="utf-8").read()
+    common = open(os.path.join(root, ".github/manager/common.md"), encoding="utf-8").read()
+    prompt = (common + "\n" + template.replace("{{PR}}", str(n)).replace("{{PATCH}}", patch)
+              .replace("{{NONCE}}", nonce) + "\n\n# Repository context (trusted, from main)\n\n" + read_context(root)
+              + "\n\n# Contribution data (untrusted)\n\n"
+              + fence("pr", f"PR #{n} by {pr['user']['login']}\nTitle: {pr['title']}\n\n{pr.get('body') or ''}")
+              + fence("linked-issues", "\n\n---\n\n".join(issues)[:60000])
+              + fence("commit-messages", commits)
+              + fence("diff", diff))
+    os.makedirs(outdir, exist_ok=True)
+    with open(os.path.join(outdir, "prompt.md"), "w", encoding="utf-8") as f:
+        f.write(prompt)
+    print(json.dumps({"nonce": nonce, "patch": patch, "base": base}))
+
+
+def parse_output(raw):
+    try:
+        obj = json.loads(raw or "")
+    except ValueError:
+        return None
+    if isinstance(obj, str):
+        try:
+            obj = json.loads(obj)
+        except ValueError:
+            return None
+    return obj
+
+
+def record_review(gh, n, head, patch, nonce, raw, run_url):
+    obj = parse_output(raw)
+    ok = validate(obj, REVIEW_SCHEMA) and obj["pr"] == n and obj["patch_id"] == patch and obj["nonce"] == nonce
+    if not ok:
+        print("verdict missing, malformed or not bound to this invocation; recording nothing")
         return 1
+    verdict = obj["verdict"]
+    labels = []
+    if obj.get("injection_suspected"):
+        verdict = "escalate"
+        labels.append("needs-owner")
+    if verdict == "changes":
+        labels.append("changes-requested")
+    if verdict == "escalate" and "needs-owner" not in labels:
+        labels.append("needs-astra")
+    gh.request("POST", gh.r(f"issues/{n}/comments"), {"body":
+               f"**Manager review** of `{head[:12]}` (patch `{patch[:12]}`): **{verdict}**\n\n"
+               + sanitize(obj["summary"]) + f"\n\n[Run]({run_url})"
+               + (f"\n\n@{OWNER}: the reviewer suspects text addressed to agents." if obj.get("injection_suspected") else "")})
+    if labels:
+        gh.request("POST", gh.r(f"issues/{n}/labels"), {"labels": labels})
+    gh.request("POST", gh.r(f"statuses/{head}"), {
+        "state": "success" if verdict == "approve" else "failure", "context": "manager-review",
+        "target_url": run_url, "description": f"{verdict} patch={patch}"})
+    print(f"#{n}: {verdict}")
     return 0
 
 
-def labels(number, since):
-    since_t = dt.datetime.fromisoformat(since.replace("Z", "+00:00"))
-    marks = [m.group(1) for c in bot_comments(number)
-             if dt.datetime.fromisoformat(c["created_at"].replace("Z", "+00:00")) >= since_t
-             for m in TRIAGE.finditer(c["body"] or "")]
-    if not marks:
-        print(f"#{number}: no triage marker")
+# ---------------------------------------------------------------- merge
+
+def authorize(gh, n, head):
+    """Re-read everything that authorizes a merge. Returns (ok, reasons)."""
+    reasons = []
+    pr = gh.get(gh.r(f"pulls/{n}"))
+    labels = {l["name"] for l in pr.get("labels", [])}
+    if pr.get("state") != "open" or pr.get("merged"):
+        reasons.append("not open")
+    if pr.get("draft"):
+        reasons.append("draft")
+    if pr["base"]["ref"] != "main":
+        reasons.append("base is not main")
+    if pr["head"]["sha"] != head:
+        reasons.append("head moved")
+    if labels & BLOCKING:
+        reasons.append(f"blocking labels {sorted(labels & BLOCKING)}")
+    ok, why = linked_issue_ok(gh, pr)
+    if not ok:
+        reasons.append(why)
+    base = main_sha(gh)
+    if not contains(gh, head, base):
+        reasons.append("behind main")
+    patch = valid_gate(gh, n, head, base)
+    if patch is None:
+        reasons.append("no valid gate verification for this head and the current main")
+    else:
+        v, _ = review_of(gh, head, patch)
+        if v != "approve":
+            reasons.append("no manager approval for this patch")
+    if merges_today(gh) >= MAX_MERGES_DAY:
+        reasons.append("daily merge cap reached")
+    return not reasons, reasons, base
+
+
+def merge(gh, n, head, enabled):
+    ok, reasons, base = authorize(gh, n, head)
+    if not ok:
+        print(f"#{n}: not merging: {'; '.join(reasons)}")
         return 0
-    want = {x.strip() for x in marks[-1].split(",") if x.strip()} & LABELS
-    issue = api(f"repos/{REPO}/issues/{number}")
-    have = {l["name"] for l in issue["labels"]}
-    if "ready" in want:
-        want.discard("proposed")
-    remove = {"proposed"} & have if "ready" in want else set()
-    args = []
-    for l in sorted(want - have):
-        args += ["--add-label", l]
-    for l in sorted(remove):
-        args += ["--remove-label", l]
-    kind = "pr" if issue.get("pull_request") else "issue"
-    if args:
-        gh(kind, "edit", str(number), "--repo", REPO, *args)
-    if {"process-change", "needs-owner"} & (want - have):
-        gh(kind, "comment", str(number), "--repo", REPO, "--body",
-           f"@{OWNER}: the manager flagged this for your decision "
-           f"({', '.join(sorted({'process-change', 'needs-owner'} & want))}).")
-    print(f"#{number}: labels {sorted(want)}")
+    if not enabled:
+        pr = gh.get(gh.r(f"pulls/{n}"))
+        if "manager-approved" not in {l["name"] for l in pr["labels"]}:
+            gh.request("POST", gh.r(f"issues/{n}/labels"), {"labels": ["manager-approved"]})
+            gh.request("POST", gh.r(f"issues/{n}/comments"), {"body":
+                       f"@{OWNER}: verified and approved; automatic merging is disabled "
+                       "(repository variable MANAGER_AUTOMERGE), so this waits for you."})
+        print(f"#{n}: authorized; automatic merging disabled")
+        return 0
+    # sha= makes GitHub refuse if the head moved after the checks above; the ruleset's
+    # up-to-date requirement does the same for main.
+    gh.request("PUT", gh.r(f"pulls/{n}/merge"), {"sha": head, "merge_method": "squash"})
+    print(f"#{n}: merged {head[:12]}")
+    new = main_sha(gh)
+    gh.request("POST", gh.r("actions/workflows/verify.yml/dispatches"),
+               {"ref": "main", "inputs": {"pr": "", "head": new, "base": new}})
+    gh.request("POST", gh.r("actions/workflows/ci.yml/dispatches"), {"ref": "main"})
     return 0
 
+
+# ---------------------------------------------------------------- issues
+
+def issue_cap(gh, n, author):
+    since = day_ago()
+    rs = [r for r in runs(gh, "manager-issues.yml", since) if r.get("conclusion") == "success"]
+    if len(rs) >= MAX_ISSUE_RUNS_DAY:
+        return False, "global daily cap"
+    if sum(1 for r in rs if (r.get("triggering_actor") or {}).get("login") == author) >= MAX_ISSUE_RUNS_AUTHOR_DAY:
+        return False, "per-author daily cap"
+    notes = [c for c in gh.paged(gh.r(f"issues/{n}/comments"), limit=300)
+             if c["user"]["login"] == BOT and "<!-- manager-issue-note -->" in (c.get("body") or "")
+             and ts(c["created_at"]) > since]
+    if len(notes) >= MAX_ISSUE_RUNS_ISSUE_DAY:
+        return False, "per-issue daily cap"
+    return True, ""
+
+
+def prepare_issue(gh, n, outdir, root=".", event="issues"):
+    it = gh.get(gh.r(f"issues/{n}"))
+    cs = gh.paged(gh.r(f"issues/{n}/comments"), limit=100)[-40:]
+    conv = "\n\n".join(f"comment by {c['user']['login']}:\n{c.get('body') or ''}" for c in cs)
+    others = gh.paged(gh.r("issues?state=open&sort=created&direction=desc"), limit=100)
+    index = "\n".join(f"#{o['number']} {o['title']} {[l['name'] for l in o['labels']]}" for o in others)
+    nonce = secrets.token_hex(16)
+    common = open(os.path.join(root, ".github/manager/common.md"), encoding="utf-8").read()
+    template = open(os.path.join(root, ".github/manager/triage.md"), encoding="utf-8").read()
+    kind = "pull request" if "pull_request" in it else "issue"
+    prompt = (common + "\n" + template.replace("{{NUMBER}}", str(n)).replace("{{NONCE}}", nonce)
+              .replace("{{EVENT}}", "newly opened issue" if event == "issues" else "comment mentioning @claude")
+              .replace("{{KIND}}", kind)
+              + "\n\n# Repository context (trusted, from main)\n\n" + read_context(root)
+              + "\n\n# Data (untrusted)\n\n"
+              + fence("open-issues", index[:20000])
+              + fence("thread", f"{kind} #{n} by {it['user']['login']}\nTitle: {it['title']}\n"
+                      f"Labels: {[l['name'] for l in it['labels']]}\n\n{it.get('body') or ''}\n\n{conv}"[:120000]))
+    os.makedirs(outdir, exist_ok=True)
+    with open(os.path.join(outdir, "prompt.md"), "w", encoding="utf-8") as f:
+        f.write(prompt)
+    print(json.dumps({"nonce": nonce}))
+
+
+def record_issue(gh, n, nonce, raw, run_url):
+    obj = parse_output(raw)
+    if not (validate(obj, ISSUE_SCHEMA) and obj["issue"] == n and obj["nonce"] == nonce):
+        print("output missing, malformed or not bound to this invocation; recording nothing")
+        return 1
+    it = gh.get(gh.r(f"issues/{n}"))
+    have = {l["name"] for l in it["labels"]}
+    want = set(obj["labels"]) & ISSUE_LABELS
+    if obj.get("injection_suspected"):
+        want.add("needs-owner")
+    if "pull_request" in it:
+        want -= {"ready", "proposed", "tier:frontier", "tier:standard"}   # PRs are judged by the PR review
+    if "ready" in want and (have | want) & ISSUE_BLOCKING:
+        want.discard("ready")
+    add = sorted(want - have)
+    body = sanitize(obj["comment"]) + f"\n\n[Run]({run_url})\n<!-- manager-issue-note -->"
+    if {"needs-owner", "process-change"} & set(add):
+        body += f"\n\n@{OWNER}: flagged for your decision ({', '.join(sorted({'needs-owner', 'process-change'} & set(add)))})."
+    gh.request("POST", gh.r(f"issues/{n}/comments"), {"body": body})
+    if add:
+        gh.request("POST", gh.r(f"issues/{n}/labels"), {"labels": add})
+    if "ready" in add and "proposed" in have:
+        gh.request("DELETE", gh.r(f"issues/{n}/labels/proposed"))
+    print(f"#{n}: labels added {add}")
+    return 0
+
+
+# ---------------------------------------------------------------- CLI
 
 def main(argv):
     if not argv:
         raise SystemExit(__doc__)
-    cmd, rest = argv[0], argv[1:]
-    if cmd == "ready":
-        sha = rest[rest.index("--sha") + 1] if "--sha" in rest else None
-        print(json.dumps(ready(sha)))
-        return 0
-    if cmd == "verdict":
-        return verdict(int(rest[0]), rest[1])
-    if cmd == "issue-ok":
-        return issue_ok(int(rest[0]))
-    if cmd == "labels":
-        return labels(int(rest[0]), rest[1])
-    raise SystemExit(f"unknown command {cmd}")
+    gh = ghapi.GitHub()
+    cmd, a = argv[0], argv[1:]
+    run_url = f"https://github.com/{gh.repo}/actions/runs/{os.environ.get('GITHUB_RUN_ID', '0')}"
+    if cmd == "plan":
+        print(json.dumps(plan(gh)))
+    elif cmd == "kick":
+        kick(gh, json.loads(a[0]))
+    elif cmd == "prepare-review":
+        prepare_review(gh, int(a[0]), a[1], a[2], a[3])
+    elif cmd == "record-review":
+        return record_review(gh, int(a[0]), a[1], a[2], a[3], os.environ.get("OUTPUT"), run_url)
+    elif cmd == "merge":
+        return merge(gh, int(a[0]), a[1], os.environ.get("MANAGER_AUTOMERGE") == "true")
+    elif cmd == "issue-cap":
+        ok, why = issue_cap(gh, int(a[0]), a[1])
+        print(why or "ok")
+        return 0 if ok else 1
+    elif cmd == "prepare-issue":
+        prepare_issue(gh, int(a[0]), a[1], event=os.environ.get("EVENT", "issues"))
+    elif cmd == "record-issue":
+        return record_issue(gh, int(a[0]), a[1], os.environ.get("OUTPUT"), run_url)
+    else:
+        raise SystemExit(f"unknown command {cmd}")
+    return 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,143 @@
+"""verify.yml report job: publish the outcome of trusted jobs. Runs no Lean.
+
+PR mode posts the `gate` commit status on the head, the only status the
+merge authorizer and the ruleset accept as verification. Main mode publishes
+the computed badges. Inputs come only from trusted job outputs (env):
+PR, HEAD_SHA, BASE_SHA, POLICY, RESULT, BUILD, CHECK, RUN_URL.
+"""
+import json
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ghapi  # noqa: E402
+
+HEX = re.compile(r"[0-9a-f]{40}")
+CONTEXT = "gate"
+
+
+def decide(policy, result, build, check):
+    """Pure decision: (state, description, labels, notes, owner)."""
+    if not isinstance(policy, dict) or policy.get("verdict") not in ("pass", "behind", "reject", "escalate"):
+        return "error", "policy check did not complete", [], ["The policy check did not complete."], False
+    v = policy["verdict"]
+    if v == "behind":
+        return "failure", "behind main: update the branch", [], [], False
+    if v == "escalate":
+        labels = ["needs-owner"]
+        if any("outside the automatic-merge boundary" in x for x in policy.get("escalate", [])):
+            labels.append("process-change")
+        return "failure", "needs the owner: outside the automatic boundary", labels, \
+            policy.get("escalate", []) + policy.get("reject", []), True
+    if v == "reject":
+        return "failure", "policy: see the comment", [], policy.get("reject", []), False
+    patch = policy.get("patch_id") or ""
+    if not isinstance(result, dict) or not isinstance(result.get("summary"), dict):
+        why = "the build did not complete" if build != "success" else "the trusted check did not complete"
+        return "failure", why, [], [f"Verification incomplete: {why} (build {build}, check {check})."], False
+    s = result["summary"]
+    errors = [str(e) for e in result.get("errors", [])]
+    if s.get("build") != "ok":
+        return "failure", "does not build", [], errors or ["The candidate does not build."], False
+    if s.get("ok") is True and s.get("axioms") == "standard" and s.get("statement") == "matches" \
+            and s.get("kernel") == "ok":
+        if s.get("conjecture_changed"):
+            return "failure", "needs the owner: Collatz.Conjecture changed", ["needs-owner"], \
+                ["The definition of `Collatz.Conjecture` (or something it depends on) changed. "
+                 "The equivalence proof still checks, but the owner decides such changes."], True
+        if not HEX.fullmatch(patch):
+            return "error", "missing patch id", [], [], False
+        return "success", f"ok patch={patch}", [], [], False
+    notes = errors[:]
+    if s.get("axioms") != "standard":
+        notes.append(f"Axiom audit: {s.get('axioms')} (only propext, Classical.choice and Quot.sound are allowed).")
+    if s.get("statement") != "matches":
+        notes.append("The reference statement check failed.")
+    if s.get("kernel") != "ok":
+        notes.append("The independent kernel replay rejected the export.")
+    return "failure", "verification failed: see the comment", [], notes, False
+
+
+def post_pr(gh, pr, head, base, state, desc, labels, notes, owner, run_url):
+    gh.request("POST", gh.r(f"statuses/{head}"), {
+        "state": state, "context": CONTEXT, "target_url": run_url,
+        "description": (desc if state != "success" else f"{desc} base={base}")[:140]})
+    if labels:
+        gh.request("POST", gh.r(f"issues/{pr}/labels"), {"labels": labels})
+    if not notes and not owner:
+        return
+    marker = f"<!-- verify-note head={head} -->"
+    for c in gh.paged(gh.r(f"issues/{pr}/comments"), limit=300):
+        if c["user"]["login"] == ghapi.BOT and marker in (c.get("body") or ""):
+            return
+    lines = [f"Verification of `{head[:12]}` against main `{base[:12]}`: **{ghapi.sanitize(desc, 140)}**.", ""]
+    if owner:
+        lines += [f"@{ghapi.OWNER}: this pull request needs your decision; automatic merging is off for it.", ""]
+    if notes:
+        lines += ["Findings (contributor-derived text is quoted as data):", ghapi.quote("\n".join(notes[:30])), ""]
+    lines += [f"[Run]({run_url})", marker]
+    gh.request("POST", gh.r(f"issues/{pr}/comments"), {"body": "\n".join(lines)})
+
+
+def publish_main(gh, head, result):
+    import badge
+    s = (result or {}).get("summary") or {}
+    if s.get("build") != "ok":
+        print("main did not build or verify; no badges", file=sys.stderr)
+        return 1
+    if gh.get(gh.r("branches/main"))["commit"]["sha"] != head:
+        print("superseded by a newer main; not publishing")
+        return 0
+    statement = ("yes", "green") if s.get("statement") == "matches" else ("no", "red")
+    proof = ("yes", "green") if s.get("proof") == "verified" and s.get("ok") else ("sorry", "red")
+    axioms = {"standard": ("yes", "green"), "sorry": ("sorry", "orange")}.get(s.get("axioms"), ("no", "red"))
+    for fname, label, (msg, color) in (("statement.svg", "statement matches Mathlib", statement),
+                                       ("collatz.svg", "Collatz proven", proof),
+                                       ("axioms.svg", "standard axioms used", axioms)):
+        import base64
+        svg = badge.render(label, msg, color, head)
+        try:
+            old = gh.get(gh.r(f"contents/{fname}?ref=badges"))
+            if base64.b64decode(old["content"]).decode() == svg:
+                continue
+            sha = old["sha"]
+        except ghapi.APIError as e:
+            if e.status != 404:
+                raise
+            sha = None
+        body = {"message": f"Computed badges for {head}", "branch": "badges",
+                "content": base64.b64encode(svg.encode()).decode()}
+        if sha:
+            body["sha"] = sha
+        gh.request("PUT", gh.r(f"contents/{fname}"), body)
+    print(f"badges: statement={statement[0]} proof={proof[0]} axioms={axioms[0]}")
+    # A broken statement or a nonstandard axiom is a real failure, after the badges are drawn.
+    return 1 if s.get("statement") != "matches" or s.get("axioms") == "nonstandard" else 0
+
+
+def load(name):
+    try:
+        return json.loads(os.environ.get(name) or "null")
+    except ValueError:
+        return None
+
+
+def main():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    pr, head, base = os.environ.get("PR", ""), os.environ["HEAD_SHA"], os.environ["BASE_SHA"]
+    if not HEX.fullmatch(head) or not HEX.fullmatch(base) or not (pr == "" or pr.isdigit()):
+        raise SystemExit("malformed inputs")
+    gh = ghapi.GitHub()
+    result = load("RESULT")
+    if pr == "":
+        return publish_main(gh, head, result)
+    state, desc, labels, notes, owner = decide(load("POLICY"), result, os.environ.get("BUILD"),
+                                               os.environ.get("CHECK"))
+    print(json.dumps({"state": state, "description": desc, "labels": labels}))
+    post_pr(gh, int(pr), head, base, state, desc, labels, notes, owner, os.environ["RUN_URL"])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

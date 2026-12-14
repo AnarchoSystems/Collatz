@@ -13,3 +13,6 @@ path = "../.."
 
 [[lean_lib]]
 name = "Sieve"
+
+[[lean_lib]]
+name = "ProofTarget"
