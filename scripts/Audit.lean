@@ -1,3 +1,19 @@
+import Collatz.polymaps.TwoPrimeTarget
+import Collatz.polymaps.ParityStrips
+import Collatz.polymaps.ModFour
+import Collatz.polymaps.CeilingTransfer
+import Collatz.polymaps.RationalSurvival
+import Collatz.polymaps.SurvivalPaths
+import Collatz.polymaps.SurvivalCount
+import Collatz.polymaps.TransferTail
+import Collatz.polymaps.TransferClock
+import Collatz.polymaps.SidonCollision
+import Collatz.polymaps.SignedGap
+import Collatz.polymaps.RatioBound
+import Collatz.polymaps.RegisterTime
+import Collatz.polymaps.SupportCost
+import Collatz.polymaps.GuardedReturns
+import Collatz.polymaps.PackedReturn
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -563,3 +579,114 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+
+#print axioms Collatz.Polymaps.TwoPrimeTarget.code_pos
+#print axioms Collatz.Polymaps.TwoPrimeTarget.code_odd
+#print axioms Collatz.Polymaps.TwoPrimeTarget.denominator_dvd
+#print axioms Collatz.Polymaps.TwoPrimeTarget.transition_mul_div
+#print axioms Collatz.Polymaps.TwoPrimeTarget.transition_halving
+#print axioms Collatz.Polymaps.TwoPrimeTarget.dvd_of_same_residue
+#print axioms Collatz.Polymaps.TwoPrimeTarget.code_mod_state
+#print axioms Collatz.Polymaps.TwoPrimeTarget.state_eq_of_same_residue
+#print axioms Collatz.Polymaps.ParityStrips.mod_eq_of_odd_of_dvd
+#print axioms Collatz.Polymaps.ParityStrips.two_power_product_mod
+#print axioms Collatz.Polymaps.ParityStrips.multiplier_eq
+#print axioms Collatz.Polymaps.ParityStrips.odd_step_two_pow_dvd_iff
+#print axioms Collatz.Polymaps.ModFour.outbound_leg
+#print axioms Collatz.Polymaps.ModFour.turn_step
+#print axioms Collatz.Polymaps.ModFour.return_leg
+#print axioms Collatz.Polymaps.ModFour.stage_interior
+#print axioms Collatz.Polymaps.ModFour.stage_sub_one
+#print axioms Collatz.Polymaps.ModFour.stage_sub_three
+#print axioms Collatz.Polymaps.ModFour.stage_add_one
+#print axioms Collatz.Polymaps.ModFour.drain_orbit
+#print axioms Collatz.Polymaps.ModFour.growth_orbit
+#print axioms Collatz.Polymaps.ModFour.doubling_orbit
+#print axioms Collatz.Polymaps.ModFour.code_mod_four
+#print axioms Collatz.Polymaps.CeilingTransfer.twice_f
+#print axioms Collatz.Polymaps.CeilingTransfer.f_growth
+#print axioms Collatz.Polymaps.CeilingTransfer.odd_and_f_odd_iff
+#print axioms Collatz.Polymaps.CeilingTransfer.odd_and_next_or_second_odd_iff
+#print axioms Collatz.Polymaps.CeilingTransfer.exponent_identity
+#print axioms Collatz.Polymaps.CeilingTransfer.turn_increment
+#print axioms Collatz.Polymaps.CeilingTransfer.scaled_bound_invariant
+#print axioms Collatz.Polymaps.CeilingTransfer.scaled_bound_below_half
+#print axioms Collatz.Polymaps.RationalSurvival.code_even_axis
+#print axioms Collatz.Polymaps.RationalSurvival.outbound_mul_div
+#print axioms Collatz.Polymaps.RationalSurvival.turn_mul
+#print axioms Collatz.Polymaps.RationalSurvival.inbound_mul_div
+#print axioms Collatz.Polymaps.RationalSurvival.finish_div_three
+#print axioms Collatz.Polymaps.RationalSurvival.outbound_leg
+#print axioms Collatz.Polymaps.RationalSurvival.turn_exponent
+#print axioms Collatz.Polymaps.RationalSurvival.inbound_leg
+#print axioms Collatz.Polymaps.RationalSurvival.round_trip
+#print axioms Collatz.Polymaps.RationalSurvival.round_trip_code
+#print axioms Collatz.Polymaps.RationalSurvival.round_trip_growth
+#print axioms Collatz.Polymaps.RationalSurvival.exact_scale_grows
+#print axioms Collatz.Polymaps.RationalSurvival.return_coefficient_gt
+#print axioms Collatz.Polymaps.RationalSurvival.packed_control
+#print axioms Collatz.Polymaps.RationalSurvival.packed_advance
+#print axioms Collatz.Polymaps.RationalSurvival.packed_height_lt
+#print axioms Collatz.Polymaps.SurvivalCount.step_shift
+#print axioms Collatz.Polymaps.SurvivalCount.lift_seed
+#print axioms Collatz.Polymaps.SurvivalCount.count_lifts
+#print axioms Collatz.Polymaps.SurvivalCount.sibling_injective
+#print axioms Collatz.Polymaps.SurvivalPaths.step_gap
+#print axioms Collatz.Polymaps.SurvivalPaths.word_gap_identity
+#print axioms Collatz.Polymaps.SurvivalPaths.word_gap_dvd
+#print axioms Collatz.Polymaps.SurvivalPaths.word_gap_lower_bound
+#print axioms Collatz.Polymaps.SurvivalPaths.word_gap_dvd_with_final_residue
+#print axioms Collatz.Polymaps.TransferClock.telescope
+#print axioms Collatz.Polymaps.TransferTail.three_outgoing
+#print axioms Collatz.Polymaps.TransferTail.five_outgoing
+#print axioms Collatz.Polymaps.TransferTail.acyclic_outgoing
+#print axioms Collatz.Polymaps.TransferTail.three_survival_counts
+#print axioms Collatz.Polymaps.TransferTail.five_survival_counts
+#print axioms Collatz.Polymaps.TransferTail.acyclic_survival_counts
+#print axioms Collatz.Polymaps.TransferTail.three_clocks
+#print axioms Collatz.Polymaps.TransferTail.five_clocks
+#print axioms Collatz.Polymaps.TransferTail.acyclic_clocks
+#print axioms Collatz.Polymaps.TransferTail.clock_fuel_exhausted
+#print axioms Collatz.Polymaps.SignedGap.step_odd
+#print axioms Collatz.Polymaps.SignedGap.step_ne_zero
+#print axioms Collatz.Polymaps.SignedGap.step_bound
+#print axioms Collatz.Polymaps.SignedGap.residual_odd
+#print axioms Collatz.Polymaps.SignedGap.residual_ne_zero
+#print axioms Collatz.Polymaps.SignedGap.gap_bound
+#print axioms Collatz.Polymaps.SignedGap.gap_bound_uniform
+#print axioms Collatz.Polymaps.SidonCollision.balanced_identity
+#print axioms Collatz.Polymaps.SidonCollision.bound
+#print axioms Collatz.Polymaps.SidonCollision.balanced_bound
+#print axioms Collatz.Polymaps.SidonCollision.mixed_square
+#print axioms Collatz.Polymaps.RatioGap.odd_factor
+#print axioms Collatz.Polymaps.RatioGap.first_power_le_natAbs
+#print axioms Collatz.Polymaps.RatioGap.signed_sum_ne_zero
+#print axioms Collatz.Polymaps.RatioGap.gap_bound
+#print axioms Collatz.Polymaps.RatioExpansion.first_cons
+#print axioms Collatz.Polymaps.RatioExpansion.second_cons
+#print axioms Collatz.Polymaps.RatioExpansion.errors
+#print axioms Collatz.Polymaps.RatioExpansion.balanced
+#print axioms Collatz.Polymaps.RegisterTime.link_bound
+#print axioms Collatz.Polymaps.RegisterTime.trace_bound
+#print axioms Collatz.Polymaps.RegisterTime.closed_lap_bound
+#print axioms Collatz.Polymaps.RegisterTime.mismatch
+#print axioms Collatz.Polymaps.RegisterTime.mismatch_bits
+#print axioms Collatz.Polymaps.RegisterTime.word_link
+#print axioms Collatz.Polymaps.SupportCost.destination_bound
+#print axioms Collatz.Polymaps.SupportCost.color_bound
+#print axioms Collatz.Polymaps.SupportCost.color_sum_bound
+#print axioms Collatz.Polymaps.SupportCost.reverse_step
+#print axioms Collatz.Polymaps.SupportCost.descending_step
+#print axioms Collatz.Polymaps.SupportCost.divisor_charge
+#print axioms Collatz.Polymaps.GuardedReturns.lifted_input_odd
+#print axioms Collatz.Polymaps.GuardedReturns.lifted_return
+#print axioms Collatz.Polymaps.GuardedReturns.cancel_two_pow_mod
+#print axioms Collatz.Polymaps.GuardedReturns.guard_preserved
+#print axioms Collatz.Polymaps.PackedReturn.packed_update
+#print axioms Collatz.Polymaps.PackedReturn.packed_strip
+#print axioms Collatz.Polymaps.PackedReturn.cancel_two_mod_odd
+#print axioms Collatz.Polymaps.PackedReturn.residue_update_unique
+#print axioms Collatz.Polymaps.PackedReturn.decode_pack
+#print axioms Collatz.Polymaps.PackedReturn.pack_injective
+#print axioms Collatz.Polymaps.PackedReturn.packed_mod
+#print axioms Collatz.Polymaps.PackedReturn.decode_payload_mod
