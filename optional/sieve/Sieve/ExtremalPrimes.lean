@@ -114,4 +114,22 @@ theorem no_large_prime_after_five (pq : q.Prime) (hq : 5≤q) (hv : 0<v)
   have small := Nat.le_of_dvd (by decide : 0<2) qtwo
   omega
 
+/-- No alternating two-prime cycle data can satisfy the ordinary step
+equations, the exact reuse divisibility and the cycle exponent budget.
+The hypotheses isolate the finite bookkeeping supplied by a hypothetical
+extremal cycle. -/
+theorem no_extremal_data (hn : 0<n) (pq : q.Prime) (hq : 5≤q)
+    (A B U V next : ℕ → ℕ)
+    (pa : ∀ i<n, 0<A i) (pb : ∀ i<n, 0<B i)
+    (pu : ∀ i<n, 0<U i) (pv : ∀ i<n, 0<V i)
+    (next_lt : ∀ i<n, next i<n)
+    (reuse : ∀ i<n, 5^(min (U i) (U (next i))) ∣ 2^(A i)+3)
+    (budget : (∑ i ∈ range n, A i)+(∑ i ∈ range n, B i) < 4*n)
+    (step : ∀ i<n, 2^(A i)*q^(V i) = 3*5^(U i)+1) : False := by
+  obtain ⟨i,hi,one⟩ := some_five_phase hn A B U next pa pb pu next_lt reuse budget
+  apply no_large_prime_after_five pq hq (pv i hi)
+  have eq := step i hi
+  rw [one] at eq
+  simpa using eq
+
 end Collatz.ExtremalPrimes
