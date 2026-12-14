@@ -20,6 +20,8 @@ every low visit. Suppose x_T < 2^h and 3^a ≤ 2^(a+b). Then
 * the next a steps stay below 2^(h+b), since x+1 grows by at most 3/2,
 * the previous b steps stay below that same threshold by doubling.
 
+For a finite bound on matching a shifted fixed word, see [binary uniform substitutions](BinarySubstitution.md).
+
 ## Escape
 
 [Equal-weight blocks](EqualTiles.md) proves an existential collision
