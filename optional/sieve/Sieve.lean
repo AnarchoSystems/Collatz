@@ -42,4 +42,5 @@ import Sieve.FourLabels
 import Sieve.ScaledGap
 import Sieve.Envelope
 import Sieve.WindowSize
+import Sieve.LocalEnvelope
 import Sieve.Survivors
