@@ -23,8 +23,8 @@ theorem exponent_lt_twice (hm : 0 < m) (bound : 5^m*2^E ≤ 16^m) : E < 2*m := b
 /-- Positive exponents with average below two include a unit exponent. -/
 theorem some_unit_exponent (hm : 0 < m) (A : ℕ → ℕ)
     (pos : ∀ i < m, 0 < A i) (small : ∑ i ∈ range m, A i < 2*m) :
-    ∃ i < m, A i = 1 := by
-  by_cases found : ∃ i < m, A i = 1
+    ∃ i, i < m ∧ A i = 1 := by
+  by_cases found : ∃ i, i < m ∧ A i = 1
   · exact found
   have two (i : ℕ) (hi : i ∈ range m) : 2 ≤ A i := by
     have positive := pos i (mem_range.mp hi)
@@ -34,8 +34,8 @@ theorem some_unit_exponent (hm : 0 < m) (A : ℕ → ℕ)
     omega
   have lower : ∑ i ∈ range m, 2 ≤ ∑ i ∈ range m, A i :=
     sum_le_sum fun i hi => two i hi
-  have const : ∑ _i ∈ range m, 2 = 2*m := by simp [mul_comm]
-  rw [const] at lower
+  have sumTwo : ∑ _i ∈ range m, 2 = 2*m := by simp [mul_comm]
+  rw [sumTwo] at lower
   omega
 
 /-- If the source prime is reused two odd phases later, a unit first
@@ -65,7 +65,7 @@ theorem exponent_three_of_five_reuse (hu : 2 ≤ u) (hv : 2 ≤ v)
   have d : 5^2 ∣ 2^a+3 :=
     (Nat.pow_dvd_pow 5 (le_min hu hv)).trans reuse
   have lower : 25 ≤ 2^a+3 := by
-    simpa using Nat.le_of_dvd (by omega : 0<2^a+3) d
+    simpa using Nat.le_of_dvd (by omega : 0 < 2^a+3) d
   by_cases large : 3 ≤ a
   · exact large
   have pow : 2^a≤2^2 := Nat.pow_le_pow_right (by decide) (by omega)
@@ -75,13 +75,13 @@ theorem exponent_three_of_five_reuse (hu : 2 ≤ u) (hv : 2 ≤ v)
 /-- In alternating five/q data with the cycle exponent budget, at least
 one phase supported on five is exactly five.  The cyclic bookkeeping that
 supplies `reuse` and `budget` is kept explicit in the hypotheses. -/
-theorem some_five_phase (hn : 0 < n) (A B U next : ℕ → ℕ)
+theorem some_five_phase (hn : 0 < n) (A B U nextIndex : ℕ → ℕ)
     (pa : ∀ i < n, 0 < A i) (pb : ∀ i < n, 0 < B i)
-    (pu : ∀ i < n, 0 < U i) (next_lt : ∀ i < n, next i < n)
-    (reuse : ∀ i < n, 5^(min (U i) (U (next i))) ∣ 2^(A i)+3)
+    (pu : ∀ i < n, 0 < U i) (next_lt : ∀ i < n, nextIndex i < n)
+    (reuse : ∀ i < n, 5^(min (U i) (U (nextIndex i))) ∣ 2^(A i)+3)
     (budget : (∑ i ∈ range n, A i)+(∑ i ∈ range n, B i) < 4*n) :
-    ∃ i < n, U i = 1 := by
-  by_cases found : ∃ i < n, U i = 1
+    ∃ i, i < n ∧ U i = 1 := by
+  by_cases found : ∃ i, i < n ∧ U i = 1
   · exact found
   have up (i : ℕ) (hi : i < n) : 2 ≤ U i := by
     have positive := pu i hi
@@ -90,7 +90,7 @@ theorem some_five_phase (hn : 0 < n) (A B U next : ℕ → ℕ)
       exact found ⟨i,hi,one⟩
     omega
   have ap (i : ℕ) (hi : i < n) : 3 ≤ A i := by
-    apply exponent_three_of_five_reuse (up i hi) (up (next i) (next_lt i hi))
+    apply exponent_three_of_five_reuse (up i hi) (up (nextIndex i) (next_lt i hi))
     exact reuse i hi
   have asum : 3*n ≤ ∑ i ∈ range n, A i := by
     calc
@@ -119,14 +119,14 @@ equations, the exact reuse divisibility and the cycle exponent budget.
 The hypotheses isolate the finite bookkeeping supplied by a hypothetical
 extremal cycle. -/
 theorem no_extremal_data (hn : 0 < n) (pq : q.Prime) (hq : 5 ≤ q)
-    (A B U V next : ℕ → ℕ)
+    (A B U V nextIndex : ℕ → ℕ)
     (pa : ∀ i < n, 0 < A i) (pb : ∀ i < n, 0 < B i)
     (pu : ∀ i < n, 0 < U i) (pv : ∀ i < n, 0 < V i)
-    (next_lt : ∀ i < n, next i < n)
-    (reuse : ∀ i < n, 5^(min (U i) (U (next i))) ∣ 2^(A i)+3)
+    (next_lt : ∀ i < n, nextIndex i < n)
+    (reuse : ∀ i < n, 5^(min (U i) (U (nextIndex i))) ∣ 2^(A i)+3)
     (budget : (∑ i ∈ range n, A i)+(∑ i ∈ range n, B i) < 4*n)
     (step : ∀ i < n, 2^(A i)*q^(V i) = 3*5^(U i)+1) : False := by
-  obtain ⟨i,hi,one⟩ := some_five_phase hn A B U next pa pb pu next_lt reuse budget
+  obtain ⟨i,hi,one⟩ := some_five_phase hn A B U nextIndex pa pb pu next_lt reuse budget
   apply no_large_prime_after_five pq hq (pv i hi)
   have eq := step i hi
   rw [one] at eq
