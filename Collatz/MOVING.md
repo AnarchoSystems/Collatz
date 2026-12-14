@@ -262,8 +262,10 @@ and no upper bound conflicting with this supply is known.
 
 See also [exact prime reuse between odd phases](PRIME_REUSE.md). It
 keeps the fixed additive correction for arbitrary finite odd-phase
-chains and records the resulting divisor constraints.
-[The extremal cycle analysis](EXTREMAL_PRIMES.md) combines those
+chains and records the resulting divisor constraints.  At a cycle minimum,
+[four odd phases](SUPPORT_WORDS.md) force four distinct odd primes
+by the private-power argument and a finite descent check (paper result).
+[An alternative extremal cycle analysis](EXTREMAL_PRIMES.md) combines those
 constraints with the cycle exponent budget to exclude a lap supported
 on only `2,p,q` (paper bookkeeping with checked arithmetic lemmas).
 

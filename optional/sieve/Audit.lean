@@ -125,6 +125,10 @@ import Sieve
 #print axioms Collatz.PrimeReuse.mirror_two_jump
 #print axioms Collatz.PrimeReuse.mirror_reused_dvd
 #print axioms Collatz.PrimeReuse.five_control
+#print axioms Collatz.SupportWords.first_two
+#print axioms Collatz.SupportWords.three_jump_reuse
+#print axioms Collatz.SupportWords.private_power
+#print axioms Collatz.SupportWords.window_bounds
 #print axioms Collatz.ExtremalPrimes.exponent_lt_twice
 #print axioms Collatz.ExtremalPrimes.some_unit_exponent
 #print axioms Collatz.ExtremalPrimes.unit_source_five
