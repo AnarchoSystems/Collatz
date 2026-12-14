@@ -103,3 +103,10 @@ import Sieve
 #print axioms Collatz.Waves.wave_prime_count
 #print axioms Collatz.Waves.whole_wave_count
 #print axioms Collatz.Waves.whole_wave_quarter
+#print axioms Collatz.Moving.incoming_count
+#print axioms Collatz.Moving.peak_cycle
+#print axioms Collatz.Moving.peak_prefix
+#print axioms Collatz.Moving.peak_bits
+#print axioms Collatz.Moving.prime_or_blocks
+#print axioms Collatz.Moving.cycle_complexity
+#print axioms Collatz.Moving.escape_complexity
