@@ -34,3 +34,4 @@ import Sieve.WaveQuarter
 import Sieve.PeakSupport
 import Sieve.PrimeReuse
 import Sieve.SupportWords
+import Sieve.ExtremalPrimes

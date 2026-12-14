@@ -129,3 +129,11 @@ import Sieve
 #print axioms Collatz.SupportWords.three_jump_reuse
 #print axioms Collatz.SupportWords.private_power
 #print axioms Collatz.SupportWords.window_bounds
+#print axioms Collatz.ExtremalPrimes.exponent_lt_twice
+#print axioms Collatz.ExtremalPrimes.some_unit_exponent
+#print axioms Collatz.ExtremalPrimes.unit_source_five
+#print axioms Collatz.ExtremalPrimes.five_power_reuse
+#print axioms Collatz.ExtremalPrimes.exponent_three_of_five_reuse
+#print axioms Collatz.ExtremalPrimes.some_five_phase
+#print axioms Collatz.ExtremalPrimes.no_large_prime_after_five
+#print axioms Collatz.ExtremalPrimes.no_extremal_data
