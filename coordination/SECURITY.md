@@ -80,7 +80,7 @@ before the merge, in a serialized job:
 * Only allowlisted research paths qualify. The manager rechecks the
   comparison and strict GitHub Actions gate rule. The gate must be issued
   by the verification workflow on the exact current main commit.
-* Fewer than 10 pull requests merged into main in the last 24 hours.
+* Fewer than 100 pull requests merged into main in the last 24 hours.
 * Eligible Lean and Markdown merges run by default. Set `MANAGER_AUTOMERGE=false`
   to pause. Paused PRs get `manager-approved` after approval.
 
@@ -214,12 +214,19 @@ model says can widen what the deterministic checks allow.
 
 ## Resource limits
 
-Over a cap, nothing happens until the window passes:
-* verification: 4 runs per PR and 30 in total per day;
-* model reviews: 3 per PR and 20 in total per day, one at a time;
-* merges: 10 per day;
+Daily limits use a rolling 24-hour window. A full window pauses the
+affected operation until capacity becomes available.
+
+| Operation | Repository total | Individual limit |
+|---|---:|---|
+| Verification dispatches | 300 | 8 per PR, including rechecks after main moves |
+| Model reviews | 150 | 3 per PR, one review runs at a time across the repository |
+| Merged PRs into main | 100 | Includes owner merges. Direct commits and closed, unmerged PRs do not count. |
+| Issue workflow attempts | 150 | 6 per author and 8 per issue, including failures and pending runs |
+
+Other limits apply independently.
+
 * branch updates: 3 per head;
-* issue workflow attempts (including failures and pending runs): 6 per author, 8 per issue and 40 in total per day;
 * diffs over 45,000 bytes go to the owner instead of the model;
 * job timeouts on every job.
 
