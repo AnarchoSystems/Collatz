@@ -198,3 +198,51 @@ the uniform question. [Michel 1993](https://www.cs.cmu.edu/~cdm/projects/BusyBea
 analyzes particular machines. The reset, least-period count and
 logarithmically rescaled runtime bound are informal folklore deductions.
 No claim of a new universality theorem.
+
+## Forced halving and denominator support (2026-12-14)
+
+[Conway 1972](https://gwern.net/doc/cs/computable/1972-conway.pdf)
+uses periodic multiplicative ratios. His
+[FRACTRAN paper](https://gwern.net/doc/cs/computable/1987-conway.pdf)
+and [Endrullis, Grabmayer and Hendriks](https://arxiv.org/abs/0903.4366)
+give the prime-register background. [Lagarias, pp. 13 and 19](https://arxiv.org/abs/2111.02635)
+discusses reaching powers of two and limits on transferring simulation
+results. [Kurtz and Simon](https://people.cs.uchicago.edu/~simon/RES/collatz.pdf)
+address uniform convergence over inputs. The indexed excerpt was
+available for this last comparison, but direct PDF retrieval failed.
+
+Searches for two-prime FRACTRAN programs, restricted denominator
+support and multiplicative Collatz counter simulations did not locate
+the exact combination of forced halving, fixed target 1 and two odd
+denominator primes. [The construction](../Collatz/polymaps/TwoPrimeTarget.md)
+uses a residue of the existing register powers for finite control.
+Treat this as a possible folklore consequence. The prime count concerns
+reduced multipliers, independently of the size of the residue table.
+
+## Stopped ceiling transfers (2026-12-14)
+
+[Mahler (1968)](https://ems.press/books/dms/252/4994) already
+derives the ceiling recurrence for the integer parts and uniqueness
+for a given initial integer part. Flatto (1992), *Z-numbers and
+β-transformations*, Contemporary Mathematics 135, 181–202, develops
+the symbolic approach. The latter reference and counting comparison
+were checked via [Flatto, Lagarias and Pollington (1995)](https://doi.org/10.4064/aa-70-2-125-147),
+which studies generalized interval restrictions on fractional parts.
+The Fibonacci sieve in [CeilingTransfer](../Collatz/polymaps/CeilingTransfer.md)
+counts survival of a necessary finite mask. It does not improve the
+known bounds for Z-numbers. The additional construction places a
+stopped recurrence in a fixed multiplicative table and computes
+the rates at intermediate times. No novelty claim.
+
+## Signed local product bounds (2026-12-14)
+
+Read [rStation 144, v1](https://rstation.ai/problems/collatz/papers/144),
+including the full proof of Theorem 14 and Lemma 13. This is a
+manuscript comparison, with no claim of journal review. Theorem 14
+proves local multiplicative Sidonicity for ordinary odd jumps at
+minimum above 2^(8L²). Its positive dyadic truncation excludes exact
+prefix cancellation. [Signed jumps](../Collatz/polymaps/SignedSidon.md)
+use odd residuals instead, obtaining a relative gap for signed
+terms and allowing unequal outer word lengths. The result is shared
+by the mirror and +5. It supplies neither an exclusive prime nor
+a uniform bound on the height of escaping orbits.
