@@ -1,0 +1,103 @@
+name: One-shot PR recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '4-59/5 * * * *'
+permissions: {}
+concurrency:
+  group: owner-recovery
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'AnarchoSystems/Collatz' && github.ref == 'refs/heads/main' && vars.MANAGER_RECOVERY != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+      statuses: read
+      pull-requests: write
+      issues: write
+    outputs:
+      pr: ${{ steps.p.outputs.pr }}
+      head: ${{ steps.p.outputs.head }}
+      nonce: ${{ steps.p.outputs.nonce }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/gate/recovery.py prepare
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.p.outputs.pr != ''
+        with:
+          name: prompt
+          path: data/prompt.md
+          retention-days: 3
+
+  review:
+    needs: prepare
+    if: needs.prepare.outputs.pr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      verdict: ${{ steps.claude.outputs.structured_output }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: prompt
+          path: ${{ runner.temp }}/prompt
+      - id: prompt
+        run: |
+          d="EOF_$(openssl rand -hex 16)"
+          { echo "text<<$d"; cat "$RUNNER_TEMP/prompt/prompt.md"; echo; echo "$d"; } >> "$GITHUB_OUTPUT"
+      - id: claude
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with:
+          prompt: ${{ steps.prompt.outputs.text }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions"
+          claude_args: |
+            --model claude-opus-5-5
+            --max-turns 4
+            --permission-mode default
+            --tools ""
+            --strict-mcp-config
+            --mcp-config '{"mcpServers":{}}'
+            --disallowedTools "Bash,Read,Write,Edit,MultiEdit,Glob,Grep,LS,WebFetch,WebSearch,NotebookEdit,NotebookRead,Task,TodoWrite,mcp__github,mcp__github_comment,mcp__github_ci,mcp__github_inline_comment"
+            --json-schema '{"type":"object","additionalProperties":false,"required":["nonce","decision","edits"],"properties":{"nonce":{"type":"string"},"decision":{"enum":["repair","decline","escalate"]},"edits":{"type":"array","maxItems":64,"items":{"type":"object","additionalProperties":false,"required":["file","old","new"],"properties":{"file":{"type":"string"},"old":{"type":"string"},"new":{"type":"string"}}}}}}'
+
+  publish:
+    needs: [prepare, review]
+    if: always() && !cancelled() && needs.prepare.outputs.pr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+      statuses: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.prepare.outputs.pr }}
+          HEAD: ${{ needs.prepare.outputs.head }}
+          NONCE: ${{ needs.prepare.outputs.nonce }}
+          OUTPUT: ${{ needs.review.outputs.verdict }}
+        run: python3 -I scripts/gate/recovery.py publish
