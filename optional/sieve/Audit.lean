@@ -179,6 +179,9 @@ import Sieve
 #print axioms Collatz.Envelope.classify
 #print axioms Collatz.Envelope.trivial
 #print axioms Collatz.Envelope.eventual
+#print axioms Collatz.FiniteWindow.exclude
+#print axioms Collatz.FiniteWindow.witness
+#print axioms Collatz.FiniteWindow.large_start
 #print axioms Collatz.WindowSize.restrict
 #print axioms Collatz.WindowSize.root
 #print axioms Collatz.WindowSize.no_drop
@@ -215,6 +218,14 @@ import Sieve
 #print axioms Collatz.Polymaps.DyadicCost.mirror
 #print axioms Collatz.Polymaps.DyadicCost.plus_five
 #print axioms Collatz.Polymaps.DyadicCost.controls
-#print axioms Collatz.FiniteWindow.exclude
-#print axioms Collatz.FiniteWindow.witness
-#print axioms Collatz.FiniteWindow.large_start
+#print axioms Collatz.ShellMergers.same_count
+#print axioms Collatz.ShellMergers.gap
+#print axioms Collatz.ShellMergers.diameter
+#print axioms Collatz.ShellMergers.strict_diameter
+#print axioms Collatz.ShellMergers.odd
+#print axioms Collatz.ShellMergers.odd_mass
+#print axioms Collatz.ShellMergers.population
+#print axioms Collatz.ShellMergers.packing
+#print axioms Collatz.ShellMergers.ordinary
+#print axioms Collatz.ShellMergers.mirror
+#print axioms Collatz.ShellMergers.translations

@@ -41,8 +41,9 @@ import Sieve.PeakRadical
 import Sieve.FourLabels
 import Sieve.ScaledGap
 import Sieve.Envelope
+import Sieve.FiniteWindow
 import Sieve.WindowSize
 import Sieve.LocalEnvelope
 import Sieve.Survivors
 import Sieve.DyadicCost
-import Sieve.FiniteWindow
+import Sieve.ShellMergers
