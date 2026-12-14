@@ -22,6 +22,8 @@ every low visit. Suppose x_T < 2^h and 3^a ≤ 2^(a+b). Then
 
 ## Escape
 
+[Coded primitive uniform substitutions](DriftFreeTiles.md) give an effective logarithmic bound on parity matches on paper, even for unequal tile weights. The hypothesis concerns every factor of the target word.
+
 An escaping orbit has no repetitions. Starting from n < 2^h, if T>a+b
 and x_T < 2^h, the two windows [0,a] and [T−b,T+a] give
 

@@ -45,6 +45,8 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[Parity matches to coded substitutions](Collatz/DriftFreeTiles.md) have a logarithmic bound on paper, uniform over shifts. Can one dispense with the discrepancy estimate for three arbitrary blocks?
+
 [New primes in long odd runs](Collatz/MOVING.md#new-primes-in-a-long-odd-run)
 are forced by abc under a cofactor bound. How much prime support must
 the whole run accumulate when distant positions may reuse primes?
