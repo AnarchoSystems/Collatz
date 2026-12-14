@@ -43,7 +43,7 @@ import Sieve.ScaledGap
 import Sieve.Envelope
 import Sieve.WindowSize
 import Sieve.LocalEnvelope
-import Sieve.PowerSpacing
 import Sieve.Survivors
 import Sieve.DyadicCost
 import Sieve.ShellMergers
+import Sieve.PowerSpacing

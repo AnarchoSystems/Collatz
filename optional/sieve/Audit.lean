@@ -196,13 +196,6 @@ import Sieve
 #print axioms Collatz.LocalEnvelope.density_gap
 #print axioms Collatz.LocalEnvelope.ordered
 #print axioms Collatz.LocalEnvelope.controls
-#print axioms Collatz.PowerSpacing.gain
-#print axioms Collatz.PowerSpacing.surplus
-#print axioms Collatz.PowerSpacing.doubling
-#print axioms Collatz.PowerSpacing.growth
-#print axioms Collatz.PowerSpacing.drop_or_height
-#print axioms Collatz.PowerSpacing.finite
-#print axioms Collatz.PowerSpacing.concrete
 #print axioms Collatz.Survivors.charge
 #print axioms Collatz.Survivors.spacing
 #print axioms Collatz.Survivors.code_bound
@@ -233,3 +226,10 @@ import Sieve
 #print axioms Collatz.ShellMergers.ordinary
 #print axioms Collatz.ShellMergers.mirror
 #print axioms Collatz.ShellMergers.translations
+#print axioms Collatz.PowerSpacing.gain
+#print axioms Collatz.PowerSpacing.surplus
+#print axioms Collatz.PowerSpacing.doubling
+#print axioms Collatz.PowerSpacing.growth
+#print axioms Collatz.PowerSpacing.drop_or_height
+#print axioms Collatz.PowerSpacing.finite
+#print axioms Collatz.PowerSpacing.concrete
