@@ -306,6 +306,11 @@ class MergeTest(unittest.TestCase):
         self.gh.add_status(HEAD, "gate", "failure", "verification failed", url)
         self.assertMerges(False)
 
+    def test_last_slot_available_after_many_merges(self):
+        self.gh.closed = [{"merged_at": NOW}] * 99
+        self.assertMerges()
+        self.assertEqual(manager.merges_today(self.gh), 100)
+
     def test_merge_cap(self):
         self.gh.closed = [{"merged_at": NOW}] * manager.MAX_MERGES_DAY
         self.assertMerges(False)
