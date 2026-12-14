@@ -138,6 +138,10 @@ def main():
         return publish_main(gh, head, result)
     policy = load("POLICY")
     if policy and policy.get("verdict") == "pass" and os.environ.get("INVENTORY") != "success":
+        if os.environ.get("INVENTORY") != "failure" or os.environ.get("REJECTED") != "true":
+            post_pr(gh, int(pr), head, base, "error", "the inventory did not complete",
+                    [], [], False, os.environ["RUN_URL"])
+            return 0
         policy = {"verdict": "reject", "reject": [
             "Independent source replay failed. Check the inventory job for unsupported syntax, "
             "audit edits, imports or kernel errors. Revise the contribution or request owner review."]}
