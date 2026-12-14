@@ -155,11 +155,13 @@ computational power. The heuristic "almost all orbits escape" (sweep
 below) holds for the generic start. Universality lives on the thin set
 of encodings.
 
-**Refined open question Q1′.** Does universality survive if all
-contractions divide by a *single* prime p (as in T(2k) = k), or if there
-is a single expanding polynomial? The construction above needs two
-independent contraction primes, one per counter. With one prime it
-yields only one-counter machines. Evidence (computational): in 119 maps with T(2k) = k and quadratic T(2k+1),
+**Refined question Q1′.** If the only size-decreasing step is halving,
+[the quadratic simulation](ONE_PRIME_INCREMENTS.md) gives universality
+on paper. It uses other primes in the denominators of the expanding
+polynomials in x. Universality with denominators restricted to powers of
+one prime remains open here, as does the single expanding polynomial
+question. The construction above uses two independent contraction
+primes, one per counter. Evidence (computational): in 119 maps with T(2k) = k and quadratic T(2k+1),
 at least 97% of starts below 3000 exceed 10⁸⁰ within 4000 steps. The
 slowest orbits are exactly analyzable. In a = (4,1,0), i.e.
 T(2k+1) = k(4k+1), the odd points 2^j + 1 map to 2^(j+1) + 1 after j − 1
@@ -458,9 +460,10 @@ number and computable when F(0) ≠ 0. For 3x+1 this gives y ∣ 1.
 
 ## Proposed bounded investigations
 
-1. **Q1′, one contraction prime.** Can a map with T(pk) = k as its only
-   contraction and polynomial branches elsewhere be universal? The
-   cofactor trick with one prime simulates one counter. Two counters would
+1. **Q1′, one denominator prime.** Can a map with T(pk) = k and
+   expanding polynomials in x with coefficients in Z[1/p] be universal?
+   See the [distinction and simulation cost](ONE_PRIME_INCREMENTS.md).
+   The cofactor trick with one prime simulates one counter. Two counters would
    need, e.g., a = 2^u 3^v in k = p^a, and decrementing u would need a
    square root. Either find another encoding or an invariant that forces
    decidability. Test cases: the 2^j+1 family and the sweep's slowest
