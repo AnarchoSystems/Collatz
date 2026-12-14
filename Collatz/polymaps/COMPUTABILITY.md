@@ -103,6 +103,8 @@ undecidable is standard (folklore, not formalized): simulate a Turing
 machine that also writes a step count on its tape, so that every
 non-halting run is unbounded.
 
+For binary inputs see [fixed-map PSPACE completeness and a sparse encoding barrier](FIXED_SPACE.md).
+
 ## Where decidability comes from
 
 The classification below distinguishes a **semantic dichotomy** (every
