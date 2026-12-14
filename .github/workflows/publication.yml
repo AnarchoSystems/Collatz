@@ -1,5 +1,10 @@
 name: Publication review
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publication.yml
+      - scripts/gate/publication.py
   schedule:
     - cron: '46 * * * *'
   workflow_dispatch:
