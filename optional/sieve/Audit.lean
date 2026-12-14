@@ -222,3 +222,14 @@ import Sieve
 #print axioms Collatz.Polymaps.ExactBudget.count
 #print axioms Collatz.Polymaps.ExactBudget.controls
 #print axioms Collatz.Polymaps.ExactBudget.no_return
+#print axioms Collatz.ShellMergers.same_count
+#print axioms Collatz.ShellMergers.gap
+#print axioms Collatz.ShellMergers.diameter
+#print axioms Collatz.ShellMergers.strict_diameter
+#print axioms Collatz.ShellMergers.odd
+#print axioms Collatz.ShellMergers.odd_mass
+#print axioms Collatz.ShellMergers.population
+#print axioms Collatz.ShellMergers.packing
+#print axioms Collatz.ShellMergers.ordinary
+#print axioms Collatz.ShellMergers.mirror
+#print axioms Collatz.ShellMergers.translations
