@@ -1,3 +1,4 @@
+import Collatz.polymaps.RegisterTime
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -563,3 +564,9 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+#print axioms Collatz.Polymaps.RegisterTime.link_bound
+#print axioms Collatz.Polymaps.RegisterTime.trace_bound
+#print axioms Collatz.Polymaps.RegisterTime.closed_lap_bound
+#print axioms Collatz.Polymaps.RegisterTime.mismatch
+#print axioms Collatz.Polymaps.RegisterTime.mismatch_bits
+#print axioms Collatz.Polymaps.RegisterTime.word_link

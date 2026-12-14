@@ -721,3 +721,10 @@ the usual computability separation informally. The Lean statement
 pairs the search algorithm with the reduction, without a machine
 formalization. The coding map uses a general computable factor h,
 so it does not establish a separation for polynomial branches.
+
+## Variable odd-jump cost
+
+[Tagged register time](RegisterTime.md) bounds cumulative payload
+bit lengths by the total number of odd jumps and an initial
+valuation term for a fixed finite set of payload ratios. The
+initial term cancels on a closed tagged lap.
