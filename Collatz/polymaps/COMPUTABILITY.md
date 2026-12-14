@@ -177,6 +177,10 @@ See [runtime and least period](TIMED_CYCLES.md) for a fixed multiplicative count
 
 See [one shifted register](SHIFTED_GAP.md) for a quadratic time lower bound under the ordinary rule.
 
+[Linear least periods](LinearPeriod.md) treats forced halving modulo
+4p^a q^b. The period spectrum is ultimately periodic on paper. The
+finite exceptional periods are not computed uniformly.
+
 ### One contraction prime
 
 Conway's universality needs at least two primes in the denominators, and

@@ -85,6 +85,10 @@ on the accumulated digit sums for one fixed positive start?
 
 ## Other active tests
 
+[Two odd control residues](Collatz/polymaps/LinearPeriod.md)
+give a linear bound on least periods for each fixed multiplicative
+table with two odd prime powers. Can its constant be computed uniformly?
+
 [Explicit steering](obstructions/HORIZON.md#every-progression) now covers
 every arithmetic progression x + dj with d > 0. For every target prime
 to three, [the Lean proof](optional/sieve/Sieve/Uniform.lean) gives a
