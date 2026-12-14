@@ -22,9 +22,9 @@ theorem lift (z : Nat → Int) (m p : Nat) (hm : 0 < m) (_hp : 0 < p)
     | zero => simp
     | succ k ih =>
       rw [Nat.succ_mul, period, ih]
-  have upper : ¬ (z p > z 0) := by
+  have upper : ¬ (z 0 < z p) := by
     intro sign
-    have drift : ∀ k : Nat, z (k * p) ≥ z 0 + (k : Int) := by
+    have drift : ∀ k : Nat, z 0 + (k : Int) ≤ z (k * p) := by
       intro k
       induction k with
       | zero => simp
