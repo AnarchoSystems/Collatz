@@ -107,6 +107,8 @@ non-halting run is unbounded.
 
 For binary inputs see [fixed-map PSPACE completeness and a sparse encoding barrier](FIXED_SPACE.md).
 
+[Variable gaps between register visits](VARIABLE_GAPS.md) bounds visit density on escape and elapsed odd jumps for a logarithmic gap rule.
+
 ## Where decidability comes from
 
 The classification below distinguishes a **semantic dichotomy** (every
