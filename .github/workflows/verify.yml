@@ -65,6 +65,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          test "$BASE_SHA" = "$GITHUB_SHA"
+          if [ -z "$PR" ]; then test "$HEAD_SHA" = "$BASE_SHA"; fi
           python3 -I trusted/scripts/gate/verify_inputs.py "$PR" "$HEAD_SHA" "$BASE_SHA"
           if [ -z "$PR" ]; then
             echo '{"verdict": "pass", "main": true}' > policy.json
@@ -100,7 +102,9 @@ jobs:
           git -C work -c core.hooksPath=/dev/null checkout -q refs/cand
           test -z "$(git -C work submodule status)"
       - name: Install the pinned Lean toolchain
-        run: echo "$(bash trusted/scripts/gate/install-lean.sh "$HOME/lean")" >> "$GITHUB_PATH"
+        run: |
+          bin=$(bash trusted/scripts/gate/install-lean.sh "$HOME/lean")
+          echo "$bin" >> "$GITHUB_PATH"
       - name: Build and export (untrusted)
         run: bash trusted/scripts/gate/build_export.sh trusted work out
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -124,14 +128,16 @@ jobs:
           git init -q trusted && git -C trusted fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"
           git -C trusted checkout -q FETCH_HEAD
       - name: Install the pinned Lean toolchain (for nanoda and con-ron only)
-        run: echo "LEANBIN=$(bash trusted/scripts/gate/install-lean.sh "$HOME/lean")" >> "$GITHUB_ENV"
+        run: |
+          bin=$(bash trusted/scripts/gate/install-lean.sh "$HOME/lean")
+          echo "LEANBIN=$bin" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: export
           path: untrusted
       - id: c
         run: |
-          set -uo pipefail
+          set -euo pipefail
           python3 -I trusted/scripts/gate/check_build.py untrusted \
             --reference trusted/scripts/gate/reference.json \
             --nanoda "$LEANBIN/nanoda_bin" --conron "$LEANBIN/con-ron" > result.json

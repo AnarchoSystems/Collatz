@@ -27,6 +27,8 @@ NOW = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 class FakeGH:
     def __init__(self):
         self.repo = REPO
+        self.strict = True
+        self.files = [{"filename": "FACTS.md"}]
         self.main = MAIN
         self.ancestors = {HEAD: {MAIN}, HEAD2: {MAIN}}      # head -> mains it contains
         self.pulls = {7: {"number": 7, "state": "open", "merged": False, "draft": False, "labels": [],
@@ -64,6 +66,7 @@ class FakeGH:
         self.add_status(head, "gate", "success", f"ok patch={patch} base={base}", url)
 
     def approved(self, head=HEAD, pr=7, patch=PATCH, verdict="approve"):
+        patch = manager.review_key(self.pulls[pr], patch)
         url = self.add_run(".github/workflows/manager-review.yml", f"manager review #{pr} head={head}")
         self.add_status(head, "manager-review", "success" if verdict == "approve" else "failure",
                         f"{verdict} patch={patch}", url)
@@ -74,13 +77,17 @@ class FakeGH:
 
     def get(self, path):
         p = path.split("?")[0].replace(f"repos/{REPO}/", "")
+        if p == "rules/branches/main":
+            return [{"type": "required_status_checks", "parameters": {
+                "strict_required_status_checks_policy": self.strict,
+                "required_status_checks": [{"context": "gate", "integration_id": 15368}]}}]
         if p == "branches/main":
             return {"commit": {"sha": self.main}}
         m = re.fullmatch(r"compare/(\w+)\.\.\.(\w+)", p)
         if m:
             base, head = m.groups()
             ok = base == head or base in self.ancestors.get(head, set())
-            return {"status": "ahead" if ok else "diverged", "behind_by": 0 if ok else 1}
+            return {"files": self.files, "status": "ahead" if ok else "diverged", "behind_by": 0 if ok else 1}
         m = re.fullmatch(r"actions/runs/(\d+)", p)
         if m:
             if int(m.group(1)) not in self.runs:
@@ -161,9 +168,31 @@ class MergeTest(unittest.TestCase):
     def test_happy_path(self):
         self.assertMerges(True)
         put = self.gh.merged()[0]
-        self.assertEqual(put[2], {"sha": HEAD, "merge_method": "squash"})
+        self.assertEqual(put[2], {"sha": HEAD, "merge_method": "squash",
+                                  "commit_title": "Research contribution (#7)", "commit_message": ""})
         dispatched = [p for p in self.gh.posted if p[1].endswith("/dispatches")]
         self.assertEqual(len(dispatched), 2)   # verify on the new main, and CI
+
+    def test_wrong_review_identity(self):
+        for title in [f"manager review #8 head={HEAD}", f"manager review #7 head={HEAD2}", "manager review"]:
+            self.setUp()
+            self.gh.runs[self.gh.next_run]["display_title"] = title
+            self.assertMerges(False)
+
+    def test_review_cannot_move_to_another_ready_issue(self):
+        self.gh.issues[4] = dict(self.gh.issues[3], number=4)
+        self.gh.pulls[7]["body"] = "Closes #4"
+        self.assertMerges(False)
+
+    def test_strict_rules_required(self):
+        self.gh.strict = False
+        self.assertMerges(False)
+
+    def test_lean_needs_owner_even_after_review(self):
+        for files in [[], [{"filename": "Collatz/Test.lean"}],
+                      [{"previous_filename": "Collatz/Test.lean", "filename": "FACTS.md"}]]:
+            self.gh.files = files
+            self.assertMerges(False)
 
     def test_disabled_by_default(self):
         self.assertMerges(False, enabled=False)
@@ -225,7 +254,7 @@ class MergeTest(unittest.TestCase):
         self.gh = FakeGH()
         self.gh.verified()
         url = self.gh.add_run(".github/workflows/manager-review.yml", f"manager review #7 head={HEAD}")
-        self.gh.add_status(HEAD, "manager-review", "success", f"approve patch={PATCH}", url, creator="astra")
+        self.gh.add_status(HEAD, "manager-review", "success", f"approve patch={manager.review_key(self.gh.pulls[7], PATCH)}", url, creator="astra")
         self.assertMerges(False)
 
     def test_review_from_other_workflow_ignored(self):
@@ -238,7 +267,7 @@ class MergeTest(unittest.TestCase):
                 self.gh = FakeGH()
                 self.gh.verified()
                 url = self.gh.add_run(path, f"manager review #7 head={HEAD}", **kw)
-                self.gh.add_status(HEAD, "manager-review", "success", f"approve patch={PATCH}", url)
+                self.gh.add_status(HEAD, "manager-review", "success", f"approve patch={manager.review_key(self.gh.pulls[7], PATCH)}", url)
                 self.assertMerges(False)
 
     def test_review_url_elsewhere_ignored(self):
@@ -373,6 +402,12 @@ class RecordTest(unittest.TestCase):
             self.gh.add_run(".github/workflows/manager-issues.yml", "t")
         self.assertFalse(manager.issue_cap(self.gh, 3, "other")[0])
 
+    def test_attempts_count_even_before_success(self):
+        for i in range(manager.MAX_ISSUE_RUNS_ISSUE_DAY):
+            self.gh.add_run(".github/workflows/manager-issues.yml", "triage #3 by x",
+                            conclusion="failure" if i else None)
+        self.assertFalse(manager.issue_cap(self.gh, 3, "a")[0])
+
     def test_issue_cap_per_issue(self):
         self.gh.comments[3] = [{"user": {"login": BOT}, "body": "x <!-- manager-issue-note -->",
                                 "created_at": NOW}] * manager.MAX_ISSUE_RUNS_ISSUE_DAY
@@ -387,6 +422,10 @@ class PlanTest(unittest.TestCase):
         p = manager.plan(self.gh)
         self.assertEqual(p["verify"], [{"pr": 7, "head": HEAD, "base": MAIN}])
         self.assertIsNone(p["review"])
+
+    def test_unapproved_issue_does_not_consume_compute(self):
+        self.gh.issues[3]["labels"] = []
+        self.assertEqual(manager.plan(self.gh)["verify"], [])
 
     def test_pending_verification_not_duplicated(self):
         self.gh.add_run(".github/workflows/verify.yml", f"verify pr=7 head={HEAD} base={MAIN}",
@@ -405,7 +444,7 @@ class PlanTest(unittest.TestCase):
     def test_verified_gets_review_then_merge(self):
         self.gh.verified()
         p = manager.plan(self.gh)
-        self.assertEqual(p["review"]["patch"], PATCH)
+        self.assertEqual(p["review"]["patch"], manager.review_key(self.gh.pulls[7], PATCH))
         self.gh.approved()
         self.assertEqual(manager.plan(self.gh)["merge"], {"pr": 7, "head": HEAD})
 
@@ -431,7 +470,7 @@ class PlanTest(unittest.TestCase):
         self.gh.verified(head=HEAD2)
         p = manager.plan(self.gh)
         self.assertIsNone(p["review"])
-        self.assertEqual(p["carry"][0]["from"]["sha"], HEAD)
+        self.assertEqual(p["merge"]["head"], HEAD2)
         manager.kick(self.gh, p)
         self.assertEqual(manager.plan(self.gh)["merge"], {"pr": 7, "head": HEAD2})
 

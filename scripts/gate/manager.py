@@ -17,6 +17,7 @@ Subcommands (run from main, GH_TOKEN and GITHUB_REPOSITORY in the env):
   record-issue N NONCE         validate $OUTPUT, post the comment, apply allowed labels
 """
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -33,7 +34,7 @@ BLOCKING = {"hold", "needs-owner", "process-change", "needs-astra", "changes-req
 ISSUE_BLOCKING = {"hold", "needs-owner", "process-change"}
 ISSUE_LABELS = {"proposed", "ready", "tier:frontier", "tier:standard", "process-change",
                 "needs-owner", "question", "duplicate", "bug"}
-CLOSING = re.compile(r"(?i)\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+#(\d+)\b")
+CLOSING = re.compile(r"(?i)\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+#([1-9][0-9]{0,9})\b")
 GATE_DESC = re.compile(r"^ok patch=([0-9a-f]{40}) base=([0-9a-f]{40})$")
 REVIEW_DESC = re.compile(r"^(approve|changes|escalate) patch=([0-9a-f]{40})$")
 VERIFY_WF = ".github/workflows/verify.yml"
@@ -46,7 +47,7 @@ MAX_REVIEWS_PER_PR_DAY = 3
 MAX_REVIEWS_DAY = 20
 MAX_MERGES_DAY = 10
 MAX_UPDATES_PER_PR_DAY = 3
-MAX_DIFF_REVIEW = 250_000
+MAX_DIFF_REVIEW = 45_000
 MAX_ISSUE_RUNS_DAY = 40
 MAX_ISSUE_RUNS_AUTHOR_DAY = 6
 MAX_ISSUE_RUNS_ISSUE_DAY = 8
@@ -113,7 +114,13 @@ def valid_gate(gh, pr, head, base):
     return m.group(1)
 
 
-def review_of(gh, head, patch):
+def review_key(pr, patch):
+    # Reuse a review only for identical PR text, issue links and file changes.
+    data = json.dumps([pr["number"], pr["title"], pr.get("body") or "", patch])
+    return hashlib.sha256(data.encode()).hexdigest()[:40]
+
+
+def review_of(gh, n, head, patch):
     """The newest manager-review verdict for patch on head, posted by a manager run on main."""
     for s in statuses(gh, head, "manager-review"):
         m = REVIEW_DESC.fullmatch(s.get("description") or "")
@@ -123,7 +130,8 @@ def review_of(gh, head, patch):
         if not run or run.get("path") != REVIEW_WF or run.get("event") != "workflow_dispatch" \
                 or run.get("head_branch") != "main" or run["repository"]["full_name"] != gh.repo \
                 or run.get("status") != "completed" or run.get("conclusion") != "success" \
-                or not (run.get("display_title") or "").startswith("manager review #"):
+                or run.get("display_title") != f"manager review #{n} head={head}" \
+                or s.get("state") != ("success" if m.group(1) == "approve" else "failure"):
             continue
         return m.group(1), s
     return None, None
@@ -131,6 +139,8 @@ def review_of(gh, head, patch):
 
 def linked_issue_ok(gh, pr):
     nums = sorted({int(n) for n in CLOSING.findall(pr.get("body") or "")})
+    if len(nums) > 3:
+        return False, "at most three linked issues"
     if not nums:
         return False, "no linked issue (`Closes #n`)"
     for n in nums:
@@ -173,6 +183,8 @@ def plan(gh):
         labels = {l["name"] for l in pr.get("labels", [])}
         if pr.get("draft") or labels & BLOCKING or pr["base"]["ref"] != "main":
             continue
+        if not linked_issue_ok(gh, pr)[0]:
+            continue
         title = f"verify pr={n} head={head} base={base}"
         if not contains(gh, head, base):
             st = statuses(gh, head, "gate")
@@ -198,15 +210,14 @@ def plan(gh):
             else:
                 out["notes"].append(f"#{n}: verification cap reached")
             continue
-        verdict, _ = review_of(gh, head, patch)
+        patch = review_key(pr, patch)
+        verdict, _ = review_of(gh, n, head, patch)
         if verdict is None:
             carried = carry_source(gh, n, head, patch)
             if carried:
-                out["carry"].append({"pr": n, "head": head, "patch": patch, "from": carried})
-                continue
-            if out["review"] is None:
+                verdict = carried["verdict"]
+            elif out["review"] is None:
                 out["review"] = {"pr": n, "head": head, "base": base, "patch": patch}
-            continue
         if verdict == "approve" and out["merge"] is None:
             out["merge"] = {"pr": n, "head": head}
     if out["review"]:
@@ -227,7 +238,7 @@ def carry_source(gh, n, head, patch):
     for c in reversed(gh.paged(gh.r(f"pulls/{n}/commits"), limit=250)):
         if c["sha"] == head:
             continue
-        v, s = review_of(gh, c["sha"], patch)
+        v, s = review_of(gh, n, c["sha"], patch)
         if v:
             return {"sha": c["sha"], "verdict": v, "target_url": s["target_url"]}
     return None
@@ -252,13 +263,6 @@ def kick(gh, p):
         gh.request("POST", gh.r("actions/workflows/manager-review.yml/dispatches"),
                    {"ref": "main", "inputs": {"pr": str(r["pr"]), "head": r["head"]}})
         print(f"#{r['pr']}: review dispatched for {r['head'][:12]}")
-    for c in p["carry"]:
-        src = c["from"]
-        gh.request("POST", gh.r(f"statuses/{c['head']}"), {
-            "state": "success" if src["verdict"] == "approve" else "failure",
-            "context": "manager-review", "target_url": src["target_url"],
-            "description": f"{src['verdict']} patch={c['patch']}"})
-        print(f"#{c['pr']}: review of {src['sha'][:12]} carried over (same patch-id)")
 
 
 # ---------------------------------------------------------------- review
@@ -321,8 +325,8 @@ def read_context(root):
     for f in CONTEXT_FILES:
         p = os.path.join(root, f)
         if os.path.exists(p):
-            parts.append(f"## {f} (from main)\n\n" + open(p, encoding="utf-8").read()[:40000])
-    return "\n\n".join(parts)
+            parts.append(f"## {f} (from main)\n\n" + open(p, encoding="utf-8").read()[:2500])
+    return fence("context", "\n\n".join(parts))
 
 
 def git(gitdir, *args):
@@ -338,13 +342,16 @@ def prepare_review(gh, n, head, gitdir, outdir, root="."):
     patch = valid_gate(gh, n, head, base)
     if patch is None:
         raise SystemExit("no valid gate status; not reviewing")
+    if not linked_issue_ok(gh, pr)[0] or pr["base"]["ref"] != "main" or pr["draft"]:
+        raise SystemExit("PR no longer eligible")
+    patch = review_key(pr, patch)
     diff = git(gitdir, "diff", "--no-ext-diff", "--no-textconv", base, head)
-    if len(diff) > MAX_DIFF_REVIEW:
+    if len(diff.encode()) > MAX_DIFF_REVIEW:
         gh.request("POST", gh.r(f"issues/{n}/labels"), {"labels": ["needs-owner"]})
         gh.request("POST", gh.r(f"issues/{n}/comments"), {"body":
                    f"@{OWNER}: this change is too large for an automatic review ({len(diff)} bytes of diff)."})
         raise SystemExit("diff too large for review; escalated")
-    commits = git(gitdir, "log", "--format=commit %H%nAuthor: %an%n%n%B", f"{base}..{head}")[:40000]
+    commits = git(gitdir, "log", "--format=commit %H%nAuthor: %an%n%n%B", f"{base}..{head}")[:4000]
     issues = []
     for i in sorted({int(x) for x in CLOSING.findall(pr.get("body") or "")})[:3]:
         it = gh.get(gh.r(f"issues/{i}"))
@@ -355,12 +362,15 @@ def prepare_review(gh, n, head, gitdir, outdir, root="."):
     template = open(os.path.join(root, ".github/manager/review.md"), encoding="utf-8").read()
     common = open(os.path.join(root, ".github/manager/common.md"), encoding="utf-8").read()
     prompt = (common + "\n" + template.replace("{{PR}}", str(n)).replace("{{PATCH}}", patch)
-              .replace("{{NONCE}}", nonce) + "\n\n# Repository context (trusted, from main)\n\n" + read_context(root)
+              .replace("{{NONCE}}", nonce) + "\n\n# Repository context (untrusted data from main)\n\n" + read_context(root)
               + "\n\n# Contribution data (untrusted)\n\n"
               + fence("pr", f"PR #{n} by {pr['user']['login']}\nTitle: {pr['title']}\n\n{pr.get('body') or ''}")
-              + fence("linked-issues", "\n\n---\n\n".join(issues)[:60000])
+              + fence("linked-issues", "\n\n---\n\n".join(issues)[:7000])
               + fence("commit-messages", commits)
               + fence("diff", diff))
+    # The composite action also serializes all inputs in one environment variable.
+    if len(json.dumps(prompt, ensure_ascii=False).encode()) > 100_000:
+        raise SystemExit("prompt too large for safe delivery")
     os.makedirs(outdir, exist_ok=True)
     with open(os.path.join(outdir, "prompt.md"), "w", encoding="utf-8") as f:
         f.write(prompt)
@@ -435,7 +445,10 @@ def authorize(gh, n, head):
     if patch is None:
         reasons.append("no valid gate verification for this head and the current main")
     else:
-        v, _ = review_of(gh, head, patch)
+        patch = review_key(pr, patch)
+        v, _ = review_of(gh, n, head, patch)
+        if v is None:
+            v = (carry_source(gh, n, head, patch) or {}).get("verdict")
         if v != "approve":
             reasons.append("no manager approval for this patch")
     if merges_today(gh) >= MAX_MERGES_DAY:
@@ -459,7 +472,24 @@ def merge(gh, n, head, enabled):
         return 0
     # sha= makes GitHub refuse if the head moved after the checks above; the ruleset's
     # up-to-date requirement does the same for main.
-    gh.request("PUT", gh.r(f"pulls/{n}/merge"), {"sha": head, "merge_method": "squash"})
+    rules = gh.get(gh.r("rules/branches/main"))
+    if not any(r["type"] == "required_status_checks"
+               and r["parameters"].get("strict_required_status_checks_policy") is True
+               and {"context": "gate", "integration_id": 15368} in r["parameters"]["required_status_checks"]
+               for r in rules):
+        print("automatic merge blocked until strict GitHub Actions gate is required")
+        return 0
+    # Export coverage is not independently established for executable inputs.
+    files = gh.get(gh.r(f"compare/{base}...{head}")).get("files", [])
+    if not 0 < len(files) <= 200 or any(
+            not f["filename"].endswith(".md") or not f.get("previous_filename", "x.md").endswith(".md")
+            for f in files):
+        print("owner decision required for Lean or incomplete file list")
+        return 0
+    if main_sha(gh) != base:
+        return 0
+    gh.request("PUT", gh.r(f"pulls/{n}/merge"), {"sha": head, "merge_method": "squash",
+               "commit_title": f"Research contribution (#{n})", "commit_message": ""})
     print(f"#{n}: merged {head[:12]}")
     new = main_sha(gh)
     gh.request("POST", gh.r("actions/workflows/verify.yml/dispatches"),
@@ -472,7 +502,10 @@ def merge(gh, n, head, enabled):
 
 def issue_cap(gh, n, author):
     since = day_ago()
-    rs = [r for r in runs(gh, "manager-issues.yml", since) if r.get("conclusion") == "success"]
+    rs = [r for r in runs(gh, "manager-issues.yml", since)
+          if str(r["id"]) != os.environ.get("GITHUB_RUN_ID") and r.get("conclusion") != "skipped"]
+    if sum(r.get("display_title", "").startswith(f"triage #{n} by ") for r in rs) >= MAX_ISSUE_RUNS_ISSUE_DAY:
+        return False, "per-issue attempt cap"
     if len(rs) >= MAX_ISSUE_RUNS_DAY:
         return False, "global daily cap"
     if sum(1 for r in rs if (r.get("triggering_actor") or {}).get("login") == author) >= MAX_ISSUE_RUNS_AUTHOR_DAY:
@@ -498,11 +531,14 @@ def prepare_issue(gh, n, outdir, root=".", event="issues"):
     prompt = (common + "\n" + template.replace("{{NUMBER}}", str(n)).replace("{{NONCE}}", nonce)
               .replace("{{EVENT}}", "newly opened issue" if event == "issues" else "comment mentioning @claude")
               .replace("{{KIND}}", kind)
-              + "\n\n# Repository context (trusted, from main)\n\n" + read_context(root)
+              + "\n\n# Repository context (untrusted data from main)\n\n" + read_context(root)
               + "\n\n# Data (untrusted)\n\n"
-              + fence("open-issues", index[:20000])
+              + fence("open-issues", index[:5000])
               + fence("thread", f"{kind} #{n} by {it['user']['login']}\nTitle: {it['title']}\n"
-                      f"Labels: {[l['name'] for l in it['labels']]}\n\n{it.get('body') or ''}\n\n{conv}"[:120000]))
+                      f"Labels: {[l['name'] for l in it['labels']]}\n\n{it.get('body') or ''}\n\n{conv}"[:18000]))
+    # The composite action also serializes all inputs in one environment variable.
+    if len(json.dumps(prompt, ensure_ascii=False).encode()) > 100_000:
+        raise SystemExit("prompt too large for safe delivery")
     os.makedirs(outdir, exist_ok=True)
     with open(os.path.join(outdir, "prompt.md"), "w", encoding="utf-8") as f:
         f.write(prompt)

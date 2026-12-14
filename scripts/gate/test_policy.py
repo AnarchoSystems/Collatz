@@ -216,6 +216,11 @@ class PolicyTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.r.evaluate(self.r.base[:12])
 
+    def test_whitespace_is_part_of_review(self):
+        first = self.r.evaluate(self.change("FACTS.md", "a b\n"))
+        second = self.r.evaluate(self.change("FACTS.md", "ab\n"))
+        self.assertNotEqual(first["patch_id"], second["patch_id"])
+
     def test_patch_id_stable_across_main_merge(self):
         head = self.change("Collatz/A.lean", "theorem a : True := trivial\n")
         p1 = self.r.evaluate(head)["patch_id"]

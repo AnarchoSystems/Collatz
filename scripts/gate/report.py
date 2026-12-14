@@ -33,19 +33,19 @@ def decide(policy, result, build, check):
     if v == "reject":
         return "failure", "policy: see the comment", [], policy.get("reject", []), False
     patch = policy.get("patch_id") or ""
-    if not isinstance(result, dict) or not isinstance(result.get("summary"), dict):
+    if build != "success" or check != "success" or not isinstance(result, dict) or not isinstance(result.get("summary"), dict):
         why = "the build did not complete" if build != "success" else "the trusted check did not complete"
         return "failure", why, [], [f"Verification incomplete: {why} (build {build}, check {check})."], False
     s = result["summary"]
     errors = [str(e) for e in result.get("errors", [])]
     if s.get("build") != "ok":
         return "failure", "does not build", [], errors or ["The candidate does not build."], False
-    if s.get("ok") is True and s.get("axioms") == "standard" and s.get("statement") == "matches" \
+    if s.get("conjecture_changed"):
+        return "failure", "needs the owner: Collatz.Conjecture changed", ["needs-owner"], \
+            ["The definition of `Collatz.Conjecture` (or something it depends on) changed. "
+             "The equivalence proof still checks, but the owner decides such changes."], True
+    if not errors and s.get("conjecture_changed") is False and s.get("ok") is True and s.get("axioms") == "standard" and s.get("statement") == "matches" \
             and s.get("kernel") == "ok":
-        if s.get("conjecture_changed"):
-            return "failure", "needs the owner: Collatz.Conjecture changed", ["needs-owner"], \
-                ["The definition of `Collatz.Conjecture` (or something it depends on) changed. "
-                 "The equivalence proof still checks, but the owner decides such changes."], True
         if not HEX.fullmatch(patch):
             return "error", "missing patch id", [], [], False
         return "success", f"ok patch={patch}", [], [], False
@@ -83,15 +83,17 @@ def post_pr(gh, pr, head, base, state, desc, labels, notes, owner, run_url):
 def publish_main(gh, head, result):
     import badge
     s = (result or {}).get("summary") or {}
-    if s.get("build") != "ok":
-        print("main did not build or verify; no badges", file=sys.stderr)
-        return 1
+    complete = s.get("build") == "ok" and s.get("kernel") == "ok"
+    if not complete:
+        s = {}
     if gh.get(gh.r("branches/main"))["commit"]["sha"] != head:
         print("superseded by a newer main; not publishing")
         return 0
     statement = ("yes", "green") if s.get("statement") == "matches" else ("no", "red")
-    proof = ("yes", "green") if s.get("proof") == "verified" and s.get("ok") else ("sorry", "red")
+    proof = ("yes", "green") if s.get("proof") == "verified" and s.get("ok") is True and s.get("conjecture_changed") is False else ("sorry", "red")
     axioms = {"standard": ("yes", "green"), "sorry": ("sorry", "orange")}.get(s.get("axioms"), ("no", "red"))
+    if not complete:
+        statement = proof = axioms = ("unknown", "red")
     for fname, label, (msg, color) in (("statement.svg", "statement matches Mathlib", statement),
                                        ("collatz.svg", "Collatz proven", proof),
                                        ("axioms.svg", "standard axioms used", axioms)):
@@ -113,7 +115,7 @@ def publish_main(gh, head, result):
         gh.request("PUT", gh.r(f"contents/{fname}"), body)
     print(f"badges: statement={statement[0]} proof={proof[0]} axioms={axioms[0]}")
     # A broken statement or a nonstandard axiom is a real failure, after the badges are drawn.
-    return 1 if s.get("statement") != "matches" or s.get("axioms") == "nonstandard" else 0
+    return 0 if complete and s.get("statement") == "matches" and s.get("axioms") in ("standard", "sorry") and not result.get("errors") else 1
 
 
 def load(name):
@@ -131,6 +133,8 @@ def main():
     gh = ghapi.GitHub()
     result = load("RESULT")
     if pr == "":
+        if os.environ.get("CHECK") != "success" or os.environ.get("BUILD") != "success":
+            result = None
         return publish_main(gh, head, result)
     state, desc, labels, notes, owner = decide(load("POLICY"), result, os.environ.get("BUILD"),
                                                os.environ.get("CHECK"))

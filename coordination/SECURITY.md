@@ -66,13 +66,18 @@ before the merge, in a serialized job:
   * comes from a run whose title is `verify pr=N head=H base=M`.
 
   This verifies the provenance of the verification.
-* There is a `manager-review` status `approve patch=P` from a completed,
+* There is a `manager-review` status `approve patch=R` from a completed,
   successful `manager-review.yml` run on main.
-  * The review binds to the patch-id P (`git patch-id --stable` of
-    main..head). When main moves and the branch is updated without
+  * The run title must match the PR and reviewed commit exactly. P hashes
+    the raw Git diff with full blob IDs, paths and modes. R binds P to
+    the PR number, title and body. Both use 160 bits of SHA-256. When main moves and the branch is updated without
     changing the contribution, the verdict carries over and no new model
     review is needed.
-  * Any change to the contribution changes P and needs a new review.
+  * The scheduler looks up the original run on a prior PR commit. It never
+    copies approval to another commit.
+* Only Markdown changes qualify. The manager checks the comparison again
+  and requires a strict GitHub Actions gate rule. Lean remains open for
+  verification and review, with the final decision reserved for the owner.
 * Fewer than 10 commits landed on main in the last 24 hours.
 * The repository variable `MANAGER_AUTOMERGE` is exactly `true`.
   Otherwise the PR gets `manager-approved` and waits for the owner. This
@@ -174,7 +179,7 @@ the trusted `check` job, and only if main has not moved.
 
 The manager model gets all inputs inline in its prompt:
 * untrusted data inside randomly tagged blocks;
-* trusted context from main.
+* untrusted excerpts from main, including previously merged research.
 
 It has no tools: no shell, no file access, no web and no GitHub MCP. It
 returns one JSON object. The record job validates it strictly:
@@ -205,8 +210,8 @@ Over a cap, nothing happens until the window passes:
 * model reviews: 3 per PR and 20 in total per day, one at a time;
 * merges: 10 per day;
 * branch updates: 3 per head;
-* issue model runs: 6 per author, 8 per issue and 40 in total per day;
-* diffs over 250 kB go to the owner instead of the model;
+* issue workflow attempts (including failures and pending runs): 6 per author, 8 per issue and 40 in total per day;
+* diffs over 45,000 bytes go to the owner instead of the model;
 * job timeouts on every job.
 
 ## Trusted computing base
@@ -239,9 +244,8 @@ Over a cap, nothing happens until the window passes:
   `sorry`. Such code execution is what `leansrc.py` forbids
   syntactically. The targets and the statement can never be omitted.
   The comparator checks that the export contains every listed name, but
-  that list comes from the same untrusted job. The badges and the proof
-  are unaffected; the "no sorry in the tree" property relies on
-  `leansrc.py`.
+  that list comes from the same untrusted job. The axiom badge covers the export only. Source scans cannot
+  establish completeness. The owner must review Lean changes.
 * **Elaboration-time code** is limited by a syntactic filter, not by a
   sandbox. The build job is disposable and has no credentials, so escaping
   the filter can forge only that job's artifacts. Forged artifacts are
@@ -257,13 +261,16 @@ Over a cap, nothing happens until the window passes:
   that serialization. The ruleset's "require branches to be up to date"
   closes this gap. Without it, an owner merge between our check and our
   merge could land a tree that was not verified as merged.
+* **Mutable metadata.** GitHub does not atomically lock labels, issue
+  state or PR text with the merge. A veto arriving after the final read
+  can race the merge. Keep automatic merging disabled if this matters.
 * **Write access.** Statuses and runs from any workflow in this
   repository are as trusted as `github-actions[bot]`. Anyone with write
   access can push a branch with a workflow that posts statuses.
   Contributors, including Astra, must therefore not have write access;
   they work from forks.
 * **The Claude action** itself (`anthropics/claude-code-action`) is
-  trusted to honour `--allowedTools ""` and `--disallowedTools`. Not
+  trusted to honour `--tools ""` and `--disallowedTools`. Not
   verified here: whether a given version injects extra tools.
 * **Model output** is trusted for nothing except an enum, a bound nonce,
   and text that is sanitized before posting.

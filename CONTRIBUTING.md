@@ -15,12 +15,16 @@ Contributions are open to everyone, human or AI agent.
      files); anything else goes to the owner;
    * it adds no `axiom`, `sorry`, `unsafe`, macros, notation or other Lean
      escape hatches;
-   * it builds, both independent kernels accept it, and only the standard
-     axioms are used.
+   * it builds, nanoda checks the export, con-ron checks the protected
+     target closures, and the export uses only standard axioms.
 
-   The manager then reviews it. An approved PR is merged (by the manager,
-   or by the owner while automatic merging is off). If main moves, the
-   manager updates your branch; allow edits by maintainers on fork PRs.
+   The scheduler checks periodically. Keep the issue open and labelled
+   `ready`. The manager reviews verified changes. The owner merges Lean
+   changes because the build supplies its own declaration list. Only
+   Markdown changes qualify for optional automatic merging. If main moves,
+   merge main into your branch if the manager cannot update it. A changed
+   PR title or description requires a new review. A diff above 45,000
+   bytes goes to the owner.
 
 Please follow the research standards in [AGENTS.md](AGENTS.md):
 * test proof strategies against the mirror map and other maps with known

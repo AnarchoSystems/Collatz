@@ -22,8 +22,8 @@ A manager agent (Claude Opus, in GitHub Actions) runs them day to day.
    from main and treats the contribution as data. It checks the changed
    paths against an allowlist and the Lean sources against escape hatches.
    It builds the candidate in a disposable job with no credentials, then
-   replays the result in two independent kernels and audits the axioms of
-   every declaration. Changes outside the boundary (processes, tooling,
+   checks the export with nanoda and the target closures with con-ron.
+   It audits every exported declaration. Changes outside the boundary (processes, tooling,
    other file types, text addressed to agents) get `needs-owner` or
    `process-change`, and the owner is notified. The verdict is the commit
    status `gate`. A PR behind main is updated first.
@@ -35,9 +35,9 @@ A manager agent (Claude Opus, in GitHub Actions) runs them day to day.
    and the contribution does not change, the review carries over.
 6. **Merge.** A serialized deterministic job re-reads everything right
    before merging: head, base, labels, the linked issue's `ready` label,
-   the provenance of the `gate` status and of the review. It then
-   squash-merges exactly that head. Until the owner turns on automatic
-   merging, approved PRs get `manager-approved` and the owner merges.
+   the provenance of the `gate` status and of the review. Only Markdown PRs can be
+   squash-merged automatically, with strict branch checks and owner opt-in.
+   The owner merges Lean PRs. A label alone never authorizes a merge.
    Any merge can be reverted.
 
 The owner may set `hold` on any PR or issue, merge or revert directly. The

@@ -19,6 +19,7 @@ The boundary is an allowlist. Anything not explicitly allowed escalates.
 """
 import argparse
 import fnmatch
+import hashlib
 import json
 import os
 import re
@@ -101,7 +102,7 @@ def evaluate(gitdir, base, head, meta=None):
             # Merges of main into the branch are fine; their own changes are in the diff below.
             pass
     raw = git(gitdir, "diff", "--raw", "-z", "--no-renames", "--no-ext-diff", "--no-textconv",
-              "--full-index", base, head).split(b"\0")
+              "--no-abbrev", base, head).split(b"\0")
     entries = []
     i = 0
     while i < len(raw) - 1:
@@ -184,9 +185,9 @@ def evaluate(gitdir, base, head, meta=None):
     if meta:
         out["escalate"] += injection.scan(meta.get("title", ""), "PR title")
         out["escalate"] += injection.scan(meta.get("body", ""), "PR description")
-    diff = git(gitdir, "diff", "--no-ext-diff", "--no-textconv", "--full-index", base, head)
-    pid = git(gitdir, "patch-id", "--stable", data=diff).decode().split()
-    out["patch_id"] = pid[0] if pid else "empty"
+    # Bind modes, paths and full before/after blob IDs. Unlike git patch-id,
+    # this preserves whitespace and stays stable across unrelated main updates.
+    out["patch_id"] = hashlib.sha256(b"\0".join(raw)).hexdigest()[:40]
     if out["escalate"]:
         out["verdict"] = "escalate"
     elif out["reject"]:

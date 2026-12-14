@@ -15,13 +15,16 @@ permissions:
 jobs:
   default:
     name: Std build and audit
+    timeout-minutes: 45
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Install the pinned Lean toolchain
-        run: echo "$(bash scripts/gate/install-lean.sh "$HOME/lean")" >> "$GITHUB_PATH"
+        run: |
+          bin=$(bash scripts/gate/install-lean.sh "$HOME/lean")
+          echo "$bin" >> "$GITHUB_PATH"
       - name: Whitespace
         run: git diff --check $(git hash-object -t tree /dev/null) HEAD
       - name: Build and audit
@@ -34,13 +37,16 @@ jobs:
 
   sieve:
     name: Optional Mathlib sieve check
+    timeout-minutes: 45
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Install the pinned Lean toolchain
-        run: echo "$(bash scripts/gate/install-lean.sh "$HOME/lean")" >> "$GITHUB_PATH"
+        run: |
+          bin=$(bash scripts/gate/install-lean.sh "$HOME/lean")
+          echo "$bin" >> "$GITHUB_PATH"
       - name: Fetch Mathlib build cache
         working-directory: optional/sieve
         run: lake exe cache get
@@ -58,6 +64,7 @@ jobs:
 
   coordination:
     name: Process tooling tests
+    timeout-minutes: 45
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
