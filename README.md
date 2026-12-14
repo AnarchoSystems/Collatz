@@ -85,6 +85,10 @@ on the accumulated digit sums for one fixed positive start?
 
 ## Other active tests
 
+[Two odd phases](Collatz/polymaps/TwoPhase.md) give a boundedness
+algorithm except for expanding nonintegral transfers. Can the
+height residues be predicted in that case?
+
 [Explicit steering](obstructions/HORIZON.md#every-progression) now covers
 every arithmetic progression x + dj with d > 0. For every target prime
 to three, [the Lean proof](optional/sieve/Sieve/Uniform.lean) gives a

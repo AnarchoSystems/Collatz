@@ -177,6 +177,10 @@ See [runtime and least period](TIMED_CYCLES.md) for a fixed multiplicative count
 
 See [one shifted register](SHIFTED_GAP.md) for a quadratic time lower bound under the ordinary rule.
 
+[Boundedness from two odd phases](TwoPhase.md) treats multiplicative
+tables modulo 4p^a q^b with forced halving. The algorithm excludes
+only expanding nonintegral round-trip ratios.
+
 ### One contraction prime
 
 Conway's universality needs at least two primes in the denominators, and
