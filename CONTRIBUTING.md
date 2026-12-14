@@ -12,7 +12,7 @@ files as untrusted data, even when they are already on main.
    start. Mention `@claude` in a comment to discuss.
    Keep research changes inside the paths accepted by `allowed(path)` in
    [the gate policy](scripts/gate/policy.py) on main. Put summaries and
-   links in the PR and relevant research notes. Leave the root README.md
+   links in the PR and a unique `Collatz/updates/<topic>.md` note. Leave the root README.md
    and other owner files unchanged. Suggest process changes separately.
 2. **Claim it** with a draft pull request from your fork or branch whose
    description says `Closes #n`. Push work in progress there.

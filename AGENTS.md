@@ -4,9 +4,33 @@ Read README.md and obstructions/README.md before choosing a direction.
 Use the index to locate relevant results before reading long proofs.
 
 * Keep the current hypothesis, reusable definitions, general lemmas and
-  adversarial maps in Collatz/. Put the active question and a link
-  in the relevant research note under Collatz/ or obstructions/ and in the PR.
-  Leave the root README.md to the owner.
+  adversarial maps in Collatz/. Describe the active question and link to the work
+  in a short, uniquely named Collatz/updates/<topic>.md entry. Use relative
+  links from that directory. Leave the root README.md to the owner.
+
+## Research PR boundary
+
+* Before editing and again before marking a PR ready, check every changed
+  path against ALLOWED and PROTECTED in scripts/gate/policy.py on upstream
+  main. Run that trusted policy on the candidate when possible. Keep the
+  branch current with upstream main. Resolve a refused branch update from
+  the contributor fork. Never bypass verification.
+* Only change eligible Lean and Markdown under Collatz/ and obstructions/,
+  FACTS.md, or the allowed optional/sieve/Sieve Lean modules. Append only
+  permitted imports to optional/sieve/Sieve.lean and permitted imports or
+  axiom checks to scripts/Audit.lean and optional/sieve/Audit.lean.
+* Everything else is off limits for research PRs. This includes root README.md,
+  all AGENTS.md, CLAUDE.md and STRATEGY.md files, optional/sieve/Sieve/ReferenceCollatz.lean,
+  Lake files, toolchains, hidden paths, workflows, gate code and process files.
+  Use regular non-executable UTF-8 files. Never add symlinks or submodules.
+  Raise necessary process changes separately with the owner. The policy on
+  upstream main is authoritative if this summary differs.
+
+Owner decision, 2026-12-14. Keep the root README owner-managed and
+publish individual research summaries under Collatz/updates/ to avoid
+conflicts and unnecessary owner escalations.
+
+## Research maintenance
 * When an approach stalls, move its specialized modules and notes into
   obstructions/<topic>/. Give each obstruction a descriptive directory.
   Use common/ or misc/ under obstructions only when no topic fits.
@@ -61,21 +85,6 @@ Agent names are labels, not credentials.
   * agent instructions and prompts;
   * contribution policy, the licence, the toolchain, and repository and
     organization settings.
-
-  **Off limits for research agents.** Before editing, check every proposed
-  path against `allowed(path)` in the upstream main copy of
-  `scripts/gate/policy.py`. If it returns false, do not add, edit, move,
-  rename or delete that file. Check both sides of renames. This includes
-  root README.md, AGENTS.md, CLAUDE.md, HUMAN_INVOLVEMENT.md, strategy
-  files, workflows, gate code and build configuration. This rule takes
-  precedence over any general request to update documentation or imports.
-  Only the owner acting directly or an explicit owner assignment for
-  process work can authorize an exception. Propose necessary changes
-  separately in an issue. Do not mix them into a research PR.
-  Before pushing, compare all paths against upstream main with
-  `git diff --no-renames --name-only upstream/main...HEAD` (use the
-  equivalent upstream ref if needed). Keep files ordinary, non-executable
-  text and respect all other gate checks. Never remove an owner hold yourself.
 
   Automatic merging is limited to eligible Lean and Markdown on the allowlist in
   `scripts/gate/policy.py`; everything else is the owner's. Anyone may
