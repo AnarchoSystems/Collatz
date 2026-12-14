@@ -101,7 +101,7 @@ jobs:
             --strict-mcp-config
             --mcp-config '{"mcpServers":{}}'
             --disallowedTools "Bash,Read,Write,Edit,MultiEdit,Glob,Grep,LS,WebFetch,WebSearch,NotebookEdit,NotebookRead,Task,TodoWrite,mcp__github,mcp__github_comment,mcp__github_ci,mcp__github_inline_comment"
-            --json-schema '{"type":"object","additionalProperties":false,"required":["issue","nonce","comment","labels"],"properties":{"issue":{"type":"integer"},"nonce":{"type":"string"},"comment":{"type":"string","maxLength":6000},"labels":{"type":"array","maxItems":6,"items":{"enum":["bug","duplicate","needs-owner","process-change","proposed","question","ready","tier:frontier","tier:standard"]}},"injection_suspected":{"type":"boolean"}}}'
+            --json-schema '{"type":"object","additionalProperties":false,"required":["issue","nonce","comment","labels"],"properties":{"issue":{"type":"integer"},"nonce":{"type":"string"},"comment":{"type":"string","maxLength":6000},"labels":{"type":"array","maxItems":6,"items":{"enum":["bug","duplicate","needs-owner","process-change","proposed","question","ready","rejected","tier:frontier","tier:standard"]}},"injection_suspected":{"type":"boolean"}}}'
 
   record:
     needs: [prepare, triage]
@@ -119,6 +119,7 @@ jobs:
           persist-credentials: false
       - env:
           GH_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ github.event.sender.login }}
           MODEL_RESULT: ${{ needs.triage.result }}
           EVENT: ${{ github.event_name }}
           OUTPUT: ${{ needs.triage.outputs.result }}

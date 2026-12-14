@@ -57,6 +57,12 @@ New issue and `@claude` requests share a rolling 24-hour limit of 10 per
 account. A PR merged into main raises it to 100. Automatic retries are free
 of this count. Contributor history never changes verification requirements.
 
+Three consecutive explicit issue rejections pause Claude requests from that
+account for 24 hours after the latest rejection in the streak. This covers
+triage, @claude replies and PR review. A substantive accepted issue breaks
+the streak. Pending issues and inactivity closures do not count as rejections.
+Maintainers can remove an incorrect `rejected` label.
+
 ## Inactive issues
 
 After 24 hours without an update, the hourly maintenance job posts a warning.

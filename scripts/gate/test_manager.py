@@ -82,6 +82,8 @@ class FakeGH:
             start = (int(path.split("&page=")[1]) - 1) * 100
             return [{"user": {"login": "astra"}, "updated_at": NOW} | pr
                     for pr in self.closed[start:start+100]]
+        if p == "issues" and "creator=" in path:
+            return []
         if p == "search/issues":
             return {"incomplete_results": False, "items": [{"number": 7}] if self.pulls[7].get("merged_at") else []}
         if p == "rules/branches/main":

@@ -28,6 +28,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ghapi  # noqa: E402
 import retry  # noqa: E402
+import strikes  # noqa: E402
 from ghapi import BOT, OWNER, sanitize  # noqa: E402
 
 HEX = re.compile(r"[0-9a-f]{40}")
@@ -234,10 +235,10 @@ def plan(gh):
                 verdict = carried["verdict"]
             elif out["review"] is None:
                 _, ready = retry.review_state(statuses(gh, head, "manager-retry"), patch, now())
-                if ready:
+                if ready and not strikes.blocked(gh, pr["user"]["login"], now()):
                     out["review"] = {"pr": n, "head": head, "base": base, "patch": patch}
                 else:
-                    out["notes"].append(f"#{n}: model retry cooling down")
+                    out["notes"].append(f"#{n}: review deferred by cooldown")
         if verdict == "approve" and out["merge"] is None:
             if "manager-approved" in labels and os.environ.get("MANAGER_AUTOMERGE") != "true":
                 continue
@@ -253,6 +254,9 @@ def plan(gh):
     for it in queued:
         try:
             ready = retry.issue_due(gh, it, now())
+            if ready:
+                c, _, _ = retry.note(gh, it["number"])
+                ready = not strikes.blocked(gh, retry.requester(c) or it["user"]["login"], now())
         except (ValueError, ghapi.APIError):
             out["notes"].append(f"#{it['number']}: could not validate retry state")
             continue
@@ -327,7 +331,7 @@ ISSUE_SCHEMA = {
     "properties": {
         "issue": {"type": "integer"}, "nonce": {"type": "string"},
         "comment": {"type": "string", "maxLength": 6000},
-        "labels": {"type": "array", "maxItems": 6, "items": {"enum": sorted(ISSUE_LABELS)}},
+        "labels": {"type": "array", "maxItems": 6, "items": {"enum": sorted(ISSUE_LABELS | {strikes.REJECTED})}},
         "injection_suspected": {"type": "boolean"},
     },
 }
@@ -388,6 +392,8 @@ def prepare_review(gh, n, head, gitdir, outdir, root="."):
         raise SystemExit("no valid gate status; not reviewing")
     if not linked_issue_ok(gh, pr)[0] or pr["base"]["ref"] != "main" or pr["draft"]:
         raise SystemExit("PR no longer eligible")
+    if strikes.blocked(gh, pr["user"]["login"], now()):
+        raise SystemExit("author is in a 24-hour issue rejection cooldown")
     patch = review_key(pr, patch)
     if not retry.review_state(statuses(gh, head, "manager-retry"), patch, now())[1]:
         raise SystemExit("review retry not due")
@@ -548,6 +554,8 @@ def merge(gh, n, head, enabled):
 # ---------------------------------------------------------------- issues
 
 def issue_cap(gh, n, author):
+    if strikes.blocked(gh, author, now()):
+        return False, "author is in a 24-hour issue rejection cooldown"
     return retry.author_limit(gh, author, day_ago(), os.environ.get("GITHUB_RUN_ID"))
 
 
@@ -557,6 +565,10 @@ def prepare_issue(gh, n, outdir, root=".", event="issues"):
         event = retry.issue_due(gh, it, now())
         if not event:
             raise SystemExit("triage retry no longer eligible")
+        c, _, _ = retry.note(gh, n)
+        requester = retry.requester(c) or it["user"]["login"]
+        if strikes.blocked(gh, requester, now()):
+            raise SystemExit("author is in a 24-hour issue rejection cooldown")
     cs = gh.paged(gh.r(f"issues/{n}/comments"), limit=100)[-40:]
     conv = "\n\n".join(f"comment by {c['user']['login']}:\n{c.get('body') or ''}" for c in cs)
     others = gh.paged(gh.r("issues?state=open&sort=created&direction=desc"), limit=100)
@@ -582,7 +594,7 @@ def prepare_issue(gh, n, outdir, root=".", event="issues"):
     print(json.dumps({"nonce": nonce}))
 
 
-def record_issue(gh, n, nonce, raw, run_url):
+def record_issue(gh, n, nonce, raw, run_url, event=None):
     obj = parse_output(raw)
     if not (validate(obj, ISSUE_SCHEMA) and obj["issue"] == n and obj["nonce"] == nonce):
         print("output missing, malformed or not bound to this invocation; recording nothing")
@@ -596,6 +608,11 @@ def record_issue(gh, n, nonce, raw, run_url):
         want -= {"ready", "proposed", "tier:frontier", "tier:standard"}   # PRs are judged by the PR review
     if "ready" in want and (have | want) & ISSUE_BLOCKING:
         want.discard("ready")
+    if (strikes.REJECTED in obj["labels"] and event == "issues"
+            and it["state"] == "open" and "pull_request" not in it
+            and not (want | have) & (strikes.ACCEPTED | ISSUE_BLOCKING)):
+        gh.ensure_label(strikes.REJECTED)
+        want.add(strikes.REJECTED)
     add = sorted(want - have)
     body = sanitize(obj["comment"]) + f"\n\n[Run]({run_url})\n<!-- manager-issue-note -->"
     if {"needs-owner", "process-change"} & set(add):
@@ -646,9 +663,12 @@ def main(argv):
     elif cmd == "record-issue":
         n = int(a[0])
         raw = os.environ.get("OUTPUT") if os.environ["MODEL_RESULT"] == "success" else None
-        rc = record_issue(gh, n, a[1], raw, run_url)
+        event = os.environ["EVENT"]
+        if event == "workflow_dispatch":
+            _, event, _ = retry.note(gh, n)
+        rc = record_issue(gh, n, a[1], raw, run_url, event=event)
         if rc:
-            retry.fail_issue(gh, n, os.environ["EVENT"])
+            retry.fail_issue(gh, n, os.environ["EVENT"], os.environ.get("AUTHOR"))
         elif retry.LABEL in {l["name"] for l in gh.get(gh.r(f"issues/{n}"))["labels"]}:
             retry.clear_issue(gh, n)
         return rc

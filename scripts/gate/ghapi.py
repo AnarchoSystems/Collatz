@@ -38,6 +38,19 @@ class GitHub:
     def get(self, path):
         return self.request("GET", path)
 
+    def ensure_label(self, name):
+        try:
+            self.get(self.r(f"labels/{name}"))
+        except APIError as error:
+            if error.status != 404:
+                raise
+            try:
+                self.request("POST", self.r("labels"), {"name": name, "color": "dbab09"})
+            except APIError as collision:
+                if collision.status != 422:
+                    raise
+                self.get(self.r(f"labels/{name}"))
+
     def paged(self, path, limit=1000):
         out, page = [], 1
         sep = "&" if "?" in path else "?"

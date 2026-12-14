@@ -8,7 +8,7 @@ from ghapi import BOT, APIError
 LABEL = "triage-retry"
 PREFIX = "<!-- collatz-triage-retry "
 REVIEW = re.compile(r"retry ([0-9a-f]{40}) ([1-9][0-9]?)$")
-NOTE = re.compile(r"<!-- collatz-triage-retry (issues|issue_comment) ([1-9][0-9]?) -->\n")
+NOTE = re.compile(r"<!-- collatz-triage-retry (issues|issue_comment) ([1-9][0-9]?)(?: ([a-zA-Z0-9-]+))? -->\n")
 UTC = dt.timezone.utc
 
 
@@ -57,7 +57,13 @@ def issue_due(gh, issue, now):
     return None
 
 
-def fail_issue(gh, n, event):
+def requester(comment):
+    if comment and (match := NOTE.match(comment["body"])):
+        return match[3]
+    return None
+
+
+def fail_issue(gh, n, event, author=None):
     issue = gh.get(gh.r(f"issues/{n}"))
     if issue["state"] != "open":
         return
@@ -67,7 +73,9 @@ def fail_issue(gh, n, event):
         raise ValueError("missing original event")
     attempt = min(10, count + 1)
     minutes = int(delay(attempt).total_seconds() // 60)
-    body = (f"{PREFIX}{event} {attempt} -->\n"
+    author = requester(c) or author
+    actor = f" {author}" if author and re.fullmatch(r"[a-zA-Z0-9-]+", author) else ""
+    body = (f"{PREFIX}{event} {attempt}{actor} -->\n"
             f"The manager could not complete its response. Automatic retry in at least {minutes} minutes. "
             "No new comment is needed.")
     if c:
@@ -75,17 +83,7 @@ def fail_issue(gh, n, event):
     else:
         gh.request("POST", gh.r(f"issues/{n}/comments"), {"body": body})
     if LABEL not in {l["name"] for l in issue["labels"]}:
-        try:
-            gh.get(gh.r(f"labels/{LABEL}"))
-        except APIError as e:
-            if e.status != 404:
-                raise
-            try:
-                gh.request("POST", gh.r("labels"), {"name": LABEL, "color": "dbab09"})
-            except APIError as collision:
-                if collision.status != 422:
-                    raise
-                gh.get(gh.r(f"labels/{LABEL}"))
+        gh.ensure_label(LABEL)
         gh.request("POST", gh.r(f"issues/{n}/labels"), {"labels": [LABEL]})
 
 
