@@ -18,6 +18,9 @@ every low visit. Suppose x_T < 2^h and 3^a ≤ 2^(a+b). Then
 
 ## Escape
 
+[Equal-weight blocks](EqualTiles.md) proves an existential collision
+bound for any fixed number of aligned words of the same weight.
+
 An escaping orbit has no repetitions. Starting from n < 2^h, if T>a+b
 and x_T < 2^h, the two windows [0,a] and [T−b,T+a] give
 
