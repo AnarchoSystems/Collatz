@@ -8,7 +8,7 @@ open PrimeReuse
 variable {A X : ℕ → ℕ} {n c : ℕ}
 
 /-- The sign is fixed throughout the window. The parameter c is its magnitude. -/
-def jumps (A X : ℕ → ℕ) (n c : ℕ) : Prop :=
+def jumps (A X : ℕ → ℕ) (n c : ℕ) :=
   (∀ i < n, 2^(A i)*X (i+1) = 3*X i+c) ∨
   (∀ i < n, 2^(A i)*X (i+1)+c = 3*X i)
 
@@ -35,6 +35,7 @@ theorem inherited (step : jumps A X n c) {i : ℕ} (hi : i ≤ n) :
     dvd_mul_of_dvd_right (Nat.gcd_dvd_left ..) _
   have rhs : (X i).gcd c ∣ c*correction A i :=
     dvd_mul_of_dvd_left (Nat.gcd_dvd_right ..) _
+  unfold jumps at step
   rcases step with plus|minus
   · rw [chain_identity (A := A) (X := X) (c := c) (k := i)
       (fun j hj => plus j (by omega))] at lhs
@@ -45,6 +46,7 @@ theorem inherited (step : jumps A X n c) {i : ℕ} (hi : i ≤ n) :
 
 theorem shared (step : jumps A X n c) :
     (X 0).gcd (X n) ∣ c*correction A n := by
+  unfold jumps at step
   rcases step with plus|minus
   · exact chain_reused_dvd plus (Nat.gcd_dvd_left ..) (Nat.gcd_dvd_right ..)
   · have lhs : (X 0).gcd (X n) ∣ 3^n*X 0 :=
@@ -82,6 +84,7 @@ theorem charge (step : jumps A X n c) (pos : ∀ i ≤ n, 0 < X i)
     exact dvd_lcm (mem_range.mpr (by omega : i < n+1))
   · intro i j lt hj
     have piece : jumps (fun t => A (i+t)) (fun t => X (i+t)) (j-i-1+1) c := by
+      unfold jumps at step
       rcases step with plus|minus
       · exact Or.inl (fun t ht => plus (i+t) (by omega))
       · exact Or.inr (fun t ht => minus (i+t) (by omega))
