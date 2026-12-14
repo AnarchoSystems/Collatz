@@ -164,7 +164,7 @@ It does not give a logarithmic bound on actual orbit time.
   succeed. Orbit time is Θ(3^m), since the stage costs sum a
   geometric progression and the final outward leg alone has this
   order. All encoded starts converge to fixed points.
-* The two masks of [#107](https://github.com/AnarchoSystems/Collatz/pull/109)
+* The two masks of [#109](https://github.com/AnarchoSystems/Collatz/pull/109)
   use D=8 and E=12. The unshifted ceiling has c₀=0. Translate
   by writing the old seed as n+8, so the new offsets are
   ceil(3r/2)+4 and masks are unchanged. This covers old seeds
