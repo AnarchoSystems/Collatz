@@ -1,3 +1,4 @@
+import Collatz.polymaps.RationalSurvival
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -563,3 +564,19 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+#print axioms Collatz.Polymaps.RationalSurvival.code_even_axis
+#print axioms Collatz.Polymaps.RationalSurvival.outbound_mul_div
+#print axioms Collatz.Polymaps.RationalSurvival.turn_mul
+#print axioms Collatz.Polymaps.RationalSurvival.inbound_mul_div
+#print axioms Collatz.Polymaps.RationalSurvival.finish_div_three
+#print axioms Collatz.Polymaps.RationalSurvival.outbound_leg
+#print axioms Collatz.Polymaps.RationalSurvival.turn_exponent
+#print axioms Collatz.Polymaps.RationalSurvival.inbound_leg
+#print axioms Collatz.Polymaps.RationalSurvival.round_trip
+#print axioms Collatz.Polymaps.RationalSurvival.round_trip_code
+#print axioms Collatz.Polymaps.RationalSurvival.round_trip_growth
+#print axioms Collatz.Polymaps.RationalSurvival.exact_scale_grows
+#print axioms Collatz.Polymaps.RationalSurvival.return_coefficient_gt
+#print axioms Collatz.Polymaps.RationalSurvival.packed_control
+#print axioms Collatz.Polymaps.RationalSurvival.packed_advance
+#print axioms Collatz.Polymaps.RationalSurvival.packed_height_lt

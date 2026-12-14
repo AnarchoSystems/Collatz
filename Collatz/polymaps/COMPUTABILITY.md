@@ -721,3 +721,10 @@ the usual computability separation informally. The Lean statement
 pairs the search algorithm with the reduction, without a machine
 formalization. The coding map uses a general computable factor h,
 so it does not establish a separation for polynomial branches.
+
+## Expanding transfers
+
+[Partial rational-base survival](RationalSurvival.md) characterizes
+two-phase escape at each expanding nonintegral crossing ratio by
+oracle reductions. It separates the uniform construction from the
+finite advice used to compile a fixed table to one query.

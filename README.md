@@ -61,6 +61,10 @@ minimum. Counting [unique prime powers](Collatz/MOVING.md#unconditional-prime-co
 gives an unconditional prime count. A [dyadic argument](Collatz/MOVING.md#dyadic-prime-count)
 raises it to order at least log m / log log m for large cycle minima m. Can the dynamics force two exceptions?
 
+Can a fixed increasing rational recurrence have undecidable survival?
+[Two-phase escape](Collatz/polymaps/RationalSurvival.md) relates this
+question to boundedness for multiplicative maps with two odd primes.
+
 [Residue graph certificates](Collatz/polymaps/COMPUTABILITY.md#residue-graphs-and-rank-certificates)
 decide periodicity and reachability for a subclass with bounded runs
 of halvings. [Surviving odd factors](Collatz/polymaps/COMPUTABILITY.md#unbounded-stripping-with-a-surviving-odd-factor)
