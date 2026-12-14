@@ -173,6 +173,10 @@ halvings, because P(2^(j−1)) = 2^(j−1)(2^(j+1)+1). These orbits provably
 diverge, with log x ≈ √(2t). The same cofactor mechanism here gives a
 one-counter machine (informal).
 
+For [reaching 1 under forced halving](TwoPrimeTarget.md), two odd
+denominator primes suffice for undecidability in a fixed multiplicative
+map. The control state is read from the odd value modulo a power of two.
+
 See [runtime and least period](TIMED_CYCLES.md) for a fixed multiplicative counterexample to extending the one-prime certificate.
 
 See [one shifted register](SHIFTED_GAP.md) for a quadratic time lower bound under the ordinary rule.

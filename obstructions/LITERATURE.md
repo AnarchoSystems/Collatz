@@ -197,3 +197,23 @@ the uniform question. [Michel 1993](https://www.cs.cmu.edu/~cdm/projects/BusyBea
 analyzes particular machines. The reset, least-period count and
 logarithmically rescaled runtime bound are informal folklore deductions.
 No claim of a new universality theorem.
+
+## Forced halving and denominator support (2026-12-14)
+
+[Conway 1972](https://gwern.net/doc/cs/computable/1972-conway.pdf)
+uses periodic multiplicative ratios. His
+[FRACTRAN paper](https://gwern.net/doc/cs/computable/1987-conway.pdf)
+and [Endrullis, Grabmayer and Hendriks](https://arxiv.org/abs/0903.4366)
+give the prime-register background. [Lagarias, pp. 13 and 19](https://arxiv.org/abs/2111.02635)
+discusses reaching powers of two and limits on transferring simulation
+results. [Kurtz and Simon](https://people.cs.uchicago.edu/~simon/RES/collatz.pdf)
+address uniform convergence over inputs. The indexed excerpt was
+available for this last comparison, but direct PDF retrieval failed.
+
+Searches for two-prime FRACTRAN programs, restricted denominator
+support and multiplicative Collatz counter simulations did not locate
+the exact combination of forced halving, fixed target 1 and two odd
+denominator primes. [The construction](../Collatz/polymaps/TwoPrimeTarget.md)
+uses a residue of the existing register powers for finite control.
+Treat this as a possible folklore consequence. The prime count concerns
+reduced multipliers, independently of the size of the residue table.

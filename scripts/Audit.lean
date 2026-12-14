@@ -1,3 +1,4 @@
+import Collatz.polymaps.TwoPrimeTarget
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -563,3 +564,12 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+
+#print axioms Collatz.Polymaps.TwoPrimeTarget.code_pos
+#print axioms Collatz.Polymaps.TwoPrimeTarget.code_odd
+#print axioms Collatz.Polymaps.TwoPrimeTarget.denominator_dvd
+#print axioms Collatz.Polymaps.TwoPrimeTarget.transition_mul_div
+#print axioms Collatz.Polymaps.TwoPrimeTarget.transition_halving
+#print axioms Collatz.Polymaps.TwoPrimeTarget.dvd_of_same_residue
+#print axioms Collatz.Polymaps.TwoPrimeTarget.code_mod_state
+#print axioms Collatz.Polymaps.TwoPrimeTarget.state_eq_of_same_residue

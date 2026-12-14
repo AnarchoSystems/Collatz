@@ -61,6 +61,11 @@ minimum. Counting [unique prime powers](Collatz/MOVING.md#unconditional-prime-co
 gives an unconditional prime count. A [dyadic argument](Collatz/MOVING.md#dyadic-prime-count)
 raises it to order at least log m / log log m for large cycle minima m. Can the dynamics force two exceptions?
 
+[Reaching 1 with forced halving](Collatz/polymaps/TwoPrimeTarget.md)
+separates one and two odd denominator primes for multiplicative maps.
+Can the same two primes encode a return to the input with uncomputably
+large least period?
+
 [Residue graph certificates](Collatz/polymaps/COMPUTABILITY.md#residue-graphs-and-rank-certificates)
 decide periodicity and reachability for a subclass with bounded runs
 of halvings. [Surviving odd factors](Collatz/polymaps/COMPUTABILITY.md#unbounded-stripping-with-a-surviving-odd-factor)
