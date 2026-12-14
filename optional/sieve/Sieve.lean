@@ -31,3 +31,4 @@ import Sieve.PrivatePowers
 import Sieve.DyadicSupport
 import Sieve.WavePowers
 import Sieve.WaveQuarter
+import Sieve.PrimeReuse

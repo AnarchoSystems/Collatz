@@ -260,6 +260,10 @@ and no upper bound conflicting with this supply is known.
 
 ## Prime powers in an odd run
 
+See also [exact prime reuse between odd phases](PRIME_REUSE.md). It
+keeps the fixed additive correction for arbitrary finite odd-phase
+chains and records the resulting divisor constraints.
+
 R27. [WavePowers.lean](../optional/sieve/Sieve/WavePowers.lean) works
 without abc. If x+1 = 2^k m with k ≥ 2, the k+1 values from x through
 the endpoint of the k odd steps have at least ⌈k/6⌉ distinct prime
