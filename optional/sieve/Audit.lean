@@ -208,3 +208,10 @@ import Sieve
 #print axioms Collatz.Survivors.exclude
 #print axioms Collatz.Survivors.extensions
 #print axioms Collatz.Survivors.controls
+#print axioms Collatz.PowerSpacing.gain
+#print axioms Collatz.PowerSpacing.surplus
+#print axioms Collatz.PowerSpacing.doubling
+#print axioms Collatz.PowerSpacing.growth
+#print axioms Collatz.PowerSpacing.drop_or_height
+#print axioms Collatz.PowerSpacing.finite
+#print axioms Collatz.PowerSpacing.concrete

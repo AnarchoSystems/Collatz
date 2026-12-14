@@ -289,6 +289,8 @@ This test controls finite pieces and does not settle either kind of
 counterexample. The earlier unsigned change code still has a distinct
 use because a change alone does not specify which direction was taken.
 
+See [two-sided spacing](PowerSpacing.md) for a finite bound on the time until a large drop or a prescribed height.
+
 ## Counting upward crossings
 
 [Crossings.lean](Crossings.lean) starts a trajectory at m>0, with
