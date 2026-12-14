@@ -38,6 +38,8 @@ the [uniform expansion condition](CENTERED.md).
 
 ## Cycles
 
+[Small combinations of block weights](WeightRelations.md) constrain the boundary period P/gcd(P,n) for a fixed number of words with nearby weights, in arbitrary order.
+
 For a cycle of least period t starting below 2^h, the windows wrap
 around and `Factors.cycle` yields p(h+b) ≥ min(t,a+b+1).
 The next test is to control the minimum via the power gap 2^t−3^o.

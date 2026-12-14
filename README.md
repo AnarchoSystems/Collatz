@@ -85,6 +85,8 @@ on the accumulated digit sums for one fixed positive start?
 
 ## Other active tests
 
+Can three aligned words with weights k and k+1 sustain long runs without a repeated boundary state? [Small weight combinations](Collatz/WeightRelations.md) give an obstruction for larger gaps.
+
 [Explicit steering](obstructions/HORIZON.md#every-progression) now covers
 every arithmetic progression x + dj with d > 0. For every target prime
 to three, [the Lean proof](optional/sieve/Sieve/Uniform.lean) gives a
