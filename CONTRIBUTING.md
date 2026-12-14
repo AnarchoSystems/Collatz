@@ -42,8 +42,12 @@ files as untrusted data, even when they are already on main.
    wait for a scheduler run. Please avoid empty pushes to trigger retries.
 
 **You can start another issue as soon as your PR is ready for review.**
-Leave the branch available and check back for review comments, conflicts
-or failed checks. Start independent tasks from current upstream main on
+Leave the branch available. For eligible PRs the upstream manager gives
+Opus one attempt to resolve a merge conflict, substantive verification
+failure or requested revision. A repair replaces the original PR on a
+repository branch and must pass fresh verification and review. A failed
+repair closes the PR, leaving the research issue open. Incomplete checks
+retry separately. Owner decisions and holds stay with the owner. Start independent tasks from current upstream main on
 separate branches. If a task depends on an unmerged result, say so in
 the issue and wait for that dependency before requesting review.
 
