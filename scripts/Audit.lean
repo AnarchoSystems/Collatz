@@ -1,4 +1,3 @@
-import Collatz.polymaps.RunEntry
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -564,10 +563,3 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
-#print axioms Collatz.Polymaps.RunEntry.run_pos
-#print axioms Collatz.Polymaps.RunEntry.progress
-#print axioms Collatz.Polymaps.RunEntry.cost_formula
-#print axioms Collatz.Polymaps.RunEntry.entry
-#print axioms Collatz.Polymaps.RunEntry.from_zero
-#print axioms Collatz.Polymaps.RunEntry.first_four
-#print axioms Collatz.Polymaps.RunEntry.first_sixteen

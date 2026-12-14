@@ -22,3 +22,21 @@ before reserving any code positions. Earlier entry at a reserved
 position can only shorten the wait. Ordinary, mirror and +5 parity
 streams all qualify. The bound gives no distinction between their
 cycles or escape behavior, and concerns this particular selection rule.
+
+## Reproducing the axiom checks
+
+After building, run this standalone audit from the repository root.
+The shared audit is append-only and its import header is closed.
+
+```sh
+lake env lean --stdin <<'LEAN'
+import Collatz.polymaps.RunEntry
+#print axioms Collatz.Polymaps.RunEntry.run_pos
+#print axioms Collatz.Polymaps.RunEntry.progress
+#print axioms Collatz.Polymaps.RunEntry.cost_formula
+#print axioms Collatz.Polymaps.RunEntry.entry
+#print axioms Collatz.Polymaps.RunEntry.from_zero
+#print axioms Collatz.Polymaps.RunEntry.first_four
+#print axioms Collatz.Polymaps.RunEntry.first_sixteen
+LEAN
+```
