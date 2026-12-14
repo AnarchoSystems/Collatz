@@ -1,12 +1,9 @@
 name: lean compiles
 
-# Status reporting only: this runs the PR's own copy of the workflow with a
-# read-only token, so it is not trusted for merging. Merge authorization is
-# the `gate` status from verify.yml, which runs from main.
+# Post-merge reporting only. PRs use verify.yml dispatched from main.
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 
 permissions:

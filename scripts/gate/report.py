@@ -136,8 +136,12 @@ def main():
         if os.environ.get("CHECK") != "success" or os.environ.get("BUILD") != "success":
             result = None
         return publish_main(gh, head, result)
-    state, desc, labels, notes, owner = decide(load("POLICY"), result, os.environ.get("BUILD"),
-                                               os.environ.get("CHECK"))
+    policy = load("POLICY")
+    if policy and policy.get("verdict") == "pass" and os.environ.get("INVENTORY") != "success":
+        policy = {"verdict": "reject", "reject": [
+            "The independent Lean inventory failed. Check the inventory job for unsupported commands, "
+            "audit edits or parser errors. Revise the contribution or request owner review."]}
+    state, desc, labels, notes, owner = decide(policy, result, os.environ.get("BUILD"), os.environ.get("CHECK"))
     print(json.dumps({"state": state, "description": desc, "labels": labels}))
     post_pr(gh, int(pr), head, base, state, desc, labels, notes, owner, os.environ["RUN_URL"])
     return 0

@@ -9,11 +9,13 @@ name: manager (scheduler and merge)
 #   * merges at most one fully authorized PR, after revalidating everything.
 # Runs are serialized by the concurrency group, so merges never race each other.
 on:
+  push:
+    branches: [main]
   workflow_run:
     workflows: ["lean compiles", "verify", "manager review"]
     types: [completed]
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "2-59/5 * * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -24,7 +26,9 @@ concurrency:
 
 jobs:
   plan:
-    if: github.repository == 'AnarchoSystems/Collatz'
+    env:
+      MANAGER_AUTOMERGE: ${{ vars.MANAGER_AUTOMERGE || 'true' }}
+    if: github.repository == 'AnarchoSystems/Collatz' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -97,6 +101,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ needs.plan.outputs.merge_pr }}
           HEAD_SHA: ${{ needs.plan.outputs.merge_head }}
-          # Off unless the owner sets the repository variable to exactly "true".
-          MANAGER_AUTOMERGE: ${{ vars.MANAGER_AUTOMERGE }}
+          # Owner can pause merging with MANAGER_AUTOMERGE=false.
+          MANAGER_AUTOMERGE: ${{ vars.MANAGER_AUTOMERGE || 'true' }}
         run: python3 -I scripts/gate/manager.py merge "$PR" "$HEAD_SHA"
