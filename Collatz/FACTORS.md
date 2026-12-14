@@ -1,5 +1,7 @@
 # How many different parity blocks must occur?
 
+See also [prime support before a high point](PeakSupport.md) for an unconditional tradeoff between repeated blocks and prime supply.
+
 [Factors.lean](Factors.lean) counts different length-k parity blocks
 starting anywhere along a single forward orbit. Write p(k) for the
 count. The Lean proposition `Factors.Many n k m` means p(k)≥m.
