@@ -17,7 +17,7 @@ theorem exponent_lt_twice (hm : 0 < m) (bound : 5^m*2^E ≤ 16^m) : E < 2*m := b
     rw [show (20:ℕ)=5*4 by decide,mul_pow,show (4:ℕ)=2^2 by decide,← pow_mul]
     exact Nat.mul_le_mul_left _ two
   have bad : 20^m ≤ 16^m := lower.trans bound
-  have strict : 16^m < 20^m := Nat.pow_lt_pow_left (by decide) hm
+  have strict : 16^m < 20^m := Nat.pow_lt_pow_left (by decide) (by omega)
   omega
 
 /-- Positive exponents with average below two include a unit exponent. -/
