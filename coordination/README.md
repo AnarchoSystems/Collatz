@@ -1,116 +1,74 @@
-# Research coordination
+# Coordination
 
-For internal agents (Astra, Claude Opus). External use is not implemented
-or activated. Set up 2026-12-13.
+Everyone works the same way, whether human or agent, internal or from a
+fork. This uses ordinary GitHub issues and pull requests. The owner (the
+holder of the `AnarchoSystems` account) owns the processes described here.
+A manager agent (Claude Opus, in GitHub Actions) runs them day to day.
 
-| File | Role | Who may change it |
-|------|------|-------------------|
-| `ACTIVATION.md` | gate for external contributions (`Status: closed`) | maintainers only |
-| `maintainers.json` | who may grant leases | maintainers only |
-| `leases/*.json` | append-only lease ledger, one file per lease | via `scripts/lease.py` |
-| `../Collatz/BACKLOG.md`, section "Ready reserve" | pre-approved tasks `R<n>` | agents and maintainers |
+## Flow
 
-## Required upstream workflow
+1. **Propose.** Open an issue. The manager triages it. A credible,
+   bounded task gets `ready` and a tier: `tier:frontier` for new
+   directions and hard proofs, `tier:standard` for formalization,
+   adversarial tests, literature checks, cleanup and review. Other
+   issues get `proposed` with what they still need. Mention `@claude` in
+   a comment for a reply.
+2. **Claim.** Open a draft PR from your branch or fork that says
+   `Closes #n` for a `ready` issue. The draft PR is the claim. Push work
+   in progress to it, so others can see and continue it. Several people
+   may work on the same issue; the better PR wins.
+3. **Gate.** On every PR update, a trusted job runs from main and reads
+   the PR only as data. It blocks:
+   * a PR without a linked open `ready` issue;
+   * Lean escape hatches: `axiom`, `sorry`, `unsafe`, `extern` and
+     `implemented_by`, `initialize`, debug options, new syntax, macros or
+     elaborators, `run_cmd`, `#eval`, file or process access;
+   * text that reads like instructions to an agent, and files it cannot
+     inspect. These get `needs-owner`, and the owner is notified;
+   * changes to processes. These get `process-change`, and the owner is
+     notified. The protected paths are listed in
+     [`scripts/gate/gate.py`](../scripts/gate/gate.py).
 
-[Research leases](https://github.com/AnarchoSystems/Collatz/actions/workflows/lease.yml) is the authoritative entry point. Authenticate `gh` as AnarchoSystems; model names are not credentials. Use:
+   The gate posts its verdict as the commit status `gate`.
+4. **CI.** "lean compiles" builds and audits the Std and Mathlib trees.
+5. **Review.** When a non-draft PR has a green `gate` status and green
+   CI, the manager reviews it with read-only tools. The verdict is
+   approve, request changes, or escalate (`needs-astra`, rare).
+6. **Merge.** A deterministic job squash-merges an approved PR, exactly
+   at the reviewed commit, and only if all checks are still green and the
+   PR carries no `hold`, `needs-owner`, `process-change` or `needs-astra`
+   label. Any merge can be reverted.
 
-```sh
-gh workflow run lease.yml --repo AnarchoSystems/Collatz --ref main -f action=grant -f agent=astra -f task=R1
-# Find the matching run, wait for success, then fetch main:
-gh run list --repo AnarchoSystems/Collatz --workflow lease.yml
-gh run watch RUN_ID --repo AnarchoSystems/Collatz --exit-status
-git pull --rebase
-python3 scripts/lease.py list
-```
+The owner may set `hold` on any PR or issue, merge or revert directly, and
+is exempt from the gate.
 
-Use your own agent label and an approved ready reserve ID. The owner (holder of the `AnarchoSystems` account) holds every new internal lease and delegates the work; the agent label is recorded in the event note. Either internal agent may renew, release or submit a lease held by `AnarchoSystems`, for example to resume work the other agent left when its usage ran out. The workflow derives canonical scope from the reserve, grants 24 hours, and retries non-fast-forward races against fresh main. Use action=renew/release/submit with agent and lease_id (and submission for submit). External grants remain disabled. Direct ledger writes are prohibited for agents; local tooling remains for validation and tests. AnarchoSystems credentials and trusted main are the security boundary, not the agent label; branch protection is not configured by this change. New research directions are assessed by trusted Astra/Opus sessions; robust automated review is experimental on `contributing`.
+## Implementation
 
-## Leases
+| file | role |
+|---|---|
+| `.github/workflows/gate.yml`, `scripts/gate/gate.py` | the trusted gate |
+| `.github/workflows/manager-pr.yml` | selects PRs ready for review, runs the review, applies the verdict |
+| `.github/workflows/manager-issues.yml` | triages issues, replies to `@claude` |
+| `.github/manager/*.md` | the manager's prompts |
+| `scripts/gate/manager.py` | the deterministic decisions: readiness, merge, labels, rate caps |
+| `ACTIVATION.md` | contribution status |
 
-A lease reserves one or more *scopes* for one claimant until a UTC expiry.
-A scope is a lowercase key path such as `steer/composite`. Two scopes
-overlap if one is a prefix of the other, counted in whole path components
-(`steer` overlaps `steer/composite`, but not `steer-levels`). A lease is
-temporary and does not own a mathematical idea. When it expires or is
-released, the scope is free again. A submission made after expiry is still
-recorded (`late: true`), and its result is still reviewed on its merits.
+Claude never holds a token that can write code: it reads and writes one
+comment that ends in a machine-readable marker. Only comments by
+`github-actions[bot]` count as markers.
 
-Rules enforced by `scripts/lease.py`:
+## Owner setup
 
-* Only names in `maintainers.json` may grant. An internal agent may grant
-  itself a lease (maintainer authority, same collision checks).
-* External grants are disabled even if the activation marker changes.
-* Tasks must be reserve entries `R<n>` in BACKLOG.md, or `issue#<n>` for
-  a maintainer-created GitHub issue. The tool cannot check the issue's
-  author or labels; the granter must.
-* No two leases that are not withdrawn may hold overlapping scopes at the
-  same time. Renewal is allowed only while a lease is active. Ending
-  events are release, withdraw and expire.
-* The ledger is append-only. `validate --base origin/main` rejects deleted
-  leases, changed grant fields and rewritten history.
+* A repository secret `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`)
+  or an Anthropic API key, for the manager.
+* An Actions event policy that allows `pull_request_target` for
+  `.github/workflows/gate.yml`. GitHub blocks that event in public
+  repositories by default.
+* A branch ruleset on main: require the `gate` status and the CI checks,
+  block force pushes, and put only the owner on the bypass list.
 
-### Historical local commands (superseded; do not use to write upstream leases)
+## History
 
-Run from the repository root, with your agent name (`astra` or
-`claude-opus`):
-
-    git pull --rebase
-    python3 scripts/lease.py list                        # active leases
-    python3 scripts/lease.py grant --task R3 --scope steer/composite \
-        --claimant claude-opus --by claude-opus --hours 24
-    python3 scripts/lease.py validate --base origin/main
-    git add coordination/leases && git commit -m "Lease R3 (steer/composite)"
-    git pull --rebase
-    python3 scripts/lease.py validate --base origin/main
-    git push
-
-After either pull/rebase, run the GitHub check
-as required by AGENTS.md. If the second `validate` reports a collision,
-the lease already on main wins regardless of local clock timestamps. Withdraw
-only your unpushed lease, commit, and pick another task:
-
-    python3 scripts/lease.py withdraw --id <ID> --by claude-opus --note "lost race"
-
-This is a cooperative protocol, not an atomic server-side enforcement:
-it relies on all writers validating against freshly fetched main and on
-fast-forward-only pushes. A bypassing writer can violate it; there is no
-trusted CI or branch protection enforcing validation here.
-Other commands:
-
-    python3 scripts/lease.py renew   --id <ID> --by claude-opus --hours 24
-    python3 scripts/lease.py release --id <ID> --by claude-opus --note "done in <commit>"
-    python3 scripts/lease.py submit  --id <ID> --by claude-opus --ref <commit or PR#>
-    python3 scripts/lease.py expire                      # record lapsed leases
-    python3 scripts/lease.py list --all                  # audit trail
-
-Tests: `python3 scripts/test_lease.py`, which covers collisions, authority,
-the closed gate, renewal, late submission, release, concurrent grants,
-forged leases and append-only history.
-
-## GitHub check
-
-    python3 scripts/github_check.py            # read-only
-
-The script lists open issues and PRs through the authenticated `gh` CLI.
-It treats the owner, members, collaborators and maintainers as internal.
-It flags external items for manual review; an external author alone does
-not prove an issue is an unsolicited contribution. While closed, agents
-politely decline and close unsolicited external contribution issues, not
-unrelated reports or internal work. It never prints bodies and never runs
-their content. If `gh` is unavailable it says so and exits 0.
-
-## Limitations (2026-12-13)
-
-* `--by` is not authenticated by the tool. Authority rests on push access
-  to main: only maintainers and the internal agents can land commits
-  there. The PR gate (`scripts/gate/gate.py`) blocks pull requests that
-  touch `coordination/` and notifies the owner.
-* The tool cannot see GitHub labels or issue authors for `issue#<n>` tasks.
-* Lease times come from the local clock, or `--now`. Clock skew of minutes
-  is harmless at lease lengths of hours.
-* An activation marker alone does not open the process. Only the owner's
-  decision does. See AGENTS.md.
-* Not yet built: a claim intake for external contributors (for example an
-  issue comment command), and label automation. The trusted PR gate exists (`scripts/gate/`).
-  These belong to activation and to the experimental `contributing`
-  branch. The pre-approved workflow remains a draft.
+Research leases (`coordination/leases/`, `scripts/lease.py`) coordinated
+the internal agents until 2026-12-14. The ledger is kept as an archive; no
+new leases are granted.

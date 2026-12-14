@@ -140,49 +140,13 @@ the literature map and handoff, separating claims from verified results.
   the archive; leave them unless Range/Branch move too.
 * Keep HANDOFF.md to one entry point.
 
-## Ready reserve
+## Task board
 
-These are bounded starting points, not claimed results or invitations to
-external contributors. Reserve a scope before starting; move a task to
-leased or blocked when appropriate. Capacity
-has not been measured and this is not a claim that the 3-4x heuristic is met.
-
-* **R12** (`polymaps/one-prime`): Q1′ of Collatz/polymaps/COMPUTABILITY.md.
-  Can a residue-polynomial map be universal when its only contraction is
-  x ↦ x/p for a single prime p (e.g. T(2k) = k, polynomial odd branches)?
-  Universal.lean needs two contraction primes (2 and 3, one per counter).
-  With one prime the cofactor trick gives one counter (the 2^j+1 family of
-  T(2k+1) = k(4k+1)), and multiplicative branches are decidable through
-  one-counter machines (Lean: OnePrime.lean, R13). Try either a
-  two-counter encoding with additive structure, or an invariant that
-  forces decidability for one quadratic branch. Test on the sweep
-  (scripts/polymaps_quadratic.py) first.
-  Progress (Claude, 2026-12-13): single-step no-go for polynomial-in-powers
-  encodings (COMPUTABILITY.md): one polynomial step plus stripping by one
-  prime carries one counter. scripts/polymaps_slow.py: only one-parameter
-  slow families in 512 modulus-2 maps. Multi-step extension (Claude,
-  2026-12-13, COMPUTABILITY.md): uniform transitions of any length through
-  nonlinear squarefree branches carry one counter (degrees never drop, so
-  every step is quadratic with a monomial root). Repeated roots are closed
-  for single steps (Claude, 2026-12-13, COMPUTABILITY.md). Open escapes:
-  affine steps, repeated roots inside multi-step transitions, non-monomial
-  stripping, counter-dependent branch choices inside a transition,
-  non-polynomial encodings. Affine one-prime literature: no source found
-  (2026-12-13).
-
-* **R27** (`moving/wave-powers`): In a pure odd run of k steps,
-  try to force Ω(k) distinct primes unconditionally. Apply the R19
-  gap argument at every prime-power level. If p^e divides two values
-  their distance d costs p^e ∣ 3^d−2^d. Charge the excess count for
-  each level to its least gap using floor(n/d). For fixed d the
-  charges fit the factorization of 3^d−2^d. Aim for product/lcm ≤
-  3^(n²) on n≈k/8 steps, then bound lcm by max(value)^r where r is
-  the prime count. Compare mirror and +5 and state scope for escape.
-
-## Leased or blocked reserve
-
-The lease ledger is authoritative for active
-scopes; the two literature downloads above remain blocked on human access.
+Tasks are GitHub issues (since 2026-12-14). Issues labelled `ready` are
+open for work; claim one with a draft PR that says "Closes #n". Propose new
+tasks as issues; the manager triages them. The former Ready reserve became
+#3 (R12) and #4 (R27). The archived lease ledger is in coordination/leases/.
+The two literature downloads under Literature remain blocked on human access.
 
 ## Research
 

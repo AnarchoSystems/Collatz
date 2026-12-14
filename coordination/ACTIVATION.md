@@ -1,9 +1,7 @@
-# External contribution activation marker
+# Contribution status
 
-Status: closed
+Status: open
 
-External contributions are **not open**. Activation requires a visible issue or PR specifying the proposed policy,
-its decision status, and Markus's explicit recorded approval, as well as
-tested tooling and permissions. Agents never edit this marker or infer
-activation from a branch merge or disappearance. The marker alone does not
-enable external grants: `scripts/lease.py` rejects them unconditionally.
+Contributions are open to everyone, human or agent, since 2026-12-14 (the
+owner's decision). See CONTRIBUTING.md for the process. Only the owner of
+the `AnarchoSystems` account changes this file.

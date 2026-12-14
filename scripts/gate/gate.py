@@ -9,7 +9,8 @@ body, author). Verdicts:
 * needs-owner: added text reads like instructions to an agent, or a change
   cannot be inspected (binary or oversized patch). Blocked and the owner is
   notified.
-* blocked: a Lean escape hatch was added. The author can fix it.
+* blocked: a Lean escape hatch was added, or the PR does not link an open
+  issue labelled `ready` (the claim). The author can fix it.
 
 The owner account is exempt; its PRs pass with a note.
 """
@@ -28,7 +29,7 @@ PROTECTED = [
     ".github/*", ".github/**",
     "scripts/gate/**", "scripts/review/**",
     "scripts/check_axiom_output.py", "scripts/badge.py", "scripts/Audit.lean",
-    "scripts/lease.py", "scripts/lease_request.py", "scripts/test_lease.py",
+    "scripts/lease.py", "scripts/test_lease.py",
     "scripts/github_check.py", "scripts/a5check.py", "scripts/check-sieve.sh",
     "check.sh", "lean-toolchain", "lakefile.*", "lake-manifest.json",
     "optional/*/lean-toolchain", "optional/*/lakefile.*", "optional/*/lake-manifest.json",
@@ -121,9 +122,27 @@ def lean_added_code(patch):
             yield line[1:], code
 
 
-def evaluate(author, title, body, files):
-    """Return (verdict, findings). verdict in pass | blocked | needs-owner | process-change."""
+CLOSING = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+#(\d+)\b", re.I)
+
+
+def linked_issues(body):
+    return sorted({int(n) for n in CLOSING.findall(body or "")})
+
+
+def evaluate(author, title, body, files, linked=None):
+    """Return (verdict, findings). verdict in pass | blocked | needs-owner | process-change.
+
+    linked: {issue number: {"state": ..., "labels": [...], "pull_request": bool}} for
+    the issues the PR body closes; None skips the claim check (tests of other rules)."""
     findings = {"process-change": [], "needs-owner": [], "blocked": []}
+    if linked is not None:
+        claims = [n for n, info in linked.items()
+                  if info.get("state") == "open" and not info.get("pull_request")
+                  and "ready" in info.get("labels", [])]
+        if not claims:
+            findings["blocked"].append(
+                "the PR body must link an open issue labelled `ready`, e.g. `Closes #12` "
+                "(open or discuss an issue first; the manager marks it ready)")
     for name in ("title", "body"):
         text = title if name == "title" else (body or "")
         for line in text.splitlines():
@@ -183,6 +202,15 @@ def main():
     repo = os.environ["GITHUB_REPOSITORY"]
     number = pr["number"]
     author = pr["user"]["login"]
+    body = pr.get("body") or ""
+    linked = {}
+    for n in linked_issues(body)[:10]:
+        try:
+            info = json.loads(gh("api", f"repos/{repo}/issues/{n}", "--jq",
+                                 "{state, labels: [.labels[].name], pull_request: (.pull_request != null)}"))
+        except SystemExit:
+            continue
+        linked[n] = info
     raw = gh("api", "--paginate", f"repos/{repo}/pulls/{number}/files?per_page=100",
              "--jq", ".[] | {filename, previous_filename, status, changes, patch}")
     files = [json.loads(line) for line in raw.splitlines() if line.strip()]
@@ -190,13 +218,18 @@ def main():
         verdict, findings = "needs-owner", {"process-change": [], "blocked": [],
                                             "needs-owner": ["too many files to inspect"]}
     else:
-        verdict, findings = evaluate(author, pr.get("title") or "", pr.get("body") or "", files)
+        verdict, findings = evaluate(author, pr.get("title") or "", body, files, linked)
     text = report(verdict, findings, author)
     print(text)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a") as fh:
             fh.write(text + "\n")
+    # The verdict as a commit status on the PR head: the check the ruleset
+    # requires and the manager reads. Only this trusted job writes it.
+    state = "success" if verdict == "pass" else "failure"
+    gh("api", f"repos/{repo}/statuses/{pr['head']['sha']}", "-f", f"state={state}",
+       "-f", "context=gate", "-f", f"description=gate: {verdict}"[:140])
     if verdict in ("process-change", "needs-owner"):
         labels = json.loads(gh("api", f"repos/{repo}/issues/{number}/labels", "--jq", "[.[].name]"))
         if verdict not in labels:
