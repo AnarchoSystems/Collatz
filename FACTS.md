@@ -14,6 +14,9 @@ Prior work on proof strategies is in [obstructions/LITERATURE.md](obstructions/L
   repository uses T (`Core.step`). Syracuse map: odd n ↦ odd part of 3n+1.
 * Stopping time: least i with T^i(n) < n. Total stopping time: least k
   with the orbit at 1. [W]
+* To convert a total stopping time from C to T, subtract the number of
+  odd steps. Each odd step of T combines the odd step of C with the
+  following halving. For 27 this gives 111 − 41 = 70 steps of T.
 * Parity vectors: the first k parities of T on n depend only on n mod 2^k,
   and every vector of length k occurs exactly once (Terras 1976, Everett
   1977, Lagarias 1985). [W] In Lean: `Progressions`, `Core` sieve.
