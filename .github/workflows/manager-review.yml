@@ -100,6 +100,7 @@ jobs:
 
   record:
     needs: [prepare, review]
+    if: always() && !cancelled() && needs.prepare.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -114,6 +115,7 @@ jobs:
           persist-credentials: false
       - env:
           GH_TOKEN: ${{ github.token }}
+          MODEL_RESULT: ${{ needs.review.result }}
           OUTPUT: ${{ needs.review.outputs.verdict }}
           PR: ${{ inputs.pr }}
           HEAD_SHA: ${{ inputs.head }}

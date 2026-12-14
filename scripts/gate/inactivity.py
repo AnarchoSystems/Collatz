@@ -11,7 +11,7 @@ IDLE = dt.timedelta(hours=24)
 GRACE = dt.timedelta(hours=24)
 MAX_ACTIONS = 10
 MARKER = "<!-- collatz-inactivity-v1 -->"
-EXEMPT = ISSUE_BLOCKING | {"keep-open", "security"}
+EXEMPT = ISSUE_BLOCKING | {"keep-open", "security", "triage-retry"}
 
 
 def claims(gh):

@@ -27,6 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ghapi  # noqa: E402
+import retry  # noqa: E402
 from ghapi import BOT, OWNER, sanitize  # noqa: E402
 
 HEX = re.compile(r"[0-9a-f]{40}")
@@ -43,14 +44,10 @@ REVIEW_WF = ".github/workflows/manager-review.yml"
 MAX_OPEN_PRS = 50
 MAX_VERIFY_PER_PR_DAY = 8
 MAX_VERIFY_DAY = 300
-MAX_REVIEWS_PER_PR_DAY = 3
-MAX_REVIEWS_DAY = 150
-MAX_MERGES_DAY = 100
+MAX_MERGES_DAY = 5000
+MAX_AUTHOR_MERGES = 100
 MAX_UPDATES_PER_PR_DAY = 3
 MAX_DIFF_REVIEW = 45_000
-MAX_ISSUE_RUNS_DAY = 150
-MAX_ISSUE_RUNS_AUTHOR_DAY = 6
-MAX_ISSUE_RUNS_ISSUE_DAY = 8
 CONTEXT_FILES = ["AGENTS.md", "README.md", "Collatz/STRATEGY.md", "obstructions/README.md",
                  "obstructions/LITERATURE.md", "CONTRIBUTING.md"]
 
@@ -166,10 +163,24 @@ def runs(gh, workflow, since):
 def merges_today(gh):
     # Direct maintenance commits and commits inside a PR are not merges.
     since = day_ago()
-    closed = gh.paged(gh.r("pulls?state=closed&base=main&sort=updated&direction=desc"), limit=500)
-    if len(closed) == 500 and ts(closed[-1]["updated_at"]) >= since:
-        return MAX_MERGES_DAY  # cannot establish coverage of the entire window
-    return sum(pr["merged_at"] is not None and ts(pr["merged_at"]) >= since for pr in closed)
+    counts = {}
+    total = 0
+    for page in range(1, 101):
+        batch = gh.get(gh.r("pulls?state=closed&base=main&sort=updated&direction=desc"
+                            f"&per_page=100&page={page}"))
+        for pr in batch:
+            if pr["merged_at"] is not None and ts(pr["merged_at"]) >= since:
+                key = pr["user"]["login"].casefold()
+                counts[key] = counts.get(key, 0) + 1
+                total += 1
+        if total >= MAX_MERGES_DAY or len(batch) < 100 or ts(batch[-1]["updated_at"]) < since:
+            return total, counts
+    return MAX_MERGES_DAY, counts  # incomplete window
+
+
+def at_limit(usage, pr):
+    total, counts = usage
+    return total >= MAX_MERGES_DAY or counts.get(pr["user"]["login"].casefold(), 0) >= MAX_AUTHOR_MERGES
 
 
 # ---------------------------------------------------------------- planning
@@ -182,6 +193,7 @@ def plan(gh):
     out = {"base": base, "verify": [], "update": [], "carry": [], "review": None, "merge": None, "notes": []}
     pending_titles = {r.get("display_title") for r in mruns if r.get("status") != "completed"}
     prs = gh.paged(gh.r("pulls?state=open&sort=created&direction=asc"), limit=MAX_OPEN_PRS)
+    usage = None
     for pr in prs:
         n, head = pr["number"], pr["head"]["sha"]
         labels = {l["name"] for l in pr.get("labels", [])}
@@ -221,20 +233,32 @@ def plan(gh):
             if carried:
                 verdict = carried["verdict"]
             elif out["review"] is None:
-                out["review"] = {"pr": n, "head": head, "base": base, "patch": patch}
+                _, ready = retry.review_state(statuses(gh, head, "manager-retry"), patch, now())
+                if ready:
+                    out["review"] = {"pr": n, "head": head, "base": base, "patch": patch}
+                else:
+                    out["notes"].append(f"#{n}: model retry cooling down")
         if verdict == "approve" and out["merge"] is None:
             if "manager-approved" in labels and os.environ.get("MANAGER_AUTOMERGE") != "true":
                 continue
-            out["merge"] = {"pr": n, "head": head}
+            if usage is None:
+                usage = merges_today(gh)
+            if not at_limit(usage, pr):
+                out["merge"] = {"pr": n, "head": head}
     if out["review"]:
         mr = runs(gh, "manager-review.yml", since)
-        reviews_today = len(mr)
-        per = sum(1 for r in mr if r.get("display_title", "").startswith(f"manager review #{out['review']['pr']} "))
         if any(r.get("status") != "completed" for r in mr):
-            out["review"] = None   # one review at a time
-        if out["review"] and (reviews_today >= MAX_REVIEWS_DAY or per >= MAX_REVIEWS_PER_PR_DAY):
-            out["notes"].append("review cap reached")
             out["review"] = None
+    queued = gh.paged(gh.r(f"issues?state=open&labels={retry.LABEL}&sort=updated&direction=asc"), limit=100)
+    for it in queued:
+        try:
+            ready = retry.issue_due(gh, it, now())
+        except (ValueError, ghapi.APIError):
+            out["notes"].append(f"#{it['number']}: could not validate retry state")
+            continue
+        if ready:
+            out["triage"] = it["number"]
+            break
     return out
 
 
@@ -274,6 +298,9 @@ def kick(gh, p):
     if updated:
         # GITHUB_TOKEN branch updates may emit no further Actions events.
         gh.request("POST", gh.r("actions/workflows/manager-pr.yml/dispatches"), {"ref": "main"})
+    if p.get("triage"):
+        gh.request("POST", gh.r("actions/workflows/manager-issues.yml/dispatches"),
+                   {"ref": "main", "inputs": {"number": str(p["triage"])}})
     if p.get("review"):
         r = p["review"]
         gh.request("POST", gh.r("actions/workflows/manager-review.yml/dispatches"),
@@ -352,7 +379,8 @@ def git(gitdir, *args):
 
 def prepare_review(gh, n, head, gitdir, outdir, root="."):
     pr = gh.get(gh.r(f"pulls/{n}"))
-    if pr["head"]["sha"] != head:
+    if (pr["state"] != "open" or {l["name"] for l in pr["labels"]} & BLOCKING
+            or pr["head"]["sha"] != head):
         raise SystemExit("head moved; not reviewing")
     base = main_sha(gh)
     patch = valid_gate(gh, n, head, base)
@@ -361,6 +389,8 @@ def prepare_review(gh, n, head, gitdir, outdir, root="."):
     if not linked_issue_ok(gh, pr)[0] or pr["base"]["ref"] != "main" or pr["draft"]:
         raise SystemExit("PR no longer eligible")
     patch = review_key(pr, patch)
+    if not retry.review_state(statuses(gh, head, "manager-retry"), patch, now())[1]:
+        raise SystemExit("review retry not due")
     diff = git(gitdir, "diff", "--no-ext-diff", "--no-textconv", base, head)
     if len(diff.encode()) > MAX_DIFF_REVIEW:
         gh.request("POST", gh.r(f"issues/{n}/labels"), {"labels": ["needs-owner"]})
@@ -467,7 +497,7 @@ def authorize(gh, n, head):
             v = (carry_source(gh, n, head, patch) or {}).get("verdict")
         if v != "approve":
             reasons.append("no manager approval for this patch")
-    if merges_today(gh) >= MAX_MERGES_DAY:
+    if at_limit(merges_today(gh), pr):
         reasons.append("daily merge cap reached")
     return not reasons, reasons, base
 
@@ -518,25 +548,15 @@ def merge(gh, n, head, enabled):
 # ---------------------------------------------------------------- issues
 
 def issue_cap(gh, n, author):
-    since = day_ago()
-    rs = [r for r in runs(gh, "manager-issues.yml", since)
-          if str(r["id"]) != os.environ.get("GITHUB_RUN_ID") and r.get("conclusion") != "skipped"]
-    if sum(r.get("display_title", "").startswith(f"triage #{n} by ") for r in rs) >= MAX_ISSUE_RUNS_ISSUE_DAY:
-        return False, "per-issue attempt cap"
-    if len(rs) >= MAX_ISSUE_RUNS_DAY:
-        return False, "global daily cap"
-    if sum(1 for r in rs if (r.get("triggering_actor") or {}).get("login") == author) >= MAX_ISSUE_RUNS_AUTHOR_DAY:
-        return False, "per-author daily cap"
-    notes = [c for c in gh.paged(gh.r(f"issues/{n}/comments"), limit=300)
-             if c["user"]["login"] == BOT and "<!-- manager-issue-note -->" in (c.get("body") or "")
-             and ts(c["created_at"]) > since]
-    if len(notes) >= MAX_ISSUE_RUNS_ISSUE_DAY:
-        return False, "per-issue daily cap"
-    return True, ""
+    return retry.author_limit(gh, author, day_ago(), os.environ.get("GITHUB_RUN_ID"))
 
 
 def prepare_issue(gh, n, outdir, root=".", event="issues"):
     it = gh.get(gh.r(f"issues/{n}"))
+    if event == "workflow_dispatch":
+        event = retry.issue_due(gh, it, now())
+        if not event:
+            raise SystemExit("triage retry no longer eligible")
     cs = gh.paged(gh.r(f"issues/{n}/comments"), limit=100)[-40:]
     conv = "\n\n".join(f"comment by {c['user']['login']}:\n{c.get('body') or ''}" for c in cs)
     others = gh.paged(gh.r("issues?state=open&sort=created&direction=desc"), limit=100)
@@ -604,7 +624,17 @@ def main(argv):
     elif cmd == "prepare-review":
         prepare_review(gh, int(a[0]), a[1], a[2], a[3])
     elif cmd == "record-review":
-        return record_review(gh, int(a[0]), a[1], a[2], a[3], os.environ.get("OUTPUT"), run_url)
+        n, head, patch, nonce = int(a[0]), a[1], a[2], a[3]
+        raw = os.environ.get("OUTPUT") if os.environ["MODEL_RESULT"] == "success" else None
+        rc = record_review(gh, n, head, patch, nonce, raw, run_url)
+        if rc:
+            previous, _ = retry.review_state(statuses(gh, head, "manager-retry"), patch, now())
+            retry.fail_review(gh, head, patch, previous, run_url)
+        elif statuses(gh, head, "manager-retry"):
+            gh.request("POST", gh.r(f"statuses/{head}"), {
+                "context": "manager-retry", "state": "success",
+                "description": "Review completed", "target_url": run_url})
+        return rc
     elif cmd == "merge":
         return merge(gh, int(a[0]), a[1], os.environ.get("MANAGER_AUTOMERGE") == "true")
     elif cmd == "issue-cap":
@@ -614,7 +644,14 @@ def main(argv):
     elif cmd == "prepare-issue":
         prepare_issue(gh, int(a[0]), a[1], event=os.environ.get("EVENT", "issues"))
     elif cmd == "record-issue":
-        return record_issue(gh, int(a[0]), a[1], os.environ.get("OUTPUT"), run_url)
+        n = int(a[0])
+        raw = os.environ.get("OUTPUT") if os.environ["MODEL_RESULT"] == "success" else None
+        rc = record_issue(gh, n, a[1], raw, run_url)
+        if rc:
+            retry.fail_issue(gh, n, os.environ["EVENT"])
+        elif retry.LABEL in {l["name"] for l in gh.get(gh.r(f"issues/{n}"))["labels"]}:
+            retry.clear_issue(gh, n)
+        return rc
     else:
         raise SystemExit(f"unknown command {cmd}")
     return 0

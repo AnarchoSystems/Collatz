@@ -80,7 +80,8 @@ before the merge, in a serialized job:
 * Only allowlisted research paths qualify. The manager rechecks the
   comparison and strict GitHub Actions gate rule. The gate must be issued
   by the verification workflow on the exact current main commit.
-* Fewer than 100 pull requests merged into main in the last 24 hours.
+* Fewer than 5,000 PRs merged into main in the last 24 hours, with fewer
+  than 100 from the current author. Direct pushes and unmerged PRs are excluded.
 * Eligible Lean and Markdown merges run by default. Set `MANAGER_AUTOMERGE=false`
   to pause. Paused PRs get `manager-approved` after approval.
 
@@ -220,9 +221,35 @@ affected operation until capacity becomes available.
 | Operation | Repository total | Individual limit |
 |---|---:|---|
 | Verification dispatches | 300 | 8 per PR, including rechecks after main moves |
-| Model reviews | 150 | 3 per PR, one review runs at a time across the repository |
-| Merged PRs into main | 100 | Includes owner merges. Direct commits and closed, unmerged PRs do not count. |
-| Issue workflow attempts | 150 | 6 per author and 8 per issue, including failures and pending runs |
+| PR model reviews | Provider budget | One review runs at a time. No daily review count. |
+| Merged PRs into main | 5,000 | 100 per PR author, including owner merges |
+| Issue triage and `@claude` | Provider budget | 10 requests per author, rising to 100 after a merged PR into main |
+
+The author limit counts attempts, including pending and failed model calls.
+Automatic issue retries do not consume additional author slots. GitHub's
+actor-filtered history is checked before invoking the model. Incomplete
+history blocks new requests. A search result for contributor credit must
+be confirmed by the PR's live author, merge timestamp and base branch.
+Credit never affects merge checks. These are ceilings. Actions capacity,
+API quotas, strict updates to main and verification limits can bind earlier.
+
+### Retrying model failures
+
+If a model job fails, times out or returns no valid structured response,
+the recording job schedules a retry. The scheduler looks for eligible work
+after 30 minutes, then 1, 2, 4, 8, 16, 32, 64 and 128 hours, then every
+seven days. Scheduled runs can start late. Cancellation, failed preparation
+and GitHub outages can prevent recording a retry. No provider error string
+or model-generated time is trusted.
+
+A bot status on the reviewed head binds the delay to the review key.
+A different revision can be reviewed immediately. A valid verdict ends
+the attempt, including a request for changes. A delayed PR does not block
+another review. Issue retries use the `triage-retry` label and one editable
+bot note with the original event type, attempt number and GitHub update time.
+Each retry reads the current thread. A successful response clears the label.
+Closed, locked or held issues do not retry. The inactivity job exempts
+pending retries. Neither retry metadata nor contributor credit grants approval.
 
 Other limits apply independently.
 

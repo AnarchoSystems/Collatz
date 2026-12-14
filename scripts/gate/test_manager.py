@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ghapi  # noqa: E402
 import manager  # noqa: E402
 import report  # noqa: E402
+import retry
 
 REPO = "AnarchoSystems/Collatz"
 BOT = ghapi.BOT
@@ -77,6 +78,12 @@ class FakeGH:
 
     def get(self, path):
         p = path.split("?")[0].replace(f"repos/{REPO}/", "")
+        if p == "pulls" and "state=closed&base=main&sort=updated&direction=desc" in path:
+            start = (int(path.split("&page=")[1]) - 1) * 100
+            return [{"user": {"login": "astra"}, "updated_at": NOW} | pr
+                    for pr in self.closed[start:start+100]]
+        if p == "search/issues":
+            return {"incomplete_results": False, "items": [{"number": 7}] if self.pulls[7].get("merged_at") else []}
         if p == "rules/branches/main":
             return [{"type": "required_status_checks", "parameters": {
                 "strict_required_status_checks_policy": self.strict,
@@ -111,8 +118,8 @@ class FakeGH:
         m = re.fullmatch(r"commits/(\w+)/statuses", p)
         if m:
             return list(self.statuses.get(m.group(1), []))
-        if p == "pulls" and "state=closed&base=main&sort=updated&direction=desc" in path:
-            return self.closed[:limit]
+        if p == "issues" and "labels=triage-retry" in path:
+            return [x for x in self.issues.values() if any(l["name"] == retry.LABEL for l in x["labels"])]
         if p == "pulls":
             return [x for x in self.pulls.values() if x["state"] == "open"]
         m = re.fullmatch(r"pulls/(\d+)/commits", p)
@@ -309,24 +316,30 @@ class MergeTest(unittest.TestCase):
     def test_last_slot_available_after_many_merges(self):
         self.gh.closed = [{"merged_at": NOW}] * 99
         self.assertMerges()
-        self.assertEqual(manager.merges_today(self.gh), 100)
+        self.assertEqual(manager.merges_today(self.gh)[0], 100)
 
     def test_merge_cap(self):
-        self.gh.closed = [{"merged_at": NOW}] * manager.MAX_MERGES_DAY
+        self.gh.closed = [{"merged_at": NOW, "user": {"login": str(i % 80)}} for i in range(5000)]
+        self.assertMerges(False)
+        self.gh.closed.pop()
+        self.assertMerges()
+
+    def test_author_merge_cap(self):
+        self.gh.closed = [{"merged_at": NOW, "user": {"login": "Astra"}}] * 100
         self.assertMerges(False)
 
     def test_merge_window(self):
         self.gh.closed = [{"merged_at": None}, {"merged_at": "2020-01-01T00:00:00Z"}] * 30
-        self.assertEqual(manager.merges_today(self.gh), 0)
+        self.assertEqual(manager.merges_today(self.gh)[0], 0)
         self.assertMerges()
 
     def test_incomplete_merge_window(self):
-        self.gh.closed = [{"merged_at": None, "updated_at": NOW}] * 500
+        self.gh.closed = [{"merged_at": None, "updated_at": NOW}] * 10000
         self.assertMerges(False)
 
     def test_second_check_catches_head_race(self):
         orig = manager.merges_today
-        manager.merges_today = lambda gh: (gh.pulls[7]["head"].update(sha=HEAD2), 0)[1]
+        manager.merges_today = lambda gh: (gh.pulls[7]["head"].update(sha=HEAD2), (0, {}))[1]
         try:
             manager.merge(self.gh, 7, HEAD, True)
         finally:
@@ -408,25 +421,24 @@ class RecordTest(unittest.TestCase):
         added = [b["labels"] for m, p, b in self.gh.posted if p == "issues/7/labels"]
         self.assertEqual(added, [["question"]])
 
-    def test_issue_caps(self):
-        for _ in range(manager.MAX_ISSUE_RUNS_AUTHOR_DAY):
-            self.gh.add_run(".github/workflows/manager-issues.yml", "t", triggering_actor={"login": "spam"})
-        self.assertFalse(manager.issue_cap(self.gh, 3, "spam")[0])
+    def test_author_credit(self):
+        for i in range(10):
+            self.gh.add_run("manager-issues.yml", "t", triggering_actor={"login": "astra"})
+        self.assertFalse(manager.issue_cap(self.gh, 3, "astra")[0])
         self.assertTrue(manager.issue_cap(self.gh, 3, "other")[0])
-        for _ in range(manager.MAX_ISSUE_RUNS_DAY):
-            self.gh.add_run(".github/workflows/manager-issues.yml", "t")
-        self.assertFalse(manager.issue_cap(self.gh, 3, "other")[0])
+        self.gh.pulls[7]["merged_at"] = NOW
+        self.assertTrue(manager.issue_cap(self.gh, 3, "astra")[0])
+        self.gh.pulls[7]["base"]["ref"] = "topic"
+        self.assertFalse(manager.issue_cap(self.gh, 3, "astra")[0])
+        self.gh.pulls[7]["base"]["ref"] = "main"
+        for i in range(90):
+            self.gh.add_run("manager-issues.yml", "t", triggering_actor={"login": "astra"}, conclusion="failure")
+        self.assertFalse(manager.issue_cap(self.gh, 3, "astra")[0])
 
-    def test_attempts_count_even_before_success(self):
-        for i in range(manager.MAX_ISSUE_RUNS_ISSUE_DAY):
-            self.gh.add_run(".github/workflows/manager-issues.yml", "triage #3 by x",
-                            conclusion="failure" if i else None)
-        self.assertFalse(manager.issue_cap(self.gh, 3, "a")[0])
-
-    def test_issue_cap_per_issue(self):
-        self.gh.comments[3] = [{"user": {"login": BOT}, "body": "x <!-- manager-issue-note -->",
-                                "created_at": NOW}] * manager.MAX_ISSUE_RUNS_ISSUE_DAY
-        self.assertFalse(manager.issue_cap(self.gh, 3, "a")[0])
+    def test_no_global_model_limit(self):
+        for _ in range(200):
+            self.gh.add_run("manager-issues.yml", "t")
+        self.assertTrue(manager.issue_cap(self.gh, 3, "other")[0])
 
 
 class PlanTest(unittest.TestCase):
@@ -478,16 +490,16 @@ class PlanTest(unittest.TestCase):
         self.gh.approved()
         self.assertEqual(manager.plan(self.gh)["merge"], {"pr": 7, "head": HEAD})
 
-    def test_one_review_at_a_time_and_review_cap(self):
+    def test_one_review_at_a_time_without_daily_cap(self):
         self.gh.verified()
         self.gh.add_run(".github/workflows/manager-review.yml", "manager review #9 head=x",
                         status="in_progress", conclusion=None)
         self.assertIsNone(manager.plan(self.gh)["review"])
         self.gh = FakeGH()
         self.gh.verified()
-        for _ in range(manager.MAX_REVIEWS_PER_PR_DAY):
+        for _ in range(160):
             self.gh.add_run(".github/workflows/manager-review.yml", f"manager review #7 head={HEAD}")
-        self.assertIsNone(manager.plan(self.gh)["review"])
+        self.assertIsNotNone(manager.plan(self.gh)["review"])
 
     def test_main_moved_no_fresh_review(self):
         # Reviewed at HEAD; main moved, the branch was updated to HEAD2 with the same patch-id.
