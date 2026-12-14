@@ -39,3 +39,4 @@ import Sieve.GapLCM
 import Sieve.CyclicDifferences
 import Sieve.PeakRadical
 import Sieve.FourLabels
+import Sieve.Envelope

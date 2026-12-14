@@ -166,3 +166,11 @@ import Sieve
 #print axioms Collatz.Range.FourLabels.sparse
 #print axioms Collatz.Range.FourLabels.cycle_exclusion
 #print axioms Collatz.Range.FourLabels.cycle_bound
+#print axioms Collatz.Envelope.imbalance
+#print axioms Collatz.Envelope.segments
+#print axioms Collatz.Envelope.cubic
+#print axioms Collatz.Envelope.no_envelope
+#print axioms Collatz.Envelope.tail
+#print axioms Collatz.Envelope.classify
+#print axioms Collatz.Envelope.trivial
+#print axioms Collatz.Envelope.eventual

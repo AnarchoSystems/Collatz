@@ -64,3 +64,12 @@ This concerns uniformly expanding escape only. Even exponential growth
 along a subsequence need not give the uniform block condition by the
 arguments here. The other cases are unbounded backward values on an
 escape, and a nontrivial ordinary cycle. Neither has been excluded.
+
+## A closed factor-three envelope
+
+[Envelope.md](Envelope.md) excludes escape satisfying
+c R^i ≤ xᵢ ≤ 3c R^i eventually, with fixed c > 0 and R > 1.
+The checked integer theorem `Envelope.tail` rules out the associated
+cross inequalities on every escaping tail. Passing from real bounds
+to those inequalities is a paper deduction. Uniform expansion alone
+does not supply the required upper envelope.
