@@ -1,16 +1,19 @@
-name: manager (pull requests)
+name: manager (scheduler and merge)
 
-# Runs from main. Starts when "lean compiles" finishes on a PR, plus a
-# slow sweep. A deterministic step picks PRs whose gate status and CI are
-# green; Claude reviews with read-only tools and one comment; a separate
-# deterministic job turns the verdict into a merge or a label. Claude
-# never holds a token that can write code.
+# Deterministic. Runs from main; never runs contributor code or a model.
+# Each run re-reads GitHub state and acts on it:
+#   * dispatches `verify` for PR heads that lack a verification against main,
+#   * asks GitHub to merge main into PRs that are behind,
+#   * carries a review over to a new head when the patch-id is unchanged,
+#   * dispatches one `manager review` at a time,
+#   * merges at most one fully authorized PR, after revalidating everything.
+# Runs are serialized by the concurrency group, so merges never race each other.
 on:
   workflow_run:
-    workflows: ["lean compiles"]
+    workflows: ["lean compiles", "verify", "manager review"]
     types: [completed]
   schedule:
-    - cron: "17,47 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -20,106 +23,80 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  select:
-    if: >-
-      github.repository == 'AnarchoSystems/Collatz' &&
-      (github.event_name != 'workflow_run' ||
-       (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'))
+  plan:
+    if: github.repository == 'AnarchoSystems/Collatz'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: read
       issues: read
       statuses: read
-      checks: read
+      actions: read
     outputs:
-      prs: ${{ steps.pick.outputs.prs }}
+      plan: ${{ steps.p.outputs.plan }}
+      merge_pr: ${{ steps.p.outputs.merge_pr }}
+      merge_head: ${{ steps.p.outputs.merge_head }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main
           persist-credentials: false
-      - id: pick
+      - id: p
         env:
           GH_TOKEN: ${{ github.token }}
-          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          if [ -n "$HEAD_SHA" ]; then
-            prs=$(python3 -I scripts/gate/manager.py ready --sha "$HEAD_SHA")
-          else
-            prs=$(python3 -I scripts/gate/manager.py ready)
-          fi
-          echo "prs=$prs" >> "$GITHUB_OUTPUT"
-          echo "Ready for review: $prs"
-
-  review:
-    needs: select
-    if: needs.select.outputs.prs != '[]' && needs.select.outputs.prs != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        pr: ${{ fromJSON(needs.select.outputs.prs) }}
-    permissions:
-      contents: read
-      pull-requests: write
-      issues: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          persist-credentials: false
-      - id: prompt
-        env:
-          PR: ${{ matrix.pr.number }}
-          SHA: ${{ matrix.pr.sha }}
-        run: |
-          python3 -I - <<'PY' >> "$GITHUB_OUTPUT"
-          import os, re
-          pr, sha = os.environ["PR"], os.environ["SHA"]
-          assert pr.isdigit() and re.fullmatch(r"[0-9a-f]{40}", sha)
-          text = open(".github/manager/common.md").read() + "\n" + open(".github/manager/review.md").read()
-          text = text.replace("{{PR}}", pr).replace("{{SHA}}", sha)
-          print("text<<PROMPT_END_7f3a")
-          print(text)
-          print("PROMPT_END_7f3a")
+          set -euo pipefail
+          python3 -I scripts/gate/manager.py plan > plan.json
+          cat plan.json
+          python3 -I - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          p = json.load(open("plan.json"))
+          print("plan=" + json.dumps(p))
+          m = p.get("merge") or {}
+          print(f"merge_pr={m.get('pr', '')}")
+          print(f"merge_head={m.get('head', '')}")
           PY
-      - uses: anthropics/claude-code-action@v1
-        with:
-          prompt: ${{ steps.prompt.outputs.text }}
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          github_token: ${{ github.token }}
-          allowed_non_write_users: "*"
-          allow_fork_prs: "true"
-          claude_args: |
-            --model claude-opus-5-5
-            --permission-mode default
-            --max-turns 40
-            --allowedTools "Read,Grep,Glob,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh issue view:*),Bash(gh issue list:*)"
 
-  decide:
-    needs: [select, review]
-    if: always() && needs.select.outputs.prs != '[]' && needs.select.outputs.prs != ''
+  kick:
+    needs: plan
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        pr: ${{ fromJSON(needs.select.outputs.prs) }}
+    timeout-minutes: 10
     permissions:
-      contents: write
+      actions: write        # dispatch verify and manager review
+      contents: write       # update-branch
       pull-requests: write
-      issues: write
-      actions: write
-      statuses: read
-      checks: read
+      statuses: write       # carried reviews, update markers
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           ref: main
           persist-credentials: false
       - env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ matrix.pr.number }}
-          SHA: ${{ matrix.pr.sha }}
-        run: python3 -I scripts/gate/manager.py verdict "$PR" "$SHA"
+          PLAN: ${{ needs.plan.outputs.plan }}
+        run: python3 -I scripts/gate/manager.py kick "$PLAN"
+
+  merge:
+    needs: plan
+    if: needs.plan.outputs.merge_pr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      statuses: read
+      actions: write        # start verify and CI on the new main
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.plan.outputs.merge_pr }}
+          HEAD_SHA: ${{ needs.plan.outputs.merge_head }}
+          # Off unless the owner sets the repository variable to exactly "true".
+          MANAGER_AUTOMERGE: ${{ vars.MANAGER_AUTOMERGE }}
+        run: python3 -I scripts/gate/manager.py merge "$PR" "$HEAD_SHA"

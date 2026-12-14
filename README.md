@@ -1,13 +1,13 @@
 # Collatz in Lean 4
 
-[![lean compiles](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml) [![statement matches Mathlib](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/statement.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/badges.yml) [![Collatz proven](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/collatz.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/badges.yml) [![standard axioms used](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/axioms.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/badges.yml)
+[![lean compiles](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml) [![statement matches Mathlib](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/statement.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![Collatz proven](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/collatz.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![standard axioms used](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/axioms.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml)
 
 * **lean compiles**: the Std and Mathlib builds and their axiom audits pass (a `sorry` still compiles), together with the sampled A5 check and the process tooling tests.
 * **statement matches Mathlib**: our `Collatz.Conjecture` is proved equivalent to the [reference statement](optional/sieve/Sieve/ReferenceCollatz.lean) of google-deepmind/formal-conjectures, stated over Mathlib,, using only standard axioms.
 * **Collatz proven**: the [proof target](optional/sieve/ProofTarget.lean) compiles and depends only on standard axioms. Until then it reads "sorry".
 * **standard axioms used**: every audited declaration depends only on `propext`, `Classical.choice` and `Quot.sound`. A `sorry` anywhere draws an orange "sorry". Any other axiom draws a red "no" and fails the run.
 
-The last three badges are computed by GitHub Actions on every push to main and published to the `badges` branch; each SVG title records the checked commit. Green means machine-checked, not independent mathematical acceptance. See [contributing](CONTRIBUTING.md) and [coordination](coordination/README.md).
+The last three badges are computed by the trusted verification workflow for every change to main and published to the `badges` branch; each SVG title records the checked commit. Green means machine-checked, not independent mathematical acceptance. See [contributing](CONTRIBUTING.md) and [coordination](coordination/README.md).
 
 **The conjecture is open in this repository.** This is an experimental
 collaboration with AI models. A reduction with an unproved premise is

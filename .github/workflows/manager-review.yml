@@ -1,0 +1,119 @@
+name: manager review
+
+# Model review of one verified PR head. The model gets every input inline in
+# its prompt, has no tools, no shell and no write token, and returns a
+# schema-checked verdict bound to (PR, patch-id, nonce). A separate
+# deterministic job records it as the manager-review status. The model's
+# verdict alone never merges anything: see manager-pr.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        required: true
+      head:
+        required: true
+
+run-name: manager review #${{ inputs.pr }} head=${{ inputs.head }}
+
+permissions: {}
+
+concurrency:
+  group: manager-review
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'AnarchoSystems/Collatz' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      statuses: read
+      actions: read
+    outputs:
+      nonce: ${{ steps.p.outputs.nonce }}
+      patch: ${{ steps.p.outputs.patch }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+          HEAD_SHA: ${{ inputs.head }}
+        run: |
+          set -euo pipefail
+          python3 -I scripts/gate/verify_inputs.py "$PR" "$HEAD_SHA" "$HEAD_SHA"
+          git init -q --bare "$RUNNER_TEMP/cand.git"
+          git -C "$RUNNER_TEMP/cand.git" fetch -q --no-tags "https://github.com/$GITHUB_REPOSITORY" \
+            "+refs/heads/main:refs/main" "+refs/pull/$PR/head:refs/pr"
+          test "$(git -C "$RUNNER_TEMP/cand.git" rev-parse refs/pr)" = "$HEAD_SHA"
+          python3 -I scripts/gate/manager.py prepare-review "$PR" "$HEAD_SHA" "$RUNNER_TEMP/cand.git" data > info.json
+          python3 -I -c 'import json;d=json.load(open("info.json"));print("nonce="+d["nonce"]);print("patch="+d["patch"])' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: prompt
+          path: data/prompt.md
+          retention-days: 3
+
+  review:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      verdict: ${{ steps.claude.outputs.structured_output }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: prompt
+          path: ${{ runner.temp }}/prompt
+      - id: prompt
+        run: |
+          d="EOF_$(openssl rand -hex 16)"
+          { echo "text<<$d"; cat "$RUNNER_TEMP/prompt/prompt.md"; echo; echo "$d"; } >> "$GITHUB_OUTPUT"
+      - id: claude
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with:
+          prompt: ${{ steps.prompt.outputs.text }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          allowed_bots: "github-actions"
+          claude_args: |
+            --model claude-opus-5-5
+            --max-turns 4
+            --permission-mode default
+            --allowedTools ""
+            --disallowedTools "Bash,Read,Write,Edit,MultiEdit,Glob,Grep,LS,WebFetch,WebSearch,NotebookEdit,NotebookRead,Task,TodoWrite,mcp__github,mcp__github_comment,mcp__github_ci,mcp__github_inline_comment"
+            --json-schema '{"type":"object","additionalProperties":false,"required":["pr","patch_id","nonce","verdict","summary"],"properties":{"pr":{"type":"integer"},"patch_id":{"type":"string"},"nonce":{"type":"string"},"verdict":{"enum":["approve","changes","escalate"]},"summary":{"type":"string","maxLength":6000},"injection_suspected":{"type":"boolean"}}}'
+
+  record:
+    needs: [prepare, review]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      statuses: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          OUTPUT: ${{ needs.review.outputs.verdict }}
+          PR: ${{ inputs.pr }}
+          HEAD_SHA: ${{ inputs.head }}
+          PATCH: ${{ needs.prepare.outputs.patch }}
+          NONCE: ${{ needs.prepare.outputs.nonce }}
+        run: python3 -I scripts/gate/manager.py record-review "$PR" "$HEAD_SHA" "$PATCH" "$NONCE"

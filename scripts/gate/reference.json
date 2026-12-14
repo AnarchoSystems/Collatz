@@ -1,0 +1,11 @@
+{
+ "comment": "Fingerprints of protected declarations; regenerate only by owner decision.",
+ "fingerprints": {
+  "Classical.choice": "bf39bbc9c6caeb4cec9c9f7e60bdc85e6fdb6c19e9bbc14ff2bbcc15a2e0f9f0",
+  "Collatz.Conjecture": "f9ffb155fbb3dcec4263b8926698c1b4cc9480544e6958ef0fe7fc05f2385cf2",
+  "Iff": "25dccc744199aa8b8ea134ca981e111da267ed439422b16ce932ea2dcd3b5d73",
+  "Quot.sound": "8708e1a7a29413c9bcedff0ee924ec323075ee4987bcb59e893798d4ad228812",
+  "ReferenceCollatz.Statement": "c1b058beb1ffe1aabb9c42036777552bd187a5ad1e3e4bb7a6aff996d14f8056",
+  "propext": "04a49aba9ce4a9b89e3b8e14396e3fe3cb465b88949777454931542be81edd52"
+ }
+}

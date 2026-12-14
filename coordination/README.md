@@ -17,55 +17,50 @@ A manager agent (Claude Opus, in GitHub Actions) runs them day to day.
    `Closes #n` for a `ready` issue. The draft PR is the claim. Push work
    in progress to it, so others can see and continue it. Several people
    may work on the same issue; the better PR wins.
-3. **Gate.** On every PR update, a trusted job runs from main and reads
-   the PR only as data. It blocks:
-   * a PR without a linked open `ready` issue;
-   * Lean escape hatches: `axiom`, `sorry`, `unsafe`, `extern` and
-     `implemented_by`, `initialize`, debug options, new syntax, macros or
-     elaborators, `run_cmd`, `#eval`, file or process access;
-   * text that reads like instructions to an agent, and files it cannot
-     inspect. These get `needs-owner`, and the owner is notified;
-   * changes to processes. These get `process-change`, and the owner is
-     notified. The protected paths are listed in
-     [`scripts/gate/gate.py`](../scripts/gate/gate.py).
-
-   The gate posts its verdict as the commit status `gate`.
+3. **Verify.** When a PR is ready for review, the manager's scheduler
+   asks a trusted workflow (`verify`) to check its head. The workflow runs
+   from main and treats the contribution as data. It checks the changed
+   paths against an allowlist and the Lean sources against escape hatches.
+   It builds the candidate in a disposable job with no credentials, then
+   replays the result in two independent kernels and audits the axioms of
+   every declaration. Changes outside the boundary (processes, tooling,
+   other file types, text addressed to agents) get `needs-owner` or
+   `process-change`, and the owner is notified. The verdict is the commit
+   status `gate`. A PR behind main is updated first.
 4. **CI.** "lean compiles" builds and audits the Std and Mathlib trees.
-5. **Review.** When a non-draft PR has a green `gate` status and green
-   CI, the manager reviews it with read-only tools. The verdict is
-   approve, request changes, or escalate (`needs-astra`, rare).
-6. **Merge.** A deterministic job squash-merges an approved PR, exactly
-   at the reviewed commit, and only if all checks are still green and the
-   PR carries no `hold`, `needs-owner`, `process-change` or `needs-astra`
-   label. Any merge can be reverted.
+   It reports status; it does not authorize merges.
+5. **Review.** The manager reviews each verified PR from data in its
+   prompt, without tools, and returns approve, changes or escalate
+   (`needs-astra`, rare). The verdict is bound to the patch. If main moves
+   and the contribution does not change, the review carries over.
+6. **Merge.** A serialized deterministic job re-reads everything right
+   before merging: head, base, labels, the linked issue's `ready` label,
+   the provenance of the `gate` status and of the review. It then
+   squash-merges exactly that head. Until the owner turns on automatic
+   merging, approved PRs get `manager-approved` and the owner merges.
+   Any merge can be reverted.
 
-The owner may set `hold` on any PR or issue, merge or revert directly, and
-is exempt from the gate.
+The owner may set `hold` on any PR or issue, merge or revert directly. The
+owner's own changes to processes go through the ruleset bypass.
+
+See [SECURITY.md](SECURITY.md) for the threat model, the trusted
+computing base and the limits of these checks.
 
 ## Implementation
 
 | file | role |
 |---|---|
-| `.github/workflows/gate.yml`, `scripts/gate/gate.py` | the trusted gate |
-| `.github/workflows/manager-pr.yml` | selects PRs ready for review, runs the review, applies the verdict |
-| `.github/workflows/manager-issues.yml` | triages issues, replies to `@claude` |
+| `.github/workflows/verify.yml` | policy, untrusted build, trusted kernel check, `gate` status and badges |
+| `scripts/gate/policy.py`, `leansrc.py`, `injection.py` | path allowlist, Lean source rules, injection warnings |
+| `scripts/gate/build_export.sh`, `ListDecls.lean`, `install-lean.sh` | the untrusted build and export, the pinned toolchain |
+| `scripts/gate/comparator.py`, `check_build.py`, `reference.json` | kernel replay, axiom audit, statement fingerprints |
+| `scripts/gate/report.py` | the `gate` status and the badges |
+| `.github/workflows/manager-pr.yml` | scheduler and merge authorizer (no model) |
+| `.github/workflows/manager-review.yml` | the model review (no tools) and its validated record |
+| `.github/workflows/manager-issues.yml` | issue triage and replies to `@claude` (no tools) |
 | `.github/manager/*.md` | the manager's prompts |
-| `scripts/gate/manager.py` | the deterministic decisions: readiness, merge, labels, rate caps |
+| `scripts/gate/manager.py` | the deterministic decisions: planning, authorization, records, caps |
 | `ACTIVATION.md` | contribution status |
-
-Claude never holds a token that can write code: it reads and writes one
-comment that ends in a machine-readable marker. Only comments by
-`github-actions[bot]` count as markers.
-
-## Owner setup
-
-* A repository secret `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token`)
-  or an Anthropic API key, for the manager.
-* An Actions event policy that allows `pull_request_target` for
-  `.github/workflows/gate.yml`. GitHub blocks that event in public
-  repositories by default.
-* A branch ruleset on main: require the `gate` status and the CI checks,
-  block force pushes, and put only the owner on the bypass list.
 
 ## History
 
