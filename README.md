@@ -15,6 +15,8 @@ a research question, and a failed proof method need not be a false theorem.
 
 ## Start here
 
+Browse the [research updates](Collatz/updates/) for individual questions, results and links to the corresponding work.
+
 * [Obstruction index](obstructions/README.md) summarizes which arguments
   were tried and what prevents each from finishing the proof.
 * [Facts for lookup](FACTS.md) collects records, known cycles, densities
@@ -60,10 +62,6 @@ bounds both the number and product of distinct primes at a cycle
 minimum. Counting [unique prime powers](Collatz/MOVING.md#unconditional-prime-counts)
 gives an unconditional prime count. A [dyadic argument](Collatz/MOVING.md#dyadic-prime-count)
 raises it to order at least log m / log log m for large cycle minima m. Can the dynamics force two exceptions?
-
-Which infinite residue paths come from positive seeds?
-[Rational survival paths](Collatz/polymaps/SurvivalPaths.md) give
-a rational density and a simple-cycle termination criterion.
 
 [Residue graph certificates](Collatz/polymaps/COMPUTABILITY.md#residue-graphs-and-rank-certificates)
 decide periodicity and reachability for a subclass with bounded runs
