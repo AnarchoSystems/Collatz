@@ -100,6 +100,14 @@ def inventory(repo, base, head):
 
 
 if __name__ == "__main__":
-    result = inventory(*sys.argv[1:])
+    try:
+        result = inventory(*sys.argv[1:])
+    except (ValueError, subprocess.CalledProcessError) as error:
+        # Installation, cache and dependency failures are inconclusive.
+        if isinstance(error, ValueError) or (error.returncode == 1 and
+                "Inventory.lean" in " ".join(map(str, error.cmd))):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                print("rejected=true", file=out)
+        raise
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:
         print("expected=" + json.dumps(result), file=out)

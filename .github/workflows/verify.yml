@@ -92,6 +92,7 @@ jobs:
     permissions: {}
     outputs:
       expected: ${{ steps.inventory.outputs.expected }}
+      rejected: ${{ steps.inventory.outputs.rejected }}
     steps:
       - id: inventory
         run: |
@@ -192,6 +193,7 @@ jobs:
           POLICY: ${{ needs.policy.outputs.policy }}
           RESULT: ${{ needs.check.outputs.result }}
           INVENTORY: ${{ needs.inventory.result }}
+          REJECTED: ${{ needs.inventory.outputs.rejected }}
           BUILD: ${{ needs.build.result }}
           CHECK: ${{ needs.check.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
