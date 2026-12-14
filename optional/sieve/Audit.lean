@@ -208,12 +208,6 @@ import Sieve
 #print axioms Collatz.Survivors.exclude
 #print axioms Collatz.Survivors.extensions
 #print axioms Collatz.Survivors.controls
-#print axioms Collatz.Polymaps.BinaryReader.unit_mod
-#print axioms Collatz.Polymaps.BinaryReader.preserve
-#print axioms Collatz.Polymaps.BinaryReader.fuel
-#print axioms Collatz.Polymaps.BinaryReader.difference
-#print axioms Collatz.Polymaps.BinaryReader.split
-#print axioms Collatz.Polymaps.BinaryReader.example_read
 #print axioms Collatz.Polymaps.DyadicCost.compose
 #print axioms Collatz.Polymaps.DyadicCost.tagged
 #print axioms Collatz.Polymaps.DyadicCost.direct
@@ -232,3 +226,9 @@ import Sieve
 #print axioms Collatz.ShellMergers.ordinary
 #print axioms Collatz.ShellMergers.mirror
 #print axioms Collatz.ShellMergers.translations
+#print axioms Collatz.Polymaps.BinaryReader.unit_mod
+#print axioms Collatz.Polymaps.BinaryReader.preserve
+#print axioms Collatz.Polymaps.BinaryReader.fuel
+#print axioms Collatz.Polymaps.BinaryReader.difference
+#print axioms Collatz.Polymaps.BinaryReader.split
+#print axioms Collatz.Polymaps.BinaryReader.example_read
