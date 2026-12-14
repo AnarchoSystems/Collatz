@@ -63,7 +63,7 @@ theorem five_power_reuse (first : 2^a*y = 3*x+1)
 theorem exponent_three_of_five_reuse (hu : 2≤u) (hv : 2≤v)
     (reuse : 5^(min u v) ∣ 2^a+3) : 3≤a := by
   have d : 5^2 ∣ 2^a+3 :=
-    (Nat.pow_dvd_pow 5 (by omega : 2≤min u v)).trans reuse
+    (Nat.pow_dvd_pow 5 (le_min hu hv)).trans reuse
   have lower : 25 ≤ 2^a+3 := by
     simpa using Nat.le_of_dvd (by omega : 0<2^a+3) d
   by_cases large : 3≤a
