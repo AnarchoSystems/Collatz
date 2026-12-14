@@ -1,3 +1,4 @@
+import Collatz.polymaps.GuardedReturns
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -563,3 +564,7 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+#print axioms Collatz.Polymaps.GuardedReturns.lifted_input_odd
+#print axioms Collatz.Polymaps.GuardedReturns.lifted_return
+#print axioms Collatz.Polymaps.GuardedReturns.cancel_two_pow_mod
+#print axioms Collatz.Polymaps.GuardedReturns.guard_preserved

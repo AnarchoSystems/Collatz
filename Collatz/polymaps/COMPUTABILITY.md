@@ -721,3 +721,11 @@ the usual computability separation informally. The Lean statement
 pairs the search algorithm with the reduction, without a machine
 formalization. The coding map uses a general computable factor h,
 so it does not establish a separation for polynomial branches.
+
+## Tagged returns with deterministic residue choices
+
+[Guarded returns](GuardedReturns.md) characterize failure of a
+uniform cumulative bit-length bound by periodicity of a rational
+tag paired with an odd-modulus residue. With binary guards alone
+and a positive odd integer tag, the full-support test reduces
+to pure periodicity of the tag itself.
