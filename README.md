@@ -15,6 +15,8 @@ a research question, and a failed proof method need not be a false theorem.
 
 ## Start here
 
+Browse the [research updates](Collatz/updates/) for individual questions, results and links to the corresponding work.
+
 * [Obstruction index](obstructions/README.md) summarizes which arguments
   were tried and what prevents each from finishing the proof.
 * [Facts for lookup](FACTS.md) collects records, known cycles, densities
@@ -44,10 +46,6 @@ The filesystem move changed module import paths. The original declaration
 names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
-
-[Four regimes modulo 540](Collatz/polymaps/ModFour.md) include
-quadratic transients and escape with two distinct positive limiting
-rates along subsequences. Which rates can occur with two odd primes?
 
 [New primes in long odd runs](Collatz/MOVING.md#new-primes-in-a-long-odd-run)
 are forced by abc under a cofactor bound. How much prime support must
