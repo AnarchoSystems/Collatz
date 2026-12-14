@@ -196,3 +196,15 @@ import Sieve
 #print axioms Collatz.LocalEnvelope.density_gap
 #print axioms Collatz.LocalEnvelope.ordered
 #print axioms Collatz.LocalEnvelope.controls
+#print axioms Collatz.Survivors.charge
+#print axioms Collatz.Survivors.spacing
+#print axioms Collatz.Survivors.code_bound
+#print axioms Collatz.Survivors.code_injective
+#print axioms Collatz.Survivors.certificate
+#print axioms Collatz.Survivors.merger
+#print axioms Collatz.Survivors.traces
+#print axioms Collatz.Survivors.suffix
+#print axioms Collatz.Survivors.append
+#print axioms Collatz.Survivors.exclude
+#print axioms Collatz.Survivors.extensions
+#print axioms Collatz.Survivors.controls
