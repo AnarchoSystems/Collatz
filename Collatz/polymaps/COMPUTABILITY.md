@@ -112,6 +112,8 @@ orbit is periodic or tends to ∞) from an **effective decision**
 (an algorithm says which). By the remark above the semantic dichotomy
 holds for every map on ℕ. The content lies in the effective part.
 
+[Shifted register visits](REGISTER_CLASSES.md) gives finite counts on distinct orbit windows and cycles.
+
 ### Growth classes (folklore)
 
 1. **Eventually expanding.** Suppose T(x) > x for all x > N, for
