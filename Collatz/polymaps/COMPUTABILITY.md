@@ -466,6 +466,8 @@ For any polynomial odd branch F with N·F ∈ ℤ[x], a cycle with one odd
 element y satisfies y ∣ N·F(0). Such cycles are therefore finite in
 number and computable when F(0) ≠ 0. For 3x+1 this gives y ∣ 1.
 
+See [finite-rank registers with additive tags](TRANSLATED_VISITS.md) for a bounded-gap obstruction on escape and a sharp logarithmic bound for distinct samples.
+
 ## Proposed bounded investigations
 
 1. **Q1′, one denominator prime.** Can a map with T(pk) = k and
