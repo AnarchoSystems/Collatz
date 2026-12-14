@@ -226,6 +226,15 @@ import Sieve
 #print axioms Collatz.ShellMergers.ordinary
 #print axioms Collatz.ShellMergers.mirror
 #print axioms Collatz.ShellMergers.translations
+#print axioms Collatz.Polymaps.ShiftedGap.separation
+#print axioms Collatz.Polymaps.ShiftedGap.gap
+#print axioms Collatz.Polymaps.ShiftedGap.count_visits
+#print axioms Collatz.Polymaps.ShiftedGap.quadratic
+#print axioms Collatz.Polymaps.ShiftedGap.reaches_one
+#print axioms Collatz.Polymaps.ShiftedGap.five
+#print axioms Collatz.Polymaps.ShiftedGap.mirror
+#print axioms Collatz.Polymaps.ShiftedGap.plus
+#print axioms Collatz.Polymaps.ShiftedGap.controls
 #print axioms Collatz.FiveBlocks.repeat_of_two
 #print axioms Collatz.FiveBlocks.collision
 #print axioms Collatz.FiveBlocks.obstruction
