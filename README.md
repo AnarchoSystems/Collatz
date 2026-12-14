@@ -45,6 +45,10 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[Least periods under forced halving](Collatz/polymaps/PeriodThreshold.md)
+are bounded with one odd denominator prime and can outgrow every
+computable bound with two. How small can the encoding overhead be?
+
 [New primes in long odd runs](Collatz/MOVING.md#new-primes-in-a-long-odd-run)
 are forced by abc under a cofactor bound. How much prime support must
 the whole run accumulate when distant positions may reuse primes?

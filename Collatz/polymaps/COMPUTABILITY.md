@@ -116,6 +116,11 @@ holds for every map on ℕ. The content lies in the effective part.
 
 ### Growth classes (folklore)
 
+[Least periods](PeriodThreshold.md) give an explicit bound and linear
+bounded-orbit transients for one odd denominator prime under forced
+halving. Two suffice for a fixed multiplicative map with a period
+maximum eventually exceeding every computable function.
+
 1. **Eventually expanding.** Suppose T(x) > x for all x > N, for
    instance when every branch has degree ≥ 2 with positive leading
    coefficient, or is affine with slope > 1 in x. Then every cycle lies in
