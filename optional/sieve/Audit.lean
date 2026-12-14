@@ -137,3 +137,7 @@ import Sieve
 #print axioms Collatz.ExtremalPrimes.some_five_phase
 #print axioms Collatz.ExtremalPrimes.no_large_prime_after_five
 #print axioms Collatz.ExtremalPrimes.no_extremal_data
+#print axioms Collatz.CyclicDifferences.one_level
+#print axioms Collatz.CyclicDifferences.capacity
+#print axioms Collatz.CyclicDifferences.half_bound
+#print axioms Collatz.CyclicDifferences.squared_bound
