@@ -123,6 +123,11 @@ reverse a transfer between two prime exponents. Starts 9^n give
 least period 2n+2, transient n²+3n, stretched exponential escape or
 exponential escape with a full interval of limiting rates.
 
+[Least periods](PeriodThreshold.md) give an explicit bound and linear
+bounded-orbit transients for one odd denominator prime under forced
+halving. Two suffice for a fixed multiplicative map with a period
+maximum eventually exceeding every computable function.
+
 1. **Eventually expanding.** Suppose T(x) > x for all x > N, for
    instance when every branch has degree ≥ 2 with positive leading
    coefficient, or is affine with slope > 1 in x. Then every cycle lies in
