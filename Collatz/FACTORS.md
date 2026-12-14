@@ -1,5 +1,7 @@
 # How many different parity blocks must occur?
 
+[Five aligned blocks](FiveBlocks.md) force a state repetition under a height bound when only two equal-weight words occur.
+
 See also [prime support before a high point](PeakSupport.md) for an unconditional tradeoff between repeated blocks and prime supply.
 
 [Factors.lean](Factors.lean) counts different length-k parity blocks

@@ -103,6 +103,13 @@ import Sieve
 #print axioms Collatz.Waves.wave_prime_count
 #print axioms Collatz.Waves.whole_wave_count
 #print axioms Collatz.Waves.whole_wave_quarter
+#print axioms Collatz.FiveBlocks.repeat_of_two
+#print axioms Collatz.FiveBlocks.collision
+#print axioms Collatz.FiveBlocks.obstruction
+#print axioms Collatz.FiveBlocks.escape
+#print axioms Collatz.FiveBlocks.cycle
+#print axioms Collatz.FiveBlocks.scale
+#print axioms Collatz.FiveBlocks.unbounded
 #print axioms Collatz.Moving.incoming_count
 #print axioms Collatz.Moving.peak_cycle
 #print axioms Collatz.Moving.peak_prefix
