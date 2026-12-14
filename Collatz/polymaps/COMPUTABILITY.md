@@ -114,6 +114,8 @@ holds for every map on ℕ. The content lies in the effective part.
 
 [Shifted register visits](REGISTER_CLASSES.md) gives finite counts on distinct orbit windows and cycles.
 
+See [one doubling loop](DOUBLING.md) for exact periods, transients and escape rates.
+
 ### Growth classes (folklore)
 
 1. **Eventually expanding.** Suppose T(x) > x for all x > N, for
