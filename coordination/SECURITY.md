@@ -220,7 +220,7 @@ affected operation until capacity becomes available.
 
 | Operation | Repository total | Individual limit |
 |---|---:|---|
-| Verification dispatches | 300 | 8 per PR, including rechecks after main moves |
+| Verification dispatches | 300 | 8 per PR excluding cancellations and successes on superseded bases |
 | PR model reviews | Provider budget | One review runs at a time. No daily review count. |
 | Merged PRs into main | 5,000 | 100 per PR author, including owner merges |
 | Issue triage and `@claude` | Provider budget | 10 requests per author, rising to 100 after a merged PR into main |
@@ -350,3 +350,25 @@ and the issue update. A concurrent comment may require reopening.
 Manual runs are dry runs. Each run takes at most ten actions and scans
 at most 500 entries. Incomplete comment or claim lists prevent closure.
 Scheduled runs may be delayed. See CONTRIBUTING.md for exemptions.
+
+
+## One-shot recovery (owner decision, 2026-12-14)
+
+The serialized recovery workflow on main scans open eligible PRs oldest
+first, including old submissions. Only a confirmed conflict, substantive
+gate failure or authenticated change request qualifies. Cancelled and
+incomplete jobs do not consume the repair. The model has no tools and
+returns nonce-bound literal substitutions. A different job constructs
+regular blobs only at existing contribution paths. No proposed code is
+checked out or executed. The protected merge path is unchanged.
+
+The reserved upstream branch recovery/pr-N binds a published attempt to
+its original PR. Publication resumes from that ref after an API outage.
+The original closes only after the replacement exists or a terminal
+decision. A failing replacement closes without recursion. The replacement
+needs a fresh gate and independent review. Holds and owner-only cases
+remain manual. MANAGER_RECOVERY=false pauses new recovery runs.
+
+If repository policy forbids Actions from opening PRs, leave approvals
+disabled and create the PR from the reserved branch as owner, retaining
+the original issue links. The next scan recognizes it.
