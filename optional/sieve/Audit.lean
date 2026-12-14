@@ -235,3 +235,7 @@ import Sieve
 #print axioms Collatz.Polymaps.ShiftedGap.mirror
 #print axioms Collatz.Polymaps.ShiftedGap.plus
 #print axioms Collatz.Polymaps.ShiftedGap.controls
+#print axioms Collatz.SteeringCost.endpoint
+#print axioms Collatz.SteeringCost.after_prefix
+#print axioms Collatz.SteeringCost.suffix
+#print axioms Collatz.SteeringCost.bounded_slack
