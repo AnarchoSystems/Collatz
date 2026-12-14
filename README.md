@@ -15,6 +15,8 @@ a research question, and a failed proof method need not be a false theorem.
 
 ## Start here
 
+Browse the [research updates](Collatz/updates/) for individual questions, results and links to the corresponding work.
+
 * [Obstruction index](obstructions/README.md) summarizes which arguments
   were tried and what prevents each from finishing the proof.
 * [Facts for lookup](FACTS.md) collects records, known cycles, densities
@@ -84,10 +86,6 @@ identity at every cut of the orbit. An [averaging argument](obstructions/digits/
 on the accumulated digit sums for one fixed positive start?
 
 ## Other active tests
-
-[Stopped ceiling transfers](Collatz/polymaps/CeilingTransfer.md)
-connect two residue tests for escape to Mahler’s Z-number question.
-How much does each finite test miss?
 
 [Explicit steering](obstructions/HORIZON.md#every-progression) now covers
 every arithmetic progression x + dj with d > 0. For every target prime
