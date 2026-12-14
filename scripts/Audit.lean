@@ -1,3 +1,4 @@
+import Collatz.DiagonalProduct
 import Collatz.CylinderIncidence
 import Collatz.polymaps.TwoPrimeTarget
 import Collatz.polymaps.ParityStrips
@@ -696,3 +697,9 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.CylinderIncidence.staggered
 #print axioms Collatz.CylinderIncidence.reverse_staggered
 #print axioms Collatz.CylinderIncidence.reverse_bound
+#print axioms Collatz.DiagonalProduct.pivot
+#print axioms Collatz.DiagonalProduct.diagonals
+#print axioms Collatz.DiagonalProduct.cylinder
+#print axioms Collatz.DiagonalProduct.cylinder_bound
+#print axioms Collatz.DiagonalProduct.alternating
+#print axioms Collatz.DiagonalProduct.separated
