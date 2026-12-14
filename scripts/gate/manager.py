@@ -135,12 +135,21 @@ def review_of(gh, n, head, patch):
     return None, None
 
 
-def linked_issue_ok(gh, pr):
+def linked_issue_ok(gh, pr, completion=None):
     nums = sorted({int(n) for n in CLOSING.findall(pr.get("body") or "")})
     if len(nums) > 3:
         return False, "at most three linked issues"
     if not nums:
         return False, "no linked issue (`Closes #n`)"
+    # Only explicit leading lines request completion. Incidental references
+    # elsewhere still require authorization, as before.
+    requested = set()
+    if completion is not None:
+        for line in (pr.get("body") or "").strip().splitlines():
+            match = CLOSING.fullmatch(line.strip())
+            if not match:
+                break
+            requested.add(int(match.group(1)))
     for n in nums:
         try:
             issue = gh.get(gh.r(f"issues/{n}"))
@@ -150,7 +159,44 @@ def linked_issue_ok(gh, pr):
         if "pull_request" in issue or issue.get("state") != "open" or "ready" not in labels \
                 or labels & ISSUE_BLOCKING:
             return False, f"#{n} is not an open issue labelled ready"
+        if n in requested:
+            version = completion_version(issue, n)
+            if version is not None:
+                completion[n] = version
     return True, ""
+
+
+def completion_version(issue, n):
+    labels = {l["name"] for l in issue.get("labels", [])}
+    if ("pull_request" in issue or issue.get("number") != n or issue.get("state") != "open"
+            or issue.get("locked") is not False or "ready" not in labels
+            or labels & (ISSUE_BLOCKING | {"security", "keep-open", "triage-retry"})
+            or not issue.get("id") or not issue.get("updated_at")):
+        return None
+    return issue["id"], issue["updated_at"]
+
+
+def complete_issues(gh, completion):
+    """Only use targets captured by final authorization. Never parse a PR after merge."""
+    failed = False
+    for n, version in completion.items():
+        path = gh.r(f"issues/{n}")
+        try:
+            issue = gh.get(path)
+            if issue.get("state") == "closed":
+                continue
+            if completion_version(issue, n) != version:
+                print(f"::warning::Issue #{n} changed during merge. Left untouched.")
+                continue
+            result = gh.request("PATCH", path, {"state": "closed", "state_reason": "completed"})
+            if (isinstance(result, dict) and result.get("id") == version[0]
+                    and result.get("state") == "closed" and result.get("state_reason") == "completed"):
+                continue
+        except (ghapi.APIError, OSError, ValueError):
+            pass
+        print(f"::error::Merge succeeded but completion of issue #{n} was not confirmed.")
+        failed = True
+    return failed
 
 
 def runs(gh, workflow, since):
@@ -472,7 +518,7 @@ def record_review(gh, n, head, patch, nonce, raw, run_url):
 
 # ---------------------------------------------------------------- merge
 
-def authorize(gh, n, head):
+def authorize(gh, n, head, completion=None):
     """Re-read everything that authorizes a merge. Returns (ok, reasons)."""
     reasons = []
     pr = gh.get(gh.r(f"pulls/{n}"))
@@ -487,7 +533,7 @@ def authorize(gh, n, head):
         reasons.append("head moved")
     if labels & BLOCKING:
         reasons.append(f"blocking labels {sorted(labels & BLOCKING)}")
-    ok, why = linked_issue_ok(gh, pr)
+    ok, why = linked_issue_ok(gh, pr, completion)
     if not ok:
         reasons.append(why)
     base = main_sha(gh)
@@ -538,17 +584,25 @@ def merge(gh, n, head, enabled):
                for r in rules):
         print("automatic merge blocked until strict GitHub Actions gate is required")
         return 0
-    ok, _, current = authorize(gh, n, head)
+    completion = {}
+    ok, _, current = authorize(gh, n, head, completion)
     if not ok or current != base or main_sha(gh) != base:
         return 0
-    gh.request("PUT", gh.r(f"pulls/{n}/merge"), {"sha": head, "merge_method": "squash",
-               "commit_title": f"Research contribution (#{n})", "commit_message": ""})
+    receipt = gh.request("PUT", gh.r(f"pulls/{n}/merge"), {
+        "sha": head, "merge_method": "squash", "commit_title": f"Research contribution (#{n})",
+        "commit_message": ""})
+    if (not isinstance(receipt, dict) or receipt.get("merged") is not True
+            or not HEX.fullmatch(str(receipt.get("sha", "")))):
+        raise SystemExit(f"#{n}: missing affirmative merge receipt, check main and linked issues")
     print(f"#{n}: merged {head[:12]}")
-    new = main_sha(gh)
-    gh.request("POST", gh.r("actions/workflows/verify.yml/dispatches"),
-               {"ref": "main", "inputs": {"pr": "", "head": new, "base": new}})
-    gh.request("POST", gh.r("actions/workflows/ci.yml/dispatches"), {"ref": "main"})
-    return 0
+    try:
+        new = main_sha(gh)
+        gh.request("POST", gh.r("actions/workflows/verify.yml/dispatches"),
+                   {"ref": "main", "inputs": {"pr": "", "head": new, "base": new}})
+        gh.request("POST", gh.r("actions/workflows/ci.yml/dispatches"), {"ref": "main"})
+    finally:
+        failed = complete_issues(gh, completion)
+    return int(failed)
 
 
 # ---------------------------------------------------------------- issues

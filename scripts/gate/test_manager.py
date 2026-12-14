@@ -35,7 +35,8 @@ class FakeGH:
         self.pulls = {7: {"number": 7, "state": "open", "merged": False, "draft": False, "labels": [],
                           "base": {"ref": "main"}, "head": {"sha": HEAD}, "user": {"login": "astra"},
                           "title": "Add lemma", "body": "Closes #3", "commits": [HEAD]}}
-        self.issues = {3: {"number": 3, "state": "open", "labels": [{"name": "ready"}], "title": "Task",
+        self.issues = {3: {"number": 3, "id": 103, "locked": False, "updated_at": NOW,
+                           "state": "open", "labels": [{"name": "ready"}], "title": "Task",
                            "body": "", "user": {"login": "owner"}}}
         self.statuses = {}
         self.runs = {}
@@ -158,6 +159,11 @@ class FakeGH:
             pr["state"], pr["merged"] = "closed", True
             self.main = sha("m") if self.main != sha("m") else sha("n")
             self.closed.append({"merged_at": NOW})
+            return {"merged": True, "sha": sha("f")}
+        if method == "PATCH" and re.fullmatch(r"issues/\d+", p):
+            issue = self.issues[int(p.split("/")[1])]
+            issue.update(body)
+            return issue
         return None
 
     def merged(self):
@@ -181,6 +187,92 @@ class MergeTest(unittest.TestCase):
                                   "commit_title": "Research contribution (#7)", "commit_message": ""})
         dispatched = [p for p in self.gh.posted if p[1].endswith("/dispatches")]
         self.assertEqual(len(dispatched), 2)   # verify on the new main, and CI
+        self.assertEqual(self.patches(), [("PATCH", "issues/3", {"state": "closed", "state_reason": "completed"})])
+
+    def patches(self):
+        return [p for p in self.gh.posted if p[0] == "PATCH"]
+
+    def after_merge(self, action):
+        request = self.gh.request
+
+        def hook(method, path, body=None):
+            response = request(method, path, body)
+            if method == "PUT" and path.endswith("/merge"):
+                return action(response)
+            return response
+
+        self.gh.request = hook
+
+    def test_requires_confirmed_merge(self):
+        for receipt in [None, {"merged": False, "sha": HEAD}, {"merged": True}, {"merged": True, "sha": "bad"}]:
+            self.setUp()
+            self.after_merge(lambda _: receipt)
+            with self.assertRaises(SystemExit):
+                manager.merge(self.gh, 7, HEAD, True)
+            self.assertFalse(self.patches())
+
+    def test_refused_merge_never_completes_an_issue(self):
+        request = self.gh.request
+
+        def refuse(method, path, body=None):
+            if method == "PUT" and path.endswith("/merge"):
+                raise ghapi.APIError(409, "head changed")
+            return request(method, path, body)
+
+        self.gh.request = refuse
+        with self.assertRaises(ghapi.APIError):
+            manager.merge(self.gh, 7, HEAD, True)
+        self.assertFalse(self.patches())
+
+    def test_completion_uses_only_authorized_opening_lines(self):
+        self.gh.issues[8] = self.gh.issues[3] | {"id": 108, "number": 8}
+        self.gh.issues[9] = self.gh.issues[3] | {"id": 109, "number": 9}
+        self.gh.pulls[7]["body"] = "Closes #3\r\nFixes #8\n\nExample: Closes #9"
+        self.gh.approved()
+        self.after_merge(lambda r: self.gh.pulls[7].update(body="Closes #9") or r)
+        self.assertMerges()
+        self.assertEqual([p[1] for p in self.patches()], ["issues/3", "issues/8"])
+
+    def test_skip_native_closure_changes_and_holds(self):
+        for change in [{"state": "closed"}, {"updated_at": "later"}, {"locked": True}, {"id": 333},
+                       {"number": 10}, {"pull_request": {}}, {"labels": []}] + [
+                {"labels": [{"name": "ready"}, {"name": label}]}
+                for label in ["keep-open", "security", "hold", "process-change", "needs-owner", "triage-retry"]]:
+            self.setUp()
+            self.after_merge(lambda r: self.gh.issues[3].update(change) or r)
+            self.assertMerges()
+            self.assertFalse(self.patches())
+
+    def test_preexisting_keep_open_is_respected(self):
+        self.gh.issues[3]["labels"].append({"name": "keep-open"})
+        self.after_merge(lambda r: self.gh.issues[3]["labels"].pop() and r)
+        self.assertMerges()
+        self.assertFalse(self.patches())
+
+    def test_cleanup_error_preserves_dispatches(self):
+        request = self.gh.request
+
+        def fail(method, path, body=None):
+            if method == "PATCH":
+                raise ghapi.APIError(403, "denied")
+            return request(method, path, body)
+
+        self.gh.request = fail
+        self.assertEqual(manager.merge(self.gh, 7, HEAD, True), 1)
+        self.assertEqual(len([p for p in self.gh.posted if p[1].endswith("/dispatches")]), 2)
+
+    def test_dispatch_error_preserves_cleanup(self):
+        request = self.gh.request
+
+        def fail(method, path, body=None):
+            if path.endswith("/dispatches"):
+                raise ghapi.APIError(503, "failed")
+            return request(method, path, body)
+
+        self.gh.request = fail
+        with self.assertRaises(ghapi.APIError):
+            manager.merge(self.gh, 7, HEAD, True)
+        self.assertEqual(len(self.patches()), 1)
 
     def test_wrong_review_identity(self):
         for title in [f"manager review #8 head={HEAD}", f"manager review #7 head={HEAD2}", "manager review"]:
