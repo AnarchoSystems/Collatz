@@ -33,7 +33,7 @@ def is_child(gh, p):
 
 def reason(gh, p):
     n, h = p['number'], p['head']['sha']
-    if p.get('mergeable_state') == 'dirty':
+    if p.get('mergeable_state') == 'dirty' or p.get('mergeable') is False:
         return 'merge conflict'
     gate = m.statuses(gh, h, 'gate')
     if gate and gate[0]['state'] == 'failure' and gate[0]['description'] in FAILURES:
@@ -174,6 +174,7 @@ def prepare(gh):
     for row in gh.paged(gh.r('pulls?state=open&base=main&sort=created&direction=asc'), limit=m.MAX_OPEN_PRS):
         n = row['number']
         p = gh.get(gh.r(f'pulls/{n}'))
+        print(f"#{n} mergeability {p.get('mergeable_state')}")
         if not eligible(gh, p):
             continue
         child = is_child(gh, p)
@@ -191,7 +192,7 @@ def prepare(gh):
         if m.strikes.blocked(gh, p['user']['login'], m.now()):
             continue
         base, h = os.environ['GITHUB_SHA'], p['head']['sha']
-        _, due = m.retry.review_state(m.statuses(gh, h, 'recovery-retry'), m.review_key(p, ''), m.now())
+        _, due = m.retry.review_state(m.statuses(gh, h, 'recovery-dispatch-retry'), m.review_key(p, ''), m.now())
         if not due:
             continue
         try:
@@ -231,9 +232,9 @@ def publish(gh):
     obj = m.parse_output(os.getenv('OUTPUT'))
     if not isinstance(obj, dict) or obj.get('nonce') != nonce:
         key = m.review_key(p, '')
-        count, _ = m.retry.review_state(m.statuses(gh, h, 'recovery-retry'), key, m.now())
+        count, _ = m.retry.review_state(m.statuses(gh, h, 'recovery-dispatch-retry'), key, m.now())
         gh.request('POST', gh.r('statuses/' + h), {
-            'context': 'recovery-retry', 'state': 'error', 'description': f'retry {key} {min(10, count+1)}'})
+            'context': 'recovery-dispatch-retry', 'state': 'error', 'description': f'retry {key} {min(10, count+1)}'})
         raise SystemExit('No bound Opus result. Infrastructure retry scheduled.')
     if not reason(gh, p):
         return

@@ -7,12 +7,23 @@ on:
     - cron: '4-59/5 * * * *'
 permissions: {}
 concurrency:
-  group: owner-recovery
+  group: owner-recovery-${{ github.event_name == 'workflow_dispatch' && 'worker' || 'signal' }}
   cancel-in-progress: false
 
 jobs:
+  dispatch:
+    if: github.event_name != 'workflow_dispatch' && github.repository == 'AnarchoSystems/Collatz' && github.ref == 'refs/heads/main' && vars.MANAGER_RECOVERY != 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run recovery.yml --repo "$GITHUB_REPOSITORY" --ref main
+
   prepare:
-    if: github.repository == 'AnarchoSystems/Collatz' && github.ref == 'refs/heads/main' && vars.MANAGER_RECOVERY != 'false'
+    if: github.event_name == 'workflow_dispatch' && github.repository == 'AnarchoSystems/Collatz' && github.ref == 'refs/heads/main' && vars.MANAGER_RECOVERY != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
