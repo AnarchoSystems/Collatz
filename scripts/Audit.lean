@@ -690,3 +690,8 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.PackedReturn.pack_injective
 #print axioms Collatz.Polymaps.PackedReturn.packed_mod
 #print axioms Collatz.Polymaps.PackedReturn.decode_payload_mod
+
+import Collatz.polymaps.PeriodicLift
+#print axioms Collatz.Polymaps.PeriodicLift.lift
+#print axioms Collatz.Polymaps.PeriodicLift.linear_increment_period
+#print axioms Collatz.Polymaps.PeriodicLift.linear_not_periodic
