@@ -259,7 +259,8 @@ def plan(gh):
             st = statuses(gh, head, "gate")
             if st and st[0]["state"] in ("failure", "error") and not incomplete(st[0]) and not st[0]["description"].startswith("behind"):
                 continue  # recovery handles a substantive failure
-            ups = [s for s in statuses(gh, head, "manager-update")]
+            ups = [s for s in statuses(gh, head, "manager-update")
+                   if ts(s["created_at"]) >= since]
             if len(ups) < MAX_UPDATES_PER_PR_DAY:
                 out["update"].append({"pr": n, "head": head})
             continue

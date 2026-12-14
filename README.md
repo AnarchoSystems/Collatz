@@ -15,6 +15,8 @@ a research question, and a failed proof method need not be a false theorem.
 
 ## Start here
 
+Browse the [research updates](Collatz/updates/) for individual questions, results and links to the corresponding work.
+
 * [Obstruction index](obstructions/README.md) summarizes which arguments
   were tried and what prevents each from finishing the proof.
 * [Facts for lookup](FACTS.md) collects records, known cycles, densities
@@ -44,10 +46,6 @@ The filesystem move changed module import paths. The original declaration
 names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
-
-[Least periods under forced halving](Collatz/polymaps/PeriodThreshold.md)
-are bounded with one odd denominator prime and can outgrow every
-computable bound with two. How small can the encoding overhead be?
 
 [New primes in long odd runs](Collatz/MOVING.md#new-primes-in-a-long-odd-run)
 are forced by abc under a cofactor bound. How much prime support must
