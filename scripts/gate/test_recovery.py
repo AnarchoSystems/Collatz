@@ -72,5 +72,5 @@ class Recovery(unittest.TestCase):
         with patch.dict(os.environ, PR='7', HEAD=HEAD, NONCE=nonce, OUTPUT=''), patch.object(r, 'branch', return_value=None):
             with self.assertRaises(SystemExit):
                 r.publish(self.gh)
-        self.assertEqual(self.gh.posted[-1][2]['context'], 'recovery-retry')
+        self.assertEqual(self.gh.posted[-1][2]['context'], 'recovery-dispatch-retry')
         self.assertEqual(self.p['state'], 'open')
