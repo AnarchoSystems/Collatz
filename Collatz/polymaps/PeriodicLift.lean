@@ -16,30 +16,38 @@ theorem lift (z : Nat → Int) (m p : Nat) (hm : 0 < m) (_hp : 0 < p)
       have h := inc j
       change z (j + 1 + p) - z (j + 1) = z p - z 0
       omega
-  have many : ∀ k : Nat,
-      z (k * p) = z 0 + (k : Int) * (z p - z 0) := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-      have h := fixed (k * p)
-      rw [Nat.succ_mul]
-      calc
-        z (k * p + p) = z (k * p) + (z p - z 0) := by omega
-        _ = z 0 + (k : Int) * (z p - z 0) + (z p - z 0) := by rw [ih]
-        _ = z 0 + (Nat.succ k : Int) * (z p - z 0) := by
-          simp [Int.ofNat_succ, add_mul, add_assoc]
   have back : ∀ k : Nat, z (k * m) = z 0 := by
     intro k
     induction k with
     | zero => simp
     | succ k ih =>
       rw [Nat.succ_mul, period, ih]
-  have h := many m
-  rw [Nat.mul_comm m p, back] at h
-  have hz : (m : Int) * (z p - z 0) = 0 := by omega
-  have hd : z p - z 0 = 0 :=
-    (Int.mul_eq_zero.mp hz).resolve_left (by omega)
+  have upper : ¬ (z p > z 0) := by
+    intro sign
+    have drift : ∀ k : Nat, z (k * p) ≥ z 0 + (k : Int) := by
+      intro k
+      induction k with
+      | zero => simp
+      | succ k ih =>
+        have step := fixed (k * p)
+        rw [Nat.succ_mul]
+        omega
+    have h := drift m
+    rw [Nat.mul_comm m p, back] at h
+    omega
+  have lower : ¬ (z p < z 0) := by
+    intro sign
+    have drift : ∀ k : Nat, z (k * p) ≤ z 0 - (k : Int) := by
+      intro k
+      induction k with
+      | zero => simp
+      | succ k ih =>
+        have step := fixed (k * p)
+        rw [Nat.succ_mul]
+        omega
+    have h := drift m
+    rw [Nat.mul_comm m p, back] at h
+    omega
   have hi := fixed i
   omega
 
@@ -50,11 +58,13 @@ period. -/
 theorem linear_increment_period (p i : Nat) :
     linear (i + 1 + p) - linear (i + p) =
       linear (i + 1) - linear i := by
-  simp [linear] <;> omega
+  unfold linear
+  omega
 
 /-- Positive proposed periods do not preserve the linear sequence itself. -/
 theorem linear_not_periodic {p : Nat} (hp : 0 < p) :
     linear (0 + p) ≠ linear 0 := by
-  simp [linear] <;> omega
+  unfold linear
+  omega
 
 end Collatz.Polymaps.PeriodicLift
