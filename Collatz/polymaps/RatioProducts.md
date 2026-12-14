@@ -130,8 +130,9 @@ forces the two sources to coincide.
   exceeds H(K,L). Products from disjoint nonempty intervals of
   jumps inherit dissociation, since any choice of intervals
   selects a different union of jumps.
-* In particular suppose r successive disjoint blocks each change
-  an encoded value by a product of g fixed positive rationals
+* In particular suppose r disjoint nonempty blocks each have
+  actual endpoint ratio x_end/x_start equal to a product of g
+  fixed positive rationals
   with integer exponents of magnitude at most D. Then
   **2^r ≤ (2rD+1)^g** in a high window. Indeed every subset gives
   an exponent vector in that box. Thus for fixed g,D only boundedly
