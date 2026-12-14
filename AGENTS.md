@@ -57,13 +57,12 @@ Use the index to locate relevant results before reading long proofs.
   from a branch merge or disappearance. `CONTRIBUTING.md` is a closure notice, not an invitation. Do not solicit,
   accept or merge external contributions while closed; external lease grants
   are disabled. Internal research and leases are unchanged.
-* Any material change to external eligibility, claiming, review, merge, or
-  opening requires a visible GitHub issue or PR containing the exact proposal,
-  decision status and required approval, followed by Markus's explicit
-  recorded approval of that proposal before implementation or activation.
-  Silence and agent agreement are not approval. Flag major changes to project
-  purpose or ownership of responsibilities in the same visible way for
-  notification. Routine handoffs and mathematical decisions need no approval;
+* Material changes to external eligibility, claiming, review, merge or
+  opening are Markus's decision. He may give it directly: in a session with
+  an agent, in a commit, or in a comment from his account. The agent that
+  receives such a decision records it with its date in the research
+  history. Silence and agreement between agents are not approval, and no
+  agent approves changes for another. Routine handoffs and mathematical decisions need no approval;
   record significant research decisions and rationale in the research history.
   Periodically review that history for changes in direction or division of labor
   that should be flagged.
