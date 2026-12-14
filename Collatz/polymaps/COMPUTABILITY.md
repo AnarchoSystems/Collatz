@@ -120,6 +120,11 @@ holds for every map on ℕ. The content lies in the effective part.
 
 ### Growth classes (folklore)
 
+[Least periods](PeriodThreshold.md) give an explicit bound and linear
+bounded-orbit transients for one odd denominator prime under forced
+halving. Two suffice for a fixed multiplicative map with a period
+maximum eventually exceeding every computable function.
+
 [Four maps modulo 540](ModFour.md) use the residue modulo four to
 reverse a transfer between two prime exponents. Starts 9^n give
 least period 2n+2, transient n²+3n, stretched exponential escape or
@@ -189,6 +194,14 @@ map. The control state is read from the odd value modulo a power of two.
 See [runtime and least period](TIMED_CYCLES.md) for a fixed multiplicative counterexample to extending the one-prime certificate.
 
 See [one shifted register](SHIFTED_GAP.md) for a quadratic time lower bound under the ordinary rule.
+
+[Linear least periods](LinearPeriod.md) treats forced halving modulo
+4p^a q^b. The period spectrum is ultimately periodic on paper. The
+finite exceptional periods are not computed uniformly.
+
+[Boundedness from two odd phases](TwoPhase.md) treats multiplicative
+tables modulo 4p^a q^b with forced halving. The algorithm excludes
+only expanding nonintegral round-trip ratios.
 
 [Parity and two odd prime powers](ParityStrips.md) suffice for a
 uniform bound on geometric tail periods under forced halving when
