@@ -187,3 +187,13 @@ Lagarias's k^(1−ε) construction may give residue control easily, and
 then A5 is a variant. Read Tao's 2011 post for
 Littlewood–Offord equidistribution of φ(s) modulo q. Search for
 "common divisor of consecutive corrections" for the overlap row.
+
+## Fixed multiplicative periods (2026-12-14)
+
+[Timed cycles](../Collatz/polymaps/TIMED_CYCLES.md) use the Conway-style
+prime simulation described by [Endrullis et al.](https://arxiv.org/abs/0903.4366).
+[Kurtz–Simon](https://people.cs.uchicago.edu/~simon/RES/collatz.pdf) concern
+the uniform question. [Michel 1993](https://www.cs.cmu.edu/~cdm/projects/BusyBeaver/Michel1993-busy-beaver-Collatz.pdf)
+analyzes particular machines. The reset, least-period count and
+logarithmically rescaled runtime bound are informal folklore deductions.
+No claim of a new universality theorem.
