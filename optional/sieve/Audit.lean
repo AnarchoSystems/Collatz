@@ -149,6 +149,14 @@ import Sieve
 #print axioms Collatz.CyclicDifferences.capacity
 #print axioms Collatz.CyclicDifferences.half_bound
 #print axioms Collatz.CyclicDifferences.squared_bound
+#print axioms Collatz.PeakRadical.hit_gap
+#print axioms Collatz.PeakRadical.covers_of_product
+#print axioms Collatz.PeakRadical.upper
+#print axioms Collatz.PeakRadical.lower
+#print axioms Collatz.PeakRadical.peak_count
+#print axioms Collatz.PeakRadical.cycle_count
+#print axioms Collatz.PeakRadical.record_count
+#print axioms Collatz.PeakRadical.escape_count
 #print axioms Collatz.Range.FourLabels.return_table
 #print axioms Collatz.Range.FourLabels.returns
 #print axioms Collatz.Range.FourLabels.distinct
