@@ -93,3 +93,12 @@ My contributions have primarily been setting the research objective, motivating 
 The detailed mathematical constructions, proofs, and Lean implementations described above were primarily developed by the research agents. ChatGPT helped formulate prompts, interpret results, identify connections to existing mathematics, and draft this note.
 
 This account should not be read as a claim that every mathematical result is novel, independently verified, or sufficient to prove Collatz. Nor is it an exhaustive attribution of every intermediate idea. Its purpose is to record the extent and nature of human involvement before the eventual research outcome is known.
+
+## 14 December 2026 — Research contributions and owner files
+
+The owner directed the consolidation of README proposals from 17 open
+PRs and reserved files outside the gate's research allowlist for explicit
+owner work. The previous request to update the root README had caused
+routine research contributions to require owner intervention. The decision
+covered documentation and routing only. Research still requires verification
+and review.
