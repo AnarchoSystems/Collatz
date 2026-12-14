@@ -1,3 +1,4 @@
+import Collatz.CylinderIncidence
 import Collatz.polymaps.TwoPrimeTarget
 import Collatz.polymaps.ParityStrips
 import Collatz.polymaps.ModFour
@@ -690,3 +691,8 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.PackedReturn.pack_injective
 #print axioms Collatz.Polymaps.PackedReturn.packed_mod
 #print axioms Collatz.Polymaps.PackedReturn.decode_payload_mod
+#print axioms Collatz.CylinderIncidence.synchronized
+#print axioms Collatz.CylinderIncidence.overlap
+#print axioms Collatz.CylinderIncidence.staggered
+#print axioms Collatz.CylinderIncidence.reverse_staggered
+#print axioms Collatz.CylinderIncidence.reverse_bound
