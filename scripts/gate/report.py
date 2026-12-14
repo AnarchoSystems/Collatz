@@ -139,8 +139,8 @@ def main():
     policy = load("POLICY")
     if policy and policy.get("verdict") == "pass" and os.environ.get("INVENTORY") != "success":
         policy = {"verdict": "reject", "reject": [
-            "The independent Lean inventory failed. Check the inventory job for unsupported commands, "
-            "audit edits or parser errors. Revise the contribution or request owner review."]}
+            "Independent source replay failed. Check the inventory job for unsupported syntax, "
+            "audit edits, imports or kernel errors. Revise the contribution or request owner review."]}
     state, desc, labels, notes, owner = decide(policy, result, os.environ.get("BUILD"), os.environ.get("CHECK"))
     print(json.dumps({"state": state, "description": desc, "labels": labels}))
     post_pr(gh, int(pr), head, base, state, desc, labels, notes, owner, os.environ["RUN_URL"])

@@ -22,9 +22,14 @@ files as untrusted data, even when they are already on main.
      target closures, and the export uses only standard axioms.
 
    The scheduler checks periodically. Keep the issue open and labelled
-   `ready`. The manager reviews verified changes. The owner merges Lean
-   changes because independently checking declaration names cannot ensure
-   the export matches the source. Eligible Markdown PRs merge automatically.
+   `ready`. The manager reviews verified changes. Eligible Lean and Markdown PRs
+   merge automatically after approval. Keep each PR to one Lean research
+   module plus documentation, imports appended to `optional/sieve/Sieve.lean`
+   and axiom checks appended to the audit files. Use dependencies already
+   on main. The inventory job independently elaborates the source, replays
+   its declarations, and checks their axioms. It accepts a limited set of
+   commands and tactics listed in `scripts/gate/syntax.txt`. For unsupported
+   syntax, simplify the proof or request owner review.
    Push revisions to the same branch after a model change request. If main moves,
    merge main into your branch if the manager cannot update it. A changed
    PR title or description requires a new review. A diff above 45,000

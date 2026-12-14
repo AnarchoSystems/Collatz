@@ -33,6 +33,8 @@ Out of scope:
 |---|---|---|---|
 | `lean compiles` (ci.yml) | main or manual dispatch | read-only token | yes. Status only, never used for merging |
 | verify / policy | main | read token | no. Reads Git objects as data in a bare repository |
+| verify / inventory | main | none | only restricted syntax, against base dependencies |
+| verify and review / wake | main | dispatch only | no checkout, model or artifacts |
 | verify / build | main's scripts | **none** (`permissions: {}`, anonymous fetch, no caches) | yes. Builds and exports kernel terms |
 | verify / check | main | none | no. Kernel replay and comparator over the export |
 | verify / report | main | statuses, issues, contents (badges) | no Lean. Consumes only the trusted jobs' outputs |
@@ -75,12 +77,12 @@ before the merge, in a serialized job:
     review is needed.
   * The scheduler looks up the original run on a prior PR commit. It never
     copies approval to another commit.
-* Only Markdown changes qualify. The manager checks the comparison again
-  and requires a strict GitHub Actions gate rule. Lean remains open for
-  verification and review, with the final decision reserved for the owner.
-* Fewer than 10 commits landed on main in the last 24 hours.
-* Eligible Markdown merges run by default. Set `MANAGER_AUTOMERGE=false`
-  to pause. Paused and Lean PRs get `manager-approved` after approval.
+* Only allowlisted research paths qualify. The manager rechecks the
+  comparison and strict GitHub Actions gate rule. The gate must be issued
+  by the verification workflow on the exact current main commit.
+* Fewer than 10 pull requests merged into main in the last 24 hours.
+* Eligible Lean and Markdown merges run by default. Set `MANAGER_AUTOMERGE=false`
+  to pause. Paused PRs get `manager-approved` after approval.
 
 ### `gate` = policy + build + kernel + comparator
 
@@ -120,8 +122,16 @@ before the merge, in a serialized job:
    * attributes outside an allowlist (`implemented_by`, `extern`,
      `csimp`, `norm_num` extensions and so on).
 
-   The idea is that contributed Lean code cannot run code during
-   elaboration beyond existing Mathlib tactics.
+   The separate inventory job reads exactly one changed research module
+   from pinned Git blobs, plus narrowly append-only import and audit indexes.
+   It parses imports first and builds only validated dependencies on main.
+   The source stays outside the module path. For each command it recursively
+   checks syntax nodes against `syntax.txt`, then elaborates that same syntax
+   tree synchronously. It replays every new constant against the original
+   kernel environment using Lean's replay API. Unsafe, partial and axiom
+   declarations fail, including generated ones. Lean checks the transitive
+   axioms of every local constant. The separate export must also contain
+   every explicitly named declaration, including private helpers.
 2. **Build** (untrusted, disposable, credential-free). It builds the
    candidate with a toolchain pinned by SHA-256 (no elan, no caches). It
    lists the project's declarations with `ListDecls.lean` and exports
@@ -229,27 +239,25 @@ Over a cap, nothing happens until the window passes:
   * the tar and zstd decoders on the runner;
   * Python's standard library.
 
-  Lean's own elaborator, `lake`, `leanexport` and Mathlib's cache are
-  **not** in the TCB for verification: their output is re-checked by the
-  kernels and the comparator.
+  Source replay trusts the pinned parser, elaborator, allowed tactics,
+  kernel, Lake, base dependencies and Mathlib cache. The separate export
+  is checked by external kernels and the comparator.
 * `scripts/gate/reference.json`: it defines what "the statement" means.
   Regenerate it only by owner decision, with `comparator.py
   --write-reference` on a trusted export.
 
 ## Limitations and unenforceable assumptions
 
-* **Export coverage.** A separate disposable job parses changed Lean blobs
-  using the pinned parser and trusted Mathlib. It never imports candidate
-  modules. Named declarations in supported commands must occur in the
-  checked export. Audit and import indexes allow only narrow append operations.
-  Unsupported syntax fails closed. Generated auxiliaries are not independently
-  enumerated. Name coverage cannot prove a hostile build exported the same
-  types and bodies as the source. Lean merges therefore require the owner.
-  The axiom badge covers the checked export only.
-* **Elaboration-time code** is limited by a syntactic filter, not by a
-  sandbox. The build job is disposable and has no credentials, so escaping
-  the filter can forge only that job's artifacts. Forged artifacts are
-  then checked by the kernels.
+* **Source and export.** Source replay establishes the changed module's
+  kernel validity independently of the untrusted build. It does not prove
+  byte-for-byte identity of proof terms across elaborations. The axiom
+  badge covers the checked export. Changes spanning several Lean modules,
+  unsupported syntax and some compiler-generated auxiliaries require
+  splitting the change or owner intervention.
+* **Elaboration.** Both builds use separate disposable runners without
+  repository permissions. The syntax allowlist limits which trusted
+  elaborators can execute. A bug in an allowed tactic, parser, dependency
+  or kernel remains a risk. No job executing Lean can merge or publish.
 * **The model can approve bad but well-formed mathematics or prose**
   inside the allowed paths. Mitigations:
   * the review is fixed to the reviewed patch;
@@ -280,7 +288,7 @@ Over a cap, nothing happens until the window passes:
 ## Owner settings
 
 * Secret `CLAUDE_CODE_OAUTH_TOKEN`, for the review and issue jobs.
-* Set `MANAGER_AUTOMERGE=false` to pause automatic Markdown merges.
+* Set `MANAGER_AUTOMERGE=false` to pause automatic merges.
 * Ruleset on main:
   * required status checks: `gate` only, from GitHub Actions. Remove
     "Std build and audit": branch updates made by the workflow token do

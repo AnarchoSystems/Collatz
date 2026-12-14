@@ -1,4 +1,4 @@
-"""Parse the pinned PR's changed Lean sources independently of the build."""
+"""Replay pinned source in a separate disposable job against base dependencies."""
 import json
 import os
 from pathlib import Path
@@ -36,10 +36,50 @@ def collect(repo, base, head, directory):
                     raise ValueError("unsupported audit or import change")
             continue
         module = path.removeprefix("optional/sieve/")[:-5].replace("/", ".")
+        if not re.fullmatch(r"(Collatz|obstructions|Sieve)(?:\.[A-Za-z_][A-Za-z0-9_]*)+", module) or "." in path[:-5]:
+            raise ValueError("ambiguous module path")
         with (directory / module).open("x", encoding="utf-8") as f:
             f.write(src)
         count += 1
     return count
+
+
+GATE = ROOT / "scripts/gate"
+
+
+def dependencies(mod, imports, root):
+    if not isinstance(imports, list) or len(imports) > 40:
+        raise ValueError("invalid import list")
+    targets = []
+    for name in imports:
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*", name):
+            raise ValueError("noncanonical import")
+        prefix = name.split(".")[0]
+        if prefix in ("Init", "Std"):
+            continue
+        if mod.startswith("Sieve.") and prefix == "Mathlib":
+            continue
+        if prefix not in ("Collatz", "obstructions", "Sieve") or name in (mod, "Sieve"):
+            raise ValueError("unsupported dependency")
+        package = root / "optional/sieve" if prefix == "Sieve" else root
+        if not (package / (name.replace(".", "/") + ".lean")).is_file():
+            raise ValueError("dependency absent from main")
+        targets.append("+" + name)
+    return targets
+
+
+def replay(source, output):
+    mod = source.name
+    sieve = mod.startswith("Sieve.")
+    cwd = ROOT / "optional/sieve" if sieve else ROOT
+    cmd = ["lean", "--run", GATE / "Inventory.lean", source, mod, GATE / "syntax.txt"]
+    imports = json.loads(subprocess.check_output(cmd + ["-"], cwd=cwd))
+    targets = dependencies(mod, imports, ROOT)
+    if sieve:
+        subprocess.run(["lake", "exe", "cache", "get"], cwd=cwd, check=True)
+    if targets:
+        subprocess.run(["lake", "build", *targets], cwd=cwd, check=True)
+    subprocess.run(["lake", "env", *cmd, output], cwd=cwd, check=True)
 
 
 def inventory(repo, base, head):
@@ -47,13 +87,12 @@ def inventory(repo, base, head):
         directory = Path(tmp) / "sources"
         directory.mkdir()
         output = Path(tmp) / "names.json"
-        if not collect(repo, base, head, directory):
+        count = collect(repo, base, head, directory)
+        if not count:
             return []
-        sieve = ROOT / "optional/sieve"
-        subprocess.run(["lake", "exe", "cache", "get"], cwd=sieve, check=True)
-        subprocess.run(["lake", "env", "lean", ROOT / "scripts/gate/Inventory.lean"],
-                       env=dict(os.environ, INVENTORY_DIR=str(directory), INVENTORY_OUT=str(output)),
-                       cwd=sieve, check=True)
+        if count != 1:
+            raise ValueError("split dependent changes into one research module per PR")
+        replay(next(directory.iterdir()), output)
         names = json.loads(output.read_text())
         if not names or len(set(names)) != len(names) or len(json.dumps(names)) > 60000:
             raise ValueError("empty, ambiguous or oversized declaration inventory")

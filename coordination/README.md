@@ -35,9 +35,9 @@ A manager agent (Claude Opus, in GitHub Actions) runs them day to day.
    and the contribution does not change, the review carries over.
 6. **Merge.** A serialized deterministic job re-reads everything right
    before merging: head, base, labels, the linked issue's `ready` label,
-   the provenance of the `gate` status and of the review. Only Markdown PRs can be
-   squash-merged automatically, with strict branch checks unless the owner pauses merges.
-   The owner merges Lean PRs. A label alone never authorizes a merge.
+   the provenance of the `gate` status and of the review. Eligible Markdown
+   and independently replayed Lean PRs can be squash-merged automatically.
+   A label alone never authorizes a merge.
    Any merge can be reverted.
 
 The owner may set `hold` on any PR or issue, merge or revert directly. The
