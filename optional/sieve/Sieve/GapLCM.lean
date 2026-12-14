@@ -131,6 +131,6 @@ theorem primitive_window (step : jumps A X n c) (pos : ∀ i ≤ n, 0 < X i)
     rw [Nat.coprime_iff_gcd_eq_one.mp cop] at div
     exact div
   have h := charge step pos (fun _ => 1) (fun _ _ => by decide) unit
-  simpa only [one_mul] using h
+  simpa using h
 
 end Collatz.GapLCM
