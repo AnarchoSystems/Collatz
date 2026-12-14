@@ -166,3 +166,8 @@ import Sieve
 #print axioms Collatz.Range.FourLabels.sparse
 #print axioms Collatz.Range.FourLabels.cycle_exclusion
 #print axioms Collatz.Range.FourLabels.cycle_bound
+#print axioms Collatz.ScaledGap.enclosure
+#print axioms Collatz.ScaledGap.bounds
+#print axioms Collatz.ScaledGap.power_gap
+#print axioms Collatz.ScaledGap.finite_gap
+#print axioms Collatz.ScaledGap.long_period
