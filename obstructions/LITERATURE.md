@@ -46,6 +46,7 @@ in full.
 
 | Result | Closest literature | Status |
 | --- | --- | --- |
+| [Finite parity matches](../Collatz/BinarySubstitution.md) | [Sharpe](https://github.com/msharpe248/collatz/blob/main/paper/rung1.tex) treats 110 and 011. [rStation 16 v3](https://rstation.ai/problems/collatz/papers/16) claims a wider automatic and primitive-substitution exclusion. | Manuscript comparisons. The direct paper argument bounds match length in terms of shift and initial bit length for binary uniform substitutions without further coding. |
 | Return equation 2^t y = 3^a x + bC (`Family.realize`, `affine_trace`) | Böhm–Sontacchi 1978; Lagarias 1990 (*secondhand* via Cox–Ghosh–Sultanow, Lemma 2): every parity word s gives a rational cycle x₀ = φ(s)/(2^l−3^n). | **Known; Lean formalization ours.** |
 | Cycles of 3x+b for every word (`Family.periodic`) | Lagarias 1990: integer cycles of 3x+k are rational cycles of 3x+1 with denominator k. Cox–Ghosh–Sultanow 2022 take c = 2^l−3^n. | **Known in essence.** Extra conditions ours: the cycle lies above L, b avoids a fixed modulus. |
 | Cycles above L·b (`Family.normalized`) | Halbeisen–Hungerbühler 1997, optimal length bounds for rational cycles in terms of the minimum. | **Folklore** (choose 2^t/3^a just above 1). Formalization ours. |
