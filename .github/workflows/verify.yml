@@ -1,0 +1,198 @@
+name: verify
+
+# Trusted verification of one candidate tree: a pull request head (dispatched
+# by the manager scheduler) or main (after every change to main).
+#
+#   policy   trusted   Git objects only: allowlist, modes, sizes, Lean source
+#                      rules, injection warnings, up-to-date check, patch-id.
+#   build    UNTRUSTED builds the candidate and exports its kernel terms;
+#                      no token, no secrets, no caches, discarded afterwards.
+#   check    trusted   runs no contributor code: kernel replay (nanoda,
+#                      con-ron) and the comparator against reference.json.
+#   report   writes    posts the `gate` status (PR) or publishes badges (main)
+#                      from the validated values of `check`; runs no Lean.
+#
+# Every script comes from the trusted checkout of main (this workflow's own
+# commit). The candidate is fetched into a separate directory as data.
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number (empty for main)
+        required: false
+        default: ""
+      head:
+        description: Candidate commit (40 hex)
+        required: true
+      base:
+        description: Main commit the candidate must contain (40 hex)
+        required: true
+  push:
+    branches: [main]
+
+run-name: >-
+  verify pr=${{ inputs.pr || 'main' }} head=${{ inputs.head || github.sha }} base=${{ inputs.base || github.sha }}
+
+permissions: {}
+
+concurrency:
+  group: verify-${{ inputs.pr || 'main' }}
+  cancel-in-progress: true
+
+env:
+  PR: ${{ inputs.pr }}
+  HEAD_SHA: ${{ inputs.head || github.sha }}
+  BASE_SHA: ${{ inputs.base || github.sha }}
+
+jobs:
+  policy:
+    if: github.repository == 'AnarchoSystems/Collatz' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      verdict: ${{ steps.p.outputs.verdict }}
+      policy: ${{ steps.p.outputs.policy }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: trusted
+          persist-credentials: false
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$BASE_SHA" = "$GITHUB_SHA"
+          if [ -z "$PR" ]; then test "$HEAD_SHA" = "$BASE_SHA"; fi
+          python3 -I trusted/scripts/gate/verify_inputs.py "$PR" "$HEAD_SHA" "$BASE_SHA"
+          if [ -z "$PR" ]; then
+            echo '{"verdict": "pass", "main": true}' > policy.json
+          else
+            # The candidate as data: a bare repository, no checkout, no hooks.
+            git init -q --bare cand.git
+            git -C cand.git fetch -q --no-tags "https://github.com/$GITHUB_REPOSITORY" \
+              "+refs/heads/main:refs/main" "+refs/pull/$PR/head:refs/pr"
+            test "$(git -C cand.git rev-parse refs/pr)" = "$HEAD_SHA"
+            git -C cand.git cat-file -e "$BASE_SHA^{commit}"
+            gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '{title: .title, body: (.body // "")}' > meta.json
+            python3 -I trusted/scripts/gate/policy.py --git cand.git --base "$BASE_SHA" --head "$HEAD_SHA" \
+              --meta meta.json > policy.json
+          fi
+          python3 -I trusted/scripts/gate/verify_inputs.py --outputs policy.json >> "$GITHUB_OUTPUT"
+
+  inventory:
+    # Parse candidate Git blobs as data. Never load a candidate import or olean.
+    needs: policy
+    if: needs.policy.outputs.verdict == 'pass'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: {}
+    outputs:
+      expected: ${{ steps.inventory.outputs.expected }}
+    steps:
+      - id: inventory
+        run: |
+          set -euo pipefail
+          if [ -z "$PR" ]; then echo 'expected=[]' >> "$GITHUB_OUTPUT"; exit 0; fi
+          git init -q trusted
+          git -C trusted fetch -q --no-tags "https://github.com/$GITHUB_REPOSITORY" \
+            "+refs/heads/main:refs/main" "+refs/pull/$PR/head:refs/pr"
+          test "$(git -C trusted rev-parse refs/pr)" = "$HEAD_SHA"
+          git -C trusted checkout -q --detach "$GITHUB_SHA"
+          if ! git -C trusted diff --quiet "$BASE_SHA" "$HEAD_SHA" -- '*.lean'; then
+            bin=$(bash trusted/scripts/gate/install-lean.sh "$HOME/lean")
+            export PATH="$bin:$PATH"
+          fi
+          python3 -I trusted/scripts/gate/inventory.py trusted/.git "$BASE_SHA" "$HEAD_SHA"
+
+  build:
+    needs: policy
+    if: needs.policy.outputs.verdict == 'pass'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: {}
+    steps:
+      - name: Fetch trusted tooling and the candidate (no credentials)
+        run: |
+          set -euo pipefail
+          git init -q trusted && git -C trusted fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git -C trusted checkout -q FETCH_HEAD
+          git init -q work
+          if [ -n "$PR" ]; then ref="refs/pull/$PR/head"; else ref="refs/heads/main"; fi
+          git -C work fetch -q --no-tags "https://github.com/$GITHUB_REPOSITORY" "+$ref:refs/cand"
+          test "$(git -C work rev-parse refs/cand)" = "$HEAD_SHA"
+          git -C work -c core.hooksPath=/dev/null checkout -q refs/cand
+          test -z "$(git -C work submodule status)"
+      - name: Install the pinned Lean toolchain
+        run: |
+          bin=$(bash trusted/scripts/gate/install-lean.sh "$HOME/lean")
+          echo "$bin" >> "$GITHUB_PATH"
+      - name: Build and export (untrusted)
+        run: bash trusted/scripts/gate/build_export.sh trusted work out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: export
+          path: out
+          retention-days: 7
+          compression-level: 0
+
+  check:
+    needs: [policy, build, inventory]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: {}
+    outputs:
+      result: ${{ steps.c.outputs.result }}
+    steps:
+      - name: Fetch trusted tooling
+        run: |
+          set -euo pipefail
+          git init -q trusted && git -C trusted fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git -C trusted checkout -q FETCH_HEAD
+      - name: Install the pinned Lean toolchain (for nanoda and con-ron only)
+        run: |
+          bin=$(bash trusted/scripts/gate/install-lean.sh "$HOME/lean")
+          echo "LEANBIN=$bin" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: export
+          path: untrusted
+      - id: c
+        env:
+          EXPECTED: ${{ needs.inventory.outputs.expected }}
+        run: |
+          set -euo pipefail
+          python3 -I trusted/scripts/gate/check_build.py untrusted \
+            --reference trusted/scripts/gate/reference.json \
+            --nanoda "$LEANBIN/nanoda_bin" --conron "$LEANBIN/con-ron" > result.json
+          cat result.json
+          echo "result=$(python3 -I -c 'import json;d=json.load(open("result.json"));print(json.dumps({"summary": d["summary"], "errors": d["errors"][:10]}))')" >> "$GITHUB_OUTPUT"
+
+  report:
+    needs: [policy, inventory, build, check]
+    if: always() && needs.policy.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write        # main only: the badges branch
+      statuses: write        # PR only: the gate status
+      issues: write          # PR only: labels and the owner notification
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: trusted
+          persist-credentials: false
+      # Only job outputs cross from the trusted jobs; artifacts are untrusted.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          POLICY: ${{ needs.policy.outputs.policy }}
+          RESULT: ${{ needs.check.outputs.result }}
+          INVENTORY: ${{ needs.inventory.result }}
+          BUILD: ${{ needs.build.result }}
+          CHECK: ${{ needs.check.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 -I trusted/scripts/gate/report.py

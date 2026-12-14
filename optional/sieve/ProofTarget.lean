@@ -1,7 +1,7 @@
 import Sieve.ReferenceCollatz
 import Collatz.Core
 
--- This is intentionally outside the normal library build.
+-- A separate library (`lake build ProofTarget`), outside the default build.
 -- Supply Collatz.proof : Collatz.Conjecture in the research tree and import
 -- its module here when a complete proof exists.
 theorem verifiedCollatz : ReferenceCollatz.Statement :=

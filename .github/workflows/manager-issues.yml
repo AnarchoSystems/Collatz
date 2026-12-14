@@ -1,0 +1,112 @@
+name: manager (issues)
+
+# Triage of new issues, and replies to comments that mention @claude. The
+# model has no tools and no token; it returns a schema-checked comment and
+# labels from a fixed list, which a deterministic job applies.
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+run-name: "triage #${{ github.event.issue.number }} by ${{ github.actor }}"
+permissions: {}
+
+jobs:
+  prepare:
+    if: >-
+      github.repository == 'AnarchoSystems/Collatz' &&
+      github.event.sender.type != 'Bot' &&
+      (github.event_name == 'issues' || contains(github.event.comment.body, '@claude'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: manager-issue-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+      actions: read
+    outputs:
+      nonce: ${{ steps.p.outputs.nonce }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.sender.login }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          # Count attempts, including failed and in-flight requests.
+          python3 -I scripts/gate/manager.py issue-cap "$NUMBER" "$AUTHOR"
+          python3 -I scripts/gate/manager.py prepare-issue "$NUMBER" data > info.json
+          python3 -I -c 'import json;print("nonce="+json.load(open("info.json"))["nonce"])' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: prompt
+          path: data/prompt.md
+          retention-days: 3
+
+  triage:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      result: ${{ steps.claude.outputs.structured_output }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: prompt
+          path: ${{ runner.temp }}/prompt
+      - id: prompt
+        run: |
+          d="EOF_$(openssl rand -hex 16)"
+          { echo "text<<$d"; cat "$RUNNER_TEMP/prompt/prompt.md"; echo; echo "$d"; } >> "$GITHUB_OUTPUT"
+      - id: claude
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1
+        with:
+          prompt: ${{ steps.prompt.outputs.text }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          allowed_non_write_users: "*"
+          claude_args: |
+            --model claude-opus-5-5
+            --max-turns 4
+            --permission-mode default
+            --tools ""
+            --strict-mcp-config
+            --mcp-config '{"mcpServers":{}}'
+            --disallowedTools "Bash,Read,Write,Edit,MultiEdit,Glob,Grep,LS,WebFetch,WebSearch,NotebookEdit,NotebookRead,Task,TodoWrite,mcp__github,mcp__github_comment,mcp__github_ci,mcp__github_inline_comment"
+            --json-schema '{"type":"object","additionalProperties":false,"required":["issue","nonce","comment","labels"],"properties":{"issue":{"type":"integer"},"nonce":{"type":"string"},"comment":{"type":"string","maxLength":6000},"labels":{"type":"array","maxItems":6,"items":{"enum":["bug","duplicate","needs-owner","process-change","proposed","question","ready","tier:frontier","tier:standard"]}},"injection_suspected":{"type":"boolean"}}}'
+
+  record:
+    needs: [prepare, triage]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          OUTPUT: ${{ needs.triage.outputs.result }}
+          NUMBER: ${{ github.event.issue.number }}
+          NONCE: ${{ needs.prepare.outputs.nonce }}
+        run: python3 -I scripts/gate/manager.py record-issue "$NUMBER" "$NONCE"

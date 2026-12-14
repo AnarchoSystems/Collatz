@@ -1,0 +1,106 @@
+name: manager (scheduler and merge)
+
+# Deterministic. Runs from main; never runs contributor code or a model.
+# Each run re-reads GitHub state and acts on it:
+#   * dispatches `verify` for PR heads that lack a verification against main,
+#   * asks GitHub to merge main into PRs that are behind,
+#   * carries a review over to a new head when the patch-id is unchanged,
+#   * dispatches one `manager review` at a time,
+#   * merges at most one fully authorized PR, after revalidating everything.
+# Runs are serialized by the concurrency group, so merges never race each other.
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["lean compiles", "verify", "manager review"]
+    types: [completed]
+  schedule:
+    - cron: "2-59/5 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: manager-pr
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    env:
+      MANAGER_AUTOMERGE: ${{ vars.MANAGER_AUTOMERGE || 'true' }}
+    if: github.repository == 'AnarchoSystems/Collatz' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      statuses: read
+      actions: read
+    outputs:
+      plan: ${{ steps.p.outputs.plan }}
+      merge_pr: ${{ steps.p.outputs.merge_pr }}
+      merge_head: ${{ steps.p.outputs.merge_head }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I scripts/gate/manager.py plan > plan.json
+          cat plan.json
+          python3 -I - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          p = json.load(open("plan.json"))
+          print("plan=" + json.dumps(p))
+          m = p.get("merge") or {}
+          print(f"merge_pr={m.get('pr', '')}")
+          print(f"merge_head={m.get('head', '')}")
+          PY
+
+  kick:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write        # dispatch verify and manager review
+      contents: write       # update-branch
+      pull-requests: write
+      statuses: write       # carried reviews, update markers
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN: ${{ needs.plan.outputs.plan }}
+        run: python3 -I scripts/gate/manager.py kick "$PLAN"
+
+  merge:
+    needs: plan
+    if: needs.plan.outputs.merge_pr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      statuses: read
+      actions: write        # start verify and CI on the new main
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.plan.outputs.merge_pr }}
+          HEAD_SHA: ${{ needs.plan.outputs.merge_head }}
+          # Owner can pause merging with MANAGER_AUTOMERGE=false.
+          MANAGER_AUTOMERGE: ${{ vars.MANAGER_AUTOMERGE || 'true' }}
+        run: python3 -I scripts/gate/manager.py merge "$PR" "$HEAD_SHA"
