@@ -110,6 +110,8 @@ orbit is periodic or tends to ∞) from an **effective decision**
 (an algorithm says which). By the remark above the semantic dichotomy
 holds for every map on ℕ. The content lies in the effective part.
 
+See [one doubling loop](DOUBLING.md) for exact periods, transients and escape rates.
+
 ### Growth classes (folklore)
 
 1. **Eventually expanding.** Suppose T(x) > x for all x > N, for
