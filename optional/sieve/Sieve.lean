@@ -33,3 +33,4 @@ import Sieve.WavePowers
 import Sieve.WaveQuarter
 import Sieve.PeakSupport
 import Sieve.PrimeReuse
+import Sieve.SupportWords

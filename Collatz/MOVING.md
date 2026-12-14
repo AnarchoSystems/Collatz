@@ -262,7 +262,9 @@ and no upper bound conflicting with this supply is known.
 
 See also [exact prime reuse between odd phases](PRIME_REUSE.md). It
 keeps the fixed additive correction for arbitrary finite odd-phase
-chains and records the resulting divisor constraints.
+chains and records the resulting divisor constraints.  At a cycle minimum,
+[four odd phases](SUPPORT_WORDS.md) force four distinct odd primes
+by the private-power argument and a finite descent check (paper result).
 
 R27. [WavePowers.lean](../optional/sieve/Sieve/WavePowers.lean) works
 without abc. If x+1 = 2^k m with k ≥ 2, the k+1 values from x through
