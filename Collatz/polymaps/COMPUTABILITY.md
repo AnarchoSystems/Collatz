@@ -8,6 +8,8 @@ Labels: **known** (with source), **folklore** (standard, no single source),
 **new** (not found in the sources below), **informal** (paper argument
 only), **Lean** (checked), **computational** (numerical evidence only).
 
+The [quadratic reader](READER.md) addresses binary input length in fixed-map simulations.
+
 ## The model
 
 A map T(mk + r) = P_r(k), with P_r integer valued and nonnegative on ℕ, is a

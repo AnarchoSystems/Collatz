@@ -196,3 +196,9 @@ import Sieve
 #print axioms Collatz.LocalEnvelope.density_gap
 #print axioms Collatz.LocalEnvelope.ordered
 #print axioms Collatz.LocalEnvelope.controls
+#print axioms Collatz.Polymaps.BinaryReader.unit_mod
+#print axioms Collatz.Polymaps.BinaryReader.preserve
+#print axioms Collatz.Polymaps.BinaryReader.fuel
+#print axioms Collatz.Polymaps.BinaryReader.difference
+#print axioms Collatz.Polymaps.BinaryReader.split
+#print axioms Collatz.Polymaps.BinaryReader.example_read
