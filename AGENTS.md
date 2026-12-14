@@ -4,8 +4,33 @@ Read README.md and obstructions/README.md before choosing a direction.
 Use the index to locate relevant results before reading long proofs.
 
 * Keep the current hypothesis, reusable definitions, general lemmas and
-  adversarial maps in Collatz/. Update the root README with the active
-  question and a link to the current work.
+  adversarial maps in Collatz/. Describe the active question and link to the work
+  in a short, uniquely named Collatz/updates/<topic>.md entry. Use relative
+  links from that directory. Leave the root README.md to the owner.
+
+## Research PR boundary
+
+* Before editing and again before marking a PR ready, check every changed
+  path against ALLOWED and PROTECTED in scripts/gate/policy.py on upstream
+  main. Run that trusted policy on the candidate when possible. Keep the
+  branch current with upstream main. Resolve a refused branch update from
+  the contributor fork. Never bypass verification.
+* Only change eligible Lean and Markdown under Collatz/ and obstructions/,
+  FACTS.md, or the allowed optional/sieve/Sieve Lean modules. Append only
+  permitted imports to optional/sieve/Sieve.lean and permitted imports or
+  axiom checks to scripts/Audit.lean and optional/sieve/Audit.lean.
+* Everything else is off limits for research PRs. This includes root README.md,
+  all AGENTS.md, CLAUDE.md and STRATEGY.md files, optional/sieve/Sieve/ReferenceCollatz.lean,
+  Lake files, toolchains, hidden paths, workflows, gate code and process files.
+  Use regular non-executable UTF-8 files. Never add symlinks or submodules.
+  Raise necessary process changes separately with the owner. The policy on
+  upstream main is authoritative if this summary differs.
+
+Owner decision, 2026-12-14. Keep the root README owner-managed and
+publish individual research summaries under Collatz/updates/ to avoid
+conflicts and unnecessary owner escalations.
+
+## Research maintenance
 * When an approach stalls, move its specialized modules and notes into
   obstructions/<topic>/. Give each obstruction a descriptive directory.
   Use common/ or misc/ under obstructions only when no topic fits.
