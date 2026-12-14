@@ -175,6 +175,8 @@ one-counter machine (informal).
 
 See [runtime and least period](TIMED_CYCLES.md) for a fixed multiplicative counterexample to extending the one-prime certificate.
 
+See [one shifted register](SHIFTED_GAP.md) for a quadratic time lower bound under the ordinary rule.
+
 ### One contraction prime
 
 Conway's universality needs at least two primes in the denominators, and
