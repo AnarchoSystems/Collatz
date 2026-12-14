@@ -1,115 +1,90 @@
 import Mathlib
+import Sieve.PrimeReuse
 
-/-! The disjoint-support graph for three available odd primes. -/
 namespace Collatz.SupportWords
 
-/-- Vertices are encoded by their nonempty bit masks:
-`1,2,4` are singletons, `3,5,6` are doubletons and `7` is the full set. -/
-def vertex (u : Fin 7) : ℕ := u.val + 1
+variable {a b c x y z w d : ℕ}
 
-/-- Disjointness table for the seven nonempty subsets of three primes. -/
-def adjacent (u v : Fin 7) : Prop :=
-  match vertex u, vertex v with
-  | 1, 2 => True
-  | 1, 4 => True
-  | 1, 6 => True
-  | 2, 1 => True
-  | 2, 4 => True
-  | 2, 5 => True
-  | 3, 4 => True
-  | 4, 1 => True
-  | 4, 2 => True
-  | 4, 3 => True
-  | 5, 2 => True
-  | 6, 1 => True
-  | _, _ => False
-
-def singleton (u : Fin 7) : Prop := vertex u = 1 ∨ vertex u = 2 ∨ vertex u = 4
-
-def doubleton (u : Fin 7) : Prop := vertex u = 3 ∨ vertex u = 5 ∨ vertex u = 6
-
-/-- The table really is an undirected graph. -/
-theorem adjacent_symm : ∀ u v : Fin 7, adjacent u v ↔ adjacent v u := by
-  decide
-
-/-- The vertex containing all three primes has no possible neighbour. -/
-theorem full_support_isolated : ∀ u : Fin 7, vertex u = 7 → ∀ v : Fin 7, ¬ adjacent u v := by
-  decide
-
-/-- Every doubleton is a leaf.  Thus a walk entering one must immediately
-return to the singleton from which it entered. -/
-theorem through_doubleton_backtracks :
-    ∀ u v w : Fin 7, adjacent u v → doubleton v → adjacent v w → u = w := by
-  decide
-
-/-- Three pairwise-disjoint nonempty supports chosen from three primes are
-exactly the three singleton vertices.  These are precisely the length-two
-walks for which the endpoint prime is not reused. -/
-theorem nonreuse_is_singleton_triangle :
-    ∀ u v w : Fin 7, adjacent u v → adjacent v w → adjacent u w →
-      singleton u ∧ singleton v ∧ singleton w := by
-  decide
-
-/-- On the singleton core, adjacency means that the two vertices differ. -/
-theorem singleton_core_is_triangle :
-    ∀ u v : Fin 7, singleton u → singleton v → (adjacent u v ↔ u ≠ v) := by
-  decide
-
-variable {a b c x y z : ℕ}
-
-/-- The elementary product window for three nontrivial ordinary odd phases
-forces total exponent five.  The bounds are the integer form of
-`3^3 < 2^E` and `5^3 * 2^E ≤ 16^3`. -/
-theorem three_phase_exponent_sum (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
-    (growth : 27 < 2^(a+b+c)) (bound : 125*2^(a+b+c) ≤ 4096) :
-    a+b+c = 5 := by
-  have lower : 5 ≤ a+b+c := by
-    by_cases h : 5 ≤ a+b+c
+/-- A minimum followed by two odd phases bounds both leading exponents. -/
+theorem first_two (large : 1 < x) (xy : x ≤ y) (xz : x ≤ z)
+    (pa : 0 < a)
+    (first : 2^a*y = 3*x+1) (second : 2^b*z = 3*y+1) :
+    a = 1 ∧ b ≤ 2 := by
+  have ha : a = 1 := by
+    by_cases h : a = 1
     · exact h
-    have pow : 2^(a+b+c) ≤ 2^4 := Nat.pow_le_pow_right (by decide) (by omega)
-    have sixteen : 2^(a+b+c) ≤ 16 := by simpa using pow
+    have low : 2^2 ≤ 2^a := Nat.pow_le_pow_right (by decide) (by omega)
+    have bad : 4*y ≤ 3*x+1 := by
+      rw [← first]
+      exact Nat.mul_le_mul_right y low
     omega
-  have upper : a+b+c < 6 := by
-    by_cases h : a+b+c < 6
-    · exact h
-    have pow : 2^6 ≤ 2^(a+b+c) := Nat.pow_le_pow_right (by decide) (by omega)
-    have lower_product : 8000 ≤ 125*2^(a+b+c) := by
-      have scaled := Nat.mul_le_mul_left 125 pow
-      simpa using scaled
-    omega
+  rw [ha] at first
+  change 2*y = 3*x+1 at first
+  by_cases h : b ≤ 2
+  · exact ⟨ha,h⟩
+  have low : 2^3 ≤ 2^b := Nat.pow_le_pow_right (by decide) (by omega)
+  have bad : 8*z ≤ 3*y+1 := by
+    rw [← second]
+    exact Nat.mul_le_mul_right z low
   omega
 
-/-- There is no nontrivial ordinary cycle with exactly three odd phases.
-Once the exponent total is five, the six positive compositions give six
-inconsistent linear systems. -/
-theorem no_three_odd_phase_cycle (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
-    (growth : 27 < 2^(a+b+c)) (bound : 125*2^(a+b+c) ≤ 4096)
-    (first : 2^a*y = 3*x+1) (second : 2^b*z = 3*y+1)
-    (third : 2^c*x = 3*z+1) : False := by
-  have total := three_phase_exponent_sum ha hb hc growth bound
-  have cases :
-      (a = 1 ∧ b = 1 ∧ c = 3) ∨ (a = 1 ∧ b = 2 ∧ c = 2) ∨
-      (a = 1 ∧ b = 3 ∧ c = 1) ∨ (a = 2 ∧ b = 1 ∧ c = 2) ∨
-      (a = 2 ∧ b = 2 ∧ c = 1) ∨ (a = 3 ∧ b = 1 ∧ c = 1) := by
-    omega
-  rcases cases with h|h|h|h|h|h
-  · rcases h with ⟨rfl,rfl,rfl⟩
-    simp at first second third
-    omega
-  · rcases h with ⟨rfl,rfl,rfl⟩
-    simp at first second third
-    omega
-  · rcases h with ⟨rfl,rfl,rfl⟩
-    simp at first second third
-    omega
-  · rcases h with ⟨rfl,rfl,rfl⟩
-    simp at first second third
-    omega
-  · rcases h with ⟨rfl,rfl,rfl⟩
-    simp at first second third
-    omega
-  · rcases h with ⟨rfl,rfl,rfl⟩
-    simp at first second third
-    omega
+/-- The third exponent disappears from the endpoint correction. -/
+theorem three_jump_reuse (first : 2*y = 3*x+1)
+    (second : 2^b*z = 3*y+1) (third : 2^c*w = 3*z+1)
+    (dx : d ∣ x) (dw : d ∣ w) : d ∣ 15+2*2^b := by
+  have eq : 2*2^b*(2^c*w) = 27*x+(15+2*2^b) := by
+    calc
+      _ = 6*(2^b*z)+2*2^b := by rw [third]; ring
+      _ = 9*(2*y)+6+2*2^b := by rw [second]; ring
+      _ = _ := by rw [first]; ring
+  have left : d ∣ 2*2^b*(2^c*w) :=
+    dvd_mul_of_dvd_right (dvd_mul_of_dvd_right dw _) _
+  rw [eq] at left
+  have right : d ∣ 27*x := dvd_mul_of_dvd_right dx _
+  simpa using Nat.dvd_sub left right
+
+/-- A product of correction bounds covering all shared powers leaves a
+private prime power when the phase exceeds the product. -/
+theorem private_power (positive : 0 < d) (large : d < x)
+    (cover : ∀ t : ℕ, t ∣ x → (t ∣ y ∨ t ∣ z ∨ t ∣ w) → t ∣ d) :
+    ∃ p e, Nat.Prime p ∧ p^e ∣ x ∧ ¬ p^e ∣ y ∧ ¬ p^e ∣ z ∧ ¬ p^e ∣ w := by
+  by_cases found : ∃ p e, Nat.Prime p ∧ p^e ∣ x ∧ ¬ p^e ∣ y ∧ ¬ p^e ∣ z ∧ ¬ p^e ∣ w
+  · exact found
+  have xd : x ∣ d := by
+    rw [Nat.dvd_iff_prime_pow_dvd_dvd]
+    intro p e pp px
+    apply cover _ px
+    by_cases hy : p^e ∣ y
+    · exact Or.inl hy
+    by_cases hz : p^e ∣ z
+    · exact Or.inr (Or.inl hz)
+    by_cases hw : p^e ∣ w
+    · exact Or.inr (Or.inr hw)
+    exact (found ⟨p,e,pp,px,hy,hz,hw⟩).elim
+  exact (large.not_ge (Nat.le_of_dvd positive xd)).elim
+
+/-- The non-adjacent gcds in the four-position window. -/
+theorem window_bounds (large : 1 < x) (xy : x ≤ y) (xz : x ≤ z)
+    (pa : 0 < a) (first : 2^a*y = 3*x+1)
+    (second : 2^b*z = 3*y+1) (third : 2^c*w = 3*z+1) :
+    x.gcd z ≤ 5 ∧ y.gcd w ≤ 7 ∧ x.gcd w ≤ 23 := by
+  obtain ⟨ha,hb⟩ := first_two large xy xz pa first second
+  have f := PrimeReuse.reused_dvd_one first second
+    (Nat.gcd_dvd_left x z) (Nat.gcd_dvd_right x z)
+  have g := PrimeReuse.reused_dvd_one second third
+    (Nat.gcd_dvd_left y w) (Nat.gcd_dvd_right y w)
+  rw [ha] at first f
+  have h := three_jump_reuse first second third
+    (Nat.gcd_dvd_left x w) (Nat.gcd_dvd_right x w)
+  have low : 2^b ≤ 2^2 := Nat.pow_le_pow_right (by decide : 0 < 2) hb
+  change 2^b ≤ 4 at low
+  have f5 : x.gcd z ≤ 5 := Nat.le_of_dvd (by decide : 0 < 5) f
+  have g7 : y.gcd w ≤ 7 :=
+    (Nat.le_of_dvd (Nat.lt_of_lt_of_le (by decide : 0 < 3) (Nat.le_add_left ..)) g).trans
+      (Nat.add_le_add low (Nat.le_refl 3))
+  have h23 : x.gcd w ≤ 23 :=
+    (Nat.le_of_dvd (Nat.lt_of_lt_of_le (by decide : 0 < 15) (Nat.le_add_right ..)) h).trans
+      (Nat.add_le_add (Nat.le_refl 15) (Nat.mul_le_mul_left 2 low))
+  exact ⟨f5,g7,h23⟩
 
 end Collatz.SupportWords

@@ -125,10 +125,7 @@ import Sieve
 #print axioms Collatz.PrimeReuse.mirror_two_jump
 #print axioms Collatz.PrimeReuse.mirror_reused_dvd
 #print axioms Collatz.PrimeReuse.five_control
-#print axioms Collatz.SupportWords.adjacent_symm
-#print axioms Collatz.SupportWords.full_support_isolated
-#print axioms Collatz.SupportWords.through_doubleton_backtracks
-#print axioms Collatz.SupportWords.nonreuse_is_singleton_triangle
-#print axioms Collatz.SupportWords.singleton_core_is_triangle
-#print axioms Collatz.SupportWords.three_phase_exponent_sum
-#print axioms Collatz.SupportWords.no_three_odd_phase_cycle
+#print axioms Collatz.SupportWords.first_two
+#print axioms Collatz.SupportWords.three_jump_reuse
+#print axioms Collatz.SupportWords.private_power
+#print axioms Collatz.SupportWords.window_bounds
