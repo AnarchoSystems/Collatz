@@ -18,9 +18,10 @@ holds for weights in any one residue class modulo d under the spread
 bound. No frequency or ordering condition is imposed. A pair of
 weights differing by one already satisfies (1) when H≥2.
 
-The proof uses the paper lemmas of
-[#92, Sections 3–7](https://github.com/GigaChadMK/Collatz/blob/cdd9b2d759d7f8ef56b524eefbb8200d3bfc22bc/Collatz/DriftFreeTiles.md).
-We give the precise form needed below. No new Lean verification is claimed.
+The comparison below specializes the approach of
+[#92](https://github.com/AnarchoSystems/Collatz/pull/92).
+We include its proof for unit absolute values. This is a paper
+argument without new Lean verification.
 
 ## What the comparison needs
 
@@ -44,18 +45,112 @@ Suppose a one-sided word u satisfies
 **Comparison.** If F embeds in ℂ with every |h_i|=1, u is ultimately
 periodic. In particular no recurrence assumption is needed.
 
-Indeed in the completion the first part of (3) gives X=Σ d_i f_i(u)
-where f_i is the series of prefix products attached to occurrences
-of i, as in #92. The descent of Section 4 there uses only (2) and
-the valuation hypotheses. It gives simultaneous identities with
-algebraic Laurent coefficients over F(z), retaining every coordinate.
-In Sections 5–7 take λ=1. All forward and backward product ratios
-have modulus one, so (7) there holds with zero error for every
-interval. The boundary argument therefore gives equality of the
-d_i-weighted sums for the futures of any two right limits with the
-same past. This contradicts the second part of (3) if their initial
-letters differ, since truncating each future at two terms changes
-the sum by valuation at least two.
+### Descent by a dimension count
+
+Work in the completion of E. Summation embeds M=F((z)), since
+the first term of every nonzero Laurent series determines its
+valuation. For a one-sided word w set
+
+    H_j(w) = ∏_(t<j) h_(w_t),     f_i(w) = Σ_(j≥0, w_j=i) H_j(w) z^j.
+
+By (3), X=Σ d_i f_i(u). Restrict E to F(z,d₁,…,d_l,X).
+Choose a transcendence basis y₁,…,y_b′ of size b′ over F(z) among the d_i,X.
+
+These y remain algebraically independent over M. Otherwise take a
+nonzero polynomial relation over M. Give y positive integral weights
+separating the finitely many monomials of this relation, for instance
+powers of a base exceeding all exponents. Solve for the heaviest
+monomial and reduce its multiples repeatedly. If W is the largest
+variable weight, a monomial of ordinary degree ≤m needs at most Wm
+reductions along each path, since each step decreases weight.
+If −A≤0 bounds the replacement coefficients' valuations from below,
+all resulting Laurent coefficients have valuation ≥−AWm, also
+after multiplication by nonnegative powers of z. There are only
+O(m^(b′−1)) possible surviving monomials in y. Each has weight
+at most Wm and some exponent smaller than the corresponding
+exponent of the heaviest monomial. The case b′=0 is immediate.
+
+Fix reductions of all monomials in z,y of total degree ≤m and
+extend linearly over F. Keep the coefficients of Laurent degrees
+−AWm through floor(Dm) for each surviving monomial, taking A integral.
+This records O(m^b′) scalars for a domain of dimension of order
+m^(b′+1). A nonzero kernel polynomial evaluates to a nonzero element
+by independence over F(z) and transcendence of z. Its valuation
+exceeds Dm since the y have nonnegative valuation. This contradicts (2).
+
+Now K=M(y) has a finite separable extension KE inside the completion.
+Take a K-basis from monomials in the generators of E. The coordinates
+of X,d_i are in K and algebraic over F(z,y). Indeed apply all
+K-embeddings into an algebraic closure to their basis expansions.
+The matrix of conjugate basis elements is invertible by separability,
+and its entries and the conjugate right sides are algebraic over
+F(z,y). Solving gives the assertion.
+
+Extend the prescribed embedding of F to K by mapping z to the
+formal variable Z and y to complex constants algebraically independent
+over the image of F. Such constants exist by countability. Comparing
+Laurent coefficients shows these constants are independent over
+the coefficientwise image of M, so the map is injective.
+Consequently in each coordinate we have an identity
+
+    R(Z) = Σ_i c_i(Z) f_i(u;Z)                                (4)
+
+with algebraic Laurent series over ℂ(Z), writing f_i(w;Z) for the
+embedded series. A zero in every coordinate for a difference of
+futures pulls back to a zero of the original d_i-weighted difference.
+
+### Comparing the futures
+
+This is a version of the right-limit argument of
+[Breuer and Simon](https://web.ma.utexas.edu/mp_arc/c/10/10-29.pdf).
+Multiply (4) by a power of Z to remove poles at zero. Algebraic
+power series converge near zero by the convergent Puiseux theorem.
+Continue their germs together along a path in the disk to a small
+open arc of the unit circle avoiding the finitely many singular
+values. Equation (4) persists on the inside since the f_i have
+bounded coefficients.
+
+A right limit s is a two-sided word obtained by centering u at indices
+m tending to infinity with each finite window stabilizing. Define
+B₀=1 and B_(j+1)=B_j h_(s_j) for all integers j, using the complex
+images. All these coefficients have modulus one. Divide (4) by
+Z^m H_m(u), take radial limits against any smooth angular test φ
+supported inside the arc, then pass along those centers. This gives
+
+    Σ_(j∈ℤ) B_j ∫ φ(t)c_(s_j)(t)t^j dμ(t) = 0
+
+with normalized angular measure μ. Indeed the relative coefficient
+H_(m+j)(u)/H_m(u) converges to B_j. Two integrations by parts
+give a summable bound O((1+|j|)^−2) for the localized integrals.
+For the radial limit at fixed m the analytic factors have uniformly
+bounded derivatives near the support and only m negative modes
+occur. After taking that limit the bound is independent of m.
+The R term tends to zero by the same Fourier estimate.
+
+Subtract for two limits s,s′ with identical pasts. All negative
+modes cancel. Put D_i(Z)=f_i(s⁺;Z)−f_i(s′⁺;Z), using the futures
+from index zero. For coefficients e_(i,j) of D_i define on smooth
+circle functions
+
+    L_i(ψ) = Σ_(j≥0) e_(i,j) ∫ ψ(t)t^j dμ(t).
+
+Then Σ L_i(φ c_i)=0. Choose a smooth cutoff χ supported on the
+arc and equal to one near an interior point. For ζ near that point
+
+    Σ_i L_i((c_i(ζ)−χ(t)c_i(t)) t/(t−ζ))
+
+is holomorphic across the circle. Near the point use the analytic
+divided difference, elsewhere the denominator stays separated from
+zero. Uniform bounds on two angular derivatives on compact subsets
+justify locally uniform summation. Off the circle the cutoff terms
+sum to zero by the test identity. Geometric expansion gives
+L_i(t/(t−ζ)) equal to zero outside and D_i(ζ) inside. The identity
+theorem and continuation back to zero now give Σ c_i D_i=0
+as germs in every coordinate.
+
+Pulling back gives Σ d_i(f_i(s⁺)−f_i(s′⁺))=0. Distinct initial
+letters would contradict (3), since the first two labels of each
+future occur in u and the omitted tails have valuation at least two.
 
 If u is not ultimately periodic, every length has a factor with two
 different right extensions. Otherwise the length windows evolve by
