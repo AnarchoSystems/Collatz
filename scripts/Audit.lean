@@ -1,3 +1,4 @@
+import Collatz.polymaps.CeilingTransfer
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -563,3 +564,12 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+
+#print axioms Collatz.Polymaps.CeilingTransfer.twice_f
+#print axioms Collatz.Polymaps.CeilingTransfer.f_growth
+#print axioms Collatz.Polymaps.CeilingTransfer.odd_and_f_odd_iff
+#print axioms Collatz.Polymaps.CeilingTransfer.odd_and_next_or_second_odd_iff
+#print axioms Collatz.Polymaps.CeilingTransfer.exponent_identity
+#print axioms Collatz.Polymaps.CeilingTransfer.turn_increment
+#print axioms Collatz.Polymaps.CeilingTransfer.scaled_bound_invariant
+#print axioms Collatz.Polymaps.CeilingTransfer.scaled_bound_below_half

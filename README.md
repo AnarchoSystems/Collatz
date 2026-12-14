@@ -85,6 +85,10 @@ on the accumulated digit sums for one fixed positive start?
 
 ## Other active tests
 
+[Stopped ceiling transfers](Collatz/polymaps/CeilingTransfer.md)
+connect two residue tests for escape to Mahler’s Z-number question.
+How much does each finite test miss?
+
 [Explicit steering](obstructions/HORIZON.md#every-progression) now covers
 every arithmetic progression x + dj with d > 0. For every target prime
 to three, [the Lean proof](optional/sieve/Sieve/Uniform.lean) gives a

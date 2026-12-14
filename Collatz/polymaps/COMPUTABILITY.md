@@ -177,6 +177,10 @@ See [runtime and least period](TIMED_CYCLES.md) for a fixed multiplicative count
 
 See [one shifted register](SHIFTED_GAP.md) for a quadratic time lower bound under the ordinary rule.
 
+[A stopped 3/2 ceiling recurrence](CeilingTransfer.md) realizes a
+nonintegral expansion with two odd phases. Two masks give necessary
+and sufficient tests respectively for a prescribed Z-number integer part.
+
 ### One contraction prime
 
 Conway's universality needs at least two primes in the denominators, and

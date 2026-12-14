@@ -197,3 +197,18 @@ the uniform question. [Michel 1993](https://www.cs.cmu.edu/~cdm/projects/BusyBea
 analyzes particular machines. The reset, least-period count and
 logarithmically rescaled runtime bound are informal folklore deductions.
 No claim of a new universality theorem.
+
+## Stopped ceiling transfers (2026-12-14)
+
+[Mahler (1968)](https://ems.press/books/dms/252/4994) already
+derives the ceiling recurrence for the integer parts and uniqueness
+for a given initial integer part. Flatto (1992), *Z-numbers and
+β-transformations*, Contemporary Mathematics 135, 181–202, develops
+the symbolic approach. The latter reference and counting comparison
+were checked via [Flatto, Lagarias and Pollington (1995)](https://doi.org/10.4064/aa-70-2-125-147),
+which studies generalized interval restrictions on fractional parts.
+The Fibonacci sieve in [CeilingTransfer](../Collatz/polymaps/CeilingTransfer.md)
+counts survival of a necessary finite mask. It does not improve the
+known bounds for Z-numbers. The additional construction places a
+stopped recurrence in a fixed multiplicative table and computes
+the rates at intermediate times. No novelty claim.
