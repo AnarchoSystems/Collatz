@@ -4,25 +4,33 @@ name: manager (issues)
 # model has no tools and no token; it returns a schema-checked comment and
 # labels from a fixed list, which a deterministic job applies.
 on:
+  workflow_dispatch:
+    inputs:
+      number:
+        required: true
+        type: string
   issues:
     types: [opened]
   issue_comment:
     types: [created]
 
-run-name: "triage #${{ github.event.issue.number }} by ${{ github.actor }}"
+run-name: "triage #${{ inputs.number || github.event.issue.number }} by ${{ github.actor }}"
 permissions: {}
+
+concurrency:
+  group: manager-issue-${{ inputs.number || github.event.issue.number }}
+  cancel-in-progress: false
 
 jobs:
   prepare:
     if: >-
       github.repository == 'AnarchoSystems/Collatz' &&
-      github.event.sender.type != 'Bot' &&
-      (github.event_name == 'issues' || contains(github.event.comment.body, '@claude'))
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.sender.type != 'Bot' &&
+      (github.event_name == 'issues' || contains(github.event.comment.body, '@claude'))))
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency:
-      group: manager-issue-${{ github.event.issue.number }}
-      cancel-in-progress: false
     permissions:
       contents: read
       issues: read
@@ -38,13 +46,16 @@ jobs:
       - id: p
         env:
           GH_TOKEN: ${{ github.token }}
-          NUMBER: ${{ github.event.issue.number }}
+          NUMBER: ${{ inputs.number || github.event.issue.number }}
           AUTHOR: ${{ github.event.sender.login }}
           EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
           # Count attempts, including failed and in-flight requests.
-          python3 -I scripts/gate/manager.py issue-cap "$NUMBER" "$AUTHOR"
+          [[ "$NUMBER" =~ ^[1-9][0-9]*$ ]]
+          if [[ "$EVENT" != workflow_dispatch ]]; then
+            python3 -I scripts/gate/manager.py issue-cap "$NUMBER" "$AUTHOR"
+          fi
           python3 -I scripts/gate/manager.py prepare-issue "$NUMBER" data > info.json
           python3 -I -c 'import json;print("nonce="+json.load(open("info.json"))["nonce"])' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -80,6 +91,7 @@ jobs:
           prompt: ${{ steps.prompt.outputs.text }}
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
+          allowed_bots: "github-actions"
           allowed_non_write_users: "*"
           claude_args: |
             --model claude-opus-5-5
@@ -93,6 +105,7 @@ jobs:
 
   record:
     needs: [prepare, triage]
+    if: always() && !cancelled() && needs.prepare.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -106,7 +119,9 @@ jobs:
           persist-credentials: false
       - env:
           GH_TOKEN: ${{ github.token }}
+          MODEL_RESULT: ${{ needs.triage.result }}
+          EVENT: ${{ github.event_name }}
           OUTPUT: ${{ needs.triage.outputs.result }}
-          NUMBER: ${{ github.event.issue.number }}
+          NUMBER: ${{ inputs.number || github.event.issue.number }}
           NONCE: ${{ needs.prepare.outputs.nonce }}
         run: python3 -I scripts/gate/manager.py record-issue "$NUMBER" "$NONCE"

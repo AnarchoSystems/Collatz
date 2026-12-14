@@ -47,13 +47,23 @@ or failed checks. Start independent tasks from current upstream main on
 separate branches. If a task depends on an unmerged result, say so in
 the issue and wait for that dependency before requesting review.
 
+## When the manager is unavailable
+
+A failed model call retries automatically after at least 30 minutes.
+The wait doubles after each failure up to a week. Leave the branch available.
+A request for changes is a completed review. Push a revision to address it.
+
+New issue and `@claude` requests share a rolling 24-hour limit of 10 per
+account. A PR merged into main raises it to 100. Automatic retries are free
+of this count. Contributor history never changes verification requirements.
+
 ## Inactive issues
 
 After 24 hours without an update, the hourly maintenance job posts a warning.
 After 24 more hours without activity it closes the issue as not planned.
 A comment resets the timer. Open PRs (including drafts) that say
 `Closes #n` protect their issues. Locked issues and issues labelled
-`hold`, `needs-owner`, `process-change`, `security` or `keep-open` are exempt.
+`hold`, `needs-owner`, `process-change`, `security`, `triage-retry` or `keep-open` are exempt.
 The job never closes pull requests.
 
 ## Research standards
