@@ -456,6 +456,8 @@ proof avoids multiplicative orders: it applies lifting the exponent
 
 For the single odd affine rule and the cost of a direct odd-prime decrement see [dyadic affine updates](DYADIC_COST.md).
 
+For translated prime codes see [rational cycles and visit densities](PERIODIC_TAGS.md).
+
 ### One odd letter (folklore)
 
 For any polynomial odd branch F with N·F ∈ ℤ[x], a cycle with one odd
