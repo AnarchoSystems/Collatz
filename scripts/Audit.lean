@@ -82,6 +82,7 @@ import Collatz.polymaps.Decide
 import Collatz.polymaps.Universal
 import Collatz.polymaps.Linear
 import Collatz.polymaps.OnePrime
+import Collatz.polymaps.ParityStrips
 #print axioms Collatz.no_short_cycles
 #print axioms Mirror.mirror_conjecture_false
 #print axioms Collatz.obstruction
@@ -563,3 +564,8 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+
+#print axioms Collatz.Polymaps.ParityStrips.mod_eq_of_odd_of_dvd
+#print axioms Collatz.Polymaps.ParityStrips.two_power_product_mod
+#print axioms Collatz.Polymaps.ParityStrips.multiplier_eq
+#print axioms Collatz.Polymaps.ParityStrips.odd_step_two_pow_dvd_iff
