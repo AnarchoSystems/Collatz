@@ -171,3 +171,10 @@ import Sieve
 #print axioms Collatz.ScaledGap.power_gap
 #print axioms Collatz.ScaledGap.finite_gap
 #print axioms Collatz.ScaledGap.long_period
+#print axioms Collatz.LocalEnvelope.extract
+#print axioms Collatz.LocalEnvelope.endpoints
+#print axioms Collatz.LocalEnvelope.traced
+#print axioms Collatz.LocalEnvelope.aligned
+#print axioms Collatz.LocalEnvelope.density_gap
+#print axioms Collatz.LocalEnvelope.ordered
+#print axioms Collatz.LocalEnvelope.controls

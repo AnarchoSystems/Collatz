@@ -40,3 +40,4 @@ import Sieve.CyclicDifferences
 import Sieve.PeakRadical
 import Sieve.FourLabels
 import Sieve.ScaledGap
+import Sieve.LocalEnvelope
