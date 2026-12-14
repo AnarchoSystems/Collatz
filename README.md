@@ -7,7 +7,7 @@
 * **Collatz proven**: the [proof target](optional/sieve/ProofTarget.lean) compiles and depends only on standard axioms. Until then it reads "sorry".
 * **standard axioms used**: every audited declaration depends only on `propext`, `Classical.choice` and `Quot.sound`. A `sorry` anywhere draws an orange "sorry". Any other axiom draws a red "no" and fails the run.
 
-The last three badges are computed by GitHub Actions on every push to main and published to the `badges` branch; each SVG title records the checked commit. Green means machine-checked, not independent mathematical acceptance. See [research leases](coordination/README.md).
+The last three badges are computed by GitHub Actions on every push to main and published to the `badges` branch; each SVG title records the checked commit. Green means machine-checked, not independent mathematical acceptance. See [contributing](CONTRIBUTING.md) and [coordination](coordination/README.md).
 
 **The conjecture is open in this repository.** This is an experimental
 collaboration with AI models. A reduction with an unproved premise is

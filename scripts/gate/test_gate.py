@@ -62,4 +62,17 @@ assert verdict([f("AGENTS.md", "@@ -1 +1 @@\n+x"),
 v, found = gate.evaluate(gate.OWNER, "t", "", [f(".github/workflows/ci.yml", "@@ -1 +1 @@\n+x")])
 assert v == "pass" and found["process-change"]
 
+# Claims: a PR must link an open issue labelled ready.
+ready = {12: {"state": "open", "labels": ["ready", "tier:standard"], "pull_request": False}}
+assert gate.evaluate("someone", "t", "Closes #12", [ok], ready)[0] == "pass"
+assert gate.evaluate("someone", "t", "", [ok], {})[0] == "blocked"
+assert gate.evaluate("someone", "t", "Closes #12", [ok],
+                     {12: {"state": "open", "labels": ["proposed"], "pull_request": False}})[0] == "blocked"
+assert gate.evaluate("someone", "t", "Closes #12", [ok],
+                     {12: {"state": "closed", "labels": ["ready"], "pull_request": False}})[0] == "blocked"
+assert gate.evaluate("someone", "t", "Closes #12", [ok],
+                     {12: {"state": "open", "labels": ["ready"], "pull_request": True}})[0] == "blocked"
+assert gate.linked_issues("Fixes #3, resolves: #4 and closes #3; see #9") == [3, 4]
+assert gate.evaluate(gate.OWNER, "t", "", [ok], {})[0] == "pass"
+
 print("gate tests passed")

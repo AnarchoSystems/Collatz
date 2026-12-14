@@ -1,0 +1,77 @@
+name: manager (issues)
+
+# Triage of new issues and replies to @claude in issue and PR comments.
+# Claude reads and writes one comment; labels come only from a fixed list
+# and are applied by a deterministic step.
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  manage:
+    if: >-
+      github.repository == 'AnarchoSystems/Collatz' &&
+      github.event.sender.type != 'Bot' &&
+      (github.event_name == 'issues' || contains(github.event.comment.body, '@claude'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: manager-issue-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if python3 -I scripts/gate/manager.py issue-ok "$NUMBER"; then echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+          echo "since=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+      - id: prompt
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          NUMBER: ${{ github.event.issue.number }}
+          EVENT: ${{ github.event_name }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: |
+          python3 -I - <<'PY' >> "$GITHUB_OUTPUT"
+          import os
+          n, event, cid = os.environ["NUMBER"], os.environ["EVENT"], os.environ.get("COMMENT_ID", "")
+          assert n.isdigit() and (cid == "" or cid.isdigit())
+          kind = "newly opened issue" if event == "issues" else "comment mentioning @claude"
+          line = f"The comment to answer has id {cid} (the newest comment that mentions @claude)." if cid else ""
+          text = open(".github/manager/common.md").read() + "\n" + open(".github/manager/triage.md").read()
+          text = text.replace("{{NUMBER}}", n).replace("{{EVENT}}", kind).replace("{{COMMENT_LINE}}", line)
+          print("text<<PROMPT_END_7f3a")
+          print(text)
+          print("PROMPT_END_7f3a")
+          PY
+      - if: steps.gate.outputs.ok == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          prompt: ${{ steps.prompt.outputs.text }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          allowed_non_write_users: "*"
+          claude_args: |
+            --model claude-opus-5-5
+            --permission-mode default
+            --max-turns 30
+            --allowedTools "Read,Grep,Glob,Bash(gh issue view:*),Bash(gh issue list:*),Bash(gh issue comment:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*)"
+      - if: always() && steps.gate.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          SINCE: ${{ steps.gate.outputs.since }}
+        run: python3 -I scripts/gate/manager.py labels "$NUMBER" "$SINCE"
