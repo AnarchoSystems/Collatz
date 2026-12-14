@@ -1,3 +1,4 @@
+import Collatz.polymaps.SupportCost
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -563,3 +564,9 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+#print axioms Collatz.Polymaps.SupportCost.destination_bound
+#print axioms Collatz.Polymaps.SupportCost.color_bound
+#print axioms Collatz.Polymaps.SupportCost.color_sum_bound
+#print axioms Collatz.Polymaps.SupportCost.reverse_step
+#print axioms Collatz.Polymaps.SupportCost.descending_step
+#print axioms Collatz.Polymaps.SupportCost.divisor_charge

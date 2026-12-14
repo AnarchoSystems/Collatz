@@ -721,3 +721,9 @@ the usual computability separation informally. The Lean statement
 pairs the search algorithm with the reduction, without a machine
 formalization. The coding map uses a general computable factor h,
 so it does not establish a separation for polynomial branches.
+
+## Common prime support without a finite alphabet
+
+[Support costs](SupportCost.md) bound cumulative payload bit length
+for one representative of each exact class. A closed path shows
+why repeated exact visits require a separate hypothesis.

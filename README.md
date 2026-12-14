@@ -61,6 +61,10 @@ minimum. Counting [unique prime powers](Collatz/MOVING.md#unconditional-prime-co
 gives an unconditional prime count. A [dyadic argument](Collatz/MOVING.md#dyadic-prime-count)
 raises it to order at least log m / log log m for large cycle minima m. Can the dynamics force two exceptions?
 
+Can a fixed set of register primes support arbitrarily large
+updates at low total cost? [Cumulative payload length](Collatz/polymaps/SupportCost.md)
+gives a bound and a closed counterexample when valuations vary.
+
 [Residue graph certificates](Collatz/polymaps/COMPUTABILITY.md#residue-graphs-and-rank-certificates)
 decide periodicity and reachability for a subclass with bounded runs
 of halvings. [Surviving odd factors](Collatz/polymaps/COMPUTABILITY.md#unbounded-stripping-with-a-surviving-odd-factor)
