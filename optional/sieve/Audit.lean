@@ -145,3 +145,7 @@ import Sieve
 #print axioms Collatz.GapLCM.refined
 #print axioms Collatz.GapLCM.translated
 #print axioms Collatz.GapLCM.primitive_window
+#print axioms Collatz.CyclicDifferences.one_level
+#print axioms Collatz.CyclicDifferences.capacity
+#print axioms Collatz.CyclicDifferences.half_bound
+#print axioms Collatz.CyclicDifferences.squared_bound
