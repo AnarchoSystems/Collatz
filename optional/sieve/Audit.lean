@@ -137,3 +137,11 @@ import Sieve
 #print axioms Collatz.ExtremalPrimes.some_five_phase
 #print axioms Collatz.ExtremalPrimes.no_large_prime_after_five
 #print axioms Collatz.ExtremalPrimes.no_extremal_data
+#print axioms Collatz.GapLCM.minus_chain
+#print axioms Collatz.GapLCM.inherited
+#print axioms Collatz.GapLCM.shared
+#print axioms Collatz.GapLCM.block_pos
+#print axioms Collatz.GapLCM.charge
+#print axioms Collatz.GapLCM.refined
+#print axioms Collatz.GapLCM.translated
+#print axioms Collatz.GapLCM.primitive_window
