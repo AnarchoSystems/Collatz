@@ -188,13 +188,17 @@ class MergeTest(unittest.TestCase):
         self.gh.strict = False
         self.assertMerges(False)
 
-    def test_lean_needs_owner_even_after_review(self):
-        for files in [[], [{"filename": "Collatz/Test.lean"}],
-                      [{"previous_filename": "Collatz/Test.lean", "filename": "FACTS.md"}]]:
+    def test_verified_lean_requires_authenticated_terms(self):
+        self.gh.files = [{"filename": "Collatz/Test.lean"}]
+        self.assertMerges(False)
+
+    def test_missing_or_protected_file_list(self):
+        for files in [[], [{"filename": "scripts/gate/policy.py"}],
+                      [{"previous_filename": "AGENTS.md", "filename": "FACTS.md"}]]:
             self.gh.files = files
             self.assertMerges(False)
 
-    def test_disabled_by_default(self):
+    def test_owner_pause(self):
         self.assertMerges(False, enabled=False)
         self.assertIn(("POST", "issues/7/labels", {"labels": ["manager-approved"]}), self.gh.posted)
 
@@ -306,23 +310,15 @@ class MergeTest(unittest.TestCase):
         self.gh.main_commits_today = manager.MAX_MERGES_DAY
         self.assertMerges(False)
 
-    def test_head_race_refused_by_github(self):
-        # Head changes between authorization and merge: the sha= parameter makes GitHub refuse.
-        real = self.gh.get
+    def test_second_check_catches_head_race(self):
+        orig = manager.merges_today
+        manager.merges_today = lambda gh: (gh.pulls[7]["head"].update(sha=HEAD2), 0)[1]
+        try:
+            manager.merge(self.gh, 7, HEAD, True)
+        finally:
+            manager.merges_today = orig
 
-        def racing(path):
-            out = real(path)
-            if path.endswith("commits"):
-                self.gh.pulls[7]["head"]["sha"] = HEAD2
-            return out
-        self.gh.get = racing
-        with self.assertRaises(ghapi.APIError):
-            orig = manager.merges_today
-            manager.merges_today = lambda gh: (gh.pulls[7]["head"].update(sha=HEAD2), 0)[1]
-            try:
-                manager.merge(self.gh, 7, HEAD, True)
-            finally:
-                manager.merges_today = orig
+        self.assertFalse(self.gh.merged())
 
     def test_concurrent_merges_serialize(self):
         # Two approved PRs against the same main: after the first merge the second is behind.
@@ -361,6 +357,11 @@ class RecordTest(unittest.TestCase):
 
     def test_double_encoded_output_accepted(self):
         self.assertEqual(manager.record_review(self.gh, 7, HEAD, PATCH, "n0", json.dumps(self.out()), self.url), 0)
+
+    def test_changes_do_not_lock_future_revisions(self):
+        manager.record_review(self.gh, 7, HEAD, PATCH, "n0", self.out(verdict="changes"), self.url)
+        self.assertEqual(self.review_statuses()[0]["state"], "failure")
+        self.assertFalse(any(p.endswith("/labels") for _, p, _ in self.gh.posted))
 
     def test_injection_flag_forces_escalation(self):
         manager.record_review(self.gh, 7, HEAD, PATCH, "n0", self.out(injection_suspected=True), self.url)
@@ -436,6 +437,16 @@ class PlanTest(unittest.TestCase):
         for i in range(manager.MAX_VERIFY_PER_PR_DAY):
             self.gh.add_run(".github/workflows/verify.yml", f"verify pr=7 head={sha(str(i))} base={MAIN}")
         self.assertEqual(manager.plan(self.gh)["verify"], [])
+
+    def test_notified_pr_does_not_block_another_when_paused(self):
+        self.gh.files = [{"filename": "Collatz/Test.lean"}]
+        self.gh.verified()
+        self.gh.approved()
+        self.gh.pulls[7]["labels"] = [{"name": "manager-approved"}]
+        self.gh.pulls[8] = dict(self.gh.pulls[7], number=8, head={"sha": HEAD2}, labels=[])
+        self.gh.verified(head=HEAD2, pr=8)
+        self.gh.approved(head=HEAD2, pr=8)
+        self.assertEqual(manager.plan(self.gh)["merge"]["pr"], 8)
 
     def test_behind_gets_update(self):
         self.gh.main = OTHER

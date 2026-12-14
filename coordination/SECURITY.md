@@ -31,7 +31,7 @@ Out of scope:
 
 | stage | runs | credentials | contributor code |
 |---|---|---|---|
-| `lean compiles` (ci.yml) | the PR's own workflow copy | read-only token | yes. Status only, never used for merging |
+| `lean compiles` (ci.yml) | main or manual dispatch | read-only token | yes. Status only, never used for merging |
 | verify / policy | main | read token | no. Reads Git objects as data in a bare repository |
 | verify / build | main's scripts | **none** (`permissions: {}`, anonymous fetch, no caches) | yes. Builds and exports kernel terms |
 | verify / check | main | none | no. Kernel replay and comparator over the export |
@@ -79,9 +79,8 @@ before the merge, in a serialized job:
   and requires a strict GitHub Actions gate rule. Lean remains open for
   verification and review, with the final decision reserved for the owner.
 * Fewer than 10 commits landed on main in the last 24 hours.
-* The repository variable `MANAGER_AUTOMERGE` is exactly `true`.
-  Otherwise the PR gets `manager-approved` and waits for the owner. This
-  is the default, so the pipeline fails closed until the owner opts in.
+* Eligible Markdown merges run by default. Set `MANAGER_AUTOMERGE=false`
+  to pause. Paused and Lean PRs get `manager-approved` after approval.
 
 ### `gate` = policy + build + kernel + comparator
 
@@ -239,13 +238,14 @@ Over a cap, nothing happens until the window passes:
 
 ## Limitations and unenforceable assumptions
 
-* **Omission.** The untrusted build chooses which declarations to export.
-  A build that executes code could leave out a declaration that uses
-  `sorry`. Such code execution is what `leansrc.py` forbids
-  syntactically. The targets and the statement can never be omitted.
-  The comparator checks that the export contains every listed name, but
-  that list comes from the same untrusted job. The axiom badge covers the export only. Source scans cannot
-  establish completeness. The owner must review Lean changes.
+* **Export coverage.** A separate disposable job parses changed Lean blobs
+  using the pinned parser and trusted Mathlib. It never imports candidate
+  modules. Named declarations in supported commands must occur in the
+  checked export. Audit and import indexes allow only narrow append operations.
+  Unsupported syntax fails closed. Generated auxiliaries are not independently
+  enumerated. Name coverage cannot prove a hostile build exported the same
+  types and bodies as the source. Lean merges therefore require the owner.
+  The axiom badge covers the checked export only.
 * **Elaboration-time code** is limited by a syntactic filter, not by a
   sandbox. The build job is disposable and has no credentials, so escaping
   the filter can forge only that job's artifacts. Forged artifacts are
@@ -280,8 +280,7 @@ Over a cap, nothing happens until the window passes:
 ## Owner settings
 
 * Secret `CLAUDE_CODE_OAUTH_TOKEN`, for the review and issue jobs.
-* Variable `MANAGER_AUTOMERGE=true`, only when you want merges without
-  you. Unset means you merge after the manager approves.
+* Set `MANAGER_AUTOMERGE=false` to pause automatic Markdown merges.
 * Ruleset on main:
   * required status checks: `gate` only, from GitHub Actions. Remove
     "Std build and audit": branch updates made by the workflow token do
@@ -292,8 +291,20 @@ Over a cap, nothing happens until the window passes:
 * Actions settings:
   * default workflow permissions read-only;
   * Actions may not approve PRs;
-  * require approval for first-time contributors' fork PR workflows (this
-    affects only `lean compiles`);
+  * keep fork workflow approval enabled. The ordinary PR route does not
+    need to run the contributor's copy of CI;
   * optionally, allow only the pinned actions.
 * No write access for anyone but the owner. Astra and the harness should
   use a machine account without write access, working from a fork.
+
+## Inactive issues
+
+An hourly job uses read-only repository and PR access plus issue write
+access. It warns after 24 hours without updates and closes as not planned
+after another 24 hours of inactivity. It requires the latest comment to
+be its own bot warning and rechecks the issue and open PR claims before
+writing. GitHub does not offer a single transaction across these reads
+and the issue update. A concurrent comment may require reopening.
+Manual runs are dry runs. Each run takes at most ten actions and scans
+at most 500 entries. Incomplete comment or claim lists prevent closure.
+Scheduled runs may be delayed. See CONTRIBUTING.md for exemptions.

@@ -219,6 +219,12 @@ def plan(gh):
             elif out["review"] is None:
                 out["review"] = {"pr": n, "head": head, "base": base, "patch": patch}
         if verdict == "approve" and out["merge"] is None:
+            # A notified owner-only PR must not starve the rest of the queue.
+            if "manager-approved" in labels and (
+                    os.environ.get("MANAGER_AUTOMERGE") != "true" or
+                    any(not f["filename"].endswith(".md") for f in
+                        gh.get(gh.r(f"compare/{base}...{head}")).get("files", []))):
+                continue
             out["merge"] = {"pr": n, "head": head}
     if out["review"]:
         mr = runs(gh, "manager-review.yml", since)
@@ -401,8 +407,8 @@ def record_review(gh, n, head, patch, nonce, raw, run_url):
     if obj.get("injection_suspected"):
         verdict = "escalate"
         labels.append("needs-owner")
-    if verdict == "changes":
-        labels.append("changes-requested")
+    # A model's change request is scoped to the review status. Persistent
+    # changes-requested labels are reserved for a human veto.
     if verdict == "escalate" and "needs-owner" not in labels:
         labels.append("needs-astra")
     gh.request("POST", gh.r(f"issues/{n}/comments"), {"body":
@@ -461,14 +467,22 @@ def merge(gh, n, head, enabled):
     if not ok:
         print(f"#{n}: not merging: {'; '.join(reasons)}")
         return 0
-    if not enabled:
+    files = gh.get(gh.r(f"compare/{base}...{head}")).get("files", [])
+    if not 0 < len(files) <= 200:
+        return 0
+    from policy import allowed
+    paths = [f[k] for f in files for k in ("filename", "previous_filename") if k in f]
+    if not all("filename" in f for f in files) or not all(allowed(path) for path in paths):
+        return 0
+    # Name coverage alone cannot authenticate contributor-supplied terms.
+    if not enabled or not all(path.endswith(".md") for path in paths):
         pr = gh.get(gh.r(f"pulls/{n}"))
         if "manager-approved" not in {l["name"] for l in pr["labels"]}:
             gh.request("POST", gh.r(f"issues/{n}/labels"), {"labels": ["manager-approved"]})
             gh.request("POST", gh.r(f"issues/{n}/comments"), {"body":
-                       f"@{OWNER}: verified and approved; automatic merging is disabled "
-                       "(repository variable MANAGER_AUTOMERGE), so this waits for you."})
-        print(f"#{n}: authorized; automatic merging disabled")
+                       f"@{OWNER}: dispatching this to you for a merge decision. The gate and model "
+                       f"approved `{head}` against `{base}`. Check the current head and labels before merging."})
+        print(f"#{n}: owner merge required")
         return 0
     # sha= makes GitHub refuse if the head moved after the checks above; the ruleset's
     # up-to-date requirement does the same for main.
@@ -479,14 +493,8 @@ def merge(gh, n, head, enabled):
                for r in rules):
         print("automatic merge blocked until strict GitHub Actions gate is required")
         return 0
-    # Export coverage is not independently established for executable inputs.
-    files = gh.get(gh.r(f"compare/{base}...{head}")).get("files", [])
-    if not 0 < len(files) <= 200 or any(
-            not f["filename"].endswith(".md") or not f.get("previous_filename", "x.md").endswith(".md")
-            for f in files):
-        print("owner decision required for Lean or incomplete file list")
-        return 0
-    if main_sha(gh) != base:
+    ok, _, current = authorize(gh, n, head)
+    if not ok or current != base or main_sha(gh) != base:
         return 0
     gh.request("PUT", gh.r(f"pulls/{n}/merge"), {"sha": head, "merge_method": "squash",
                "commit_title": f"Research contribution (#{n})", "commit_message": ""})

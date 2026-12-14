@@ -27,7 +27,7 @@ A manager agent (Claude Opus, in GitHub Actions) runs them day to day.
    other file types, text addressed to agents) get `needs-owner` or
    `process-change`, and the owner is notified. The verdict is the commit
    status `gate`. A PR behind main is updated first.
-4. **CI.** "lean compiles" builds and audits the Std and Mathlib trees.
+4. **CI.** After changes to main, "lean compiles" builds and audits the Std and Mathlib trees.
    It reports status; it does not authorize merges.
 5. **Review.** The manager reviews each verified PR from data in its
    prompt, without tools, and returns approve, changes or escalate
@@ -36,7 +36,7 @@ A manager agent (Claude Opus, in GitHub Actions) runs them day to day.
 6. **Merge.** A serialized deterministic job re-reads everything right
    before merging: head, base, labels, the linked issue's `ready` label,
    the provenance of the `gate` status and of the review. Only Markdown PRs can be
-   squash-merged automatically, with strict branch checks and owner opt-in.
+   squash-merged automatically, with strict branch checks unless the owner pauses merges.
    The owner merges Lean PRs. A label alone never authorizes a merge.
    Any merge can be reverted.
 

@@ -20,7 +20,7 @@ MAX_EXPORT = 6 << 30      # decompressed bytes
 MAX_DECLS_FILE = 8 << 20
 
 
-def judge(d, reference, nanoda, conron):
+def judge(d, reference, nanoda, conron, required):
     summary = {"build": "fail", "statement": "broken", "proof": "unverified", "axioms": "nonstandard",
                "conjecture_changed": True, "kernel": "fail", "ok": False}
     out = {"summary": summary, "errors": []}
@@ -41,6 +41,9 @@ def judge(d, reference, nanoda, conron):
     except Exception as e:  # noqa: BLE001
         out["errors"].append(f"decls.txt unusable: {type(e).__name__}")
         return out
+    if not isinstance(required, list) or not all(isinstance(s, str) and s for s in required):
+        raise ValueError("invalid independent inventory")
+    expect.extend(required)
     if status["proof_target"] == "built":
         expect.append(comparator.TARGET)
     with tempfile.TemporaryDirectory() as tmp:
@@ -88,7 +91,7 @@ def main(argv=None):
     for b in (a.nanoda, a.conron):
         if not shutil.which(b):
             raise SystemExit(f"missing checker {b}")
-    out = judge(a.dir, json.load(open(a.reference)), a.nanoda, a.conron)
+    out = judge(a.dir, json.load(open(a.reference)), a.nanoda, a.conron, json.loads(os.environ["EXPECTED"]))
     out["errors"] = [str(e)[:300] for e in out["errors"][:20]]
     print(json.dumps(out, indent=1))
     return 0
