@@ -120,6 +120,11 @@ holds for every map on ℕ. The content lies in the effective part.
 
 ### Growth classes (folklore)
 
+[Four maps modulo 540](ModFour.md) use the residue modulo four to
+reverse a transfer between two prime exponents. Starts 9^n give
+least period 2n+2, transient n²+3n, stretched exponential escape or
+exponential escape with a full interval of limiting rates.
+
 1. **Eventually expanding.** Suppose T(x) > x for all x > N, for
    instance when every branch has degree ≥ 2 with positive leading
    coefficient, or is affine with slope > 1 in x. Then every cycle lies in
@@ -177,9 +182,21 @@ halvings, because P(2^(j−1)) = 2^(j−1)(2^(j+1)+1). These orbits provably
 diverge, with log x ≈ √(2t). The same cofactor mechanism here gives a
 one-counter machine (informal).
 
+For [reaching 1 under forced halving](TwoPrimeTarget.md), two odd
+denominator primes suffice for undecidability in a fixed multiplicative
+map. The control state is read from the odd value modulo a power of two.
+
 See [runtime and least period](TIMED_CYCLES.md) for a fixed multiplicative counterexample to extending the one-prime certificate.
 
 See [one shifted register](SHIFTED_GAP.md) for a quadratic time lower bound under the ordinary rule.
+
+[Parity and two odd prime powers](ParityStrips.md) suffice for a
+uniform bound on geometric tail periods under forced halving when
+there is no further residue information.
+
+[A stopped 3/2 ceiling recurrence](CeilingTransfer.md) realizes a
+nonintegral expansion with two odd phases. Two masks give necessary
+and sufficient tests respectively for a prescribed Z-number integer part.
 
 ### One contraction prime
 
@@ -725,3 +742,58 @@ the usual computability separation informally. The Lean statement
 pairs the search algorithm with the reduction, without a machine
 formalization. The coding map uses a general computable factor h,
 so it does not establish a separation for polynomial branches.
+
+## Expanding transfers
+
+[Partial rational-base survival](RationalSurvival.md) characterizes
+two-phase escape at each expanding nonintegral crossing ratio by
+oracle reductions. It separates the uniform construction from the
+finite advice used to compile a fixed table to one query.
+
+## Counting rational survival paths
+
+[Residue paths](SurvivalPaths.md) count each finite itinerary by
+one congruence class, compute the survivor density with a power
+saving and give logarithmic decision time in recurrence steps
+when the unresolved components have only simple cycles.
+
+## Stopping-time statistics
+
+[Single-cycle transfers](TransferTail.md) have a stepwise power
+tail for the limiting normalized time to the first fixed point.
+All encoded inputs converge, even when the empirical mean diverges.
+
+## Local restrictions on multiplicative encodings
+
+[Signed Sidon windows](SignedSidon.md) exclude repeated products,
+including three distinct terms of a geometric progression, above
+an explicit height depending on the odd jump count and table.
+The estimate allows signed translations and varying odd slopes.
+
+## Odd-step ratios and fixed registers
+
+[Ratio dissociation](RatioProducts.md) forces exponentially many
+distinct subset products in high windows, including products of
+disjoint block ratios. The obstruction applies to bounded changes
+of a fixed list of multiplicative registers.
+
+## Variable odd-jump cost
+
+[Tagged register time](RegisterTime.md) bounds cumulative payload
+bit lengths by the total number of odd jumps and an initial
+valuation term for a fixed finite set of payload ratios. The
+initial term cancels on a closed tagged lap.
+
+## Common prime support without a finite alphabet
+
+[Support costs](SupportCost.md) bound cumulative payload bit length
+for one representative of each exact class. A closed path shows
+why repeated exact visits require a separate hypothesis.
+
+## Tagged returns with deterministic residue choices
+
+[Guarded returns](GuardedReturns.md) characterize failure of a
+uniform cumulative bit-length bound by periodicity of a rational
+tag paired with an odd-modulus residue. With binary guards alone
+and a positive odd integer tag, the full-support test reduces
+to pure periodicity of the tag itself.
