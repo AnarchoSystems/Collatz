@@ -1,3 +1,5 @@
+import Collatz.polymaps.TransferTail
+import Collatz.polymaps.TransferClock
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -563,3 +565,14 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+#print axioms Collatz.Polymaps.TransferClock.telescope
+#print axioms Collatz.Polymaps.TransferTail.three_outgoing
+#print axioms Collatz.Polymaps.TransferTail.five_outgoing
+#print axioms Collatz.Polymaps.TransferTail.acyclic_outgoing
+#print axioms Collatz.Polymaps.TransferTail.three_survival_counts
+#print axioms Collatz.Polymaps.TransferTail.five_survival_counts
+#print axioms Collatz.Polymaps.TransferTail.acyclic_survival_counts
+#print axioms Collatz.Polymaps.TransferTail.three_clocks
+#print axioms Collatz.Polymaps.TransferTail.five_clocks
+#print axioms Collatz.Polymaps.TransferTail.acyclic_clocks
+#print axioms Collatz.Polymaps.TransferTail.clock_fuel_exhausted

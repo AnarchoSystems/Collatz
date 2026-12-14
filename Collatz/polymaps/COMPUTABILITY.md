@@ -721,3 +721,9 @@ the usual computability separation informally. The Lean statement
 pairs the search algorithm with the reduction, without a machine
 formalization. The coding map uses a general computable factor h,
 so it does not establish a separation for polynomial branches.
+
+## Stopping-time statistics
+
+[Single-cycle transfers](TransferTail.md) have a stepwise power
+tail for the limiting normalized time to the first fixed point.
+All encoded inputs converge, even when the empirical mean diverges.
