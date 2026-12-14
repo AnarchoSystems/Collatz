@@ -15,6 +15,8 @@ a research question, and a failed proof method need not be a false theorem.
 
 ## Start here
 
+Browse the [research updates](Collatz/updates/) for individual questions, results and links to the corresponding work.
+
 * [Obstruction index](obstructions/README.md) summarizes which arguments
   were tried and what prevents each from finishing the proof.
 * [Facts for lookup](FACTS.md) collects records, known cycles, densities
