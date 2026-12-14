@@ -45,5 +45,5 @@ import Sieve.WindowSize
 import Sieve.LocalEnvelope
 import Sieve.Survivors
 import Sieve.DyadicCost
-import Sieve.ExactBudget
 import Sieve.ShellMergers
+import Sieve.ExactBudget

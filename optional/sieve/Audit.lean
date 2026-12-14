@@ -215,13 +215,6 @@ import Sieve
 #print axioms Collatz.Polymaps.DyadicCost.mirror
 #print axioms Collatz.Polymaps.DyadicCost.plus_five
 #print axioms Collatz.Polymaps.DyadicCost.controls
-#print axioms Collatz.Polymaps.ExactBudget.link
-#print axioms Collatz.Polymaps.ExactBudget.chain
-#print axioms Collatz.Polymaps.ExactBudget.budget
-#print axioms Collatz.Polymaps.ExactBudget.bits
-#print axioms Collatz.Polymaps.ExactBudget.count
-#print axioms Collatz.Polymaps.ExactBudget.controls
-#print axioms Collatz.Polymaps.ExactBudget.no_return
 #print axioms Collatz.ShellMergers.same_count
 #print axioms Collatz.ShellMergers.gap
 #print axioms Collatz.ShellMergers.diameter
@@ -233,3 +226,10 @@ import Sieve
 #print axioms Collatz.ShellMergers.ordinary
 #print axioms Collatz.ShellMergers.mirror
 #print axioms Collatz.ShellMergers.translations
+#print axioms Collatz.Polymaps.ExactBudget.link
+#print axioms Collatz.Polymaps.ExactBudget.chain
+#print axioms Collatz.Polymaps.ExactBudget.budget
+#print axioms Collatz.Polymaps.ExactBudget.bits
+#print axioms Collatz.Polymaps.ExactBudget.count
+#print axioms Collatz.Polymaps.ExactBudget.controls
+#print axioms Collatz.Polymaps.ExactBudget.no_return
