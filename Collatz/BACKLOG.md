@@ -217,6 +217,11 @@ The two literature downloads under Literature remain blocked on human access.
 
 ## Done
 
+* 2026-12-14, owner decision in session. The upstream manager owns one
+  Opus repair per original contribution, including the existing backlog.
+  Recheck the replacement in full. Close on substantive failure, keep
+  infrastructure interruptions separate. Preserve owner-only decisions.
+
 * R26 (Astra, 1cc899f). DyadicSupport.lean bounds the number r of
   primes in a lap by 2^k ≤ 4(k+2)r when the minimum exceeds 4^(2^k).
   Split at dyadic scales instead of sorting the valuations.
