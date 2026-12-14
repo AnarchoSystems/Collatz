@@ -1,3 +1,4 @@
+import Collatz.polymaps.PackedReturn
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -563,3 +564,11 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+#print axioms Collatz.Polymaps.PackedReturn.packed_update
+#print axioms Collatz.Polymaps.PackedReturn.packed_strip
+#print axioms Collatz.Polymaps.PackedReturn.cancel_two_mod_odd
+#print axioms Collatz.Polymaps.PackedReturn.residue_update_unique
+#print axioms Collatz.Polymaps.PackedReturn.decode_pack
+#print axioms Collatz.Polymaps.PackedReturn.pack_injective
+#print axioms Collatz.Polymaps.PackedReturn.packed_mod
+#print axioms Collatz.Polymaps.PackedReturn.decode_payload_mod
