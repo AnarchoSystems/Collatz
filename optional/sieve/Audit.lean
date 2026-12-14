@@ -125,3 +125,11 @@ import Sieve
 #print axioms Collatz.PrimeReuse.mirror_two_jump
 #print axioms Collatz.PrimeReuse.mirror_reused_dvd
 #print axioms Collatz.PrimeReuse.five_control
+#print axioms Collatz.GapLCM.minus_chain
+#print axioms Collatz.GapLCM.inherited
+#print axioms Collatz.GapLCM.shared
+#print axioms Collatz.GapLCM.block_pos
+#print axioms Collatz.GapLCM.charge
+#print axioms Collatz.GapLCM.refined
+#print axioms Collatz.GapLCM.translated
+#print axioms Collatz.GapLCM.primitive_window
