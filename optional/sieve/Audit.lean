@@ -189,11 +189,6 @@ import Sieve
 #print axioms Collatz.WindowSize.budget
 #print axioms Collatz.WindowSize.sizes
 #print axioms Collatz.WindowSize.controls
-#print axioms Collatz.LocalSurplus.square
-#print axioms Collatz.LocalSurplus.advance
-#print axioms Collatz.LocalSurplus.growth
-#print axioms Collatz.LocalSurplus.dichotomy
-#print axioms Collatz.LocalSurplus.witness
 #print axioms Collatz.LocalEnvelope.extract
 #print axioms Collatz.LocalEnvelope.endpoints
 #print axioms Collatz.LocalEnvelope.traced
@@ -231,3 +226,8 @@ import Sieve
 #print axioms Collatz.ShellMergers.ordinary
 #print axioms Collatz.ShellMergers.mirror
 #print axioms Collatz.ShellMergers.translations
+#print axioms Collatz.LocalSurplus.square
+#print axioms Collatz.LocalSurplus.advance
+#print axioms Collatz.LocalSurplus.growth
+#print axioms Collatz.LocalSurplus.dichotomy
+#print axioms Collatz.LocalSurplus.witness
