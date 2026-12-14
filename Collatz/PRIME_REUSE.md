@@ -77,9 +77,10 @@ This is a rigid normal form, but no contradiction with it is known.
 
 The mirror has equations `2^a y+1=3x`. The checked lemmas
 `mirror_jump_coprime`, `mirror_two_jump` and `mirror_reused_dvd` show
-that it has exactly the same unsigned local constraints. Its cycle
+that it has the same unsigned constraints for one and two jumps. No
+arbitrary-chain mirror lemma is claimed here. Its odd-phase cycle
 
-    5 -> 7 -> 10 -> 5
+    5 -> 7 -> 5
 
 attains the extremal pattern. The odd phases are the alternating prime
 powers 5 and 7, with `2*7+1=3*5` and `4*5+1=3*7`. The reused prime 5
@@ -94,3 +95,6 @@ correction may retain factors of the translation `c`.
 
 These facts constrain cycles. On escape they apply to each finite chain
 but do not bound how many different corrections or primes may appear.
+No earlier consecutive-odd-phase coprimality lemma was found in
+`MOVING.md` or the existing Lean modules before this module was added.
+The sign-sensitive extremal follow-up is [issue #18](https://github.com/AnarchoSystems/Collatz/issues/18).

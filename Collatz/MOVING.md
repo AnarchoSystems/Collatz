@@ -265,6 +265,9 @@ keeps the fixed additive correction for arbitrary finite odd-phase
 chains and records the resulting divisor constraints.  At a cycle minimum,
 [four odd phases](SUPPORT_WORDS.md) force four distinct odd primes
 by the private-power argument and a finite descent check (paper result).
+[An alternative extremal cycle analysis](EXTREMAL_PRIMES.md) combines those
+constraints with the cycle exponent budget to exclude a lap supported
+on only `2,p,q` (paper bookkeeping with checked arithmetic lemmas).
 
 R27. [WavePowers.lean](../optional/sieve/Sieve/WavePowers.lean) works
 without abc. If x+1 = 2^k m with k ≥ 2, the k+1 values from x through
