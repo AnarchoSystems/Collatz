@@ -62,11 +62,13 @@ def block (A : ℕ → ℕ) (n r : ℕ) :=
 theorem block_pos (A : ℕ → ℕ) (n r : ℕ) : 0 < block A n r := by
   apply Nat.pos_of_ne_zero
   unfold block
-  apply lcm_ne_zero_iff.mpr
+  apply Finset.lcm_ne_zero_iff.mpr
   intro i hi
+  change PrimeReuse.correction (fun t => A (i+t)) (r+1) ≠ 0
   rw [PrimeReuse.correction_succ]
-  exact (Nat.lt_of_lt_of_le (Nat.pow_pos (by decide : 0 < 2)
-    (n := PrimeReuse.exponent (fun t => A (i+t)) r)) (Nat.le_add_left ..)).ne'
+  have hp : 0 < (2 : ℕ)^PrimeReuse.exponent (fun t => A (i+t)) r :=
+    Nat.pow_pos (by decide)
+  omega
 
 /-- D bounds the inherited factor by divisibility for every possible start. -/
 theorem charge (step : jumps A X n c) (pos : ∀ i ≤ n, 0 < X i)
@@ -77,10 +79,10 @@ theorem charge (step : jumps A X n c) (pos : ∀ i ≤ n, 0 < X i)
   apply Collatz.Waves.gap_product (Y := X) (D := fun r => D r * block A n r) pos
   · intro r hr
     exact Nat.mul_pos (pd r hr) (block_pos A n r)
-  · exact Nat.pos_of_ne_zero (lcm_ne_zero_iff.mpr fun i hi =>
+  · exact Nat.pos_of_ne_zero (Finset.lcm_ne_zero_iff.mpr fun i hi =>
       (pos i (Nat.le_of_lt_succ (mem_range.mp hi))).ne')
   · intro i hi
-    exact dvd_lcm (mem_range.mpr (by omega : i < n+1))
+    exact Finset.dvd_lcm (mem_range.mpr (by omega : i < n+1))
   · intro i j lt hj
     have piece : jumps (fun t => A (i+t)) (fun t => X (i+t)) (j-i-1+1) c := by
       unfold jumps at step
@@ -93,7 +95,7 @@ theorem charge (step : jumps A X n c) (pos : ∀ i ≤ n, 0 < X i)
     rw [Nat.add_zero,show i+(j-i-1+1) = j by omega] at h
     have hb : PrimeReuse.correction (fun t => A (i+t)) (j-i-1+1) ∣ block A n (j-i-1) := by
       unfold block
-      exact dvd_lcm (mem_range.mpr (by omega : i < n-(j-i-1)))
+      exact Finset.dvd_lcm (mem_range.mpr (by omega : i < n-(j-i-1)))
     apply dvd_trans _ (Nat.mul_dvd_mul (cover i (j-i-1) (by omega)) hb)
     rw [← Nat.gcd_mul_right]
     exact Nat.dvd_gcd (dvd_mul_of_dvd_left (Nat.gcd_dvd_left ..) _) h
