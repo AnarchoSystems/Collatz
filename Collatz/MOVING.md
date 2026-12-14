@@ -258,6 +258,50 @@ show no separation. A cycle could draw the required primes from one
 lap and reuse them. Escape need not contain arbitrarily long odd runs,
 and no upper bound conflicting with this supply is known.
 
+## Prime powers in an odd run
+
+R27. [WavePowers.lean](../optional/sieve/Sieve/WavePowers.lean) works
+without abc. If x+1 = 2^k m with k ≥ 2, the k+1 values from x through
+the endpoint of the k odd steps have at least ⌈k/6⌉ distinct prime
+divisors in their union (`whole_wave_count`). The run need not be maximal.
+
+Here is the saving over counting radicals alone. Write yᵢ = run x i,
+0 ≤ i ≤ n ≤ k, and L = lcm(y₀,…,yₙ). Then `wave_divides` gives
+
+    ∏ᵢ yᵢ ∣ L · ∏_{d=1}^n (3^d − 2^d).
+
+For each prime power pᵉ appearing in the values, let a be the **first**
+index where it occurs. L pays for that occurrence at level e. Every
+later occurrence j costs one factor p at the same level in the gap
+factor for d = j−a, by `shared_gap`. These gaps are distinct for fixed
+p and e. Summing over levels gives the valuation inequality for p.
+The first index can change from one level to the next.
+
+For x > 1 and x ≥ 4^n, all the values lie between x and 2^n x. If r
+primes occur, their highest powers each cost at most 2^n x in L.
+The gap product is bounded by 2^{n(n+1)}. Hence
+
+    x^{n+1} ≤ (2^n x)^r · 2^{n(n+1)}.
+
+Squaring and using 2^{2n} ≤ x gives n+1 ≤ 3r (`wave_prime_count`).
+Take n = ⌊(k−1)/2⌋, so 4^n < 2^k ≤ x+1 and k ≤ 2(n+1).
+
+**Controls and scope.** For the odd branch (3y+b)/2 the common divisor
+divides b(3^d−2^d). The same gap argument works for the mirror b = −1
+and for b = 5 when 5 does not divide m, since then no value is divisible
+by 5. When 5 divides m a persistent factor can occur. For example
+x = 35, k = 3, m = 5 gives 35, 55, 85, 130. The ordinary gap product
+does not cover the excess factors of 5. These comparisons are informal.
+On a cycle the bound constrains the prime support of a lap containing
+such a run. On escape it applies separately to each run. Escape alone
+has not been shown to force unbounded run lengths, and the bound gives
+no contradiction even for very long runs.
+
+For a numerical check, take k from 3 through 12, m in {1, 3, 2^k+1}
+coprime to b, and yᵢ = 2^{k−i}3^i m − b. Checking the divisibility
+above on every prefix passed 255 cases each for +1 and −1 and 237 for
++5. All these full runs also satisfied the k/6 count.
+
 ## Exclusive primes in arbitrary windows
 
 [Exclusive.lean](Exclusive.lean) (R21, Std). Choose either zᵢ = run x i

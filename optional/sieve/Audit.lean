@@ -97,3 +97,8 @@ import Sieve
 #print axioms Collatz.Moving.dyadic_count
 #print axioms Collatz.Moving.dyadic_minimum
 #print axioms Collatz.Moving.dyadic_escape
+#print axioms Collatz.Waves.gap_product
+#print axioms Collatz.Waves.wave_divides
+#print axioms Collatz.Waves.lcm_cap
+#print axioms Collatz.Waves.wave_prime_count
+#print axioms Collatz.Waves.whole_wave_count
