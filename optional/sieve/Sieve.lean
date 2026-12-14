@@ -42,7 +42,8 @@ import Sieve.FourLabels
 import Sieve.ScaledGap
 import Sieve.Envelope
 import Sieve.WindowSize
+import Sieve.LocalSurplus
 import Sieve.LocalEnvelope
 import Sieve.Survivors
 import Sieve.DyadicCost
-import Sieve.LocalSurplus
+import Sieve.ShellMergers
