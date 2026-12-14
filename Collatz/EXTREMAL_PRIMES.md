@@ -2,9 +2,11 @@
 
 This note studies a hypothetical nontrivial positive cycle of the
 ordinary shortcut map whose full lap uses exactly three primes
-`{2,p,q}`.  The local prime-reuse identities are developed in
-[PR #17](https://github.com/AnarchoSystems/Collatz/pull/17); until that
-dependency is merged, the argument below is a paper proof.
+`{2,p,q}`. The local prime-reuse identities are checked in
+[PrimeReuse.lean](../optional/sieve/Sieve/PrimeReuse.lean). The finite
+bookkeeping from a hypothetical cycle to the hypotheses in
+[ExtremalPrimes.lean](../optional/sieve/Sieve/ExtremalPrimes.lean)
+remains a paper argument.
 
 ## The extremal normal form
 
