@@ -14,14 +14,22 @@ Prior work on proof strategies is in [obstructions/LITERATURE.md](obstructions/L
   repository uses T (`Core.step`). Syracuse map: odd n ↦ odd part of 3n+1.
 * Stopping time: least i with T^i(n) < n. Total stopping time: least k
   with the orbit at 1. [W]
-* To convert a total stopping time from C to T, subtract the number of
-  odd steps. Each odd step of T combines the odd step of C with the
-  following halving. For 27 this gives 111 − 41 = 70 steps of T.
+* For total stopping time, subtract the number of odd inputs before
+  reaching 1 from the step count under C. Each odd step of T combines
+  C's 3n+1 with the following halving, so both maps see the same odd
+  inputs. For 27 this gives 111 − 41 = 70 steps of T.
+  The same subtraction works for stopping time if we count only up to
+  the first drop below the start. The intermediate 3n+1 cannot be that
+  first drop because it exceeds the current positive input.
 * Parity vectors: the first k parities of T on n depend only on n mod 2^k,
   and every vector of length k occurs exactly once (Terras 1976, Everett
   1977, Lagarias 1985). [W] In Lean: `Progressions`, `Core` sieve.
 
 ## Computations and records
+
+The step counts for 27 and the longest total stopping times below powers
+of ten are reported in standard steps (C). The conversion above changes
+the counts and can also change which start sets a record.
 
 * Verified: all n < 2^71 ≈ 2.36·10^21 reach 1 (Barina, J. Supercomput. 81
   (2025), [doi](https://link.springer.com/article/10.1007/s11227-025-07337-0)).
