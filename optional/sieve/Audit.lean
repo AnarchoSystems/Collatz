@@ -157,6 +157,15 @@ import Sieve
 #print axioms Collatz.PeakRadical.cycle_count
 #print axioms Collatz.PeakRadical.record_count
 #print axioms Collatz.PeakRadical.escape_count
+#print axioms Collatz.Range.FourLabels.return_table
+#print axioms Collatz.Range.FourLabels.returns
+#print axioms Collatz.Range.FourLabels.distinct
+#print axioms Collatz.Range.FourLabels.histories
+#print axioms Collatz.Range.FourLabels.population
+#print axioms Collatz.Range.FourLabels.period
+#print axioms Collatz.Range.FourLabels.sparse
+#print axioms Collatz.Range.FourLabels.cycle_exclusion
+#print axioms Collatz.Range.FourLabels.cycle_bound
 #print axioms Collatz.ScaledGap.enclosure
 #print axioms Collatz.ScaledGap.bounds
 #print axioms Collatz.ScaledGap.power_gap
