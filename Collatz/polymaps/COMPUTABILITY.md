@@ -116,6 +116,11 @@ holds for every map on ℕ. The content lies in the effective part.
 
 ### Growth classes (folklore)
 
+[Four maps modulo 540](ModFour.md) use the residue modulo four to
+reverse a transfer between two prime exponents. Starts 9^n give
+least period 2n+2, transient n²+3n, stretched exponential escape or
+exponential escape with a full interval of limiting rates.
+
 1. **Eventually expanding.** Suppose T(x) > x for all x > N, for
    instance when every branch has degree ≥ 2 with positive leading
    coefficient, or is affine with slope > 1 in x. Then every cycle lies in

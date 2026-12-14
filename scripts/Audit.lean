@@ -1,3 +1,4 @@
+import Collatz.polymaps.ModFour
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -563,3 +564,15 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+
+#print axioms Collatz.Polymaps.ModFour.outbound_leg
+#print axioms Collatz.Polymaps.ModFour.turn_step
+#print axioms Collatz.Polymaps.ModFour.return_leg
+#print axioms Collatz.Polymaps.ModFour.stage_interior
+#print axioms Collatz.Polymaps.ModFour.stage_sub_one
+#print axioms Collatz.Polymaps.ModFour.stage_sub_three
+#print axioms Collatz.Polymaps.ModFour.stage_add_one
+#print axioms Collatz.Polymaps.ModFour.drain_orbit
+#print axioms Collatz.Polymaps.ModFour.growth_orbit
+#print axioms Collatz.Polymaps.ModFour.doubling_orbit
+#print axioms Collatz.Polymaps.ModFour.code_mod_four

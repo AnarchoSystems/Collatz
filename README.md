@@ -45,6 +45,10 @@ names, including the `Collatz` and `Mirror` namespaces, are preserved.
 
 ## Current question
 
+[Four regimes modulo 540](Collatz/polymaps/ModFour.md) include
+quadratic transients and escape with two distinct positive limiting
+rates along subsequences. Which rates can occur with two odd primes?
+
 [New primes in long odd runs](Collatz/MOVING.md#new-primes-in-a-long-odd-run)
 are forced by abc under a cofactor bound. How much prime support must
 the whole run accumulate when distant positions may reuse primes?
