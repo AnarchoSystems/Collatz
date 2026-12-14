@@ -44,4 +44,5 @@ import Sieve.Envelope
 import Sieve.WindowSize
 import Sieve.LocalEnvelope
 import Sieve.Survivors
+import Sieve.DyadicCost
 import Sieve.LocalSurplus

@@ -208,6 +208,13 @@ import Sieve
 #print axioms Collatz.Survivors.exclude
 #print axioms Collatz.Survivors.extensions
 #print axioms Collatz.Survivors.controls
+#print axioms Collatz.Polymaps.DyadicCost.compose
+#print axioms Collatz.Polymaps.DyadicCost.tagged
+#print axioms Collatz.Polymaps.DyadicCost.direct
+#print axioms Collatz.Polymaps.DyadicCost.ordinary
+#print axioms Collatz.Polymaps.DyadicCost.mirror
+#print axioms Collatz.Polymaps.DyadicCost.plus_five
+#print axioms Collatz.Polymaps.DyadicCost.controls
 #print axioms Collatz.LocalSurplus.square
 #print axioms Collatz.LocalSurplus.advance
 #print axioms Collatz.LocalSurplus.growth
