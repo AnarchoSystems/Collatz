@@ -1,5 +1,7 @@
 # How many different parity blocks must occur?
 
+[Coded primitive substitutions](TileRank.md) gives a paper bound on parity matches at arbitrary shifts by cancelling affine corrections over several tiles.
+
 See also [prime support before a high point](PeakSupport.md) for an unconditional tradeoff between repeated blocks and prime supply.
 
 [Factors.lean](Factors.lean) counts different length-k parity blocks
