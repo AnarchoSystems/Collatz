@@ -43,4 +43,5 @@ import Sieve.ScaledGap
 import Sieve.Envelope
 import Sieve.WindowSize
 import Sieve.LocalEnvelope
+import Sieve.Survivors
 import Sieve.BinaryReader
