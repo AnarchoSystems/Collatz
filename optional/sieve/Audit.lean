@@ -208,3 +208,7 @@ import Sieve
 #print axioms Collatz.Survivors.exclude
 #print axioms Collatz.Survivors.extensions
 #print axioms Collatz.Survivors.controls
+#print axioms Collatz.LocalSurplus.square
+#print axioms Collatz.LocalSurplus.advance
+#print axioms Collatz.LocalSurplus.growth
+#print axioms Collatz.LocalSurplus.dichotomy
