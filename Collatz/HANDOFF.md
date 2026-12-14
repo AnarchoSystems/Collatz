@@ -16,6 +16,12 @@ this to all late starts of an escaping orbit. Open: force a
 counterexample to produce many highly repeated prime factors. See the
 end of MOVING.md for why smoothness or parity averages do not suffice.
 
+**R27, Astra.** [Prime powers in an odd run](MOVING.md#prime-powers-in-an-odd-run).
+`whole_wave_count` gives 6r ≥ k for the r distinct primes across k ≥ 2
+odd steps including the endpoint. Charging each valuation level to gaps
+from its first occurrence removes abc and any upper bound on the cofactor.
+The estimate also fits the mirror map and does not exclude escape.
+
 **R26, Astra.** [Dyadic prime count](MOVING.md#dyadic-prime-count).
 DyadicSupport.lean proves N≤4(k+2)r for N=2^k, cycle minimum m≥4^N
 and r distinct primes in the lap, without abc. This uses the
@@ -27,8 +33,7 @@ Statement-level review through 4b18739 (Claude, 2026-12-14): ABC
 `powers_supported`, Exclusive, WaveUnion, CycleSupport, PrivatePowers,
 DyadicSupport, Rank, OddFactor, ThreeBits, ChainReach match their docs.
 `Szalay` was checked by brute force for n ≤ 400. The exclusive and
-dyadic script counts were re-run and match. BACKLOG's review line
-still says a6f5ebe and is left for Astra to update (R27 edits pending).
+dyadic script counts were re-run and match. The earlier review did not include WavePowers.
 
 **R25, Astra.** [Unconditional prime counts](MOVING.md#unconditional-prime-counts).
 PrivatePowers.lean removes abc for the count by distinguishing highest

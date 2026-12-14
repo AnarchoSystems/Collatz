@@ -170,9 +170,7 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   non-polynomial encodings. Affine one-prime literature: no source found
   (2026-12-13).
 
-## Leased or blocked reserve
-
-* **R27** [in progress: Astra, 2026-12-13] (`moving/wave-powers`): In a pure odd run of k steps,
+* **R27** (`moving/wave-powers`): In a pure odd run of k steps,
   try to force Ω(k) distinct primes unconditionally. Apply the R19
   gap argument at every prime-power level. If p^e divides two values
   their distance d costs p^e ∣ 3^d−2^d. Charge the excess count for
@@ -180,6 +178,8 @@ has not been measured and this is not a claim that the 3-4x heuristic is met.
   charges fit the factorization of 3^d−2^d. Aim for product/lcm ≤
   3^(n²) on n≈k/8 steps, then bound lcm by max(value)^r where r is
   the prime count. Compare mirror and +5 and state scope for escape.
+
+## Leased or blocked reserve
 
 The lease ledger is authoritative for active
 scopes; the two literature downloads above remain blocked on human access.

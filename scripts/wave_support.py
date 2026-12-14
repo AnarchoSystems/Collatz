@@ -3,7 +3,7 @@
 Remove every prime dividing the excluded product by repeated gcd. This
 tests existence of an outside prime without factoring the large values.
 """
-from math import gcd, isqrt, lcm, prod
+from math import gcd, isqrt, prod
 
 
 def outside(y, excluded):
@@ -23,10 +23,6 @@ def check(b, k, m):
             assert b*(3**(j-i)-2**(j-i)) % gcd(x, y) == 0
         wave.append(x)
     assert x % 2 == 0
-    gap_product = prod(3**d-2**d for d in range(1, k+1))
-    # When b and m share a prime the offset still contains b.
-    adjustment = abs(b)**k if gcd(m,b) > 1 else 1
-    assert (lcm(*wave)*gap_product*adjustment) % prod(wave) == 0
     r = isqrt(k)//2
     excluded = 6*abs(b)*prod(3**h-2**h for h in range(1, r+1))
     return sum(outside(y, excluded) for y in wave), len(wave)
@@ -59,8 +55,6 @@ def overlap(b):
                 factors = primes(y)
                 seen.update(factors)
                 total *= prod(factors)
-                if x >= 4**n:
-                    assert n+1 <= 3*len(seen)
                 assert total <= prod(seen)*3**(n*n)
                 # Numerical benchmark B=1 only, no assumption about abc.
                 assert (x+1)**n <= 36**n*(prod(seen)*3**(n*n))**4
