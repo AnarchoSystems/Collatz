@@ -32,8 +32,9 @@ theorem one_level (prime : Nat.Prime m) (S R : Finset (ZMod m))
     have h := Finset.card_le_univ (insert (1 : ZMod m) (S+B))
     rw [card_insert_of_notMem missing,ZMod.card] at h
     omega
+  -- In this Mathlib revision finite-set union is Max.max.
   let T := R.image (fun z => 0-z)
-  have sub : S+B ⊆ insert 0 (Union.union R T) := by
+  have sub : S+B ⊆ insert 0 (Max.max R T) := by
     intro w hw
     obtain ⟨x,hx,b,hb,rfl⟩ := Finset.mem_add.mp hw
     obtain ⟨y,hy,rfl⟩ := mem_image.mp hb
@@ -46,7 +47,7 @@ theorem one_level (prime : Nat.Prime m) (S R : Finset (ZMod m))
     · exact Or.inl (by rw [show x+(0-y) = x-y by ring]; exact hxy)
     · exact Or.inr (mem_image.mpr ⟨y-x,hyx,by ring⟩)
   have upper := card_le_card sub
-  have ins := card_insert_le (0 : ZMod m) (Union.union R T)
+  have ins := card_insert_le (0 : ZMod m) (Max.max R T)
   have both := card_union_le R T
   have neg : T.card ≤ R.card := card_image_le
   omega
