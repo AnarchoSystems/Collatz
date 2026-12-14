@@ -7,6 +7,10 @@ starting anywhere along a single forward orbit. Write p(k) for the
 count. The Lean proposition `Factors.Many n k m` means p(k)≥m.
 This is a count of words, with no restriction on the number of turns.
 
+[Two parity blocks](TwoTiles.md) proves on paper that two words can cover
+only boundedly many initial aligned blocks on escape, when block length
+is sufficiently large relative to the starting bit length.
+
 Equal length-k parity blocks force their starts to agree modulo 2^k.
 Thus all distinct states below 2^k give distinct words. This is also
 the limit of the [rotation calculation](../obstructions/rotations/).
