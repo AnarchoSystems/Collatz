@@ -85,6 +85,10 @@ on the accumulated digit sums for one fixed positive start?
 
 ## Other active tests
 
+[Two odd prime powers and parity](Collatz/polymaps/ParityStrips.md)
+force a geometric tail for multiplicative maps. Which alternatives
+appear when the odd class splits modulo four?
+
 [Explicit steering](obstructions/HORIZON.md#every-progression) now covers
 every arithmetic progression x + dj with d > 0. For every target prime
 to three, [the Lean proof](optional/sieve/Sieve/Uniform.lean) gives a

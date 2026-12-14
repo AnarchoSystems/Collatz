@@ -177,6 +177,10 @@ See [runtime and least period](TIMED_CYCLES.md) for a fixed multiplicative count
 
 See [one shifted register](SHIFTED_GAP.md) for a quadratic time lower bound under the ordinary rule.
 
+[Parity and two odd prime powers](ParityStrips.md) suffice for a
+uniform bound on geometric tail periods under forced halving when
+there is no further residue information.
+
 ### One contraction prime
 
 Conway's universality needs at least two primes in the denominators, and
