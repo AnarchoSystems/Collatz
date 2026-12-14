@@ -7,5 +7,5 @@ Last completed threshold review: none
 Distinct eligible issue IDs since review: []
 Previously counted implementation keys: []
 Pending classification: []
-Formalization cursor: P1 proposed as upstream issue [#149](https://github.com/AnarchoSystems/Collatz/issues/149), awaiting triage and the `ready` label. No PR exists. Repository search found no matching declaration in the baseline.
+Formalization cursor: P1 active in [issue #149](https://github.com/AnarchoSystems/Collatz/issues/149) and [PR #150](https://github.com/AnarchoSystems/Collatz/pull/150), head `e571588772a29bce987d6f039c7bfb54c5f7e787`. The issue is `ready`; the PR is ready for review. No local Lean executable was available, so verification is pending the ordinary trusted gate. Repository search found no matching declaration in the baseline.
 ResearchSynthesis, FormalizationQueue and ResearchRegister are working notes, not accepted upstream.
