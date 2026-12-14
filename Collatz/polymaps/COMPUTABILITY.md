@@ -171,6 +171,8 @@ halvings, because P(2^(j−1)) = 2^(j−1)(2^(j+1)+1). These orbits provably
 diverge, with log x ≈ √(2t). The same cofactor mechanism here gives a
 one-counter machine (informal).
 
+See [runtime and least period](TIMED_CYCLES.md) for a fixed multiplicative counterexample to extending the one-prime certificate.
+
 ### One contraction prime
 
 Conway's universality needs at least two primes in the denominators, and
