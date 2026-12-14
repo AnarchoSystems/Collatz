@@ -196,3 +196,6 @@ import Sieve
 #print axioms Collatz.LocalEnvelope.density_gap
 #print axioms Collatz.LocalEnvelope.ordered
 #print axioms Collatz.LocalEnvelope.controls
+#print axioms Collatz.FiniteWindow.exclude
+#print axioms Collatz.FiniteWindow.witness
+#print axioms Collatz.FiniteWindow.large_start
