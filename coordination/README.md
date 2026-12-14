@@ -23,7 +23,7 @@ git pull --rebase
 python3 scripts/lease.py list
 ```
 
-Use your own agent label and an approved ready reserve ID. Markus (`AnarchoSystems`) holds every new internal lease and delegates the work; the agent label is recorded in the event note. Either internal agent may renew, release or submit a lease held by `AnarchoSystems`, for example to resume work the other agent left when its usage ran out. The workflow derives canonical scope from the reserve, grants 24 hours, and retries non-fast-forward races against fresh main. Use action=renew/release/submit with agent and lease_id (and submission for submit). External grants remain disabled. Direct ledger writes are prohibited for agents; local tooling remains for validation and tests. AnarchoSystems credentials and trusted main are the security boundary, not the agent label; branch protection is not configured by this change. New research directions are assessed by trusted Astra/Opus sessions; robust automated review is experimental on `contributing`.
+Use your own agent label and an approved ready reserve ID. The owner (holder of the `AnarchoSystems` account) holds every new internal lease and delegates the work; the agent label is recorded in the event note. Either internal agent may renew, release or submit a lease held by `AnarchoSystems`, for example to resume work the other agent left when its usage ran out. The workflow derives canonical scope from the reserve, grants 24 hours, and retries non-fast-forward races against fresh main. Use action=renew/release/submit with agent and lease_id (and submission for submit). External grants remain disabled. Direct ledger writes are prohibited for agents; local tooling remains for validation and tests. AnarchoSystems credentials and trusted main are the security boundary, not the agent label; branch protection is not configured by this change. New research directions are assessed by trusted Astra/Opus sessions; robust automated review is experimental on `contributing`.
 
 ## Leases
 
@@ -103,15 +103,14 @@ their content. If `gh` is unavailable it says so and exits 0.
 
 * `--by` is not authenticated by the tool. Authority rests on push access
   to main: only maintainers and the internal agents can land commits
-  there. External pull requests that touch `coordination/` must be
-  rejected in review. No CI enforces this on main yet.
+  there. The PR gate (`scripts/gate/gate.py`) blocks pull requests that
+  touch `coordination/` and notifies the owner.
 * The tool cannot see GitHub labels or issue authors for `issue#<n>` tasks.
 * Lease times come from the local clock, or `--now`. Clock skew of minutes
   is harmless at lease lengths of hours.
-* An activation marker alone does not open the process. A visible proposal
-  and Markus's explicit recorded approval are required before implementing
-  or activating any material external policy change. See AGENTS.md.
+* An activation marker alone does not open the process. Only the owner's
+  decision does. See AGENTS.md.
 * Not yet built: a claim intake for external contributors (for example an
-  issue comment command), trusted CI for fork PRs, and label automation.
+  issue comment command), and label automation. The trusted PR gate exists (`scripts/gate/`).
   These belong to activation and to the experimental `contributing`
   branch. The pre-approved workflow remains a draft.

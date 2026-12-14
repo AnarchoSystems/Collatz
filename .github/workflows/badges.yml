@@ -1,0 +1,127 @@
+name: computed badges
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: computed-badges
+  cancel-in-progress: true
+jobs:
+  badges:
+    if: github.repository == 'AnarchoSystems/Collatz' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: optional/sieve/.lake/packages
+          key: sieve-packages-${{ hashFiles('optional/sieve/lake-manifest.json', 'lean-toolchain') }}
+      - working-directory: optional/sieve
+        run: lake exe cache get
+
+      # Build failures here are infrastructure failures: no badge is computed.
+      - name: Std build and audit
+        run: |
+          set -o pipefail
+          bash check.sh 2>&1 | tee /tmp/std-audit.log
+      - name: Mathlib build and audit
+        run: |
+          set -o pipefail
+          bash scripts/check-sieve.sh 2>&1 | tee /tmp/sieve-audit.log
+
+      - name: Statement matches Mathlib
+        id: statement
+        working-directory: optional/sieve
+        run: |
+          rc=0
+          { lake build Sieve.ReferenceCollatz && lake env lean Sieve/ReferenceCollatz.lean; } > /tmp/reference-audit.log 2>&1 || rc=$?
+          cat /tmp/reference-audit.log
+          if [ "$rc" -eq 0 ] && python3 ../../scripts/check_axiom_output.py /tmp/reference-audit.log \
+             && grep -Eq "^'ReferenceCollatz.equivalent' (depends on axioms:|does not depend on any axioms)" /tmp/reference-audit.log; then
+            status=matches
+          else
+            status=broken
+          fi
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Collatz proven
+        id: proof
+        working-directory: optional/sieve
+        run: |
+          rc=0
+          lake env lean ProofTarget.lean > /tmp/proof-audit.log 2>&1 || rc=$?
+          cat /tmp/proof-audit.log
+          if [ "$rc" -eq 0 ]; then
+            if python3 ../../scripts/check_axiom_output.py /tmp/proof-audit.log && grep -Eq "^'verifiedCollatz' (depends on axioms:|does not depend on any axioms)" /tmp/proof-audit.log; then
+              status=verified
+            else
+              status=unverified
+            fi
+          elif [ "$rc" -eq 1 ] && grep -Eq 'error(\([^)]*\))?:' /tmp/proof-audit.log; then
+            status=unverified
+            : > /tmp/proof-audit.log   # a failed target contributes no axiom results
+          else
+            echo "Unexpected Lean process failure (exit $rc)" >&2
+            exit 1
+          fi
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Standard axioms
+        id: axioms
+        run: |
+          status=$(python3 scripts/check_axiom_output.py --classify /tmp/std-audit.log /tmp/sieve-audit.log /tmp/reference-audit.log /tmp/proof-audit.log)
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Summary
+        env:
+          STATEMENT: ${{ steps.statement.outputs.status }}
+          PROOF: ${{ steps.proof.outputs.status }}
+          AXIOMS: ${{ steps.axioms.outputs.status }}
+        run: |
+          {
+            echo "### Computed badges for $GITHUB_SHA"
+            echo "- statement: $STATEMENT"
+            echo "- Collatz proof: $PROOF"
+            echo "- axioms: $AXIOMS"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish computed badges
+        env:
+          STATEMENT: ${{ steps.statement.outputs.status }}
+          PROOF: ${{ steps.proof.outputs.status }}
+          AXIOMS: ${{ steps.axioms.outputs.status }}
+        run: |
+          set -eu
+          git fetch origin main badges
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "Superseded by newer main; not publishing stale result"
+            exit 0
+          fi
+          case "$STATEMENT" in matches) s=("yes" green);; *) s=("no" red);; esac
+          case "$PROOF" in verified) p=("yes" green);; *) p=("sorry" red);; esac
+          case "$AXIOMS" in standard) a=("yes" green);; sorry) a=("sorry" orange);; *) a=("no" red);; esac
+          python3 scripts/badge.py "statement matches Mathlib" "${s[0]}" "${s[1]}" "$GITHUB_SHA" /tmp/statement.svg
+          python3 scripts/badge.py "Collatz proven" "${p[0]}" "${p[1]}" "$GITHUB_SHA" /tmp/collatz.svg
+          python3 scripts/badge.py "standard axioms used" "${a[0]}" "${a[1]}" "$GITHUB_SHA" /tmp/axioms.svg
+          git worktree add --detach /tmp/collatz-badges origin/badges
+          cp /tmp/statement.svg /tmp/collatz.svg /tmp/axioms.svg /tmp/collatz-badges/
+          cd /tmp/collatz-badges
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add statement.svg collatz.svg axioms.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Computed badges for $GITHUB_SHA"
+          git push origin HEAD:badges
+
+      # A broken statement or a nonstandard axiom is a real failure, after the badge is drawn.
+      - name: Fail on broken statement or nonstandard axioms
+        if: steps.statement.outputs.status != 'matches' || steps.axioms.outputs.status == 'nonstandard'
+        run: |
+          echo "statement=${{ steps.statement.outputs.status }} axioms=${{ steps.axioms.outputs.status }}" >&2
+          exit 1

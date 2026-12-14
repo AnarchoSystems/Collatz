@@ -1,8 +1,13 @@
 # Collatz in Lean 4
 
-[![Collatz proved?](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/collatz.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/collatz-proof.yml) [![Research health](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml)
+[![lean compiles](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml) [![statement matches Mathlib](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/statement.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/badges.yml) [![Collatz proven](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/collatz.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/badges.yml) [![standard axioms used](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/axioms.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/badges.yml)
 
-The first badge is computed by GitHub Actions from the actual Lean proof check and standard-axiom audit, and published to the `badges` branch. Red means the checked commit did not supply an accepted unconditional proof; green means machine-verified, not independent mathematical acceptance. Both mathematical outcomes count as successful workflow runs. Build, infrastructure or publishing failures still fail CI and leave the last computed badge in place. The SVG title records the checked commit; follow the badge to see the latest run. The badge appears after the first successful publication. Research health checks the normal builds, audited axioms, reference equivalence, sampled A5 and lease tests. See [reference statement](optional/sieve/Sieve/ReferenceCollatz.lean), [proof target](optional/sieve/ProofTarget.lean) and [research leases](coordination/README.md).
+* **lean compiles**: the Std and Mathlib builds and their axiom audits pass (a `sorry` still compiles), together with the sampled A5 check and the process tooling tests.
+* **statement matches Mathlib**: our `Collatz.Conjecture` is proved equivalent to the [reference statement](optional/sieve/Sieve/ReferenceCollatz.lean) of google-deepmind/formal-conjectures, stated over Mathlib,, using only standard axioms.
+* **Collatz proven**: the [proof target](optional/sieve/ProofTarget.lean) compiles and depends only on standard axioms. Until then it reads "sorry".
+* **standard axioms used**: every audited declaration depends only on `propext`, `Classical.choice` and `Quot.sound`. A `sorry` anywhere draws an orange "sorry". Any other axiom draws a red "no" and fails the run.
+
+The last three badges are computed by GitHub Actions on every push to main and published to the `badges` branch; each SVG title records the checked commit. Green means machine-checked, not independent mathematical acceptance. See [research leases](coordination/README.md).
 
 **The conjecture is open in this repository.** This is an experimental
 collaboration with AI models. A reduction with an unproved premise is
