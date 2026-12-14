@@ -197,3 +197,16 @@ the uniform question. [Michel 1993](https://www.cs.cmu.edu/~cdm/projects/BusyBea
 analyzes particular machines. The reset, least-period count and
 logarithmically rescaled runtime bound are informal folklore deductions.
 No claim of a new universality theorem.
+
+## Signed local product bounds (2026-12-14)
+
+Read [rStation 144, v1](https://rstation.ai/problems/collatz/papers/144),
+including the full proof of Theorem 14 and Lemma 13. This is a
+manuscript comparison, with no claim of journal review. Theorem 14
+proves local multiplicative Sidonicity for ordinary odd jumps at
+minimum above 2^(8L²). Its positive dyadic truncation excludes exact
+prefix cancellation. [Signed jumps](../Collatz/polymaps/SignedSidon.md)
+use odd residuals instead, obtaining a relative gap for signed
+terms and allowing unequal outer word lengths. The result is shared
+by the mirror and +5. It supplies neither an exclusive prime nor
+a uniform bound on the height of escaping orbits.

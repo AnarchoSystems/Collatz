@@ -1,3 +1,5 @@
+import Collatz.polymaps.SidonCollision
+import Collatz.polymaps.SignedGap
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -563,3 +565,14 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+#print axioms Collatz.Polymaps.SignedGap.step_odd
+#print axioms Collatz.Polymaps.SignedGap.step_ne_zero
+#print axioms Collatz.Polymaps.SignedGap.step_bound
+#print axioms Collatz.Polymaps.SignedGap.residual_odd
+#print axioms Collatz.Polymaps.SignedGap.residual_ne_zero
+#print axioms Collatz.Polymaps.SignedGap.gap_bound
+#print axioms Collatz.Polymaps.SignedGap.gap_bound_uniform
+#print axioms Collatz.Polymaps.SidonCollision.balanced_identity
+#print axioms Collatz.Polymaps.SidonCollision.bound
+#print axioms Collatz.Polymaps.SidonCollision.balanced_bound
+#print axioms Collatz.Polymaps.SidonCollision.mixed_square

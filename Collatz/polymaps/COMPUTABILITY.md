@@ -721,3 +721,10 @@ the usual computability separation informally. The Lean statement
 pairs the search algorithm with the reduction, without a machine
 formalization. The coding map uses a general computable factor h,
 so it does not establish a separation for polynomial branches.
+
+## Local restrictions on multiplicative encodings
+
+[Signed Sidon windows](SignedSidon.md) exclude repeated products,
+including three distinct terms of a geometric progression, above
+an explicit height depending on the odd jump count and table.
+The estimate allows signed translations and varying odd slopes.
