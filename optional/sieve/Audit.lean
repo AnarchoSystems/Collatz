@@ -179,6 +179,16 @@ import Sieve
 #print axioms Collatz.Envelope.classify
 #print axioms Collatz.Envelope.trivial
 #print axioms Collatz.Envelope.eventual
+#print axioms Collatz.WindowSize.restrict
+#print axioms Collatz.WindowSize.root
+#print axioms Collatz.WindowSize.no_drop
+#print axioms Collatz.WindowSize.small_start
+#print axioms Collatz.WindowSize.revisit
+#print axioms Collatz.WindowSize.rise_size
+#print axioms Collatz.WindowSize.floor_power
+#print axioms Collatz.WindowSize.budget
+#print axioms Collatz.WindowSize.sizes
+#print axioms Collatz.WindowSize.controls
 #print axioms Collatz.LocalEnvelope.extract
 #print axioms Collatz.LocalEnvelope.endpoints
 #print axioms Collatz.LocalEnvelope.traced
