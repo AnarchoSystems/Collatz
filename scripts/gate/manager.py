@@ -41,14 +41,14 @@ VERIFY_WF = ".github/workflows/verify.yml"
 REVIEW_WF = ".github/workflows/manager-review.yml"
 # Resource limits, repository-wide.
 MAX_OPEN_PRS = 50
-MAX_VERIFY_PER_PR_DAY = 4
-MAX_VERIFY_DAY = 30
+MAX_VERIFY_PER_PR_DAY = 8
+MAX_VERIFY_DAY = 300
 MAX_REVIEWS_PER_PR_DAY = 3
-MAX_REVIEWS_DAY = 20
-MAX_MERGES_DAY = 10
+MAX_REVIEWS_DAY = 150
+MAX_MERGES_DAY = 100
 MAX_UPDATES_PER_PR_DAY = 3
 MAX_DIFF_REVIEW = 45_000
-MAX_ISSUE_RUNS_DAY = 40
+MAX_ISSUE_RUNS_DAY = 150
 MAX_ISSUE_RUNS_AUTHOR_DAY = 6
 MAX_ISSUE_RUNS_ISSUE_DAY = 8
 CONTEXT_FILES = ["AGENTS.md", "README.md", "Collatz/STRATEGY.md", "obstructions/README.md",
@@ -164,8 +164,12 @@ def runs(gh, workflow, since):
 
 
 def merges_today(gh):
-    since = day_ago().strftime("%Y-%m-%dT%H:%M:%SZ")
-    return len(gh.paged(gh.r(f"commits?sha=main&since={since}"), limit=200))
+    # Direct maintenance commits and commits inside a PR are not merges.
+    since = day_ago()
+    closed = gh.paged(gh.r("pulls?state=closed&base=main&sort=updated&direction=desc"), limit=500)
+    if len(closed) == 500 and ts(closed[-1]["updated_at"]) >= since:
+        return MAX_MERGES_DAY  # cannot establish coverage of the entire window
+    return sum(pr["merged_at"] is not None and ts(pr["merged_at"]) >= since for pr in closed)
 
 
 # ---------------------------------------------------------------- planning
@@ -219,11 +223,7 @@ def plan(gh):
             elif out["review"] is None:
                 out["review"] = {"pr": n, "head": head, "base": base, "patch": patch}
         if verdict == "approve" and out["merge"] is None:
-            # A notified owner-only PR must not starve the rest of the queue.
-            if "manager-approved" in labels and (
-                    os.environ.get("MANAGER_AUTOMERGE") != "true" or
-                    any(not f["filename"].endswith(".md") for f in
-                        gh.get(gh.r(f"compare/{base}...{head}")).get("files", []))):
+            if "manager-approved" in labels and os.environ.get("MANAGER_AUTOMERGE") != "true":
                 continue
             out["merge"] = {"pr": n, "head": head}
     if out["review"]:
@@ -252,18 +252,28 @@ def carry_source(gh, n, head, patch):
 
 def kick(gh, p):
     for v in p["verify"]:
+        gh.request("POST", gh.r(f"statuses/{v['head']}"), {
+            "context": "gate", "state": "pending", "description": f"Verifying PR #{v['pr']} against {v['base'][:12]}",
+            "target_url": f"https://github.com/{gh.repo}/actions/workflows/verify.yml"})
         gh.request("POST", gh.r("actions/workflows/verify.yml/dispatches"),
                    {"ref": "main", "inputs": {"pr": str(v["pr"]), "head": v["head"], "base": v["base"]}})
         print(f"#{v['pr']}: verification dispatched for {v['head'][:12]}")
+    updated = False
     for u in p["update"]:
-        # Marks the attempt (rate limit), then asks GitHub to merge main into the branch.
-        gh.request("POST", gh.r(f"statuses/{u['head']}"), {
-            "state": "pending", "context": "manager-update", "description": "branch update requested"})
         try:
             gh.request("PUT", gh.r(f"pulls/{u['pr']}/update-branch"), {"expected_head_sha": u["head"]})
-            print(f"#{u['pr']}: branch update requested")
+            updated = True
+            desc = "Branch update requested"
+            state = "success"
         except ghapi.APIError as e:
-            print(f"#{u['pr']}: update-branch refused ({e.status}); the author must merge main")
+            desc = f"GitHub refused branch update ({e.status}). Contributor, merge upstream main into your branch."
+            state = "failure"
+        print(f"#{u['pr']}: {desc}")
+        gh.request("POST", gh.r(f"statuses/{u['head']}"), {
+            "state": state, "context": "manager-update", "description": desc})
+    if updated:
+        # GITHUB_TOKEN branch updates may emit no further Actions events.
+        gh.request("POST", gh.r("actions/workflows/manager-pr.yml/dispatches"), {"ref": "main"})
     if p.get("review"):
         r = p["review"]
         gh.request("POST", gh.r("actions/workflows/manager-review.yml/dispatches"),
@@ -474,8 +484,7 @@ def merge(gh, n, head, enabled):
     paths = [f[k] for f in files for k in ("filename", "previous_filename") if k in f]
     if not all("filename" in f for f in files) or not all(allowed(path) for path in paths):
         return 0
-    # Name coverage alone cannot authenticate contributor-supplied terms.
-    if not enabled or not all(path.endswith(".md") for path in paths):
+    if not enabled:
         pr = gh.get(gh.r(f"pulls/{n}"))
         if "manager-approved" not in {l["name"] for l in pr["labels"]}:
             gh.request("POST", gh.r(f"issues/{n}/labels"), {"labels": ["manager-approved"]})

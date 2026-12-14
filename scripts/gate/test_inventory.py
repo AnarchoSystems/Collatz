@@ -44,3 +44,23 @@ class InventoryTest(unittest.TestCase):
         self.repo.write("scripts/gate/ListDecls.lean", "def fake := 1")
         with self.assertRaises(ValueError):
             self.collect()
+
+    def test_import_must_be_present_on_base(self):
+        from inventory import dependencies
+        root = Path(self.repo.dir)
+        self.assertEqual(dependencies("Sieve.Next", ["Mathlib", "Collatz.Core"], root), ["+Collatz.Core"])
+        for name in ("Collatz.Unknown", "Collatz.Core:exe", "Lean", "Sieve", "Collatz.Core"):
+            with self.assertRaises(ValueError):
+                dependencies("Collatz.Core", [name], root)
+
+    def test_multi_module_fails_closed(self):
+        from inventory import inventory
+        self.repo.write("Collatz/A.lean", "theorem ok : True := trivial")
+        self.repo.write("Collatz/B.lean", "theorem second : True := trivial")
+        with self.assertRaisesRegex(ValueError, "one research module"):
+            inventory(self.repo.dir + "/.git", self.repo.base, self.repo.commit())
+
+    def test_alias_denied(self):
+        self.repo.write("Collatz/A.B.lean", "theorem hidden : True := trivial")
+        with self.assertRaises(ValueError):
+            self.collect()

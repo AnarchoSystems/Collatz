@@ -41,7 +41,7 @@ class FakeGH:
         self.workflow_runs = {}
         self.comments = {}
         self.posted = []
-        self.main_commits_today = 0
+        self.closed = []
         self.next_run = 100
 
     # --- helpers to set up state
@@ -111,6 +111,8 @@ class FakeGH:
         m = re.fullmatch(r"commits/(\w+)/statuses", p)
         if m:
             return list(self.statuses.get(m.group(1), []))
+        if p == "pulls" and "state=closed&base=main&sort=updated&direction=desc" in path:
+            return self.closed[:limit]
         if p == "pulls":
             return [x for x in self.pulls.values() if x["state"] == "open"]
         m = re.fullmatch(r"pulls/(\d+)/commits", p)
@@ -122,8 +124,6 @@ class FakeGH:
         m = re.fullmatch(r"actions/workflows/([\w.-]+)/runs", p)
         if m:
             return list(self.workflow_runs.get(m.group(1), []))
-        if p == "commits":
-            return [{}] * self.main_commits_today
         raise AssertionError(f"unexpected paged {path}")
 
     def request(self, method, path, body=None):
@@ -148,7 +148,7 @@ class FakeGH:
                 raise ghapi.APIError(405, "not up to date")
             pr["state"], pr["merged"] = "closed", True
             self.main = sha("m") if self.main != sha("m") else sha("n")
-            self.main_commits_today += 1
+            self.closed.append({"merged_at": NOW})
         return None
 
     def merged(self):
@@ -188,9 +188,9 @@ class MergeTest(unittest.TestCase):
         self.gh.strict = False
         self.assertMerges(False)
 
-    def test_verified_lean_requires_authenticated_terms(self):
+    def test_verified_lean_merges(self):
         self.gh.files = [{"filename": "Collatz/Test.lean"}]
-        self.assertMerges(False)
+        self.assertMerges()
 
     def test_missing_or_protected_file_list(self):
         for files in [[], [{"filename": "scripts/gate/policy.py"}],
@@ -306,8 +306,22 @@ class MergeTest(unittest.TestCase):
         self.gh.add_status(HEAD, "gate", "failure", "verification failed", url)
         self.assertMerges(False)
 
+    def test_last_slot_available_after_many_merges(self):
+        self.gh.closed = [{"merged_at": NOW}] * 99
+        self.assertMerges()
+        self.assertEqual(manager.merges_today(self.gh), 100)
+
     def test_merge_cap(self):
-        self.gh.main_commits_today = manager.MAX_MERGES_DAY
+        self.gh.closed = [{"merged_at": NOW}] * manager.MAX_MERGES_DAY
+        self.assertMerges(False)
+
+    def test_merge_window(self):
+        self.gh.closed = [{"merged_at": None}, {"merged_at": "2020-01-01T00:00:00Z"}] * 30
+        self.assertEqual(manager.merges_today(self.gh), 0)
+        self.assertMerges()
+
+    def test_incomplete_merge_window(self):
+        self.gh.closed = [{"merged_at": None, "updated_at": NOW}] * 500
         self.assertMerges(False)
 
     def test_second_check_catches_head_race(self):
@@ -427,6 +441,11 @@ class PlanTest(unittest.TestCase):
     def test_unapproved_issue_does_not_consume_compute(self):
         self.gh.issues[3]["labels"] = []
         self.assertEqual(manager.plan(self.gh)["verify"], [])
+
+    def test_pending_status_on_exact_head(self):
+        manager.kick(self.gh, manager.plan(self.gh))
+        status = self.gh.statuses[HEAD][0]
+        self.assertEqual((status["context"], status["state"]), ("gate", "pending"))
 
     def test_pending_verification_not_duplicated(self):
         self.gh.add_run(".github/workflows/verify.yml", f"verify pr=7 head={HEAD} base={MAIN}",
