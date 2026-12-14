@@ -66,6 +66,20 @@ corollaries `cycle_complexity` and `escape_complexity` express the
 second alternative as `Factors.Many x h t` for a fresh lap and an
 escaping orbit respectively.
 
+There are only 2^h binary words of length h. Therefore a fresh lap
+with t distinct states and 2^h < t cannot realize the second
+alternative: two phases have the same length-h parity block. Taking
+h = floor(log_2(t-1)) (for t large enough) gives the unconditional
+pigeonhole consequence
+
+    r(t) >= h / (16 (floor(log_2 h)+2)) = Omega(log t / log log t).
+
+This is weaker than the linear-in-log(t) cycle-minimum counts in R23
+and their unconditional refinements R25/R26, and much weaker than R27
+when a long odd run is present. Its different value is that it is
+driven by parity-word repetition and a high point, rather than a high
+minimum or a long odd run.
+
 ## What changes at the scale of a lap?
 
 Suppose the number p(h) of length-h words along an orbit is at most
@@ -85,6 +99,10 @@ supplies a large maximum here. The earlier conditional
 [deficit argument](FACTORS.md#one-repeated-word-forces-a-strongly-contracting-segment)
 instead forces a contraction. This proof gives no contraction estimate.
 Neither a prime-rich cycle nor high-complexity escape is excluded.
+As in [#12](https://github.com/AnarchoSystems/Collatz/pull/12), the
+mirror and +5 controls below show that these unsigned size, gcd and
+parity-complexity constraints do not yet isolate the sign and
+translation of the ordinary +1 map.
 
 ## Controls
 

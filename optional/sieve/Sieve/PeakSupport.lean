@@ -110,7 +110,6 @@ theorem peak_cycle (px : 0<x) (pt : 0<t) (ret : run x t=x)
     rw [wrap_value ret i] at hp
     exact hp
 
-
 /-- A high prefix maximum has enough history if it lies above the
 entire range reachable in fewer than 2^k steps from the initial state. -/
 theorem peak_prefix (px : 0<x) (high : ∃ i, i<t ∧ 4^(2^k) ≤ run x i ∧
@@ -175,6 +174,8 @@ theorem prime_or_blocks (px : 0<x) (hh : 2≤h) (fresh : Fresh x t)
     Nat.lt_of_not_ge fun large => high ⟨i,hi,large⟩
   exact Or.inr fun i j l u => Factors.distinct (small i (by omega)) (small j u) (fresh i j l u)
 
+/-- A fresh cycle either pays the peak prime bound or realizes `t`
+different length-`h` parity blocks. `fresh` is the least-period condition. -/
 theorem cycle_complexity (px : 0<x) (hh : 2≤h) (fresh : Fresh x t)
     (ret : run x t=x) :
     h ≤ 16*(Nat.log 2 h+2)*(lap 0 x t).card ∨ Factors.Many x h t := by
@@ -182,6 +183,8 @@ theorem cycle_complexity (px : 0<x) (hh : 2≤h) (fresh : Fresh x t)
   · exact Or.inl bound
   · exact Or.inr ⟨fun i => i,inj⟩
 
+/-- An escaping orbit either pays the peak prime bound or realizes `t`
+different length-`h` parity blocks. The start `x` is fixed independently of `t`. -/
 theorem escape_complexity (px : 0<x) (hh : 2≤h) (esc : Escapes x)
     (start : x≤2^(h/2)) (t : ℕ) :
     h ≤ 16*(Nat.log 2 h+2)*(lap 0 x t).card ∨ Factors.Many x h t := by
