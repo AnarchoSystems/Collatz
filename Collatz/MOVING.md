@@ -286,6 +286,27 @@ The gap product is bounded by 2^{n(n+1)}. Hence
 Squaring and using 2^{2n} ≤ x gives n+1 ≤ 3r (`wave_prime_count`).
 Take n = ⌊(k−1)/2⌋, so 4^n < 2^k ≤ x+1 and k ≤ 2(n+1).
 
+**Keeping the growth of the wave.** [WaveQuarter.lean](../optional/sieve/Sieve/WaveQuarter.lean)
+improves this to ⌈k/4⌉ primes among the first k values alone
+(`whole_wave_quarter`). Put n = k−1. For 1 ≤ i ≤ n,
+
+    2^i yᵢ = 3^i x + (3^i − 2^i) ≥ (3^i − 2^i) x.
+
+Multiply these inequalities and include y₀ = x. The positive gap
+product appears on both sides after applying `wave_divides`, so
+cancelling it gives x^k ≤ F L with F = ∏_{i=1}^n 2^i.
+Now 2^n ≤ x, so F² = (2^n)^k ≤ x^k. Each yᵢ ≤ 2^n x ≤ x², hence
+L ≤ x^{2r} where r counts primes among these k terms. Squaring gives
+x^{2k} ≤ x^{k+4r}, and x > 1 gives k ≤ 4r.
+
+For the mirror the exact formula has a minus sign on the gap.
+Replacing x by x−1 in the lower bound still gives (x−1)^k ≤ F L.
+For +5 the lower bound holds with x when x > 1, subject to the gap
+divisibility condition below. For k = 2,…,12 and m in {1, 3, 2^k+1}
+with gcd(m,b) = 1 and x = 2^k m − b > 1, direct integer checks of
+gap divisibility and these scaled lcm bounds passed all 33 ordinary,
+33 mirror and 29 admissible +5 cases.
+
 **Controls and scope.** For the odd branch (3y+b)/2 the common divisor
 divides b(3^d−2^d). The same gap argument works for the mirror b = −1
 and for b = 5 when 5 does not divide m, since then no value is divisible
