@@ -215,3 +215,14 @@ import Sieve
 #print axioms Collatz.Polymaps.DyadicCost.mirror
 #print axioms Collatz.Polymaps.DyadicCost.plus_five
 #print axioms Collatz.Polymaps.DyadicCost.controls
+#print axioms Collatz.ShellMergers.same_count
+#print axioms Collatz.ShellMergers.gap
+#print axioms Collatz.ShellMergers.diameter
+#print axioms Collatz.ShellMergers.strict_diameter
+#print axioms Collatz.ShellMergers.odd
+#print axioms Collatz.ShellMergers.odd_mass
+#print axioms Collatz.ShellMergers.population
+#print axioms Collatz.ShellMergers.packing
+#print axioms Collatz.ShellMergers.ordinary
+#print axioms Collatz.ShellMergers.mirror
+#print axioms Collatz.ShellMergers.translations
