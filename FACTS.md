@@ -28,8 +28,7 @@ Prior work on proof strategies is in [obstructions/LITERATURE.md](obstructions/L
 ## Computations and records
 
 The step counts for 27 and the longest total stopping times below powers
-of ten are reported in standard steps (C). The conversion above changes
-the counts and can also change which start sets a record.
+of ten are reported in standard steps (C).
 
 * Verified: all n < 2^71 ≈ 2.36·10^21 reach 1 (Barina, J. Supercomput. 81
   (2025), [doi](https://link.springer.com/article/10.1007/s11227-025-07337-0)).
