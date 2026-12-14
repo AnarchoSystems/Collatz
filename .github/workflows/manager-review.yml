@@ -120,3 +120,16 @@ jobs:
           PATCH: ${{ needs.prepare.outputs.patch }}
           NONCE: ${{ needs.prepare.outputs.nonce }}
         run: python3 -I scripts/gate/manager.py record-review "$PR" "$HEAD_SHA" "$PATCH" "$NONCE"
+
+  wake:
+    # Dispatch only. No checkout, PR data, artifacts or model output.
+    needs: record
+    if: github.repository == 'AnarchoSystems/Collatz' && github.ref == 'refs/heads/main' && inputs.pr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run manager-pr.yml --repo "$GITHUB_REPOSITORY" --ref main -f after="$GITHUB_RUN_ID"
