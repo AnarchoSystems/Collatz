@@ -179,9 +179,6 @@ import Sieve
 #print axioms Collatz.Envelope.classify
 #print axioms Collatz.Envelope.trivial
 #print axioms Collatz.Envelope.eventual
-#print axioms Collatz.FiniteWindow.exclude
-#print axioms Collatz.FiniteWindow.witness
-#print axioms Collatz.FiniteWindow.large_start
 #print axioms Collatz.WindowSize.restrict
 #print axioms Collatz.WindowSize.root
 #print axioms Collatz.WindowSize.no_drop
@@ -229,3 +226,6 @@ import Sieve
 #print axioms Collatz.ShellMergers.ordinary
 #print axioms Collatz.ShellMergers.mirror
 #print axioms Collatz.ShellMergers.translations
+#print axioms Collatz.FiniteWindow.exclude
+#print axioms Collatz.FiniteWindow.witness
+#print axioms Collatz.FiniteWindow.large_start
