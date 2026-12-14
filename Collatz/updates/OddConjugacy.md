@@ -35,3 +35,28 @@ A^j 2^((N−j)h+k+1). Its successive ratios use only 2 and multiplier
 primes. Summing the binary logarithms of twice these displacements
 costs Θ(N²) against a linear horizon plus starting bit length for the
 fixed cycle. This informal direction supplies no converse or escape test.
+
+## Reproducing the axiom checks
+
+After building, run this standalone audit from the repository root.
+The shared audit is append-only and its import header is closed.
+
+```sh
+lake env lean --stdin <<'LEAN'
+import Collatz.polymaps.OddConjugacy
+#print axioms Collatz.Polymaps.OddConjugacy.lookup_encode
+#print axioms Collatz.Polymaps.OddConjugacy.translation_odd
+#print axioms Collatz.Polymaps.OddConjugacy.numerator_encode
+#print axioms Collatz.Polymaps.OddConjugacy.numerator_mod_four
+#print axioms Collatz.Polymaps.OddConjugacy.g_even
+#print axioms Collatz.Polymaps.OddConjugacy.g_encode
+#print axioms Collatz.Polymaps.OddConjugacy.iterates
+#print axioms Collatz.Polymaps.OddConjugacy.returns_iff
+#print axioms Collatz.Polymaps.OddConjugacy.least_period_iff
+#print axioms Collatz.Polymaps.OddConjugacy.ordinary_cycle
+#print axioms Collatz.Polymaps.OddConjugacy.mirror_five_cycle
+#print axioms Collatz.Polymaps.OddConjugacy.mirror_seventeen_cycle
+#print axioms Collatz.Polymaps.OddConjugacy.plus_five_cycle
+#print axioms Collatz.Polymaps.OddConjugacy.shortcut_zero_fixed
+LEAN
+```

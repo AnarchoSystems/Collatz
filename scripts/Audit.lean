@@ -1,4 +1,3 @@
-import Collatz.polymaps.OddConjugacy
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -564,17 +563,3 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
-#print axioms Collatz.Polymaps.OddConjugacy.lookup_encode
-#print axioms Collatz.Polymaps.OddConjugacy.translation_odd
-#print axioms Collatz.Polymaps.OddConjugacy.numerator_encode
-#print axioms Collatz.Polymaps.OddConjugacy.numerator_mod_four
-#print axioms Collatz.Polymaps.OddConjugacy.g_even
-#print axioms Collatz.Polymaps.OddConjugacy.g_encode
-#print axioms Collatz.Polymaps.OddConjugacy.iterates
-#print axioms Collatz.Polymaps.OddConjugacy.returns_iff
-#print axioms Collatz.Polymaps.OddConjugacy.least_period_iff
-#print axioms Collatz.Polymaps.OddConjugacy.ordinary_cycle
-#print axioms Collatz.Polymaps.OddConjugacy.mirror_five_cycle
-#print axioms Collatz.Polymaps.OddConjugacy.mirror_seventeen_cycle
-#print axioms Collatz.Polymaps.OddConjugacy.plus_five_cycle
-#print axioms Collatz.Polymaps.OddConjugacy.shortcut_zero_fixed
