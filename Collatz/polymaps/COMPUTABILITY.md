@@ -721,3 +721,10 @@ the usual computability separation informally. The Lean statement
 pairs the search algorithm with the reduction, without a machine
 formalization. The coding map uses a general computable factor h,
 so it does not establish a separation for polynomial branches.
+
+## Counting rational survival paths
+
+[Residue paths](SurvivalPaths.md) count each finite itinerary by
+one congruence class, compute the survivor density with a power
+saving and give logarithmic decision time in recurrence steps
+when the unresolved components have only simple cycles.

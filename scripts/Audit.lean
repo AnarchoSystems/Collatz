@@ -1,3 +1,5 @@
+import Collatz.polymaps.SurvivalPaths
+import Collatz.polymaps.SurvivalCount
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -563,3 +565,12 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+#print axioms Collatz.Polymaps.SurvivalCount.step_shift
+#print axioms Collatz.Polymaps.SurvivalCount.lift_seed
+#print axioms Collatz.Polymaps.SurvivalCount.count_lifts
+#print axioms Collatz.Polymaps.SurvivalCount.sibling_injective
+#print axioms Collatz.Polymaps.SurvivalPaths.step_gap
+#print axioms Collatz.Polymaps.SurvivalPaths.word_gap_identity
+#print axioms Collatz.Polymaps.SurvivalPaths.word_gap_dvd
+#print axioms Collatz.Polymaps.SurvivalPaths.word_gap_lower_bound
+#print axioms Collatz.Polymaps.SurvivalPaths.word_gap_dvd_with_final_residue
