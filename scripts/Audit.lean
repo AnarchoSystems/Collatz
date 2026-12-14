@@ -1,3 +1,4 @@
+import Collatz.polymaps.RatioBound
 import Collatz.polymaps.ChainReach
 import Collatz.polymaps.ThreeBits
 import Collatz.polymaps.OddFactor
@@ -563,3 +564,11 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.ChainReach.minus
 #print axioms Collatz.Polymaps.ChainReach.plus
 #print axioms Collatz.Polymaps.ChainReach.separation
+#print axioms Collatz.Polymaps.RatioGap.odd_factor
+#print axioms Collatz.Polymaps.RatioGap.first_power_le_natAbs
+#print axioms Collatz.Polymaps.RatioGap.signed_sum_ne_zero
+#print axioms Collatz.Polymaps.RatioGap.gap_bound
+#print axioms Collatz.Polymaps.RatioExpansion.first_cons
+#print axioms Collatz.Polymaps.RatioExpansion.second_cons
+#print axioms Collatz.Polymaps.RatioExpansion.errors
+#print axioms Collatz.Polymaps.RatioExpansion.balanced

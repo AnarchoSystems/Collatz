@@ -721,3 +721,10 @@ the usual computability separation informally. The Lean statement
 pairs the search algorithm with the reduction, without a machine
 formalization. The coding map uses a general computable factor h,
 so it does not establish a separation for polynomial branches.
+
+## Odd-step ratios and fixed registers
+
+[Ratio dissociation](RatioProducts.md) forces exponentially many
+distinct subset products in high windows, including products of
+disjoint block ratios. The obstruction applies to bounded changes
+of a fixed list of multiplicative registers.
