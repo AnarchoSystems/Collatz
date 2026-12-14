@@ -28,6 +28,9 @@ only the two next images need confinement, through time 3k+2.
 
     9Am ≤ 2N(3m+R),     2Nm ≤ A(3m+R+N).
 
+The checked `LocalSurplus.witness` retains i<k, a≤i, the power bound
+and both inequalities for reuse with sharper spacing estimates.
+
 The integer argument from the private size lemma there gives
 m ≤ NR. Its exceptional case 2N=3A+1 uses `Invariants.unit_denominator`.
 The finite version localizes the split time and image bounds.

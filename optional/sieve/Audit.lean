@@ -212,3 +212,4 @@ import Sieve
 #print axioms Collatz.LocalSurplus.advance
 #print axioms Collatz.LocalSurplus.growth
 #print axioms Collatz.LocalSurplus.dichotomy
+#print axioms Collatz.LocalSurplus.witness

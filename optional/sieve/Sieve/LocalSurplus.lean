@@ -64,36 +64,30 @@ private theorem size {N A R : Nat} (le : N≤R)
   rw [Nat.add_mul,Nat.mul_assoc 3,Nat.mul_assoc 2,Nat.one_mul] at d
   omega
 
+/-- Integer data from the first split in a narrow interval. -/
+def Witness (k m R : Nat) :=
+  ∃ i a : Nat, i < k ∧ a ≤ i ∧ 2^(i+1) ≤ R-1 ∧
+    3*(3^a*(3*m)) ≤ 2^(i+1)*(2*(3*m+R)) ∧
+    2^(i+1)*(2*m) ≤ 3^a*(3*m+R+2^(i+1))
+
 private theorem band_bound (v : Band n m (3*m+R) x) (w : Band n m (3*m+R) y)
     (lo : 3*m+1 ≤ 2*x) (lt : x < y) (small : y < 2^k)
     (bx : ∀ i, i < k → m ≤ step (run x i) ∧ step (run x i) ≤ 3*m+R)
     (byy : ∀ i, i < k → m ≤ step (run y i) ∧ step (run y i) ≤ 3*m+R) :
-    m ≤ R*(R-1) := by
+    Witness k m R := by
   obtain ⟨i,l,e,o,d⟩ := split (Factors.distinct (Nat.lt_trans lt small) small (Nat.ne_of_lt lt))
   have gap := Nat.le_of_dvd (by omega : 0 < y-x) (Factors.divides (Nat.le_of_lt lt) e)
   have f := w.2.2
   have u : 2^(i+1) ≤ R-1 := by rw [Nat.pow_succ']; omega
   obtain ⟨a1,a2⟩ := squeeze v w rfl o.symm d (bx i l) (byy i l)
-  rw [Nat.mul_comm R]
-  apply Nat.le_trans _ (Nat.mul_le_mul_right R u)
-  apply size (by omega) a1 a2
-  · rw [← Nat.pow_succ',← Nat.pow_succ']
-    exact Ne.symm (Windows.distinct _ _ (Nat.succ_pos _))
-  intro h
-  rw [← Nat.pow_succ',← Nat.pow_succ'] at h
-  have z := (Invariants.unit_denominator (Nat.succ_pos _) h).1
-  rw [show i=0 by omega]
+  exact ⟨i,odds x i,l,odds_le x i,u,a1,a2⟩
 
 private theorem after (n i : Nat) : run n (i+1) = step (run n i) :=
   run_add n i 1
 
-/-- Only the first 2k+3 states need to be distinct. -/
-theorem square (pos : 0 < m) (bits : 4*m ≤ 2^k) (fresh : Fresh n (2*k+3))
-    (inside : ∀ i, i ≤ 3*k+2 → m ≤ run n i ∧ run n i ≤ 3*m+R) :
-    m ≤ R*(R-1) := by
-  by_cases wide : m < R
-  · have z := Nat.mul_le_mul_left R (by omega : 1 ≤ R-1)
-    omega
+theorem witness (pos : 0 < m) (bits : 4*m ≤ 2^k) (fresh : Fresh n (2*k+3))
+    (inside : ∀ i, i ≤ 3*k+2 → m ≤ run n i ∧ run n i ≤ 3*m+R)
+    (wide : R ≤ m) : Witness k m R := by
   obtain ⟨s,t,lt,hi,bad⟩ := separation k (run n)
     (fun i j a u => fresh i j a (by omega)) (by
       intro i j a b
@@ -141,6 +135,23 @@ theorem square (pos : 0 < m) (bits : 4*m ≤ 2^k) (fresh : Fresh n (2*k+3))
     ⟨⟨_,rfl⟩,by omega,by omega⟩ ⟨⟨_,rfl⟩,by omega,by omega⟩
     (by omega) (by omega) (by omega) (future i li) (future j lj)
 
+/-- Only the first 2k+3 states need to be distinct. -/
+theorem square (pos : 0 < m) (bits : 4*m ≤ 2^k) (fresh : Fresh n (2*k+3))
+    (inside : ∀ i, i ≤ 3*k+2 → m ≤ run n i ∧ run n i ≤ 3*m+R) :
+    m ≤ R*(R-1) := by
+  by_cases wide : m < R
+  · have z := Nat.mul_le_mul_left R (by omega : 1 ≤ R-1)
+    omega
+  obtain ⟨i,a,_,_,u,a1,a2⟩ := witness pos bits fresh inside (by omega)
+  rw [Nat.mul_comm R]
+  apply Nat.le_trans _ (Nat.mul_le_mul_right R u)
+  apply size (by omega) a1 a2
+  · rw [← Nat.pow_succ',← Nat.pow_succ']
+    exact Ne.symm (Windows.distinct _ _ (Nat.succ_pos _))
+  intro h
+  rw [← Nat.pow_succ',← Nat.pow_succ'] at h
+  have z := (Invariants.unit_denominator (Nat.succ_pos _) h).1
+  rw [show i=0 by omega]
 
 /-- The factor-three restriction applies to all ordered pairs. -/
 def Drops (n : Nat) := ∀ i j, i ≤ j → run n i ≤ 3*run n j
