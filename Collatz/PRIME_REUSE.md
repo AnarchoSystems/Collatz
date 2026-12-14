@@ -10,10 +10,11 @@ Write consecutive odd phases of the `3x+c` map as
 
     2^a y = 3x+c.
 
-Then `jump_gcd_dvd` proves `gcd(x,y) ∣ c`. In particular consecutive
+Then `jump_gcd_dvd` proves `gcd(x,y) ∣ c`; for odd `x`, `jump_gcd_eq`
+sharpens this to `gcd(x,y)=gcd(x,c)`. In particular consecutive
 odd phases for `c=1` are coprime (`jump_coprime`). If both exceed one,
 their combined prime support has at least two elements
-(`jump_distinct_primes`, `jump_support`). A return with only one odd
+(`jump_distinct_primes`). A return with only one odd
 phase satisfies
 
     2^a x = 3x+1,

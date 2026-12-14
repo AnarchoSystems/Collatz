@@ -103,10 +103,11 @@ import Sieve
 #print axioms Collatz.Waves.wave_prime_count
 #print axioms Collatz.Waves.whole_wave_count
 #print axioms Collatz.Waves.whole_wave_quarter
+#print axioms Collatz.PrimeReuse.correction_succ
 #print axioms Collatz.PrimeReuse.jump_gcd_dvd
+#print axioms Collatz.PrimeReuse.jump_gcd_eq
 #print axioms Collatz.PrimeReuse.jump_coprime
 #print axioms Collatz.PrimeReuse.jump_distinct_primes
-#print axioms Collatz.PrimeReuse.jump_support
 #print axioms Collatz.PrimeReuse.one_odd_return
 #print axioms Collatz.PrimeReuse.two_jump
 #print axioms Collatz.PrimeReuse.reused_dvd

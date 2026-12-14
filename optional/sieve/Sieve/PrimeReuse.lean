@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! Exact prime-reuse constraints between odd phases. -/
+/- Exact prime-reuse constraints between odd phases. -/
 namespace Collatz.PrimeReuse
 open Finset
 
@@ -10,9 +10,22 @@ variable {a b c x y z p : ℕ}
 def exponent (A : ℕ → ℕ) (k : ℕ) := ∑ i ∈ range k, A i
 
 /-- The unsigned additive correction accumulated by a chain of odd jumps. -/
-def correction (A : ℕ → ℕ) : ℕ → ℕ
-  | 0 => 0
-  | k+1 => 3*correction A k+2^(exponent A k)
+def correction (A : ℕ → ℕ) (k : ℕ) :=
+  ∑ i ∈ range k, 3^(k-1-i)*2^(exponent A i)
+
+/-- Appending one jump multiplies the old correction by three and adds
+the accumulated power of two. -/
+theorem correction_succ (A : ℕ → ℕ) (k : ℕ) :
+    correction A (k+1) = 3*correction A k+2^(exponent A k) := by
+  rw [correction, sum_range_succ, correction]
+  simp only [Nat.add_sub_cancel, Nat.sub_self, pow_zero, one_mul]
+  congr 1
+  rw [mul_sum]
+  apply sum_congr rfl
+  intro i hi
+  have ik : i<k := mem_range.mp hi
+  rw [show k-i=(k-1-i)+1 by omega,pow_succ]
+  ring
 
 /-- Consecutive odd phases for the `3x+c` map can only share primes
 coming from the translation. -/
@@ -22,6 +35,20 @@ theorem jump_gcd_dvd (eq : 2^a*y = 3*x+c) : x.gcd y ∣ c := by
   rw [eq] at dy
   have sub := Nat.dvd_sub dy dx
   simpa using sub
+
+/-- For an odd phase, the common factor is exactly the part inherited from `c`. -/
+theorem jump_gcd_eq (odd : Odd x) (eq : 2^a*y = 3*x+c) :
+    x.gcd y = x.gcd c := by
+  apply Nat.dvd_antisymm
+  · exact Nat.dvd_gcd (Nat.gcd_dvd_left x y) (jump_gcd_dvd eq)
+  · apply Nat.dvd_gcd (Nat.gcd_dvd_left x c)
+    have sum : x.gcd c ∣ 3*x+c := Nat.dvd_add
+      (dvd_mul_of_dvd_right (Nat.gcd_dvd_left x c) _) (Nat.gcd_dvd_right x c)
+    rw [← eq] at sum
+    have cop : (x.gcd c).Coprime (2^a) :=
+      (Nat.Coprime.of_dvd_left (Nat.gcd_dvd_left x c)
+        (Nat.coprime_two_right.mpr odd)).pow_right _
+    exact cop.dvd_of_dvd_mul_left sum
 
 /-- Consecutive odd phases of the ordinary map are coprime. -/
 theorem jump_coprime (eq : 2^a*y = 3*x+1) : x.Coprime y := by
@@ -35,40 +62,26 @@ theorem jump_distinct_primes (hx : 1<x) (hy : 1<y) (eq : 2^a*y = 3*x+1) :
   obtain ⟨q,pq,qy⟩ := Nat.exists_prime_and_dvd (by omega : y≠1)
   refine ⟨p,q,pp,pq,px,qy,?_⟩
   intro same
-  subst q
-  have pg : p ∣ x.gcd y := Nat.dvd_gcd px qy
+  have py : p ∣ y := same ▸ qy
+  have pg : p ∣ x.gcd y := Nat.dvd_gcd px py
   have one : x.gcd y=1 := Nat.coprime_iff_gcd_eq_one.mp (jump_coprime eq)
   rw [one] at pg
   exact pp.ne_one (Nat.eq_one_of_dvd_one pg)
 
-/-- The prime support of two consecutive non-unit odd phases has size at least two. -/
-theorem jump_support (hx : 1<x) (hy : 1<y) (eq : 2^a*y = 3*x+1) :
-    2 ≤ (x.primeFactors ∪ y.primeFactors).card := by
-  obtain ⟨p,q,pp,pq,px,qy,ne⟩ := jump_distinct_primes hx hy eq
-  have sub : {p,q} ⊆ x.primeFactors ∪ y.primeFactors := by
-    intro r hr
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hr
-    rcases hr with rfl|rfl
-    · exact Finset.mem_union_left _ (Nat.mem_primeFactors.mpr ⟨pp,px,(by omega : x≠0)⟩)
-    · exact Finset.mem_union_right _ (Nat.mem_primeFactors.mpr ⟨pq,qy,(by omega : y≠0)⟩)
-  have card := Finset.card_le_card sub
-  simpa [Finset.card_pair ne] using card
-
 /-- A positive return containing only one odd phase is the `1 → 4 → 2 → 1` lap. -/
-theorem one_odd_return (px : 0<x) (eq : 2^a*x = 3*x+1) : x=1 ∧ a=2 := by
+theorem one_odd_return (_px : 0<x) (eq : 2^a*x = 3*x+1) : x=1 ∧ a=2 := by
   have pow : 3≤2^a := by
-    by_contra bad
-    have small : 2^a≤2 := by omega
-    have mul := Nat.mul_le_mul_right x small
-    omega
+    by_cases small : 2^a≤2
+    · have mul := Nat.mul_le_mul_right x small
+      omega
+    · omega
   have fac : (2^a-3)*x=1 := by
     rw [Nat.sub_mul]
     omega
   have xd : x ∣ 1 := ⟨2^a-3,by rw [mul_comm,fac]⟩
   have xone := Nat.eq_one_of_dvd_one xd
-  subst x
-  have epow : 2^a=2^2 := by norm_num at eq ⊢; exact eq
-  exact ⟨rfl,Nat.pow_right_injective (by decide) epow⟩
+  have epow : 2^a=2^2 := by rw [xone] at eq; simpa using eq
+  exact ⟨xone,Nat.pow_right_injective (by decide) epow⟩
 
 /-- Eliminating the middle odd phase retains the exact correction. -/
 theorem two_jump (first : 2^a*y = 3*x+c) (second : 2^b*z = 3*y+c) :
@@ -107,7 +120,7 @@ theorem chain_identity {A X : ℕ → ℕ} {k : ℕ}
     calc
       _ = 3*(2^(exponent A k)*X k)+c*2^(exponent A k) := by ring
       _ = 3*(3^k*X 0+c*correction A k)+c*2^(exponent A k) := by rw [old]
-      _ = _ := by rw [correction,pow_succ]; ring
+      _ = _ := by rw [correction_succ,pow_succ]; ring
 
 /-- Any prime reused at the endpoints of an odd-phase chain divides its correction. -/
 theorem chain_reused_dvd {A X : ℕ → ℕ} {k : ℕ}
