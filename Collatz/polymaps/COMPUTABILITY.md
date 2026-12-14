@@ -112,6 +112,8 @@ orbit is periodic or tends to ∞) from an **effective decision**
 (an algorithm says which). By the remark above the semantic dichotomy
 holds for every map on ℕ. The content lies in the effective part.
 
+[Shifted register visits](REGISTER_CLASSES.md) gives finite counts on distinct orbit windows and cycles.
+
 ### Growth classes (folklore)
 
 See [one doubling loop](DOUBLING.md) for exact periods, transients and escape rates.
@@ -174,6 +176,8 @@ diverge, with log x ≈ √(2t). The same cofactor mechanism here gives a
 one-counter machine (informal).
 
 See [runtime and least period](TIMED_CYCLES.md) for a fixed multiplicative counterexample to extending the one-prime certificate.
+
+See [one shifted register](SHIFTED_GAP.md) for a quadratic time lower bound under the ordinary rule.
 
 ### One contraction prime
 
@@ -465,6 +469,8 @@ For the single odd affine rule and the cost of a direct odd-prime decrement see 
 For any polynomial odd branch F with N·F ∈ ℤ[x], a cycle with one odd
 element y satisfies y ∣ N·F(0). Such cycles are therefore finite in
 number and computable when F(0) ≠ 0. For 3x+1 this gives y ∣ 1.
+
+See [finite-rank registers with additive tags](TRANSLATED_VISITS.md) for a bounded-gap obstruction on escape and a sharp logarithmic bound for distinct samples.
 
 ## Proposed bounded investigations
 
