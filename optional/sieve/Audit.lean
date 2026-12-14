@@ -103,6 +103,13 @@ import Sieve
 #print axioms Collatz.Waves.wave_prime_count
 #print axioms Collatz.Waves.whole_wave_count
 #print axioms Collatz.Waves.whole_wave_quarter
+#print axioms Collatz.Moving.incoming_count
+#print axioms Collatz.Moving.peak_cycle
+#print axioms Collatz.Moving.peak_prefix
+#print axioms Collatz.Moving.peak_bits
+#print axioms Collatz.Moving.prime_or_blocks
+#print axioms Collatz.Moving.cycle_complexity
+#print axioms Collatz.Moving.escape_complexity
 #print axioms Collatz.PrimeReuse.correction_succ
 #print axioms Collatz.PrimeReuse.jump_gcd_dvd
 #print axioms Collatz.PrimeReuse.jump_gcd_eq
@@ -118,10 +125,3 @@ import Sieve
 #print axioms Collatz.PrimeReuse.mirror_two_jump
 #print axioms Collatz.PrimeReuse.mirror_reused_dvd
 #print axioms Collatz.PrimeReuse.five_control
-#print axioms Collatz.Moving.incoming_count
-#print axioms Collatz.Moving.peak_cycle
-#print axioms Collatz.Moving.peak_prefix
-#print axioms Collatz.Moving.peak_bits
-#print axioms Collatz.Moving.prime_or_blocks
-#print axioms Collatz.Moving.cycle_complexity
-#print axioms Collatz.Moving.escape_complexity
