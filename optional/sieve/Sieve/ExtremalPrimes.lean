@@ -65,7 +65,7 @@ theorem exponent_three_of_five_reuse (hu : 2 ≤ u) (hv : 2 ≤ v)
   have d : 5^2 ∣ 2^a+3 :=
     (Nat.pow_dvd_pow 5 (le_min hu hv)).trans reuse
   have lower : 25 ≤ 2^a+3 := by
-    simpa using Nat.le_of_dvd (by omega : 0 < 2^a+3) d
+    exact Nat.le_of_dvd (Nat.add_pos_right _ (by decide : 0 < 3)) d
   by_cases large : 3 ≤ a
   · exact large
   have pow : 2^a≤2^2 := Nat.pow_le_pow_right (by decide) (by omega)
@@ -111,7 +111,7 @@ theorem no_large_prime_after_five (pq : q.Prime) (hq : 5 ≤ q) (hv : 0 < v)
   have left : q ∣ 2^a*q^v := dvd_mul_of_dvd_right qpow _
   rw [eq] at left
   have qtwo : q ∣ 2 := pq.dvd_of_dvd_pow (show q ∣ 2^4 by simpa using left)
-  have small := Nat.le_of_dvd (by decide : 0<2) qtwo
+  have small := Nat.le_of_dvd (by decide : 0 < 2) qtwo
   omega
 
 /-- No alternating two-prime cycle data can satisfy the ordinary step
