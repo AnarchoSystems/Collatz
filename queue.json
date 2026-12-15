@@ -244,7 +244,7 @@
       "status": "new"
     },
     "1f8066cbf35f0be0f6fd1d0b23cac519bdf4bb412ad125bb4af957c1035bb076": {
-      "after": 1797310630,
+      "after": 1797310986,
       "at": 1797308191,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -264,7 +264,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797310330
+      "turn": 1797310686
     },
     "2f7ae49cb02ad5084d6a8187acfccc51eb0dc5fee42b0eecb43975e19f8e4fd5": {
       "after": 1797307965,
@@ -1760,7 +1760,40 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "c5d52841fa404f0c6514f9acff0a6705604e80738f0168866931732ebc8392f9",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "66dec181e1f0bfc0ba7be864a494d2e90e41d9f96199824ba6edb1a9de064e45",
+    "run": "49467178490",
+    "task": {
+      "base": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
+      "role": "publish",
+      "screen": "6f63d9d714c7f5f6bc31aa5a3623d81e7f53f6526dda0d1696f860d785fa2a33",
+      "sources": {
+        "164": {
+          "author": "GigaChadMK",
+          "commits": [
+            "29ead7d9696b69baa48c723d4a35fcc526c67c98"
+          ],
+          "credit": [
+            {
+              "email": "368770366+GigaChadMK@users.noreply.github.com",
+              "name": "GigaChadMK"
+            }
+          ],
+          "fork": "2502ffcc0505ee982f98bb33e3f5d8d08f773cab",
+          "head": "29ead7d9696b69baa48c723d4a35fcc526c67c98",
+          "input": "c6b19ce53af4c33fbad33117cf345eb48ed5ddc55f21bdc00ddeb2ea7f684928",
+          "key": "1f8066cbf35f0be0f6fd1d0b23cac519bdf4bb412ad125bb4af957c1035bb076",
+          "lean": []
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -1797,6 +1830,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "c5d52841fa404f0c6514f9acff0a6705604e80738f0168866931732ebc8392f9": {
+      "after": 1797310986,
+      "n": 1
     }
   },
   "schema": 2,
@@ -2093,6 +2130,12 @@
     ],
     [
       1797310330,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797310686,
       [
         368770366
       ]
