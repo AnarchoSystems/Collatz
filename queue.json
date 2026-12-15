@@ -2736,7 +2736,7 @@
       "turn": 1797321018
     },
     "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419": {
-      "after": 1797321439,
+      "after": 1797321544,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2885,7 +2885,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797321139
+      "turn": 1797321244
     },
     "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03": {
       "after": 1797319455,
@@ -4174,7 +4174,71 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "c10bd212deb78d00246cc987e186faf02038d0bf96b385be530fe90cc5076f5b",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "bdf53b083b7afda78b1080bdb01ffacac0e9cf1951c35b90e9c7ab78fd0f2eb0",
+    "run": "49492143854",
+    "task": {
+      "base": "43b4e1557eb8153c8900e7bf17af1ea031fa6f03",
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "publish",
+      "screen": "19830f396a38258082dd6b0384cef4abf57016d640e0785193b719f6e8ed7e57",
+      "sources": {
+        "167": {
+          "author": "GigaChadMK",
+          "commits": [
+            "54fd02929a876774131136bb456163db34cef342",
+            "9f215556fd7dbcec5bbc4f15d0c30a7d5b6b9088",
+            "35b9882d79849f5474f835617a077f95ed515f00"
+          ],
+          "complete": true,
+          "credit": [
+            {
+              "email": "368770366+GigaChadMK@users.noreply.github.com",
+              "name": "GigaChadMK"
+            }
+          ],
+          "final": false,
+          "focus": {
+            "category": "Collatz dynamics / finite coding of orbits",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.LateTargets.encode",
+                "original": "Collatz.LateTargets.encode"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.LateTargets.unique",
+                "original": "Collatz.LateTargets.unique"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/LateTargets.lean"
+            ],
+            "summary": "Late-target coding: for Image Y J (J-step images of starts ≤Y) and Late Y J a (a≤Y reached at time ≥J from some x≤Y), encode gives a code (p,r) with p an image point, r≤J, recording last image point and time to next image return; unique shows a common code forces equal targets. Uses run/run_add from Collatz.Core (not in PR). Obligation: check Lean compiles and definitions match the paper's use (r=0 convention)."
+          },
+          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+          "head": "54fd02929a876774131136bb456163db34cef342",
+          "input": "4134f6ea27571405235d2792e338c42e6b92342e13852a379493369a090a76f9",
+          "key": "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419",
+          "lean": [
+            "Collatz/LateTargets.lean"
+          ],
+          "manifest": "d66e2883293af1b8cd98548991a5e70261bb5c639ce4e1f9680f415ba04110f3",
+          "number": 167,
+          "previous_manifests": [],
+          "stage": 1
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4219,6 +4283,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "c10bd212deb78d00246cc987e186faf02038d0bf96b385be530fe90cc5076f5b": {
+      "after": 1797321544,
+      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
@@ -5029,6 +5097,12 @@
     ],
     [
       1797321139,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797321244,
       [
         368770366
       ]
