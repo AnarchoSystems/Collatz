@@ -64,3 +64,6 @@ inherited down the tree.
   verified.
 * The count covers all odd units, not only the filtered list. Any bound
   o(X^(1/63)) on exceptions to (2) would prove Collatz.
+* [permanent-words](permanent-words.md) (#204): conditional on
+  manuscript pair laws, failures of the (3,9) implication over all odd
+  units have order X/√log X per octave, as do all ten-arm words.
