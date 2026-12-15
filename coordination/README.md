@@ -23,10 +23,9 @@ inactivity timer, rebase or contributor action is needed after submission.
 automated publication to main in one non-cancelling concurrency group.
 Upstream PR events, a five-minute schedule and owner dispatch wake
 [desk.py](../scripts/gate/desk.py). GitHub may delay or drop events.
-A tick rereads open PRs and allocates up to four independent work slots.
+A tick rereads open PRs and allocates independent work slots.
 Each slot runs a single editor or a two-model panel. The ledger records
-reservations before launch. The workflow waits for the current matrix before
-starting the next group. A missing answer delays only its own slot. A six-hour
+reservations before launch. Each panel wakes the planner on completion. A missing answer delays only its own slot. A six-hour
 sweep also checks closed submissions since cutover and certification
 consistency. Missed sweeps run at the next opportunity. Model jobs are
 skipped if there is no due work. CI runs separately.
@@ -81,7 +80,11 @@ commit being applied. `maintenance` holds completed editorial work.
 Check the Actions run for failures. Malformed results, failed calls,
 usage exhaustion and cancellation never authorize publication. Delays
 double from five minutes to six hours. Per rolling day the desk permits
-240 phase attempts per author ID and 900 overall, including retries.
+240 attempts per new author and 1,200 after three distinct accepted or partially
+accepted PRs with publications. The shared ceiling is 5,000 charged attempts.
+AnarchoSystems and GigaChadMK are exempt by numeric GitHub ID. Mixed panels
+with other contributors count toward the shared ceiling. Everyone goes through
+the same screening, concurrency limits and retry delays.
 A two-model panel counts as one phase. Quota deferrals reset as attempts
 expire. Unrelated work can proceed around parked proposals.
 
@@ -240,27 +243,30 @@ in a formal stage additionally checks the combined inventory. Paper results
 are never certified. Inspect holds and model retries in the ledger. Resource
 limits apply across all stages and daily budgets can defer work.
 
-While work is pending, a completed phase can request one ordinary
-follow-up tick (up to 24 such requests per rolling hour). The same
-serialized planner, per-author limits, total limits and retry delays
-apply. Idle ticks do not dispatch more ticks. Scheduled reconciliation
-remains the fallback.
+## Independent panels and recovery
 
+The planning job alone holds the writer lock. It reserves one phase per PR,
+uploads separate hashed requests and launches isolated reusable workflows.
+Each panel wakes the desk once. The next planner reads completed artifacts by
+reserved run, slot and model while slower siblings continue. The regular
+schedule recovers missed wakes. Missing results expire after 35 minutes
+or earlier on completed runs. Never rerun a panel to recover it. Use a new tick.
 
-## Parallel processing and recovery
+The desk prefetches up to 16 independent Git snapshots. Security panels
+and Opus each start at four slots and grow to eight with successful work.
+Publication screening has four slots. Missing responses halve capacity in
+the affected pool and trigger exponential cooldown. This is a conservative
+proxy for provider pressure. Configure ceilings in desk.py within the 20
+request slots in collaboration.yml. Provider and GitHub limits still apply.
 
-The serialized workflow launches up to four isolated phases concurrently.
-This can use eight classifier runners. Per-author and total reservations
-count each phase separately. A single PR occupies at most one slot.
-Independent input snapshots use separate bare stores. Each matrix job gets
-its own slot's request and expected hash. The recorder accepts only the
-answers for its run and slot, checkpointing successful siblings first.
-A lost wave rolls forward from saved proposals and screened intents. On a
-policy change, completed results for the same input retain their existing
-obligations exactly once. The remaining work requires renewed clearance.
+Inspect workers, capacity, proposals, parked, retries and intent in the ledger.
+Compatible proposals share a publication. Changed parents require rebuilding
+and fresh screening. Conflicting edits return to the editor. Only the writer
+can update main. Completed package results retain their original obligations
+on policy migration.
 
-Compatible edits share one publication panel. Overlapping edits, changed
-context or changed Lean dependencies require fresh editing. The index is
-regenerated from the current tree. A new parent always requires fresh
-screening. Use the ledger's wave, proposals, draft, retries and intent fields
-to inspect progress. The slowest job in a wave can delay the next tick.
+For automated publications the desk tracks building and replaces next_build
+with the latest tip during a build. After completion or a two-hour recovery
+timeout it checks the newest tip. Direct pushes may trigger CI separately.
+A cumulative receipt records covered_by only after certified preservation
+and an ancestry check. Historical proof manifests remain mandatory.

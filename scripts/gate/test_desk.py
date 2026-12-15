@@ -552,23 +552,40 @@ class PackageTest(unittest.TestCase):
         self.assertTrue(desk.reserve(self.s,"last",NOW,[3]))
         self.assertFalse(desk.reserve(self.s,"over",NOW,[3]))
         self.assertTrue(desk.reserve(self.s,"other",NOW,[4]))
-        self.s["usage"]=[[NOW,[]]]*899
+        self.s["usage"]=[[NOW,[]]]*(desk.GLOBAL_LIMIT-1)
         self.assertTrue(desk.reserve(self.s,"global",NOW,[4]))
         self.assertFalse(desk.reserve(self.s,"full",NOW,[5]))
         self.assertTrue(desk.reserve(self.s,"next",NOW+desk.DAY,[5]))
 
-    def test_bounded_package_continuation(self):
-        desk.continue_packages(self.h,self.s,NOW)
+    def test_reputation_and_trust(self):
+        self.s["usage"]=[[NOW,[3]]]*desk.AUTHOR_LIMIT
+        for n in range(3):
+            self.s["items"][str(n)]=dict(author_id=3,number=n,status="accepted",commit="sha")
+        self.assertTrue(desk.reserve(self.s,"established",NOW,[3]))
+        self.s["usage"]=[[NOW,[3]]]*desk.GLOBAL_LIMIT
+        self.assertFalse(desk.reserve(self.s,"mixed",NOW,[3,60389666]))
+        self.assertTrue(desk.reserve(self.s,"trusted",NOW,[368770366]))
+        self.assertFalse(desk.reserve(self.s,"trusted",NOW,[368770366]))
+
+    def test_independent_backoff(self):
+        desk.limits(self.s,NOW,20)
+        desk.feedback(self.s,"opus",NOW,False)
+        self.assertEqual(desk.limits(self.s,NOW,20)["opus"],0)
+        self.assertEqual(desk.limits(self.s,NOW+61,20)["opus"],2)
+        for _ in range(10):
+            desk.feedback(self.s,"security",NOW,True)
+        self.assertEqual(desk.limits(self.s,NOW,20)["security"],8)
+
+    def test_build_coalescing(self):
+        self.s.update(building="a",verify={"a":dict(started=NOW,poll=NOW+300)})
+        for sha in ["b","c"]:
+            desk.verification(self.h,self.s,sha,NOW,False)
+        self.assertEqual(self.s["next_build"],"c")
         self.assertFalse(self.h.dispatch)
-        self.package()
-        for i in range(25):
-            desk.continue_packages(self.h,self.s,NOW+i)
-        self.assertEqual(len(self.h.dispatch),24)
-        desk.continue_packages(self.h,self.s,NOW+3601)
-        self.assertEqual(len(self.h.dispatch),25)
-        self.finish(dict(SAFE,sonnet={"verdict":"UNCERTAIN"}))
-        desk.continue_packages(self.h,self.s,NOW+3700)
-        self.assertEqual(len(self.h.dispatch),25)
+        self.s["verify"]["a"]["passed"]={"verify":1}
+        desk.verification(self.h,self.s,"c",NOW,False)
+        self.assertEqual(self.s["building"],"c")
+        self.assertNotIn("b",self.s["verify"])
 
     def test_inventory_prose_is_not_a_lean_mapping(self):
         row=dict(paths=["Collatz/Proof.lean"],claims=[

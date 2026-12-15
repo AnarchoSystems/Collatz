@@ -34,15 +34,20 @@ class Parallel(unittest.TestCase):
             self.assertEqual(len(matrix),8)
             self.assertEqual(len(self.s["usage"]),4)
             self.assertEqual(len({j["sha"] for j in matrix}),4)
-            for entry in matrix[1:]:
-                path=root/f"answer-{entry['slot']}-{entry['model']}"
-                path.mkdir()
-                (path/"answer.json").write_text('{"verdict":"SAFE"}')
-            with self.assertRaises(RuntimeError):
-                desk.finish_wave(self.h,self.s,self.repo,"123",fixtures.NOW,root)
-            self.assertEqual(sum(it["status"]=="ready" for it in self.s["items"].values()),3)
+            def artifacts(method,path):
+                if "/artifacts" in path:
+                    return dict(artifacts=[dict(name=f"answer-{e['slot']}-{e['model']}",
+                        expired=False,size_in_bytes=128) for e in matrix[1:]])
+                return dict(path=".github/workflows/collaboration.yml",run_attempt=1,status="in_progress")
+            with patch.object(self.h,"call",artifacts),patch.object(desk,"answers",return_value=fixtures.SAFE):
+                desk.collect(self.h,self.s,self.repo,self.v,fixtures.NOW)
+                desk.collect(self.h,self.s,self.repo,self.v,fixtures.NOW)
+                self.assertEqual(len(self.s["workers"]),1)
+                self.assertEqual(sum(it["status"]=="ready" for it in self.s["items"].values()),3)
+                desk.collect(self.h,self.s,self.repo,self.v,fixtures.NOW+2200)
             self.assertFalse(self.h.writes)
-            self.assertFalse(self.s["wave"])
+            self.assertFalse(self.s["workers"])
+            self.assertEqual(sum(it["status"]=="ready" for it in self.s["items"].values()),3)
 
     def packet(self,n,path):
         self.path=path
