@@ -51,5 +51,52 @@ entropy comparisons between binary numerals and parity words. Compare
   odd translation, so nothing is separated. The Lean statement concerns
   the Core map only.
 * **Open obligations.** Build and axiom check. The asymptotic entropy
-  statements of the PR belong to other scheduled results and are not
-  recorded here.
+  statements of the PR (the joint inequality and word counts) belong to
+  other scheduled results and are not recorded here.
+
+## Zero drift of polynomial-height samples (PR #171, result 2)
+
+**Paper proof, checked here.** No Lean.
+
+**Statement.** Let x_1, …, x_N be successive distinct positive inputs of
+the shortcut map T, for example a least lap or an escape prefix. Suppose
+that, along a subsequence N → ∞, their empirical parity processes
+converge on cylinders to an ergodic law ν. Suppose also that at least
+δN of the inputs are odd and ≤ N^D, for fixed δ, D > 0. Then
+
+    ν[odd] = α = log₃2.
+
+**Argument.** Let i < j be the first and last selected dates. Then
+n = j − i ≥ δN − 1.
+
+1. *The interval law is ν.* At each fixed offset, the empirical law of
+   the parity process on [i, j) is at most (N/n) ≤ 2/δ times the segment
+   law, up to O(1/N) boundary terms. Any subsequential limit is therefore
+   T-shift invariant and absolutely continuous with respect to ν. Since ν
+   is ergodic (extremal), such a limit equals ν. In particular the odd
+   frequency on [i, j) tends to ν[odd].
+2. *Height balance.* With a odd steps on [i, j),
+
+       log₂ x_j − log₂ x_i = a log₂3 − n + Σ_odd log₂(1 + 1/(3x_t)).
+
+   Both endpoints lie in [1, N^D], so the left side is O(D log N). The
+   x_t are distinct positive integers, so the correction sum is at most
+   Σ_{y ≤ N} 1/(3y ln 2) = O(log N).
+3. Hence a/n = 1/log₂3 + O(log N / (δN)) → α, so ν[odd] = α.
+
+**Remarks.** Small values at positive frequency therefore force the
+limiting parity law to have zero drift, the hypothesis assumed in
+[entropy-gap](entropy-gap.md) and in the ergodic part of
+[mixed-numerals](mixed-numerals.md). It complements the one-sided bound
+E g ≤ λ for stationary limits in [ternary-entropy](ternary-entropy.md).
+Using it to bound h ≤ H₂(α) is part of the other scheduled results.
+
+* **Cycles and escape.** Nothing forces a positive fraction of
+  polynomially small values. On a cycle lap with a large minimum the
+  hypothesis fails for D below the log height of the minimum. Nothing is
+  excluded.
+* **Mirror and +5.** The corrections log(1 ∓ 1/(3x)) and log(1 + 5/(3x))
+  are still O(1/x), so the same argument gives zero drift. The maps are
+  not separated.
+* **Open.** Whether a counterexample orbit must satisfy the hypothesis
+  for some D, or must have an ergodic parity limit.

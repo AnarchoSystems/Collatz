@@ -5,7 +5,7 @@ layer of the submission and the defect inequality with its floor bound
 (see [Defect and floor](#defect-and-floor)), together with the height-sum
 frequency bounds (see [Height sum and high dates](#height-sum-and-high-dates))
 and the reciprocal-loss bound (see [Reciprocal loss](#reciprocal-loss)).
-The combination of that bound with the defect (4) is not stated here. The setup develops
+Their combination with the defect (4) is in [Defect budget](#defect-budget). The setup develops
 the folded levels and trimmed windows of rStation paper 210, §§2–5
 (manuscript, not replayed). Compare the rotation coding in
 [rotation-strip](rotation-strip.md) (#157).
@@ -282,6 +282,45 @@ bound on Δ that is independent of n. The grouping uses only the phase
 rotation and nonnegative heights, so the mirror, +5 and +7 pass at
 large floor. Nothing is excluded.
 
+## Defect budget
+
+**Statement (paper proof, conditional).** Take shortcut segments as in
+[Defect and floor](#defect-and-floor): endpoint ≥ start and Δ > 0, for
+example primitive cycle laps. Let n → ∞ with m ≤ n^(3+o(1)). Then
+
+    limsup 6(ln 2) mΔ/n ≤ 1 − 0.1143 ln 2 ≈ 0.92077 < 0.921.         (9)
+
+**Proof.** By (4), Δ < nW/(3m), so 6(ln 2) mΔ/n < 2(ln 2) W. Apply (8):
+2 ln 2 · (1/(2 ln 2) − 0.05715) = 1 − 0.1143 ln 2. Checked here.
+
+**Comparison.** The rotation estimate alone gives
+limsup W ≤ 1/(2 ln 2), because m/y_i ≤ 2^(−θ_i). That yields
+coefficient 1 in (9), and the trivial W ≤ 1 yields 2 ln 2. So the gain
+comes entirely from the reciprocal loss 0.05715. Equivalently, since
+Δ = n ln 2 (T/n − log₂3),
+
+    T/n − log₂3 ≤ (0.921 + o(1)) / (6 (ln 2)² m).
+
+This improves the constant in the floor bound (5), but not its exponent.
+
+**Inputs.** On a cycle lap the hypothesis m ≤ n^(3+o(1)) is (5) with
+D = 3. So (9) for cycles is conditional on Chudnovsky's preprint
+(see the external inputs under (5)). With only D = 5.116201, (8) is not
+available: its count exponent 0.3659 exceeds ln 3/5.116201 ≈ 0.2147.
+(9) also inherits the uncertified quadrature behind (8).
+
+**Scope.** (9) is an upper bound on the defect that a given floor can
+absorb. It gives no lower bound on Δ independent of n, so it excludes
+no cycle. On escape it applies only to moving segments with Δ > 0,
+endpoint ≥ start, and floor growing like a power of their length. It
+excludes nothing.
+
+**Controls.** For the mirror on a cycle, Δ < 0 and
+|Δ| = −Σ ln(1 − 1/(3y_i)) ≤ (1 + O(1/m)) nW/(3m). Since (8) passes for
+the mirror at large floor, the same bound holds for |Δ|. For +5 the
+right side of (4) is multiplied by 5. So (9) separates no map, and the
+small mirror and +5 cycles have bounded m, which is consistent with it.
+
 ## Controls and scope
 
 * For a fixed odd translation (mirror −1, +5, +7) at large floor, (1)
@@ -310,4 +349,7 @@ large floor. Nothing is excluded.
   arithmetic. The single-interval margin is about 10^(−6), and the final
   margin 0.36620 − 0.3659 is small. Write out the o(1) phase
   perturbations per group and the boundary dates of the pairing.
-* The combination of (8) with the defect (4) is not recorded here.
+* Defect budget (9): this inherits the certification of (8) and the
+  D = 3 input for cycle laps. Open question: can the residue restriction
+  on each retained word reduce the budget by more than its spacing cost
+  (3)?

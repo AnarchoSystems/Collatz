@@ -90,3 +90,46 @@ and of +5 (at 19) lie below 2^h, so they do not test H. The sketch has no
 visible sign-dependent step, and a transfer to other translations is not
 claimed. H constrains only windows that stay high. By itself it excludes
 no cycle or escape.
+
+## Finite-window superlinear factor counts (PR #162, scheduled result 4)
+
+**Conditional paper corollary.** This combines `local_of_high` (result 2,
+formal-pending) with input H(J, B₁) (result 3). No new Lean.
+
+**Statement.** Fix A, B > 0. For all large n there is K = K(A, B) with this
+property. For every positive x < 2^(Bn), either two of the first Kn states
+of the shortcut map coincide, or more than An distinct length-n factors lie
+wholly within the first Kn parity bits. Parity is read before each step.
+There is no assumption that the orbit stays high, and n may be much larger
+than the starting bit length.
+
+**Derivation (parameters checked here).** Take h = ⌊n/2⌋, an integer
+J > 3A, an integer B₁ > 3B + 2, and B₀ = B₁h.
+
+* For large n: B₀ ≥ 2h, and B₁h ≥ B₁(n−1)/2 > Bn, so x < 2^B₀.
+* H(J, B₁) supplies W = Ch together with the hypothesis `high` of
+  `local_of_high`.
+* If the states before W + J(W+h) are pairwise distinct, then
+  `ManyBefore x (2h) (Jh) (W + J(W+h))` holds.
+* Extend each of these 2h-factors on the right along the actual orbit to
+  length n ≥ 2h. Distinct prefixes stay distinct, and the dates do not
+  change.
+* Jh ≥ 3A(n−1)/2 > An for n > 3.
+* With W ≤ Cn/2, any K ≥ (C(J+1) + J)/2 + 2 gives W + J(W+h) + n ≤ Kn.
+
+**Dependence on the input.** For general B the corollary needs H(J, B₁)
+with B₁ > 2, that is, the rescaled sketch above, which is unverified. If
+only the direct case B₁ = 2 (paper 173 with η = 1/2) is used, the same
+derivation proves the statement for B < 1, since then 2h ≥ n − 1 > Bn for
+large n. Constants are ineffective throughout.
+
+**Open obligations.** (i) H(J, B₁) for B₁ > 2. (ii) Verification of paper
+173. (iii) Compilation of `local_of_high`. (iv) Effective K.
+
+**Controls and scope.** The transfer and the extension step use only
+determinism, the one-step growth bound and the parity congruence. They
+therefore pass for the mirror and +5 with adjusted constants, and the small
+cycles of those maps fall into the collision alternative. The arithmetic
+input is invoked only for the ordinary map. The corollary gives no sign
+distinction, and high-complexity trajectories are not excluded. It rules
+out no cycle and no escape.
