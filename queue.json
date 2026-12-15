@@ -501,6 +501,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
+      "comment": 7724884272,
       "commit": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
       "decision": {
         "category": "fixed-prime valuations and periodic parity stretches",
@@ -519,6 +520,7 @@
       "head": "88ccf1eef3a7b9b3138909a4a68d608fcd1ee0b3",
       "input": "5cd933070b4756da343484a8864878cb053f6aeb68e2d1058cca86093219b616",
       "metadata": "e1faa2cc8638137e9fc532cc7b1bccac887fffbb3515c31634e9603e7355bcf5",
+      "notified": "0a417d5abfa9a2f49099499a0614e8dd7e5909a7401c2b534a011db6cd246f69",
       "number": 169,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "run": "49469891139",
@@ -1793,6 +1795,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
+      "comment": 7724884538,
       "commit": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
       "decision": {
         "category": "parity complexity, mechanical arcs and horizons",
@@ -1813,6 +1816,7 @@
       "head": "290e4d435cc6ae143c8b1e92d15dd8895dbd84df",
       "input": "8305541016fe705cd2cbb9e2d82296f6cbe0f4a26d2c3635fba02b3ed5af4a33",
       "metadata": "cdfc0dbb60275087e2587922f547934a3ce735c89cf5ecdb26ca16c5910fbf6e",
+      "notified": "78f42eef8f98427a4b33ba2aa8fc464c8f8d0fc73c148411a62ac609675c073c",
       "number": 165,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "run": "49471937147",
@@ -2588,6 +2592,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
+      "comment": 7724884849,
       "commit": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
       "decision": {
         "category": "local uniqueness of parity words",
@@ -2608,6 +2613,7 @@
       "head": "7eddbb67bccdbac5a8071a0c8a917d68e990f197",
       "input": "7d00c58e9ca8ecc5b1c0780bbc30cdb622715dfa384512c49ce76d858551a8ec",
       "metadata": "9a7c94b6df592f9584f1ecdba9572af73cae29fe4763bcaf27418d3f4cdcaec1",
+      "notified": "76fb869efe2c6b6f4489ae880018547f75d66c3fe5a2efb4fc7a4e31f4f00e3a",
       "number": 170,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "run": "49472228061",
