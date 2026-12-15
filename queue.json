@@ -612,6 +612,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
+      "comment": 7725385301,
       "commit": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
       "decision": {
         "category": "inverse-branch entropy and ternary digit laws",
@@ -631,6 +632,7 @@
       "head": "73755580a83d1da66d3bcd9a7dc0ffeccf3fe856",
       "input": "eb22326902882caf6bbdfa552fee872380899550d8badf4d646de8898c75ae51",
       "metadata": "8f7f188a4be419519351278e3defffd0510ff8f36a9c7b03652b80edf72a18d3",
+      "notified": "c58f6731bfd71b4b97586c72990392b132ecd5bca83d46ca38e7402fbbb11118",
       "number": 172,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "run": "49472899894",
