@@ -2122,7 +2122,7 @@
       "turn": 1797311008
     },
     "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b": {
-      "after": 1797320548,
+      "after": 1797320648,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2304,7 +2304,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797320248
+      "turn": 1797320348
     },
     "971fc6f89a79c9ca60e643712248ae9407aa0389c6f89157825845e5e1d98757": {
       "after": 0,
@@ -3968,7 +3968,66 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "9684be2e0e3e51c44af244b89036240e1d1dbd9fafecca1c3e388dde376b2cd6",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "28fd4f3ebaa93873afa859e68730c3b5a6e43f529e721ab12291b0e6be4ac371",
+    "run": "49489866738",
+    "task": {
+      "base": "23e23ecbf2ff504a96b90bfdf502198cc7943a5a",
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "publish",
+      "screen": "352b4cf3168da638cbc6c1fe35e58f87d2ca8ab5f8363b628f24c27985406467",
+      "sources": {
+        "168": {
+          "author": "GigaChadMK",
+          "commits": [
+            "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+            "f93de758be2c1eb6a2f41a6a137ab83fff3fd96d"
+          ],
+          "complete": true,
+          "credit": [
+            {
+              "email": "368770366+GigaChadMK@users.noreply.github.com",
+              "name": "GigaChadMK"
+            }
+          ],
+          "final": false,
+          "focus": {
+            "category": "Collatz inverse dynamics / Lean path realization",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.TerminalPower.realize",
+                "original": "Collatz.TerminalPower.realize"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/TerminalPower.lean",
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "Defines clock and offset for inverse words in gaps one (false) and two (true). Claims that if y is odd and 2^(clock w)*y = offset w + 3^|w|*q, then q is odd and run q (clock w) = y. Uses private helpers cancel (2-adic cancellation) and edge (single odd step). Depends on run, step and run_add from Collatz.Core, which is not in this diff. Obligation: confirm the file builds and the imported Core definitions match."
+          },
+          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+          "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+          "input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
+          "key": "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b",
+          "lean": [
+            "Collatz/TerminalPower.lean"
+          ],
+          "manifest": "811baa7d68e2892640237fd4ae08bf023203477d17368fde4f1b578a21fe3ebe",
+          "number": 168,
+          "previous_manifests": [],
+          "stage": 1
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4008,6 +4067,10 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
+      "n": 1
+    },
+    "9684be2e0e3e51c44af244b89036240e1d1dbd9fafecca1c3e388dde376b2cd6": {
+      "after": 1797320648,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
@@ -4787,6 +4850,12 @@
     ],
     [
       1797320248,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797320348,
       [
         368770366
       ]
