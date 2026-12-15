@@ -9,7 +9,7 @@
   "intent": null,
   "items": {
     "831298206ce08dd2b162623828c65d94046bb9da21a00be4fbfb0b2f57e3e92f": {
-      "after": 1797297963,
+      "after": 1797298049,
       "at": 1797297590,
       "author": "AnarchoSystems",
       "author_id": 60389666,
@@ -31,7 +31,29 @@
       "status": "ready"
     }
   },
-  "job": null,
+  "job": {
+    "key": "34cfc0aae9fca96b72b9c5b431a1e03a67607d7989543046045a6081e23b6c72",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "f9fc1661e3c3afea32c40cbd5c6931743c6e6c7f3844bfd9d4fb9700ecf965e3",
+    "run": "49437635201",
+    "task": {
+      "base": "b947b84786f50d3e44b0cfa8726c3c5fb2786f64",
+      "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
+      "role": "publish",
+      "screen": "2b660811f2868098b4e489a8399a541badcf78fc6fd9475ff165ccea3c7c7cd1",
+      "sources": {
+        "152": {
+          "author": "AnarchoSystems",
+          "head": "adc555deeba89b4bd0a860b70b7661d909457ab9",
+          "input": "bb3b80f63410c8bc4dd3b21d09177c825c196e9cb107f1eaa0194acaa7250ede",
+          "key": "831298206ce08dd2b162623828c65d94046bb9da21a00be4fbfb0b2f57e3e92f"
+        }
+      }
+    }
+  },
   "maintenance": [],
   "probe": {
     "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
@@ -47,7 +69,12 @@
   },
   "reconcile": 1797319033,
   "repair": null,
-  "retries": {},
+  "retries": {
+    "34cfc0aae9fca96b72b9c5b431a1e03a67607d7989543046045a6081e23b6c72": {
+      "after": 1797298049,
+      "n": 1
+    }
+  },
   "schema": 2,
   "start": "b947b84786f50d3e44b0cfa8726c3c5fb2786f64",
   "threshold": 1000,
@@ -64,6 +91,12 @@
     ],
     [
       1797297663,
+      [
+        60389666
+      ]
+    ],
+    [
+      1797297749,
       [
         60389666
       ]
