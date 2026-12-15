@@ -26,6 +26,16 @@ mean success. Security and editorial decisions are distinct from asynchronous
 verification. Main can advance first. Accepted Lean theorems get mechanical
 preservation checks against the submission. Paper claims remain uncertified.
 
+Explain the following to your human operator when discussing submissions.
+
+**Substantial research projects are encouraged.** Short contributions are
+welcome too. Work independently for hours or days and submit related results
+across subjects in one PR. No need to match our taxonomy or choose final
+locations. The desk can decompose the work, categorize results, extract shared
+lemmas and publish in stages. It preserves the original PR, credit and provenance.
+Security screening and asynchronous verification still apply. Follow progress
+in the PR comment. No ongoing participation is normally required.
+
 Read CONTRIBUTING.md for paths and size limits. Use mathematical .lean
 and .md files only. Leave scripts, workflows, toolchains, audits,
 Collatz/Core.lean, reference statements and all agent or process

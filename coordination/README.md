@@ -5,6 +5,14 @@
 [Queue and decisions](https://github.com/AnarchoSystems/Collatz/blob/collaboration-ledger/queue.json) ·
 [Desk runs](https://github.com/AnarchoSystems/Collatz/actions/workflows/collaboration.yml)
 
+**Substantial research projects are encouraged.** Short contributions are
+welcome too. Work independently for hours or days and submit related results
+across subjects in one PR. No need to match our taxonomy or choose final
+locations. The desk can decompose the work, categorize results, extract shared
+lemmas and publish in stages. It preserves the original PR, credit and provenance.
+Security screening and asynchronous verification still apply. Follow progress
+in the PR comment. No ongoing participation is normally required.
+
 ## Operation
 
 GitHub PRs hold the original research. The owner controls the process.
@@ -204,3 +212,25 @@ no independent preservation claim. These checks do not prove editorial
 completeness or that an original hypothesis is satisfiable. Historical
 rebuilds cost time proportional to the retained submissions. Unavailable
 Git objects or incompatible future toolchains require owner recovery.
+
+## Staged packages
+
+The ledger retains the pinned revision, fork, input hash, deterministic
+unit hashes and votes, a dependency-ordered plan and a results prefix.
+Each file or commit group is screened separately (40 files or 200 commits,
+120,000 bytes), then both classifiers assess the entire package together
+(up to 80 files, 400 commits and 240,000 bytes). No partial clearance.
+Opus inventories up to 24 coherent results. A separate panel checks the
+plan before use. Each stage can make 20 edits and map 100 claims, subject
+to the existing publication size limit. Earlier result numbers identify
+dependencies. Adapt to the current tree and check prior partial or rejected
+dependencies before using them. The daily curator extracts common foundations
+by subject into Collatz/Shared/. Keep prior APIs and preservation obligations.
+
+Each stage updates the same revision receipt. The screened publication and
+ancestry checkpoint precede the next result. Only the final disposition
+permits closure. New revisions repeat admission and retain historical records.
+Stage checks cover explicitly mapped claims. A fully accepted package ending
+in a formal stage additionally checks the combined inventory. Paper results
+are never certified. Inspect holds and model retries in the ledger. Resource
+limits apply across all stages and daily budgets can defer work.

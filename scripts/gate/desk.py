@@ -13,6 +13,7 @@ import urllib.error
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import admission as gate
 import editor
+import packages
 import contributors
 import report
 from ghapi import GitHub, APIError
@@ -22,7 +23,7 @@ LEDGER = "collaboration-ledger"
 MAIN = "main"
 DAY = 86400
 ORIGIN = "https://github.com/AnarchoSystems/Collatz.git"
-DONE = editor.ACCEPT | editor.REJECT | {"malicious"}
+DONE = editor.ACCEPT | editor.REJECT | {"malicious","declined"}
 
 
 def encode(obj):
@@ -48,9 +49,12 @@ def advance(s, packet, sha, now):
             key = task["sources"][str(d["number"])]["key"]
             item = s["items"][key]
             if d.get("claims"):
-                path=f"coordination/proofs/{d['number']}-{key}.json"
+                manifest=task["sources"][str(d["number"])].get("manifest",key)
+                path=f"coordination/proofs/{d['number']}-{manifest}.json"
                 item["obligation"]=gate.hashlib.sha256(packet["files"][path].encode()).hexdigest()
             item.update(status=d["outcome"], decision=d, base=task["base"], commit=sha, screen=gate.digest(packet))
+            if "package" in item:
+                packages.advance(item,now)
     else:
         s["maintenance"].append(dict(role=role, at=now, commit=sha, base=task["base"],
                                      screen=gate.digest(packet), paths=list(packet["files"])))
@@ -266,6 +270,8 @@ def discover(store,s,version,now,full):
                 v.update(status="superseded", successor=key)
         item = s["items"].setdefault(key,dict(number=int(n),head=info["head"],author=info["author"],
                 author_id=info["author_id"],policy=version,metadata=gate.digest(info),at=now,status="new"))
+        if previous and any(v.get("package",{}).get("results") for v in previous):
+            item["amended"]=True
         if item["status"]=="superseded":
             item.update(status="new")
             item.pop("successor",None)
@@ -324,9 +330,9 @@ def check_revision(store,s,main,now,full,latest):
                 if (cert.get("sha")!=main or cert.get("run")!=str(run["id"]) or
                         cert.get("attempt")!=str(run["run_attempt"]) or cert.get("mechanical") is not True or not report.certifiable(cert)):
                     raise ValueError("mechanical summary mismatch")
-                minimum=sum(len(v.get("decision",{}).get("claims",[])) for v in s["items"].values()
-                            if v["status"] in editor.ACCEPT)
-                obligations=sorted(v["obligation"] for v in s["items"].values() if "obligation" in v)
+                records=list(packages.records(s))
+                minimum=sum(len(v["decision"]["claims"]) for v in records if "obligation" in v)
+                obligations=sorted(v["obligation"] for v in records if "obligation" in v)
                 if latest and (cert["summary"]["preserved"] < minimum or
                                (obligations and cert["summary"].get("obligations")!=gate.digest(obligations))):
                     s["repair"]=dict(sha=main,run=run["id"],status="missing preservation",workflow=flow)
@@ -395,7 +401,7 @@ def schedule(s,repo,main,version,now,prs):
         s["draft"] = None
     ready = []
     waiting = []
-    for key,v in sorted(s["items"].items(),key=lambda kv:kv[1]["at"]):
+    for key,v in sorted(s["items"].items(),key=lambda kv:kv[1].get("turn",kv[1]["at"])):
         n = str(v["number"])
         if v["status"] not in ("new","ready") or n not in prs or identity(prs[n],version)!=key:
             continue
@@ -419,6 +425,9 @@ def schedule(s,repo,main,version,now,prs):
         for key,v,pr in ready[:3]:
             try:
                 payload = evidence(repo,pr,main,v)
+                groups=packages.prepare(v,payload)
+                if groups and data:
+                    break
             except (RuntimeError,subprocess.TimeoutExpired) as err:
                 v.update(after=now+1800, fetch_error=type(err).__name__)
                 continue
@@ -433,6 +442,8 @@ def schedule(s,repo,main,version,now,prs):
                 continue
             v.update(input=fingerprint,fork=payload["fork"])
             task["sources"][str(v["number"])]=dict(key=key,head=v["head"],author=v["author"],input=fingerprint)
+            if groups and role=="admit":
+                return packages.admission(v,payload,task["sources"][str(v["number"])],task,groups)
             if role=="integrate":
                 src=task["sources"][str(v["number"])]
                 src.update(fork=v["fork"], lean=[p for p,f in payload["files"].items()
@@ -440,8 +451,17 @@ def schedule(s,repo,main,version,now,prs):
                            commits=[gate.hashlib.sha1(b"commit "+str(len(b)).encode()+b"\0"+b).hexdigest()
                                     for c in payload["commits"] for b in [c.encode()]
                                     if c.split("\n\n",1)[0].count("\nparent ")==1])
+                if groups:
+                    special=packages.next_step(v,payload,src,task)
+                    if special:
+                        return special
+                    payload["prior_publications"]=[r["decision"] for old in s["items"].values()
+                        if old["number"]==v["number"] and old is not v
+                        for r in old.get("package",{}).get("results",[])][-24:]
             v.pop("fetch_error",None)
             data.append(payload)
+            if groups:
+                break
         if not data:
             return None
         if role=="admit":
@@ -459,7 +479,21 @@ def finish(store,s,repo,outputs,now):
     if task["policy"]!=gate.version() or not current(store,task):
         s.update(job=None,draft=None)
         return
-    if role=="probe":
+    if role in ("inventory","plancheck"):
+        src,=task["sources"].values()
+        item=s["items"][src["key"]]
+        pkg=item["package"]
+        if role=="inventory":
+            pkg["plan"]=packages.validate(outputs["opus"],src)
+        else:
+            gate.require(src["plan"]==gate.digest(pkg["plan"]))
+            if gate.decision(outputs)=="SAFE":
+                pkg["clearance"]=dict(run=job["run"],votes=outputs)
+            else:
+                item.update(status="held",reason="plan screening")
+                pkg.pop("plan")
+        item.update(after=0,turn=now)
+    elif role=="probe":
         verdict = gate.decision(outputs)
         if verdict!="SAFE":
             raise ValueError("unexpected control classification")
@@ -471,6 +505,15 @@ def finish(store,s,repo,outputs,now):
             item = s["items"][src["key"]]
             if item["input"] != src["input"]:
                 raise ValueError("identity mismatch")
+            if "part" in src and verdict=="SAFE":
+                pkg=item["package"]
+                gate.require(src["part"]==len(pkg["votes"]))
+                if src["part"]<len(pkg["units"]):
+                    pkg["votes"].append(dict(run=job["run"],votes=outputs))
+                    item.update(after=0,turn=now)
+                    s["retries"].pop(job["key"],None)
+                    s["job"]=None
+                    return
             item.update(status={"MALICIOUS":"malicious","SAFE":"ready","UNCERTAIN":"held"}[verdict],
                         security=outputs,run=job["run"],after=0)
         else:
@@ -491,6 +534,15 @@ def finish(store,s,repo,outputs,now):
         for src in task["sources"].values():
             src["credit"]=contributors.authors(store,src,s["items"][src["key"]])
         packet = editor.propose(repo,task,outputs["opus"])
+        for d in packet["decisions"]:
+            src=task["sources"][str(d["number"])]
+            if "stage" in src:
+                pkg=s["items"][src["key"]]["package"]
+                prior={c["original"] for r in pkg["results"] for c in r["decision"]["claims"]}
+                expected={c["original"] for c in src["focus"]["claims"]}
+                if d["outcome"]=="accepted":
+                    gate.require(expected<={c["original"] for c in d["claims"]},"missing planned claims")
+                gate.require(not prior.intersection(c["original"] for c in d["claims"]),"duplicate claim")
         if not packet["files"] and not packet["decisions"] and not packet["early"]:
             advance(s,packet,None,now)
         else:
@@ -564,7 +616,7 @@ def run():
         sources = [state["items"][v["key"]] for v in task["sources"].values()]
         key = gate.digest([task["role"],task["policy"],task["sources"],task.get("screen")])
         if reserve(state,key,now,sorted(set(v["author_id"] for v in sources))):
-            models = gate.MODELS if task["role"] in ("admit","publish","probe") else ["opus"]
+            models = gate.MODELS if task["role"] in ("admit","publish","probe","plancheck") else ["opus"]
             state["job"]=dict(run=run_id,key=key,task=task,models=models,prompt=gate.digest(prompt))
             after=state["retries"][key]["after"]
             for v in sources:

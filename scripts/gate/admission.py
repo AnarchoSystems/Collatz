@@ -25,7 +25,7 @@ def version():
     return digest([p.read_text() for p in [
         ROOT / ".github/workflows/collaboration.yml",
         *[Path(__file__).with_name(f + ".py") for f in
-          ("desk", "contributors", "admission", "editor", "policy", "injection", "leansrc", "ghapi", "report")]]])
+          ("desk", "packages", "contributors", "admission", "editor", "policy", "injection", "leansrc", "ghapi", "report")]]])
 
 
 class Hold(ValueError):
@@ -95,19 +95,19 @@ def snapshot(repo, main, info):
         if "failed: " == str(err)[-8:]:
             raise Hold("unrelated histories") from err
         raise
-    commits = git("rev-list", "--max-count=201", base+".."+head).decode().split()
-    require(len(commits) <= 200, "commit limit")
+    commits = git("rev-list", "--max-count=401", base+".."+head).decode().split()
+    require(len(commits) <= 400, "commit limit")
     data = dict(pr=info, fork=base, commits=[], files={})
     size = len(dump(info).encode())
     for sha in commits:
         size += int(git("cat-file", "-s", sha))
-        require(size <= LIMIT, "size")
+        require(size <= 2*LIMIT, "size")
         raw = git("cat-file", "commit", sha).decode()
         inspect_text(raw)
         data["commits"].append(raw)
     raw = git("diff", "--raw", "--no-abbrev", "--no-renames", "--no-ext-diff",
               "--no-textconv", "-z", base, head).split(b"\0")[:-1]
-    require(0 < len(raw) <= 80 and len(raw) % 2 == 0, "empty or over 40 files")
+    require(0 < len(raw) <= 160 and len(raw) % 2 == 0, "empty or over 80 files")
     for line, name in zip(raw[::2], raw[1::2]):
         path = name.decode()
         old, mode, before, blob, kind = line[1:].decode().split()
@@ -117,13 +117,13 @@ def snapshot(repo, main, info):
         text = None
         if kind != "D":
             size += int(git("cat-file", "-s", blob))
-            require(size <= LIMIT, "size")
+            require(size <= 2*LIMIT, "size")
             text = git("cat-file", "blob", blob).decode()
             inspect_file(path, text)
         data["files"][path] = dict(before=before, blob=blob, mode=mode, content=text)
     names = git("ls-tree", "-r", "--name-only", "-z", head).split(b"\0")
     require(len(set(n.lower() for n in names)) == len(names), "case collision")
-    require(len(dump(data).encode()) <= LIMIT, "size")
+    require(len(dump(data).encode()) <= 2*LIMIT, "size")
     return data
 
 

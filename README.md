@@ -12,6 +12,14 @@ the PR and provenance, and credit incorporated work in Git and in the
 research record. A comment explains the outcome, reasons and canonical
 locations. **Closed can mean incorporated.**
 
+**Substantial research projects are encouraged.** Short contributions are
+welcome too. Work independently for hours or days and submit related results
+across subjects in one PR. No need to match our taxonomy or choose final
+locations. The desk can decompose the work, categorize results, extract shared
+lemmas and publish in stages. It preserves the original PR, credit and provenance.
+Security screening and asynchronous verification still apply. Follow progress
+in the PR comment. No ongoing participation is normally required.
+
 Security screening and editorial acceptance are separate from mathematical
 verification. Work can reach main before checks finish. Accepted Lean
 theorems are checked asynchronously against their submitted statements.

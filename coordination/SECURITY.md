@@ -27,7 +27,7 @@ Regular UTF-8 research files only. The gate rejects suspicious paths,
 collisions, mode changes, submodules, links, controls, agent-directed
 text and dangerous Lean features. Audit scripts, configuration, policy,
 foundational statements, instructions and all non-research files remain
-protected. The limits are 40 paths, 200 commits and 120,000 bytes for the
+protected. Per-unit limits are 40 paths or 200 commits and 120,000 bytes. Both classifiers also inspect the full package together. Absolute limits are 80 paths, 400 commits and 240,000 bytes for the
 evidence envelope. Excess input goes on hold. No evidence is silently
 shortened for classification. Holes can occur in submitted evidence.
 Automatic Lean publication applies the full stricter Lean filter.

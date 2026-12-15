@@ -51,6 +51,29 @@ def receipt(item, state):
     status = item["status"]
     title = f"**Research submission · {status}** · `{item['head'][:12]}`"
     lines = [title]
+    pkg=item.get("package")
+    if pkg:
+        rows=pkg.get("plan",[]) if pkg.get("clearance") else []
+        lines.append(f"Evidence units screened {len(pkg['votes'])}/{len(pkg['units'])}. Whole-package review required.")
+        if rows:
+            lines.append(f"Results processed {len(pkg['results'])}/{len(rows)}.")
+            for i,row in enumerate(rows):
+                lines.append(f"**Result {i+1}**")
+                if i>=len(pkg["results"]):
+                    lines.extend(["Pending",quote(row["category"]+" · "+row["summary"])])
+                else:
+                    rec=pkg["results"][i]
+                    d=rec["decision"]
+                    lines.append(quote(d["category"]))
+                    lines.append(receipt(dict(rec,status=d["outcome"],head=item["head"]),state).split("No reply or branch update")[0])
+        if status=="held":
+            lines.append("Processing held for maintainer inspection.")
+        if status=="malicious":
+            lines.append("Rejected by security screening.")
+        if sum(map(len,lines))>55000:
+            lines=[title,f"Completed {len(pkg['results'])}/{len(rows)} results.",
+                   f"[Full dispositions and commits]({ROOT}/blob/collaboration-ledger/queue.json)"]
+        return "\n\n".join(lines+["No reply or branch update is required."])
     if status == "held":
         lines.append("Processing is on hold for a safety or eligibility check. The maintainers will investigate.")
     elif status == "malicious":
@@ -93,7 +116,7 @@ def notify(store,state):
     for key,item in state["items"].items():
         status=item["status"]
         if status=="superseded" or (status in ("new","ready") and not item.get("fetch_error")
-                                   and not item.get("delayed")):
+                                   and not item.get("delayed") and not item.get("package")):
             continue
         marker=f"<!-- research-receipt-{key} -->"
         body=receipt(item,state)+"\n\n"+marker

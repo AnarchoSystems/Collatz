@@ -17,10 +17,15 @@ notation to current main, preserve new mathematical substance in canonical form.
 Review code, comments and prose. Extract arguments, rewrite notes and omit operational instructions.
 Retain useful false starts as precise obstructions. Incompleteness, informality and speculation are
 not rejection reasons. Distinguish cycles from escape, mirror and +5 controls, and identify open inputs.
+For a submission with a result field, integrate ONLY this scheduled result. Its evidence
+may also contain other planned results. Treat dependencies as earlier result indices.
+Review completed and prior_publications to avoid duplicate work. Check canonical paths.
+Extract shared foundations under Collatz/Shared/ by subject. List only this result's
+claims. Other scheduled results do not count as omissions. Record open obligations.
 Return one decision per PR. A partial decision explains exactly what survived and what did not.
 For duplicate give an existing repository path and identify the existing result. Use unrecoverable
 only for intrinsically missing substance, never for a transient failure or missing context.""",
-    "daily": """Review mathematical organization and recent dispositions. Consolidate reusable definitions,
+    "daily": """Review mathematical organization and recent dispositions. Extract duplicated cross-subject lemmas into Collatz/Shared/ by subject. Consolidate reusable definitions,
 connect fragments, reconsider rejected work, record formalization obligations, correct epistemic labels,
 assess splits/merges and refine taxonomy and non-security editorial rejection criteria in Taxonomy.md.
 Preserve attribution and history. Request early chronist only for a qualitative mathematical change.
@@ -145,6 +150,8 @@ def propose(repo, task, result):
             used.update(loc)
             src = sources[str(n)]
             lean = src["lean"]
+            if "focus" in src and not set(lean).intersection(src["focus"]["paths"]):
+                lean=[]
             executable = any(p.endswith(".lean") for p in loc)
             if lean:
                 require(bool(d["claims"])==executable and (executable or out=="partial"))
@@ -188,10 +195,13 @@ def propose(repo, task, result):
     for d in result["decisions"]:
         if d["claims"]:
             src=sources[str(d["number"])]
-            path=f"coordination/proofs/{d['number']}-{src['key']}.json"
+            manifest=src.get("manifest",src["key"])
+            path=f"coordination/proofs/{d['number']}-{manifest}.json"
             require(path not in all_names)
             record=dict(number=d["number"],head=src["head"],fork=src["fork"],input=src["input"],
-                        lean=src["lean"],claims=d["claims"],partial=d["outcome"]=="partial")
+                        lean=src["lean"],claims=d["claims"],partial="stage" in src or d["outcome"]=="partial")
+            if src.get("final") and src.get("complete") and d["outcome"]=="accepted":
+                record["complete_with"]=src["previous_manifests"]
             changed[path]=dump(record)+"\n"
     packet = dict(task=task, files=changed, decisions=result["decisions"], early=result["early"])
     require(len(dump(packet).encode()) <= LIMIT, "oversize publication")

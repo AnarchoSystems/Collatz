@@ -467,3 +467,82 @@ class DeskTest(unittest.TestCase):
             visible=[n.text for n in root.findall(".//{*}text")]
             self.assertEqual(self.main[:10] in visible,name=="revision")
         self.assertNotIn(">yes<",posted["contents/collatz.svg"])
+
+class PackageTest(unittest.TestCase):
+    setUp=DeskTest.setUp
+    plan=DeskTest.plan
+    finish=DeskTest.finish
+    discover=DeskTest.discover
+    answer=DeskTest.answer
+    add=DeskTest.add
+
+    def package(self):
+        self.r.write("Collatz/Second.md","Second result")
+        self.add()
+        for _ in range(2):
+            self.assertEqual(self.plan(),"admit")
+            self.finish(SAFE)
+        self.assertEqual(self.plan(),"admit")
+
+    def inventory(self):
+        self.package()
+        self.finish(SAFE)
+        self.assertEqual(self.plan(),"inventory")
+        rows=[dict(number=152,outcome="pending",summary="A lemma",status="paper",
+                   category="cycles",paths=[p],claims=[],omitted=deps)
+              for p,deps in [(self.path,"[]"),("Collatz/Second.md","[1]")]]
+        self.finish(dict(opus=dict(decisions=rows,edits=[],early=False)))
+        self.assertEqual(self.plan(),"plancheck")
+        self.finish(SAFE)
+
+    def test_cross_unit_veto(self):
+        self.package()
+        self.finish(dict(SAFE,haiku={"verdict":"MALICIOUS"}))
+        self.assertIsNone(self.plan())
+        self.assertFalse(self.h.writes)
+
+    def test_plan_and_restart(self):
+        self.inventory()
+        self.assertEqual(self.plan(),"integrate")
+        self.finish(self.answer())
+        self.assertEqual(self.plan(),"publish")
+        self.h.fault="after"
+        with self.assertRaises(RuntimeError):
+            self.finish(SAFE)
+        self.h.fault=None
+        self.s=self.h.saved
+        desk.recover(self.h,self.s,NOW)
+        desk.recover(self.h,self.s,NOW)
+        self.assertEqual(len(self.h.writes),1)
+        self.assertEqual(self.h.prs[152]["state"],"open")
+        self.r.git("checkout","-qb","newmain",self.main)
+        self.r.write(self.path,"Canonical lemma\n")
+        self.main=self.h.refs["main"]=self.r.commit()
+        self.assertEqual(self.plan(),"integrate")
+        self.path="Collatz/Second.md"
+        self.finish(self.answer(out="accepted"))
+        self.assertEqual(self.plan(),"publish")
+        self.finish(SAFE)
+        self.discover()
+        self.assertEqual(len(self.h.writes),2)
+        self.assertEqual(self.h.prs[152]["state"],"closed")
+        self.assertEqual(len(self.h.comments),1)
+        self.assertEqual(next(iter(self.s["items"].values()))["status"],"partial")
+
+    def test_large_and_oversize(self):
+        for i in range(44):
+            self.r.write(f"Collatz/Topic{i}.md","z"*3000)
+        self.add()
+        self.assertEqual(self.plan(),"admit")
+        self.assertGreater(len(next(iter(self.s["items"].values()))["package"]["units"]),2)
+        self.r.write("Collatz/Huge.md","x"*120001)
+        self.add(153)
+        with self.assertRaises(gate.Hold):
+            gate.snapshot(self.repo,self.main,gate.meta(self.h.prs[153]))
+
+    def test_other_work_between_stages(self):
+        self.inventory()
+        self.r.git("checkout","-qb","other",self.main)
+        self.add(153)
+        self.assertEqual(self.plan(),"admit")
+        self.assertIn("153",self.s["job"]["task"]["sources"])

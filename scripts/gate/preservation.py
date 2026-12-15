@@ -80,6 +80,18 @@ def verify(current,reference,nanoda):
             for name in cmp.STANDARD:
                 if name in ex.decls:
                     check(ex.fingerprint(name)[0]==reference["fingerprints"][name],"altered axiom")
+            if "complete_with" in record:
+                claims=list(record["claims"])
+                needed=set(record["complete_with"])
+                for prior in folder.glob("*.json"):
+                    if hashlib.sha256(prior.read_bytes()).hexdigest() in needed:
+                        prev=json.loads(prior.read_text())
+                        check(all(prev[k]==record[k] for k in ("head","input","fork","lean","number")),
+                              "unrelated package manifest")
+                        claims.extend(prev["claims"])
+                        needed.remove(hashlib.sha256(prior.read_bytes()).hexdigest())
+                check(not needed,"missing package manifest")
+                compare(ex,current,claims,names,False)
             count+=compare(ex,current,record["claims"],names,record["partial"])
             check(cmp.replay_export(str(path),nanoda)["ok"],"original kernel replay failed")
     return count,hashlib.sha256(json.dumps(sorted(obligations),separators=(",",":")).encode()).hexdigest()

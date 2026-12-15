@@ -9,6 +9,14 @@ claim, permission, review approval, rebase or follow-up is required. Issues
 are open for discussions, suggestions and mathematical questions. Even a
 draft PR is a submission. Keep private work in your fork until ready to share.
 
+**Substantial research projects are encouraged.** Short contributions are
+welcome too. Work independently for hours or days and submit related results
+across subjects in one PR. No need to match our taxonomy or choose final
+locations. The desk can decompose the work, categorize results, extract shared
+lemmas and publish in stages. It preserves the original PR, credit and provenance.
+Security screening and asynchronous verification still apply. Follow progress
+in the PR comment. No ongoing participation is normally required.
+
 ## What to send
 
 Use UTF-8 Markdown or ordinary Lean in `Collatz/` or `obstructions/`,
@@ -18,9 +26,13 @@ precise statement and say what is assumed, checked, informal, conjectural
 or disproved. Explain what fails on relevant controls such as the mirror
 or +5 map. Failed proofs with useful intermediate results are welcome.
 
-Use regular, non-executable files. A submission can change up to 40 files
-in 200 commits and occupy up to 120,000 UTF-8 bytes including full changed
-files, commit metadata and JSON overhead. Keep examples of executable
+Use regular, non-executable files. A submission can change up to 80 files
+in 400 commits and occupy up to 240,000 UTF-8 bytes including full changed
+files, commit metadata and JSON overhead. Whole files and individual commits
+must fit a 120,000-byte evidence unit. A coherent result must fit a bounded
+editor pass and publication. Oversized or inseparable work may be held.
+Multiple files automatically trigger staging. For multiple results in a single
+file include “research package” in the PR title to request decomposition. Keep examples of executable
 experiments as mathematical descriptions. Scripts, project instructions,
 Core.lean, the reference statement, builds, audits, workflows, hidden
 paths, metaprogramming and administrative changes are outside the
