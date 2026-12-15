@@ -478,7 +478,7 @@
       "successor": "83ba9e1547625e8ceb84e7d15a87749a99f1a5b0e6113a4324bdeb7abf01dffc"
     },
     "e6b84e7280242027079966b2e5d2f5eaa7620977838b07923bea30910fcb767f": {
-      "after": 1797307233,
+      "after": 0,
       "at": 1797306933,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -495,11 +495,23 @@
           "09c2709ff542aca78dff1bfff0c6c61500f990d554f9009e081864c9651e4ac9",
           "c6f6b63b7c5e1761e524bd36341acf62ec3a88f1d70aca097d026acb8a553a15"
         ],
-        "votes": []
+        "votes": [
+          {
+            "run": "49458883969",
+            "votes": {
+              "haiku": {
+                "verdict": "SAFE"
+              },
+              "sonnet": {
+                "verdict": "SAFE"
+              }
+            }
+          }
+        ]
       },
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
       "status": "new",
-      "turn": 1797306933
+      "turn": 1797306989
     },
     "f62de18db7119b185cebefcab1b919da36b526a60d381b205b79bdebf2e121fb": {
       "at": 1797305908,
@@ -563,30 +575,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "a710b0309984ee750730df8312c682734db317fcf3adfa47ed971a70472db6fc",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "787b5a576d6a1a636a1a4c83f60bcc3c4277ec57d097fb7a348ccf35ab8b164e",
-    "run": "49458883969",
-    "task": {
-      "base": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
-      "end": 2,
-      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "role": "admit",
-      "sources": {
-        "161": {
-          "author": "GigaChadMK",
-          "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
-          "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
-          "key": "e6b84e7280242027079966b2e5d2f5eaa7620977838b07923bea30910fcb767f",
-          "part": 0
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -618,10 +607,6 @@
   "retries": {
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
-      "n": 1
-    },
-    "a710b0309984ee750730df8312c682734db317fcf3adfa47ed971a70472db6fc": {
-      "after": 1797307233,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
