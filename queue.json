@@ -685,7 +685,7 @@
       "turn": 1797311594
     },
     "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82": {
-      "after": 1797315044,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -728,7 +728,16 @@
         ]
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new",
+      "run": "49476317184",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready",
       "turn": 1797314744
     },
     "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1": {
@@ -2893,30 +2902,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "c3241ba820bf89c40c9d27f0ca96c05a90cd7c24a00847de9f0fb829c369bddc",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "85284303cbc598d0aba46ccf0b7e56c37e52d0690b87422648ff7c80bba1b294",
-    "run": "49476317184",
-    "task": {
-      "base": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
-      "end": 8,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "admit",
-      "sources": {
-        "158": {
-          "author": "GigaChadMK",
-          "head": "b4683ebd0540a592419dd0a149bacb4f61acb016",
-          "input": "ccdd1ebd5fab3387c6ca42747f40393ded96fc72d3773eb094eb65b8b24befbb",
-          "key": "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82",
-          "part": 2
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -2957,10 +2943,6 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
-    },
-    "c3241ba820bf89c40c9d27f0ca96c05a90cd7c24a00847de9f0fb829c369bddc": {
-      "after": 1797315044,
-      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
