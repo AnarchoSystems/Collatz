@@ -268,6 +268,14 @@
       ],
       "sha": "2502ffcc0505ee982f98bb33e3f5d8d08f773cab"
     },
+    "337ac6fd96a5cc8be804cc96e4a8adff70b1c1620a6e3b0c048a9169d1a72def": {
+      "ordinal": 16,
+      "paths": [
+        "Collatz/TerminalPower.lean",
+        "Collatz/updates/terminal-excess.md"
+      ],
+      "sha": "c41896c2c460d8be89ffad877334a032bc2f3b42"
+    },
     "39e827b187641a398492c09e81acd961bfb287d84e6d1a2f0bd24ca77fbcdebf": {
       "ordinal": 10,
       "paths": [
@@ -385,7 +393,7 @@
       "sha": "f51c3c62154e29eebbf43b3f245b849f8174dc5d"
     }
   },
-  "cursor": "5588ac7a272f3cc8c8071314a6ddedad9289f68a",
+  "cursor": "c41896c2c460d8be89ffad877334a032bc2f3b42",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -5657,7 +5665,12 @@
   "verify": {
     "07930746e11407ab9d712ef32bc4575a9a4402a0": {
       "ci": 1797322191,
-      "poll": 1797323174,
+      "passed": {
+        "ci": 49494711247,
+        "verify": 49494715248
+      },
+      "poll": 1797323747,
+      "report": "reports/07930746e11407ab9d712ef32bc4575a9a4402a0/49494715248-1.json",
       "verify": 1797322191
     },
     "0adc9025238bcb954cc1b373269df9136c41457a": {
@@ -5752,7 +5765,12 @@
     },
     "5588ac7a272f3cc8c8071314a6ddedad9289f68a": {
       "ci": 1797322610,
-      "poll": 1797323217,
+      "passed": {
+        "ci": 49495854510,
+        "verify": 49495857929
+      },
+      "poll": 1797323747,
+      "report": "reports/5588ac7a272f3cc8c8071314a6ddedad9289f68a/49495857929-1.json",
       "verify": 1797322610
     },
     "5e9acff74c7daad1e345641d2177316a09783d81": {
@@ -5839,7 +5857,7 @@
     },
     "c41896c2c460d8be89ffad877334a032bc2f3b42": {
       "ci": 1797322917,
-      "poll": 1797323217,
+      "poll": 1797323747,
       "verify": 1797322917
     },
     "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a": {
