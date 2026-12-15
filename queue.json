@@ -2150,7 +2150,7 @@
       "successor": "a15cb4bef35e89bfcdf92fb9c58aef6bf1cc48f4c926b6d5422de0e20d16c214"
     },
     "45bac61b3bc4ec9465400e676468f0b01141a7c3bf0d24d75ca048d4cfa2672c": {
-      "after": 1797328306,
+      "after": 0,
       "at": 1797327716,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2160,7 +2160,16 @@
       "metadata": "4d18e88bc994d77906338cb607ecd67599cd5057c658e73ccdf117a896c8865c",
       "number": 187,
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-      "status": "new",
+      "run": "49511290274",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready",
       "turn": 1797328006
     },
     "49145a804d3879a6e6ff3de9fb076f80aedb4f8dce317f4f40a6a372bba643c3": {
@@ -6927,10 +6936,6 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
-    "09f5057ac8093aa09c04cd9936efb1d71643fc14be7380867f589629b3c34b72": {
-      "after": 1797328306,
-      "n": 1
-    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
@@ -8477,30 +8482,6 @@
     }
   },
   "wave": [
-    {
-      "key": "09f5057ac8093aa09c04cd9936efb1d71643fc14be7380867f589629b3c34b72",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "877faa388b3d2ea1b84369ef412d8e9dd8f402ff002a63fff5fb585603a2a0f3",
-      "run": "49511290274",
-      "slot": 2,
-      "task": {
-        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
-        "end": 25,
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "admit",
-        "sources": {
-          "187": {
-            "author": "GigaChadMK",
-            "head": "fd5b82cad73335023de423fbf3c90c7b0ddc5a17",
-            "input": "6e931730c9b03f317df3f510155f7a5a9fbcc32868612f3304db2b5e60b3c377",
-            "key": "45bac61b3bc4ec9465400e676468f0b01141a7c3bf0d24d75ca048d4cfa2672c"
-          }
-        }
-      }
-    },
     {
       "key": "bc63373134eb10b75d991f6dc2b5029be481c9470155a80f4f2700ca6e822d67",
       "models": [
