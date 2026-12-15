@@ -129,6 +129,9 @@ failures at unbounded ranks.
 * **Ordinary joins.** [fast-join](fast-join.md) (#201) shows that, for
   arrows after a separated climb to multiplier C, early ordinary joins
   have relative frequency exp(−Θ((log C)²/log X)).
+* **Linear rank.** [linear-directed-cover](linear-directed-cover.md)
+  (#195) shows, by a finite mixed residue cover, that some arrow fails at
+  s ≤ 2^600 N, where N is the least start missing 1.
 * **Compare.** rStation 345 gets logarithmic path length with a power
   saving at fixed rank exponent. Here the trade is longer paths for an
   error depending only on the band.
