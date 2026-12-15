@@ -3193,6 +3193,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "3a2dd33bdb6c60f8b9a451ea32a27800d06d80e3",
+      "comment": 7729900871,
       "commit": "d707d9c5c0b718e4d43df842d1183fdf5fa42b9c",
       "decision": {
         "category": "first repeated parity blocks on escape",
@@ -3211,6 +3212,7 @@
       "head": "828015d8401909e0150327367c92e2cad333686b",
       "input": "747ab64de82bfcbc81ffa71c3b0742147c922331f586f4361d9220495c0cf2b5",
       "metadata": "fe2cf7e1808c33fa78f0795798556930aae044d15773b0b3ffef0788d406f427",
+      "notified": "1928baaeb50ce05d0188774bfec957ac89afd6ae073adfe8e3244462848ca054",
       "number": 185,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "run": "49498329573",
