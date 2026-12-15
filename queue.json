@@ -132,6 +132,14 @@
       ],
       "sha": "72e7d90ba4223e12ee500b382d9bd171d76b75e7"
     },
+    "88167538799931948d61436b6509cfbbf314641db256ac2dca517da544536b62": {
+      "ordinal": 4,
+      "paths": [
+        "Collatz/updates/translates-and-defects.md",
+        "obstructions/README.md"
+      ],
+      "sha": "9ce9c766b081696406e2cae5e5964f99bc738cba"
+    },
     "a8f590b6e838baea7816d8f14fbfd7e25fb1834f6721d5fb82c9ffe059846ab0": {
       "ordinal": 0,
       "paths": [
@@ -140,7 +148,7 @@
       "sha": "52807edeb4aef467db8305262579ea0e80701070"
     }
   },
-  "cursor": "5e9acff74c7daad1e345641d2177316a09783d81",
+  "cursor": "9ce9c766b081696406e2cae5e5964f99bc738cba",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -1773,7 +1781,7 @@
     },
     "9ce9c766b081696406e2cae5e5964f99bc738cba": {
       "ci": 1797308856,
-      "poll": 1797309156,
+      "poll": 1797309685,
       "verify": 1797308856
     },
     "a580472f4a373fd39f5e6b42bf9c4f570bc9b15e": {
