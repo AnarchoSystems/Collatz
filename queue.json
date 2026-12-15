@@ -504,7 +504,7 @@
       "successor": "3e28a2edd8ac47230c1225bc69d2b0c22f47fb9849f57963ec57f5321cb8933d"
     },
     "57adf954950f8ddcebf9b2eb9ad1e9f8cf053b95998c24cfc8e952663adfd758": {
-      "after": 0,
+      "after": 1797311894,
       "at": 1797308684,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -524,7 +524,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797310877
+      "turn": 1797311594
     },
     "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1": {
       "after": 0,
@@ -2235,7 +2235,33 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30",
+    "models": [
+      "opus"
+    ],
+    "prompt": "3a80c6b51c2cf93d2e271d3777d106c709d2206003893800002115b95084da7d",
+    "run": "49469182644",
+    "task": {
+      "base": "433a9d354df7493740f571c388fcf37c550c34fe",
+      "end": 6,
+      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
+      "role": "integrate",
+      "sources": {
+        "165": {
+          "author": "GigaChadMK",
+          "commits": [
+            "290e4d435cc6ae143c8b1e92d15dd8895dbd84df"
+          ],
+          "fork": "5e9acff74c7daad1e345641d2177316a09783d81",
+          "head": "290e4d435cc6ae143c8b1e92d15dd8895dbd84df",
+          "input": "8305541016fe705cd2cbb9e2d82296f6cbe0f4a26d2c3635fba02b3ed5af4a33",
+          "key": "57adf954950f8ddcebf9b2eb9ad1e9f8cf053b95998c24cfc8e952663adfd758",
+          "lean": []
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -2276,6 +2302,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
+      "after": 1797311894,
+      "n": 1
     }
   },
   "schema": 2,
@@ -2632,6 +2662,12 @@
     ],
     [
       1797311506,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797311594,
       [
         368770366
       ]
