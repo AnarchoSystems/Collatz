@@ -2409,7 +2409,7 @@
       "turn": 1797311008
     },
     "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b": {
-      "after": 1797322952,
+      "after": 1797323174,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2617,7 +2617,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797322652
+      "turn": 1797322874
     },
     "971fc6f89a79c9ca60e643712248ae9407aa0389c6f89157825845e5e1d98757": {
       "after": 0,
@@ -4671,7 +4671,70 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "da6d1d5c71244bd9cf81e21d08fd430df2ca5d93779b51df6723da951798a4bc",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "c402ff03165423549f673ebb5aebfc01d97b781967bf00d9ce33f67df0f7fd4e",
+    "run": "49496487373",
+    "task": {
+      "base": "5588ac7a272f3cc8c8071314a6ddedad9289f68a",
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "publish",
+      "screen": "f627bf4a8a187d45cd80db2e43c0a51b729ccc8f8532b902bf39520331050ffa",
+      "sources": {
+        "168": {
+          "author": "GigaChadMK",
+          "commits": [
+            "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+            "f93de758be2c1eb6a2f41a6a137ab83fff3fd96d"
+          ],
+          "complete": true,
+          "credit": [
+            {
+              "email": "368770366+GigaChadMK@users.noreply.github.com",
+              "name": "GigaChadMK"
+            }
+          ],
+          "final": false,
+          "focus": {
+            "category": "Collatz trajectories / first power of two",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.TerminalPower.first_power",
+                "original": "Collatz.TerminalPower.first_power"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/TerminalPower.lean",
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "Assumes 1<y, 3y+1=2^E and the cleared inverse identity. Claims q is odd, run q (clock w)=y, and no run q i with i ≤ clock w is a power of two. Uses the private lemma preserve (powers of two map to powers of two under run). Obligation: build check, plus checking that the statement matches the paper's 'first power' notion, i.e. ordinary map including the unhalved odd outputs."
+          },
+          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+          "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+          "input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
+          "key": "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b",
+          "lean": [
+            "Collatz/TerminalPower.lean"
+          ],
+          "manifest": "5fa3f14216ffe734dfa4f678c8a2cb28cddcd1fc5e0709e8edef98304e4513ab",
+          "number": 168,
+          "previous_manifests": [
+            "b4ed5713d36c2cb6a149ecd79a1e37fa69328d0def31bc70a4330031a6c72bf3"
+          ],
+          "stage": 2
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4712,6 +4775,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "da6d1d5c71244bd9cf81e21d08fd430df2ca5d93779b51df6723da951798a4bc": {
+      "after": 1797323174,
+      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
@@ -5606,6 +5673,12 @@
     ],
     [
       1797322652,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797322874,
       [
         368770366
       ]
