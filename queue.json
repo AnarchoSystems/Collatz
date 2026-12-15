@@ -14,8 +14,16 @@
     }
   },
   "checkpoint": 0,
-  "counted": {},
-  "cursor": "b947b84786f50d3e44b0cfa8726c3c5fb2786f64",
+  "counted": {
+    "a8f590b6e838baea7816d8f14fbfd7e25fb1834f6721d5fb82c9ffe059846ab0": {
+      "ordinal": 0,
+      "paths": [
+        "Collatz/updates/turn-reuse.md"
+      ],
+      "sha": "52807edeb4aef467db8305262579ea0e80701070"
+    }
+  },
+  "cursor": "4dcfcb9c5ee9beee3bba8666f542a13343ea9cb6",
   "daily": 1797383833,
   "draft": null,
   "early": false,
@@ -70,7 +78,7 @@
       }
     }
   },
-  "reconcile": 1797319033,
+  "reconcile": 1797319881,
   "repair": null,
   "retries": {},
   "schema": 2,
@@ -101,13 +109,17 @@
     ]
   ],
   "verify": {
+    "4dcfcb9c5ee9beee3bba8666f542a13343ea9cb6": {
+      "poll": 1797298581
+    },
     "52807edeb4aef467db8305262579ea0e80701070": {
       "ci": 1797297803,
-      "poll": 1797298103,
+      "poll": 1797298581,
       "verify": 1797297803
     },
     "b947b84786f50d3e44b0cfa8726c3c5fb2786f64": {
-      "poll": 1797298049
+      "legacy": true,
+      "poll": 1797298581
     }
   }
 }
