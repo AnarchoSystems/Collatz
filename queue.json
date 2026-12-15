@@ -485,7 +485,7 @@
       "turn": 1797307665
     },
     "4065e998139afd80c5bc86a06f95d8b54a37dc65a8df57923822fa099baff2c7": {
-      "after": 1797312221,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -495,7 +495,16 @@
       "metadata": "e1faa2cc8638137e9fc532cc7b1bccac887fffbb3515c31634e9603e7355bcf5",
       "number": 169,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new",
+      "run": "49469891139",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready",
       "turn": 1797311921
     },
     "49202d895a31162f89b39578a7dc6c785120e249faad1b5314815159d8917f4a": {
@@ -2385,29 +2394,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "4c30fd8203e885b6af8fcbb57be8876f028e5ab3130a4b8666d649dee082dd26",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "afa8aa848e46c6bd708f566aae1d321aa5c351de31d09e91075590b3e6e84dad",
-    "run": "49469891139",
-    "task": {
-      "base": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
-      "end": 6,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "admit",
-      "sources": {
-        "169": {
-          "author": "GigaChadMK",
-          "head": "88ccf1eef3a7b9b3138909a4a68d608fcd1ee0b3",
-          "input": "5cd933070b4756da343484a8864878cb053f6aeb68e2d1058cca86093219b616",
-          "key": "4065e998139afd80c5bc86a06f95d8b54a37dc65a8df57923822fa099baff2c7"
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -2439,10 +2426,6 @@
   "retries": {
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
-      "n": 1
-    },
-    "4c30fd8203e885b6af8fcbb57be8876f028e5ab3130a4b8666d649dee082dd26": {
-      "after": 1797312221,
       "n": 1
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
