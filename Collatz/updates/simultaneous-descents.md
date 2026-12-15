@@ -67,3 +67,7 @@ inherited down the tree.
 * [permanent-words](permanent-words.md) (#204): conditional on
   manuscript pair laws, failures of the (3,9) implication over all odd
   units have order X/√log X per octave, as do all ten-arm words.
+* [distinct-multipliers](distinct-multipliers.md) (#209): conditional on
+  paper 355, failures of the (5,7) implication have density
+  ρ²(1−ρ)/3 among integers, so o(X) failures on infinitely many octaves
+  would suffice.
