@@ -105,13 +105,13 @@ def publish_main(gh, head, result):
     axioms = {"standard": ("yes", "green"), "sorry": ("sorry", "orange")}.get(s.get("axioms"), ("no", "red"))
     if not complete:
         statement = proof = axioms = ("unknown", "red")
-    build = ("ok", "green") if complete else ("unknown", "red")
-    for fname, label, (msg, color) in (("build.svg", "Std + sieve export", build),
+    build = ("ok", "green") if certifiable(result) else (("failed", "red") if complete else ("unknown", "red"))
+    for fname, label, (msg, color) in (("build.svg", "kernel verification", build),
                                        ("statement.svg", "statement matches Mathlib", statement),
                                        ("collatz.svg", "Collatz proven", proof),
                                        ("axioms.svg", "standard axioms used", axioms)):
         import base64
-        svg = badge.render(label, msg + " " + head[:10], color, head)
+        svg = badge.render(label, msg, color, head)
         try:
             old = gh.get(gh.r(f"contents/{fname}?ref=badges"))
             if base64.b64decode(old["content"]).decode() == svg:

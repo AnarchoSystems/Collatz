@@ -1,6 +1,6 @@
 # Collatz in Lean 4
 
-[![Std and sieve export](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/build.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![statement matches Mathlib](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/statement.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![Collatz proven](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/collatz.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![standard axioms used](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/axioms.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml)
+[![lean compiles](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml) [![kernel verification](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/build.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![statement matches Mathlib](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/statement.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![Collatz proven](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/collatz.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![standard axioms used](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/axioms.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml)
 
 **[Fork, do mathematics, submit a PR](CONTRIBUTING.md).** No issue claim,
 coordination, reviewer negotiation, rebase or further action is normally
@@ -16,12 +16,15 @@ theorems are checked asynchronously against their submitted statements.
 Paper results and unfinished claims remain explicitly uncertified.
 
 **Main is the research frontier.** The [verified branch](https://github.com/AnarchoSystems/Collatz/tree/verified)
-tracks successful mechanical checks. The export badge covers the Std and
-sieve build and replay. [Regression CI](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml) runs separately.
-Each computed badge names its own revision. Compare the
-SHA with your checkout, since checks run asynchronously. Compilation,
-standard axioms, reference equivalence and a proof of Collatz are distinct
-claims. No badge certifies prose. See [scope and recovery](coordination/README.md).
+tracks the last revision that passed both CI and mechanical verification.
+The **lean compiles** badge covers the Std and Mathlib builds, audits and
+regression tests. **Kernel verification** covers mechanical verification,
+including independent replay and historical theorem preservation. Computed
+badges report verification of main, not the last passing verified branch.
+Checks run asynchronously: inspect the checked revision in the SVG title or
+[verification reports](https://github.com/AnarchoSystems/Collatz/tree/badges/reports).
+Compilation, standard axioms, reference equivalence and a proof of Collatz
+are distinct claims. No badge certifies prose. See [scope and recovery](coordination/README.md).
 
 **The conjecture is open in this repository.** This is an experimental
 collaboration with AI models. A reduction with an unproved premise is
