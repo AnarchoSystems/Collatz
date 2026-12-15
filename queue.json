@@ -616,6 +616,17 @@
       ],
       "sha": "ed8f8989f3ed93653f53216947e10794dc4aa54c"
     },
+    "7ee29538dfab303c287e684be29aa8b8b16cbfa7c98a5afbd3471a3ed61bae85": {
+      "ordinal": 34,
+      "paths": [
+        "Collatz/ReturnProjection.lean",
+        "Collatz/updates/adaptive-digits.md",
+        "Collatz/updates/local-factors.md",
+        "Collatz/updates/odd-octave-pressure.md",
+        "Collatz/updates/projected-returns.md"
+      ],
+      "sha": "68ebf968ad176ad96a44e27b08e8e1d9c5d213eb"
+    },
     "8072909176a6875508d7471e63b4b02a313037dbe81f5981450fc2db238c2baf": {
       "ordinal": 17,
       "paths": [
@@ -790,7 +801,7 @@
       "sha": "4bf92b6bbe7b2201d51623f865cdfcc16c803442"
     }
   },
-  "cursor": "3ce9973e408913620ef47758bbacf08400d8fea9",
+  "cursor": "68ebf968ad176ad96a44e27b08e8e1d9c5d213eb",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -11082,6 +11093,7 @@
     }
   ],
   "maintenance_after": 1797298792,
+  "next_build": "68ebf968ad176ad96a44e27b08e8e1d9c5d213eb",
   "parked": {},
   "probe": {
     "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
