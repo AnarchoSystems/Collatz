@@ -408,7 +408,7 @@
       "status": "new"
     },
     "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1": {
-      "after": 1797309972,
+      "after": 0,
       "at": 1797306933,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -420,6 +420,330 @@
       "notified": "0428cdde6867cac74a6bdd2b8fdf04bc43874ac6db7cfe2e9d9e9fa110d7059c",
       "number": 158,
       "package": {
+        "plan": [
+          {
+            "category": "Collatz dynamics: odd-state height/phase coding",
+            "claims": [
+              {
+                "bridge": "accelerated odd map y ↦ (3y+1)/2^v and log2 decomposition",
+                "canonical": "Collatz.OddOctave.phase_height_recurrence",
+                "original": "θ_{i+1} = θ_i + β + δ_i − b_i, e_{i+1} = e_i + 1 + b_i − v_i"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.OddOctave.height_transition_range",
+                "original": "next height d ∈ [0, h+b_i], b_i ∈ {0,1} for large m"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Accelerated map on distinct odd states y_i with minimum m. Define β=log2(3/2), e_i=floor(log2(y_i/m)), phase θ_i, δ_i=log2(1+1/(3y_i)), wrap b_i. Prove θ_{i+1}=θ_i+β+δ_i−b_i and e_{i+1}=e_i+1+b_i−v_i. For large m, b_i∈{0,1} and the next height d ranges over 0..h+b_i, with d determining v_i. Bounded m: handle separately using distinctness."
+          },
+          {
+            "category": "Collatz dynamics: 2-adic window counting",
+            "claims": [
+              {
+                "bridge": "affine identity 2^V y_end = 3^L y_start + B with B≥0 fixed by the word",
+                "canonical": "Collatz.OddOctave.retained_word_start_count_le",
+                "original": "A fixed retained valuation word costs at most 1 + 3^s possible starts"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Windows have w=1+ceil(log3 m) states. Trim the positive levels before the first zero and after the last zero (s dates), leaving L=w−1−s retained steps. A fixed retained valuation word admits at most 1+3^s starts. Proof: 2^V y_end=3^L y_start+B with B fixed. The odd end <2m fixes the start mod 2^(V+1)>3^L, and the octave has length m. Distinct windows have distinct retained starts for each trim pair. Includes L=0."
+          },
+          {
+            "category": "Equidistribution: irrational rotation discrepancy",
+            "claims": [
+              {
+                "bridge": "irrationality of log2(3/2)",
+                "canonical": "Collatz.OddOctave.rotation_uniform_discrepancy",
+                "original": "rotation by irrational β has uniform interval discrepancy o(1) over arbitrary starting phases"
+              },
+              {
+                "bridge": "∫_0^1 2^(−x) dx = 1/(2 ln 2)",
+                "canonical": "Collatz.OddOctave.mean_folded_weight_tendsto",
+                "original": "mean folded weight 2^(−θ_i) tends to 1/(2 ln 2)"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Rotation by irrational β has uniform interval discrepancy o(1) over all starting phases, including retained subintervals via prefix differencing. Partition phase into w² bins with drift O(w^-2+w/m). Wrap ambiguities occur on o(w) dates, so bins and wrap records cost exp(o(w)). Bounded piecewise-smooth costs are evaluated at a representative orbit with error o(w). Corollary: mean of 2^(−θ_i) tends to 1/(2 ln 2). Needs uniform Weyl argument formalized."
+          },
+          {
+            "category": "Combinatorics: geometric sum identity",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.OddOctave.height_geometric_sum",
+                "original": "∑_{d=0}^{h+b} q^[d>0] A^d = A^(h+b)"
+              }
+            ],
+            "depends": [],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "For q∈(0,1/3), A=1/(1−q), h≥0 and b∈{0,1}: ∑_{d=0}^{h+b} q^[d>0] A^d = A^(h+b). Pure finite geometric-series identity. No obligations beyond algebra."
+          },
+          {
+            "category": "Collatz dynamics: weighted path counting",
+            "claims": [
+              {
+                "bridge": "Chernoff-type weighting by q per high date",
+                "canonical": "Collatz.OddOctave.low_high_window_count_le",
+                "original": "windows with ≤ pw high dates number at most exp(w[−β ln(1−q) − p ln q] + o(w))"
+              }
+            ],
+            "depends": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "For a fixed wrap record, paths from level zero weighted by q per positive destination have total weight ≤ A^(βL+o(w)). Uses terminal weight A^d≥1 and telescoping phases. Trimmed dates contribute q, covering 3^s. Windows with ≤pw high dates contain a zero, and their count is ≤ exp(w[−β ln(1−q) − p ln q]+o(w)). Trim pairs are absorbed in the error. Obligation: check the q-weighting versus the 3^s factor."
+          },
+          {
+            "category": "Numerical inequalities",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.OddOctave.bracket_bound_D5",
+                "original": "−β ln(1−1/10) − 0.0664 ln(1/10) < 0.21453 < ln 3 / 5.116201"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.OddOctave.bracket_bound_D3",
+                "original": "−β ln(4/5) − 0.1464 ln(1/5) < 0.36616 < ln 3 / 3"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.OddOctave.loss_exponent_bound",
+                "original": "0.1373 + 4·0.05715 < ln(3)/3"
+              }
+            ],
+            "depends": [],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Verify: q=1/10, p=0.0664 gives bracket <0.21453<ln3/5.116201. q=1/5, p=0.1464 gives bracket <0.36616<ln3/3. Also 4·5/16>ln3, 2/A+A²e^(−7/4)<2 for A=5/4, and 0.1373+4·0.05715=0.3659<ln3/3. Needs rigorous interval or rational bounds."
+          },
+          {
+            "category": "Collatz dynamics: high-state frequency",
+            "claims": [
+              {
+                "bridge": "growth hypothesis m ≤ n^(D+o(1)) as explicit sequence assumption",
+                "canonical": "Collatz.OddOctave.high_fraction_liminf_D5",
+                "original": "For D = 5.116201, liminf H/n ≥ 0.0664"
+              },
+              {
+                "bridge": "same",
+                "canonical": "Collatz.OddOctave.high_fraction_liminf_D3",
+                "original": "For D = 3, liminf H/n ≥ 0.1464"
+              }
+            ],
+            "depends": [
+              5,
+              6
+            ],
+            "id": 7,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Given n consecutive distinct odd states with m≤n^(D+o(1)) and n→∞: liminf H/n≥0.0664 for D=5.116201 and ≥0.1464 for D=3, where H=#{y_i≥2m}. Proof: all but o(n) windows have >pw highs, and each date is counted in ≤w windows. Obligations: the sliding-window double counting and the bounded-m case."
+          },
+          {
+            "category": "Collatz cycles: defect inequality",
+            "claims": [
+              {
+                "bridge": "product of (3+1/y_i) over segment, ln(1+t)<t",
+                "canonical": "Collatz.OddOctave.segment_defect_bound",
+                "original": "0 < Δ ≤ ∑ ln(1 + 1/(3y_i)) < n W/(3m)"
+              }
+            ],
+            "depends": [],
+            "id": 8,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Take a shortcut segment with T halvings, n odd steps, distinct odd departures, endpoint ≥ start, and Δ=T ln2−n ln3>0. Prove 0<Δ≤∑ln(1+1/(3y_i))<nW/(3m), and hence T=O(n). Applies to primitive cycles. Standard product formula. Check strictness."
+          },
+          {
+            "category": "Diophantine approximation: log2 3",
+            "claims": [
+              {
+                "bridge": "external hypothesis on irrationality measure of log2 3; Δ ≍ n|T/n − log2 3|",
+                "canonical": "Collatz.OddOctave.floor_growth_of_irrationality_exponent",
+                "original": "irrationality exponent bound D for log₂ 3 implies m ≤ n^(D+o(1))"
+              }
+            ],
+            "depends": [
+              8
+            ],
+            "id": 9,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "An irrationality-exponent upper bound D for log2 3 implies m≤n^(D+o(1)) for cycles/segments, applied to T/n with reduction. D=5.116201 comes from Bondareva–Luchin–Salikhov via rStation paper 210. D=3 comes from Chudnovsky Thm 11.1 (preprint, not replayed). Both are external axioms. Bounded reduced denominators need care."
+          },
+          {
+            "category": "Collatz dynamics: reciprocal loss grouping",
+            "claims": [
+              {
+                "bridge": "phase/wrap pairing from recurrence",
+                "canonical": "Collatz.OddOctave.high_run_loss_lower",
+                "original": "loss on a run of s high dates ≥ (5/16 − o(1))s − O(1)"
+              }
+            ],
+            "depends": [
+              1,
+              3
+            ],
+            "id": 10,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Set c_i=(1−2^(−e_i))2^(−θ_i). Group destinations by incoming wrap: a one paired with the following zero, or single. Zeros are never consecutive since β>1/2. Over any run of s high dates the loss is ≥(5/16−o(1))s−O(1), using pair factors u≥3/4, (2/3)u and single loss ≥1/3. Trimmed runs weighted by exp(−4∑c) absorb 3^s since 5/4>ln3."
+          },
+          {
+            "category": "Collatz dynamics: transfer-operator group bounds",
+            "claims": [
+              {
+                "bridge": "induction on k = h+1 with R_k auxiliary sum",
+                "canonical": "Collatz.OddOctave.group_transfer_bound",
+                "original": "group weight ≤ A^h F_s(u) (single), A^h F_p(u) (pair)"
+              }
+            ],
+            "depends": [
+              1,
+              4,
+              6,
+              10
+            ],
+            "id": 11,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "With A=5/4 and terminal potential A^h, group weights over A^h are bounded by F_s(u)=1+A e^(−2u) and F_p(u)=1+e^(−2u)(1+A e^(−4u/3)) for all heights. Row-check induction uses R_k≤2A^(k−2) and 2/A+A²e^(−7/4)<2. Perturbations cost exp(o(1)) per group. An isolated initial zero is handled separately."
+          },
+          {
+            "category": "Real analysis: convexity and quadrature",
+            "claims": [
+              {
+                "bridge": "convexity ⇒ trapezoid is upper bound",
+                "canonical": "Collatz.OddOctave.transfer_integral_bound",
+                "original": "P < 0.1373"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.OddOctave.log_F_convex",
+                "original": "second derivative/(ln2)² = Var(Z) − E Z ≥ 0"
+              }
+            ],
+            "depends": [
+              11
+            ],
+            "id": 12,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "P=∫_0^{1−β} ln F_p(2^(−x))dx+∫_{1−β}^β ln F_s(2^(−x))dx<0.0922+0.0451=0.1373. Convexity: the variance argument needs min positive Z≥F, with F_s<4/3 and F_p<1.5. Then trapezoids (two per interval), rounded u-values, Taylor degrees 24/17. Obligation: rigorous rational certificate."
+          },
+          {
+            "category": "Collatz dynamics: reciprocal mean bound",
+            "claims": [
+              {
+                "bridge": "W = mean of 2^(−θ)·2^(−e) decomposition",
+                "canonical": "Collatz.OddOctave.reciprocal_mean_limsup_D3",
+                "original": "For D = 3, limsup W ≤ 1/(2 ln 2) − 0.05715"
+              }
+            ],
+            "depends": [
+              2,
+              3,
+              6,
+              10,
+              11,
+              12
+            ],
+            "id": 13,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "For D=3, m≤n^(D+o(1)), n→∞: limsup W≤1/(2ln2)−0.05715. Windows with loss ≤0.05715w number ≤exp(w(0.1373+4·0.05715)+o(w))=o(n). Sliding plus the mean folded weight give the bound. Depends on the grouping, transfer, quadrature, counting and rotation lemmas."
+          },
+          {
+            "category": "Collatz cycles: defect budget corollary",
+            "claims": [
+              {
+                "bridge": "Δ < nW/(3m) with W bound; external irrationality exponent hypothesis",
+                "canonical": "Collatz.OddOctave.cycle_defect_budget_D3",
+                "original": "limsup 6(ln 2) m Δ/n ≤ 1 − 0.1143 ln 2 < 0.921"
+              }
+            ],
+            "depends": [
+              8,
+              9,
+              13
+            ],
+            "id": 14,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Under Chudnovsky's D=3 input (external preprint): limsup 6(ln2)mΔ/n ≤ 1−0.1143 ln2 < 0.921. Gives no n-independent lower bound on defect and excludes neither cycles nor escape. Obligation: combine segment defect bound with W bound."
+          },
+          {
+            "category": "Collatz: open paths and escape scope",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.OddOctave.fixed_floor_prefix_W_tendsto_zero",
+                "original": "at any fixed floor on an escaping orbit, a prefix has W tending to zero by distinctness"
+              }
+            ],
+            "depends": [
+              7,
+              13
+            ],
+            "id": 15,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "These are sliding-window results that also apply to odd departures on open paths. At a fixed floor on an escaping orbit, prefix W→0 by distinctness. Nontrivial use requires moving segments with floor growing with length. No escape exclusion claimed."
+          },
+          {
+            "category": "Generalized maps: translation controls",
+            "claims": [],
+            "depends": [
+              7,
+              13,
+              14
+            ],
+            "id": 16,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Claims robustness for odd translations −1, +5, +7: rotation and counting survive with multiplicative correction 1+O(w/m). The mirror reverses the defect sign, and +5 scales the first-order correction. Small cycles are allowed and consistent. Open question: can residue restrictions beyond spacing reduce the budget? Not proven; control only."
+          }
+        ],
         "results": [],
         "units": [
           "df42795f46ef4203ba5a19130232cc7601f47523e520f61a8e9da6b925702679",
@@ -461,7 +785,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797309672
+      "turn": 1797309763
     },
     "5cd8c9ff4ae65bfaa0d2caf31800a3322f4db276a241b71d72e96e6e3d937dea": {
       "after": 1797307965,
@@ -1405,37 +1729,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "effa5f6a38d3a8597130251d419f5969e43f1fcf2b094d11e20a5356a4457f78",
-    "models": [
-      "opus"
-    ],
-    "prompt": "dba14b00969e6ab3bd9d44d9d2a3b83016a8cd02f56d83caa3dea644080b3f83",
-    "run": "49464978952",
-    "task": {
-      "base": "9ce9c766b081696406e2cae5e5964f99bc738cba",
-      "end": 5,
-      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "role": "inventory",
-      "sources": {
-        "158": {
-          "author": "GigaChadMK",
-          "commits": [
-            "b4683ebd0540a592419dd0a149bacb4f61acb016"
-          ],
-          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
-          "head": "b4683ebd0540a592419dd0a149bacb4f61acb016",
-          "input": "ccdd1ebd5fab3387c6ca42747f40393ded96fc72d3773eb094eb65b8b24befbb",
-          "key": "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1",
-          "lean": [],
-          "number": 158,
-          "sizes": {
-            "Collatz/updates/odd-octave-pressure.md": 10049
-          }
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -1472,10 +1766,6 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
-    },
-    "effa5f6a38d3a8597130251d419f5969e43f1fcf2b094d11e20a5356a4457f78": {
-      "after": 1797309972,
-      "n": 1
     }
   },
   "schema": 2,
