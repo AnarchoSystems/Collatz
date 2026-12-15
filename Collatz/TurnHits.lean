@@ -90,7 +90,7 @@ theorem ends {x t : Nat} (h : 0 < streak x t) (e : carry (run x t) ≠ 1) :
 
 def paid (x : Nat) : Nat → Nat
   | 0 => 0
-  | t+1 => paid x t + hit (run x t)*streak x t
+  | t+1 => paid x t + if carry (run x t) = 1 then 0 else hit (run x t)*streak x t
 
 theorem budget (x t : Nat) :
     2*odds x t + score (run x t) ≤
@@ -123,7 +123,10 @@ theorem cap {x t H : Nat} (bound : ∀ i < t, run x i + 1 < 77*3^(H+1)) :
       exact Nat.not_lt_of_ge (Nat.le_trans
         (Nat.mul_le_mul_left 77 (Nat.pow_le_pow_right (by decide) bad)) v) (bound t (by omega))
     rw [paid,count,Nat.mul_add,Nat.mul_comm (hit _)]
-    exact Nat.add_le_add (ih (fun i hi => bound i (by omega))) (Nat.mul_le_mul_right _ l)
+    apply Nat.add_le_add (ih (fun i hi => bound i (by omega)))
+    split
+    · exact Nat.zero_le _
+    exact Nat.mul_le_mul_right _ l
 
 private theorem lap {x t H : Nat} (hx : 32 ≤ x)
     (floor : ∀ i < t, 32 ≤ run x i) (ret : run x t = x)

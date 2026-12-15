@@ -2,6 +2,8 @@ import Collatz.polymaps.OddConjugacy
 import Collatz.polymaps.RunEntry
 import Collatz.polymaps.UniformParity
 import Collatz.polymaps.PeriodicLift
+import Collatz.TurnReuse
+import Collatz.TurnDeadline
 import Collatz.DropGrowth
 import Collatz.WideVisits
 import Collatz.RangeTenth
@@ -798,3 +800,12 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Range.Nineteen.exit
 #print axioms Collatz.Range.Nineteen.finite_growth
 #print axioms Collatz.Range.Nineteen.dichotomy
+#print axioms Collatz.SmallHits.power_rate
+#print axioms Collatz.TurnHits.streak_size
+#print axioms Collatz.TurnHits.deadline
+#print axioms Collatz.TurnHits.escape_deadline
+#print axioms Collatz.TurnHits.short
+#print axioms Collatz.TurnHits.finite_reuse
+#print axioms Collatz.TurnHits.reuse
+#print axioms Collatz.TurnHits.escape_reuse
+#print axioms Collatz.TurnHits.Reuse.disappears

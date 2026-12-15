@@ -62,18 +62,20 @@ private theorem local_rate (x : Nat) (hx : 32 ≤ x) :
   rw [Nat.mul_pow]
   exact Nat.mul_le_mul_right _ (by decide)
 
+theorem power_rate {x t : Nat} (high : ∀ i < t, 32 ≤ run x i) :
+    2^(5*t) * (run x t)^5 ≤ 2^(8*odds x t)*x^5 := by
+  induction t generalizing x with
+  | zero => simp [run, odds]
+  | succ t ih =>
+    have a := Nat.mul_le_mul_left (2^5) (ih (x := step x) (fun i hi => high (i+1) (by omega)))
+    have b := Nat.mul_le_mul_left (2^(8*odds (step x) t)) (local_rate x (high 0 (by omega)))
+    rw [run, odds, Nat.mul_succ, Nat.mul_add 8, Nat.pow_add, Nat.pow_add]
+    simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] at a b ⊢
+    exact Nat.le_trans a b
+
 theorem rate {x t : Nat} (high : ∀ i < t, 32 ≤ run x i) (rise : x ≤ run x t)
     (hx : 0 < x) : 5*t ≤ 8*odds x t := by
-  have bound : 2^(5*t) * (run x t)^5 ≤ 2^(8*odds x t)*x^5 := by
-    clear rise hx
-    induction t generalizing x with
-    | zero => simp [run, odds]
-    | succ t ih =>
-      have a := Nat.mul_le_mul_left (2^5) (ih (x := step x) (fun i hi => high (i+1) (by omega)))
-      have b := Nat.mul_le_mul_left (2^(8*odds (step x) t)) (local_rate x (high 0 (by omega)))
-      rw [run, odds, Nat.mul_succ, Nat.mul_add 8, Nat.pow_add, Nat.pow_add]
-      simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] at a b ⊢
-      exact Nat.le_trans a b
+  have bound := power_rate high
   have h := Nat.le_of_mul_le_mul_right
     (Nat.le_trans (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left rise 5)) bound) (Nat.pow_pos hx)
   exact Nat.le_of_not_gt fun gt => Nat.not_lt_of_ge h (Nat.pow_lt_pow_right (by decide) gt)
