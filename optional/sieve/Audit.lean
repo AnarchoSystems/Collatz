@@ -256,3 +256,10 @@ import Sieve
 #print axioms Collatz.PowerSpacing.drop_or_height
 #print axioms Collatz.PowerSpacing.finite
 #print axioms Collatz.PowerSpacing.concrete
+#print axioms Collatz.Polymaps.ExactBudget.link
+#print axioms Collatz.Polymaps.ExactBudget.chain
+#print axioms Collatz.Polymaps.ExactBudget.budget
+#print axioms Collatz.Polymaps.ExactBudget.bits
+#print axioms Collatz.Polymaps.ExactBudget.count
+#print axioms Collatz.Polymaps.ExactBudget.controls
+#print axioms Collatz.Polymaps.ExactBudget.no_return
