@@ -66,6 +66,7 @@
   },
   "job": null,
   "maintenance": [],
+  "parked": {},
   "probe": {
     "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
     "run": "49436935316",
