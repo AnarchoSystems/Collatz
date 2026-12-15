@@ -147,7 +147,77 @@ loses a logarithm in the harmonic sum and still gives every s < 1/D.
   excluded.
 * **Clock transfer.** Total variation is asserted only on the stated
   clocks. Passing the ternary statement to odd inputs needs O(N)
-  shortcuts between the first and last odd state. This is part of a
-  separate scheduled result of the PR and is not covered here.
+  shortcuts between the first and last odd state. The section below
+  does this transfer for the weight floors only.
 * **Related.** The fixed-word results of rStation papers 203 and 272
   (manuscripts) concern similar statistics. No priority claim is made.
+
+## Weight floors from the Benford window (PR #166, result 3)
+
+**Paper proof.** It depends on result 2. The steps were checked here.
+The submission's finite prefix-cut checks were not reproduced.
+
+**Statement.** Use the notation of result 2, so c = 1/(D−1+θ), and fix
+ε > 0. Take N distinct successive positive odd states y_i with
+2^(v_i) y_(i+1) = 3y_i + b. Then, outside o(N) indices,
+
+    r(y_i)            ≥ (c/2 − ε) log₂ N,    r = number of binary runs,
+    NAF weight(y_i)   ≥ (c/3 − ε) log₂ N,
+    bal. ternary weight(y_i) ≥ (2c/3 − ε) log₃ N.
+
+The ternary floor assumes that the shortcut string from the first to
+the last odd state has length O(N). With D = 5.116201 the three
+constants are about 0.0987, 0.0658 and 0.1316.
+
+### Proof
+
+1. **Prefix mass.** The Benford mass of a length-l prefix j is
+   log_r(1+1/j) = O_r(r^(−l)). So by result 2, for any set S of length-l
+   prefixes, the fraction of states whose leading digits lie in S is at
+   most O_r(|S| r^(−l)) + o(1). States with fewer than l digits number
+   o(N).
+2. **Runs.** A binary prefix starting with 1 has 1 + (number of adjacent
+   changes) runs. The changes form l−1 free bits, so fewer than
+   (1/2−ε)l changes occur for only a 2^(−κl) fraction of the prefixes.
+   The runs of the whole numeral are at least the runs of its prefix.
+3. **Signed high parts.** Write y = P r^k + T with 0 ≤ T < r^k, where P
+   is the l-digit ordinary prefix. Split the NAF (or balanced-ternary)
+   expansion of y at position k. The low part has absolute value < r^k,
+   because the signed tail sums geometrically to at most (2/3)2^k or
+   (1/2)3^k. Hence the high digits form the unique signed expansion of
+   an integer H ∈ {P, P+1}, and weight(y) ≥ weight(H). H has at most
+   l+1 signed digits, so m = l+2 slots suffice.
+4. **Counts.** There are 2^j·C(m−j+1, j) NAF strings of weight j in m
+   slots, and their total satisfies F_m = F_(m−1) + 2F_(m−2), so it is
+   Θ(2^m). The weights j ≤ (1/3−ε)m account for an exponentially small
+   fraction, since the ratio of consecutive counts stays above 1 up to
+   (1/3−ε/2)m. Balanced ternary has 2^j·C(m, j) strings of weight j out
+   of 3^m, with mean 2m/3, and the binomial tail below (2/3−ε)m is
+   exponentially small. Each H comes from at most two prefixes P, so by
+   step 1 the low-weight prefixes have mass o(1).
+5. **Choice of l and clocks.** Take l = floor(s log_r N) and let s ↑ c.
+   The binary floors use the odd clock directly. For base 3, the
+   shortcut string through the odd sample is distinct (see above). If
+   it has M = O(N) inputs, then o(M) exceptions are o(N), and
+   log₃ M = log₃ N + O(1). Telescoping log heights gives
+   M ≤ N + Σv_i ≤ O_b(N) + log₂ y_0, so B_0 = O(N) suffices on an open
+   segment. On a lap, closure gives Σv_i = N log₂3 + o(N).
+
+### Scope and controls
+
+* **Controls.** Only distinctness, positivity, a fixed odd b and the
+  exponent D are used. So the mirror, +5 and every fixed odd b pass, and
+  no map is separated.
+* **Cycles and escape.** Least laps and escape prefixes with B_0 = O(N)
+  qualify. The floors have size log N, which is far below the bit length
+  of large states. They force no descent, and neither cycles nor escape
+  are excluded.
+* **Comparison.** [signed-density](signed-density.md) (#182) gives
+  L^(1−δ) floors at density one, conditional on an unreviewed external
+  estimate. The floors here are only logarithmic in N, but they need
+  only the published exponent D = 5.116201. Compare also the
+  balanced-ternary bound for small values in
+  [mixed-numerals](mixed-numerals.md).
+* **Open.** The run-deficit inequality 2A/3 − R ≥ (c/6 − o(1)) N log₂ N
+  and the polynomial-height rigidity results of the same PR are separate
+  scheduled results. They are not covered here.
