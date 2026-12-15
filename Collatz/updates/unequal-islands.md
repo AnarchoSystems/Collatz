@@ -69,8 +69,8 @@ backward from y to x falls at slope ≤ 1 + o(1).
 * Compare [two-place-echoes](two-place-echoes.md) (global density
   hypothesis), [local-repeats](local-repeats.md) and
   [excursion-repeats](excursion-repeats.md) (both use the #163 input).
-  PR #186 (pairwise separation at selected scales) is not in the
-  reviewed context.
+  [robust-repeat](robust-repeat.md) (#186) separates early windows of
+  an escape after boundedly many deleted runs, using (D).
 * **Cycles.** The arithmetic applies to different phases of a least
   cycle, and the window argument applies as the minimum tends to
   infinity.
