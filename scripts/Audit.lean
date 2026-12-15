@@ -2,6 +2,7 @@ import Collatz.polymaps.OddConjugacy
 import Collatz.polymaps.RunEntry
 import Collatz.polymaps.UniformParity
 import Collatz.polymaps.PeriodicLift
+import Collatz.SmallHits
 import Collatz.ForcedOverlap
 import Collatz.SharpCylinder
 import Collatz.DiagonalProduct
@@ -749,3 +750,11 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.ForcedOverlap.boundaries
 #print axioms Collatz.ForcedOverlap.visit
 #print axioms Collatz.ForcedOverlap.forced
+#print axioms Collatz.SmallHits.edge
+#print axioms Collatz.SmallHits.budget
+#print axioms Collatz.SmallHits.cycle
+#print axioms Collatz.SmallHits.escape
+#print axioms Collatz.SmallHits.tight
+#print axioms Collatz.SmallHits.extract
+#print axioms Collatz.SmallHits.loss
+#print axioms Collatz.SmallHits.smooth
