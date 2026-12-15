@@ -2,9 +2,10 @@
 
 **Paper foundations (PR #158), no Lean.** This note records the coding
 layer of the submission and the defect inequality with its floor bound
-(see [Defect and floor](#defect-and-floor)). The height-sum frequency
-bounds, the reciprocal-loss estimate and their combination with the
-defect are separate scheduled results and are not stated here. The setup develops
+(see [Defect and floor](#defect-and-floor)), together with the height-sum
+frequency bounds (see [Height sum and high dates](#height-sum-and-high-dates)).
+The reciprocal-loss estimate and its combination with the defect are
+not stated here. The setup develops
 the folded levels and trimmed windows of rStation paper 210, §§2–5
 (manuscript, not replayed). Compare the rotation coding in
 [rotation-strip](rotation-strip.md) (#157).
@@ -123,6 +124,68 @@ is consistent with the mirror cycles through 5 and 17. It bounds the
 minimum by a power of the odd count. It excludes no cycle and says
 nothing about escape.
 
+## Height sum and high dates
+
+Call a date high if y_i ≥ 2m, which means e_i ≥ 1, and let H be the
+number of high dates among the n states.
+
+**Statement (paper proof).** Let n → ∞ with m ≤ n^(D+o(1)). Then
+liminf H/n ≥ 0.0664 for D = 5.116201 and liminf H/n ≥ 0.1464 for D = 3.
+The statement has content only when m is large: at most ceil(m/2) odd
+integers lie in [m,2m), so H ≥ n − m/2 trivially. This also settles
+bounded m.
+
+**Exact sum.** Fix q ∈ (0,1/3) and put A = 1/(1−q), so q = (A−1)/A. For
+h ≥ 0 and b ∈ {0,1},
+
+    Σ_{d=0}^{h+b} q^[d>0] A^d = 1 + q·A(A^(h+b) − 1)/(A − 1) = A^(h+b).   (6)
+
+**Weighted paths.** Fix a wrap record (b_i) (see
+[Phase records](#phase-records)). Weight each retained height path from
+level zero by q for each positive destination, and give it terminal
+potential A^(d) ≥ 1. Summing over destinations from the last one back
+with (6), the weighted total is at most A^(Σ b_i). Summing the phase
+recursion (1) over the L retained steps telescopes:
+Σ b_i = βL + Σ δ_i + θ_0 − θ_L = βL + O(1 + L/m). So for each wrap record
+the weighted sum over retained words is ≤ A^(βL+o(w)). Here β = log₂(3/2)
+and ln is natural.
+
+**Few high dates.** All s trimmed dates are high. If a window has at most
+pw high dates and p < 1, then for large w it contains a level zero.
+Its retained word has at most pw − s positive destinations, so
+1 ≤ q^(−pw) · q^(#positive destinations) · q^s. Since q < 1/3,
+1 + 3^s ≤ 2q^(−s). Combine this with (3), the poly(w) trim pairs and the
+exp(o(w)) wrap records. The number of such windows is then at most
+
+    exp(w [−β ln(1−q) − p ln q] + o(w)).                            (7)
+
+**Numerics (checked here).** From m ≤ n^(D+o(1)) we get
+w ≤ (D/ln 3 + o(1)) ln n. So (7) is o(n) whenever the bracket is below
+ln 3/D.
+
+* q = 1/10, p = 0.0664: 0.0616319 + 0.1528917 = 0.2145236, which is
+  below ln 3/5.116201 = 0.2147320.
+* q = 1/5, p = 0.1464: 0.1305305 + 0.2356217 = 0.3661522, which is below
+  ln 3/3 = 0.3662041.
+
+The margins are only about 2·10^(−4) and 5·10^(−5), so a certified
+interval evaluation would be worthwhile.
+
+**Sliding.** There are n − w + 1 windows of consecutive dates. All but
+o(n) of them have more than pw high dates, and each date lies in at most
+w windows. Hence wH ≥ (n − w − o(n)) pw, which gives liminf H/n ≥ p.
+
+**Scope.** Apply this to a primitive cycle lap by repeating the lap.
+By (5) such a lap has m ≤ n^(D+o(1)), so at least 6.64% of its odd
+states lie above 2m asymptotically, and 14.64% with D = 3. Both bounds
+inherit the external inputs listed under (5). Compare the lap fraction
+above 3.2m in [rotation-strip](rotation-strip.md) (#157): that threshold
+is higher and the fraction smaller. On escape the bound is nontrivial
+only for moving segments whose floor grows like a power of their
+length. The count uses only the one-sided constraint d ≤ h + b, so the
+mirror, +5 and +7 pass at large floor. Their small cycles have bounded m
+and are consistent with the statement. Nothing is excluded.
+
 ## Controls and scope
 
 * For a fixed odd translation (mirror −1, +5, +7) at large floor, (1)
@@ -144,5 +207,8 @@ nothing about escape.
   statements.
 * Verify the irrationality-exponent inputs behind (5): D = 5.116201 via
   rStation 210 §1, and D = 3 via Chudnovsky's preprint.
-* The downstream steps (exact height sum, reciprocal-loss weights, and
-  their combination with (4)) are not recorded here.
+* Certify the two brackets in (7) with interval arithmetic, since the
+  margins are small. Make the o(w) terms explicit: the wrap records,
+  trim pairs and phase drift.
+* The reciprocal-loss weights and their combination with (4) are not
+  recorded here.
