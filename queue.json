@@ -2,9 +2,9 @@
   "building": "485985ad64731c48edc9f912c23940b2a119c31a",
   "capacity": {
     "opus": {
-      "failures": 2,
-      "size": 2,
-      "until": 1797331371
+      "failures": 3,
+      "size": 1,
+      "until": 1797332437
     },
     "publication": {
       "failures": 2,
@@ -13171,142 +13171,5 @@
       "verify": 1797323758
     }
   },
-  "workers": [
-    {
-      "key": "e5f023fd21cfe7bebb991497678c7f6c5a57efd97216d18647c121103e670dd8",
-      "models": [
-        "opus"
-      ],
-      "prompt": "fa23a03714463ca1a2e769ee8f56d00b1568dba441fc2ad40962dd30c622f9d8",
-      "run": "49522630644",
-      "slot": 0,
-      "started": 1797331767,
-      "task": {
-        "base": "485985ad64731c48edc9f912c23940b2a119c31a",
-        "end": 30,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "reads": [
-          "Collatz/Taxonomy.md",
-          "Collatz/updates/CeilingTransfer.md",
-          "Collatz/updates/DriftFreeTiles.md",
-          "Collatz/updates/GuardedReturns.md",
-          "Collatz/updates/LinearPeriod.md",
-          "Collatz/updates/linear-directed-cover.md",
-          "Collatz/updates/logarithmic-digits.md",
-          "Collatz/updates/one-comparison.md",
-          "Collatz/updates/simultaneous-descents.md",
-          "obstructions/LITERATURE.md",
-          "obstructions/README.md"
-        ],
-        "role": "integrate",
-        "sources": {
-          "166": {
-            "author": "GigaChadMK",
-            "commits": [
-              "f74d9db00124b490c27f62084400a299c2083ec5",
-              "bc562334317ad3742d18c04cb415426c390513f3"
-            ],
-            "complete": true,
-            "final": false,
-            "focus": {
-              "category": "Collatz dynamics / binary run deficit",
-              "claims": [],
-              "depends": [
-                2,
-                3
-              ],
-              "id": 4,
-              "paths": [
-                "Collatz/updates/logarithmic-digits.md"
-              ],
-              "summary": "For b=±1 with B_0=O(N) or on a primitive lap: 2A/3 − R ≥ (c/6−o(1)) N log₂N. Uses low-part inequality 2L_i+L_(i+1) ≤ 2d_i+O(1) via surrogate odd integer and paper 284 Thm 1 (imported, unverified here), plus leading-window runs (1/2+o(1))l. Obligations: surrogate run-count difference ≤1, d_(i+1) ≤ max(0,d_i+2−v_i), endpoint and joining costs."
-            },
-            "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
-            "head": "f74d9db00124b490c27f62084400a299c2083ec5",
-            "input": "46ce3bac0f81a9e7e10e2f48a236592740be1508f70adf80025aa32d32fd568e",
-            "key": "0cd86d7d6b948ebbf8e3662434bab680b67e0358b89958d11676f345b420049d",
-            "lean": [],
-            "manifest": "9469976333b413d7a010d2ace227225d722ef7f9872f29e8839634dd64b55ed3",
-            "number": 166,
-            "previous_manifests": [],
-            "stage": 4
-          }
-        }
-      }
-    },
-    {
-      "key": "f79e3124af35a91e00a03621ade01e2563181820bc4c4437a4cacc2d5574efd8",
-      "models": [
-        "opus"
-      ],
-      "prompt": "fab9a0cf175d5cbfb8cd1e946e6ee39f0d317b5faa14db9abedca4256e35bbaa",
-      "run": "49522630644",
-      "slot": 1,
-      "started": 1797331767,
-      "task": {
-        "base": "485985ad64731c48edc9f912c23940b2a119c31a",
-        "end": 30,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "reads": [
-          "Collatz/PrimeReturns.lean",
-          "Collatz/Shared/CofinalCover.lean",
-          "Collatz/Shared/DistinctCorrections.md",
-          "Collatz/Taxonomy.md",
-          "Collatz/updates/CeilingTransfer.md",
-          "Collatz/updates/DriftFreeTiles.md",
-          "Collatz/updates/linear-directed-cover.md",
-          "Collatz/updates/one-band.md",
-          "Collatz/updates/one-comparison.md",
-          "Collatz/updates/packed-return.md",
-          "Collatz/updates/simultaneous-descents.md",
-          "obstructions/LITERATURE.md",
-          "obstructions/README.md"
-        ],
-        "role": "integrate",
-        "sources": {
-          "156": {
-            "author": "GigaChadMK",
-            "commits": [
-              "1802d9d45350ba725a50d20e7a0f45c4b167b47b"
-            ],
-            "complete": true,
-            "final": false,
-            "focus": {
-              "category": "Collatz dynamics: prime-return deadlines for escaping orbits",
-              "claims": [
-                {
-                  "bridge": "",
-                  "canonical": "Collatz.TurnHits.escape_fixed_prime_deadlines",
-                  "original": "Collatz.TurnHits.escape_fixed_prime_deadlines"
-                }
-              ],
-              "depends": [
-                1
-              ],
-              "id": 2,
-              "paths": [
-                "Collatz/CofinalReturns.lean",
-                "Collatz/Shared/CofinalCover.lean"
-              ],
-              "summary": "Objective: for Escapes x there is a fixed p in {5,7,11} such that for every m some k ≥ m has k < primeVisits x p (7^k*(5*log2 x+74)). Assumes Escapes x, plus the prime-return lemma Collatz.TurnHits.escape_prime_returns from Collatz/PrimeReturns.lean, which is not in this diff. Unresolved: compilation; that the external lemma's signature matches (implicit k, t, hypothesis t ≤ D(k)); the rcases rfl substitution; and the decide proofs of the disjunctions."
-            },
-            "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
-            "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
-            "input": "5f6425c5418df17da6d31a93b33979a44e93bf06ba25d300b2359905cb1d5314",
-            "key": "0e6b2b21a198f03c5284c974e950f10a250bdca814f6e4b1b822edb6e74dd23e",
-            "lean": [
-              "Collatz/CofinalReturns.lean",
-              "Collatz/Shared/CofinalCover.lean"
-            ],
-            "manifest": "dfa9f5fffa4c92dd192b5764b9495498f4e9eac62e13e22548b273d385bb247b",
-            "number": 156,
-            "previous_manifests": [
-              "9731f2f8aaa993f2b5f0fd08c70ee943a9888618efbca5a1ce2e56126d8e99d9"
-            ],
-            "stage": 2
-          }
-        }
-      }
-    }
-  ]
+  "workers": []
 }
