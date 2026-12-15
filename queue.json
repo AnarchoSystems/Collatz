@@ -432,7 +432,7 @@
       "successor": "edab32b5fc1f1177fc0bff8b82b5178e053c587eaa8690394303577a5786d8d3"
     },
     "1f6634f9dcc7b4217777a432962acd009024e1d5616aca1925d591f3578307fe": {
-      "after": 1797321355,
+      "after": 0,
       "at": 1797313977,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -444,6 +444,112 @@
       "notified": "f72d940b7e3c1d683165caf1d621de72570903818036e3091b8ab1c26be04bd9",
       "number": 175,
       "package": {
+        "plan": [
+          {
+            "category": "Collatz dynamics / combinatorics on parity words",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.InitialUnique",
+                "original": "Collatz.Factors.InitialUnique"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.bridge",
+                "original": "Collatz.Factors.bridge"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.plateau",
+                "original": "Collatz.Factors.plateau"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/FirstRepeat.lean"
+            ],
+            "summary": "Define InitialUnique x k last (no equal k-bit blocks at distinct starts i<j≤last). bridge: for escaping x with x<2^h, run x t<2^h, 3^a≤2^(a+b), t≤a+b+1, conclude InitialUnique x (h+b) (t+a). plateau: contrapositive, an early block match forces run x t ≥ 2^h. Relies on Collatz.Factors ahead/around/distinct from Factors.lean (not in PR). Must check compilation, axioms, and that the hypotheses match the paper's bound."
+          },
+          {
+            "category": "Collatz dynamics / growth of escaping orbits",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.fastInitial",
+                "original": "Collatz.Factors.fastInitial"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/FirstRepeat.lean"
+            ],
+            "summary": "fastInitial: if x escapes and for all k≥K the initial string of length 4k is not collision-free, then eventually run x t ≥ 2^(t/27−6). Uses bridge with the concrete rate lemma `concrete q` from Factors.lean. Need to check omega side conditions and that `concrete` provides 3^a≤2^(a+b) with the intended a,b."
+          },
+          {
+            "category": "Collatz dynamics / first repetition length r(k)",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/first-repeat.md",
+              "Collatz/FirstRepeat.lean"
+            ],
+            "summary": "Section 1: if x_0,x_T<2^h, a+b=T, 3^a≤2^T, then r(h+b)>h+b+T+a. Choosing h=o(T), a=⌊T/λ⌋ under zero lower growth yields limsup r(k)/k ≥ 2λ/β>5.419 (1) on every escaping orbit; growth rate →0 gives r(k)/k→∞. Obligations: deriving the escape bound from both growth cases, the case split on liminf, and the triangularity/state-collision argument beyond the finite Lean lemma."
+          },
+          {
+            "category": "Diophantine approximation / S-unit equations",
+            "claims": [],
+            "depends": [],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/first-repeat.md"
+            ],
+            "summary": "Justify the flagged small-sum step of inequality (D) from PR #163: fixed finite lists of distinct {2,3}-unit monomials of log height O(N) have nonzero linear combinations no smaller than 2^-o(N), via Evertse–Schlickewei–Schmidt unit equations and the p-adic Subspace Theorem with diagonal stabilization. Remaining parts of (D) are taken from #163 unformalized; need to verify the reduction to nondegenerate subsums and product-formula clearing."
+          },
+          {
+            "category": "Combinatorics on words / repeated interval coverage",
+            "claims": [],
+            "depends": [
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/first-repeat.md"
+            ],
+            "summary": "Under positive lower growth with d=β (or actual rate d), the union S(N) of marked intervals [j,j+L_j) with L_j≥τj satisfies S(N)≤dN/(1+d)+o(N) (3). Proof: bounded minimal subcover, lag-multiple chaining, recursive source tracing into bounded partition (copy lemma of #170), then (D) on [⌈σN⌉,N) and correction cost ≤(1+d)l+o(N). Obligations: bounded partition, uniform subinterval ones-count, and limits in N,ρ,σ."
+          },
+          {
+            "category": "Collatz dynamics / first repetition length r(k)",
+            "claims": [],
+            "depends": [
+              5
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/first-repeat.md"
+            ],
+            "summary": "Section 3: with M(t)=max L_j and a=liminf M(t)/t, budget (3) along unmarked t gives a ≤ (√(1+d)−1)/(√(1+d)+1), hence limsup r(k)/k ≥ 1+(√λ+1)/(√λ−1)>9.723 (2) under positive lower growth, and with λ replaced by 1+d if the rate exists. Obligations: approach of liminf S(t)/t through unmarked dates, the optimization, and the case a=0 via pigeonhole."
+          },
+          {
+            "category": "Collatz variants / scope remarks",
+            "claims": [],
+            "depends": [
+              3,
+              6
+            ],
+            "id": 7,
+            "paths": [
+              "Collatz/updates/first-repeat.md"
+            ],
+            "summary": "Claims the bounds transfer to the positive-integer mirror and fixed +5 maps (same forward exponent, parity congruence, x_i≤2x_(i+1), absolute correction estimate from #163); on fixed cycles r(k)≤k+period. Also PR body asserts an unrecorded computational check of record counting for all words of lengths 1–13 (no file). Obligations: verify each map-specific estimate; the computation is not reproducible from the submitted files."
+          }
+        ],
         "results": [],
         "units": [
           "bfb140dacb4e7c5d7a85e8cc484ba1e7c30160a1cd373ffd1c3453a19398be07",
@@ -485,7 +591,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797321055
+      "turn": 1797321121
     },
     "1f7da11180da65e81af1d6977f1d08bd0a55ac90e5ec78b322d875efe2722c5b": {
       "after": 0,
@@ -4067,41 +4173,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "d4f0fbf1a465185efad668ac4199cd0aa1720837c818faa6ccab058ea571dfc3",
-    "models": [
-      "opus"
-    ],
-    "prompt": "c6d4b6323a40c3baed6788ff3406e746e28c6266ba9b1890f7c626bd1d35d90a",
-    "run": "49491672574",
-    "task": {
-      "base": "43b4e1557eb8153c8900e7bf17af1ea031fa6f03",
-      "end": 13,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "inventory",
-      "sources": {
-        "175": {
-          "author": "GigaChadMK",
-          "commits": [
-            "db0c9a3a66ebaf8b385df0c45a728a00733956ab",
-            "3fdf17d13f38f625006ede17a218de9203aa7558"
-          ],
-          "fork": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
-          "head": "db0c9a3a66ebaf8b385df0c45a728a00733956ab",
-          "input": "a5af14427d95b861ce4e2da1ec0b727f166e0140c474a64190dd42022f8b843f",
-          "key": "1f6634f9dcc7b4217777a432962acd009024e1d5616aca1925d591f3578307fe",
-          "lean": [
-            "Collatz/FirstRepeat.lean"
-          ],
-          "number": 175,
-          "sizes": {
-            "Collatz/FirstRepeat.lean": 1931,
-            "Collatz/updates/first-repeat.md": 8754
-          }
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -4146,10 +4218,6 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
-    },
-    "d4f0fbf1a465185efad668ac4199cd0aa1720837c818faa6ccab058ea571dfc3": {
-      "after": 1797321355,
-      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
