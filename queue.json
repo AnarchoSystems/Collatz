@@ -245,6 +245,14 @@
       ],
       "sha": "72e7d90ba4223e12ee500b382d9bd171d76b75e7"
     },
+    "4a318b34c14bb6bf2e041b8c7631dd9858c9af6bb375857655cd28b96ca2aef0": {
+      "ordinal": 13,
+      "paths": [
+        "Collatz/LateTargets.lean",
+        "Collatz/updates/late-targets.md"
+      ],
+      "sha": "188cd82cf1fec236bd1367d96446e8c3e1a46b2e"
+    },
     "5a2c310bdd426f42cd3b479c5bb5273c339b33dd42c125c8fa43083ccf4f6f6e": {
       "ordinal": 9,
       "paths": [
@@ -322,7 +330,7 @@
       "sha": "f51c3c62154e29eebbf43b3f245b849f8174dc5d"
     }
   },
-  "cursor": "43b4e1557eb8153c8900e7bf17af1ea031fa6f03",
+  "cursor": "188cd82cf1fec236bd1367d96446e8c3e1a46b2e",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -5138,7 +5146,7 @@
     },
     "43b4e1557eb8153c8900e7bf17af1ea031fa6f03": {
       "ci": 1797321018,
-      "poll": 1797321318,
+      "poll": 1797321630,
       "verify": 1797321018
     },
     "4a044afff3e4cd835f5337a5721dfc75d5508a6c": {
