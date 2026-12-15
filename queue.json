@@ -7,7 +7,18 @@
   "draft": null,
   "early": false,
   "intent": null,
-  "items": {},
+  "items": {
+    "831298206ce08dd2b162623828c65d94046bb9da21a00be4fbfb0b2f57e3e92f": {
+      "at": 1797297590,
+      "author": "AnarchoSystems",
+      "author_id": 60389666,
+      "head": "adc555deeba89b4bd0a860b70b7661d909457ab9",
+      "metadata": "91c5998d7fc9158f7e4ccd274889653805852a765644cf4ad511ae4917cf1ac0",
+      "number": 152,
+      "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
+      "status": "new"
+    }
+  },
   "job": null,
   "maintenance": [],
   "probe": {
