@@ -1,0 +1,1 @@
+{"claims":[{"bridge":"","canonical":"Collatz.TerminalPower.realize","original":"Collatz.TerminalPower.realize"}],"fork":"9ce9c766b081696406e2cae5e5964f99bc738cba","head":"7117568d9225266a1d681b8dd1dd0a178a647cc2","input":"232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a","lean":["Collatz/TerminalPower.lean"],"number":168,"partial":true}
