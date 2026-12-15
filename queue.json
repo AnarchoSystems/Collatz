@@ -24,7 +24,7 @@
     }
   },
   "cursor": "4dcfcb9c5ee9beee3bba8666f542a13343ea9cb6",
-  "daily": 1797383833,
+  "daily": 0,
   "draft": null,
   "early": false,
   "intent": null,
@@ -64,8 +64,23 @@
       "status": "accepted"
     }
   },
-  "job": null,
+  "job": {
+    "key": "f7273c8a2e4cb7628404299220d849b3785efeb59f4eab38c9f083aa5a4b6f4b",
+    "models": [
+      "opus"
+    ],
+    "prompt": "8dc8248b6a8b7521be3070ac1cec70f8717b1e24cd7dfbf59983004e124fa70d",
+    "run": "49439199404",
+    "task": {
+      "base": "4dcfcb9c5ee9beee3bba8666f542a13343ea9cb6",
+      "end": 1,
+      "policy": "c80a6679d8f2e9edcc53b165c771a0022f5e6c4812e177e054ce0b33785ce650",
+      "role": "daily",
+      "sources": {}
+    }
+  },
   "maintenance": [],
+  "maintenance_after": 1797298682,
   "parked": {},
   "probe": {
     "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
@@ -81,7 +96,12 @@
   },
   "reconcile": 1797319881,
   "repair": null,
-  "retries": {},
+  "retries": {
+    "f7273c8a2e4cb7628404299220d849b3785efeb59f4eab38c9f083aa5a4b6f4b": {
+      "after": 1797298682,
+      "n": 1
+    }
+  },
   "schema": 2,
   "start": "b947b84786f50d3e44b0cfa8726c3c5fb2786f64",
   "threshold": 1000,
@@ -107,6 +127,10 @@
       [
         60389666
       ]
+    ],
+    [
+      1797298382,
+      []
     ]
   ],
   "verify": {
