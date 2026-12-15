@@ -62,10 +62,13 @@
   "intent": null,
   "items": {
     "10904ee5296a93a882390be070359f72eaa19a011576d6a1825173cebc4d07f0": {
+      "after": 1797306208,
       "at": 1797304402,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
       "head": "e16d099b0e4c7b38354f558f910d4ec72cc532a5",
+      "input": "557b597ee27deb14b2e44cb97ea6894d04864452997d722eee75c01a47370b93",
       "metadata": "21b8273ddf8dd6d537102d4acad087664fca80d9218b2944e7dfcfa866a96a20",
       "number": 157,
       "policy": "11c836df74ecacdf2cd91279ca1a3297d42c9cc6d6dff4a19e71c3923b1f9cc8",
@@ -336,7 +339,29 @@
       "status": "ready"
     }
   },
-  "job": null,
+  "job": {
+    "key": "185edc7ea40c1cc01b86dfdef22e9ad45964ac1c6423f6590166fb8abcc34b85",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "69b57372b9d0ad0011c0be20a2d32aa7d5a69cac6b976e8dc9b27cad1ab8005f",
+    "run": "49456603693",
+    "task": {
+      "base": "0adc9025238bcb954cc1b373269df9136c41457a",
+      "end": 2,
+      "policy": "11c836df74ecacdf2cd91279ca1a3297d42c9cc6d6dff4a19e71c3923b1f9cc8",
+      "role": "admit",
+      "sources": {
+        "157": {
+          "author": "GigaChadMK",
+          "head": "e16d099b0e4c7b38354f558f910d4ec72cc532a5",
+          "input": "557b597ee27deb14b2e44cb97ea6894d04864452997d722eee75c01a47370b93",
+          "key": "10904ee5296a93a882390be070359f72eaa19a011576d6a1825173cebc4d07f0"
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -366,6 +391,10 @@
   "reconcile": 1797323981,
   "repair": null,
   "retries": {
+    "185edc7ea40c1cc01b86dfdef22e9ad45964ac1c6423f6590166fb8abcc34b85": {
+      "after": 1797306208,
+      "n": 1
+    },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
       "n": 1
@@ -477,6 +506,12 @@
     ],
     [
       1797305637,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797305908,
       [
         368770366
       ]
