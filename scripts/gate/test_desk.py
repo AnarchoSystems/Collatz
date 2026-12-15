@@ -406,3 +406,33 @@ class DeskTest(unittest.TestCase):
         self.finish(SAFE)
         self.assertFalse(self.h.writes)
         self.assertEqual(self.h.prs[152]["state"],"open")
+
+    def test_badges_and_immutable_report_have_exact_scope(self):
+        import base64
+        import json
+        sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        posted={}
+        class Badges:
+            def r(self,p):
+                return p
+            def get(self,p):
+                if p=="branches/main":
+                    return {"commit":{"sha":self_main}}
+                raise desk.APIError(404,"absent")
+            def request(self,method,path,body):
+                self_method(method,"PUT")
+                posted[path]=base64.b64decode(body["content"]).decode()
+        self_main=self.main
+        self_method=self.assertEqual
+        v=dict(ok=True,conjecture_changed=False,build="ok",kernel="ok",statement="matches",
+               axioms="standard",proof="unverified")
+        with patch.dict(os.environ,GITHUB_RUN_ID="42",GITHUB_RUN_ATTEMPT="1"):
+            self.assertEqual(report.publish_main(Badges(),self.main,dict(summary=v)),0)
+        data=json.loads(posted[f"contents/reports/{self.main}/42-1.json"])
+        self.assertTrue(data["mechanical"])
+        self.assertEqual(data["summary"]["proof"],"unverified")
+        for name in ("build","statement","collatz","axioms"):
+            svg=posted[f"contents/{name}.svg"]
+            self.assertIn(self.main,svg)
+            self.assertIn(self.main[:10]+"<",svg)
+        self.assertNotIn(">yes ",posted["contents/collatz.svg"])

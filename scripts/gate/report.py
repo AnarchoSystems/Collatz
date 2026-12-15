@@ -105,7 +105,9 @@ def publish_main(gh, head, result):
     axioms = {"standard": ("yes", "green"), "sorry": ("sorry", "orange")}.get(s.get("axioms"), ("no", "red"))
     if not complete:
         statement = proof = axioms = ("unknown", "red")
-    for fname, label, (msg, color) in (("statement.svg", "statement matches Mathlib", statement),
+    build = ("ok", "green") if complete else ("unknown", "red")
+    for fname, label, (msg, color) in (("build.svg", "Std + sieve export", build),
+                                       ("statement.svg", "statement matches Mathlib", statement),
                                        ("collatz.svg", "Collatz proven", proof),
                                        ("axioms.svg", "standard axioms used", axioms)):
         import base64
