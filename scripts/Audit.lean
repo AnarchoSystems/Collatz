@@ -2,6 +2,7 @@ import Collatz.polymaps.OddConjugacy
 import Collatz.polymaps.RunEntry
 import Collatz.polymaps.UniformParity
 import Collatz.polymaps.PeriodicLift
+import Collatz.SharpCylinder
 import Collatz.DiagonalProduct
 import Collatz.CylinderIncidence
 import Collatz.polymaps.TwoPrimeTarget
@@ -738,3 +739,7 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Polymaps.PeriodicLift.lift
 #print axioms Collatz.Polymaps.PeriodicLift.linear_increment_period
 #print axioms Collatz.Polymaps.PeriodicLift.linear_not_periodic
+#print axioms Collatz.SharpCylinder.sharp
+#print axioms Collatz.SharpCylinder.certified
+#print axioms Collatz.SharpCylinder.exact_bound
+#print axioms Collatz.SharpCylinder.staggered
