@@ -64,9 +64,24 @@
       "status": "accepted"
     }
   },
-  "job": null,
+  "job": {
+    "key": "a3e6ea2a915b18b3ba75a1ba8817889b75adaaec119f00fe3e37e35b71397971",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "c42782806e1b223e0083404a641c33b8f9c905da3586ef6d0e9da07d67ba2ff9",
+    "run": "49439467461",
+    "task": {
+      "base": "4dcfcb9c5ee9beee3bba8666f542a13343ea9cb6",
+      "policy": "c80a6679d8f2e9edcc53b165c771a0022f5e6c4812e177e054ce0b33785ce650",
+      "role": "publish",
+      "screen": "dec1417cfd1a060a3d9da8929cd66b487ae5646cdf0cca4a9a16128fa79b2cce",
+      "sources": {}
+    }
+  },
   "maintenance": [],
-  "maintenance_after": 1797298682,
+  "maintenance_after": 1797298792,
   "parked": {},
   "probe": {
     "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
@@ -82,7 +97,12 @@
   },
   "reconcile": 1797319881,
   "repair": null,
-  "retries": {},
+  "retries": {
+    "a3e6ea2a915b18b3ba75a1ba8817889b75adaaec119f00fe3e37e35b71397971": {
+      "after": 1797298792,
+      "n": 1
+    }
+  },
   "schema": 2,
   "start": "b947b84786f50d3e44b0cfa8726c3c5fb2786f64",
   "threshold": 1000,
@@ -111,6 +131,10 @@
     ],
     [
       1797298382,
+      []
+    ],
+    [
+      1797298492,
       []
     ]
   ],
