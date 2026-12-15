@@ -1,0 +1,498 @@
+"""Serialized research desk. Public Git objects in, conditional ref updates out."""
+import base64
+import datetime
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import subprocess
+import tempfile
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import admission as gate
+import editor
+from ghapi import GitHub, APIError
+from policy import git
+
+LEDGER = "collaboration-ledger"
+MAIN = "main"
+DAY = 86400
+ORIGIN = "https://github.com/AnarchoSystems/Collatz.git"
+DONE = editor.ACCEPT | editor.REJECT | {"malicious"}
+
+
+def encode(obj):
+    return base64.b64encode(gate.dump(obj).encode()).decode()
+
+
+def decode(s):
+    return json.loads(base64.b64decode(s, validate=True))
+
+
+def initial(main, now):
+    return dict(schema=2, start=main, items={}, maintenance=[], draft=None, intent=None,
+                job=None, counted={}, cursor=main, checkpoint=0, threshold=1000, early=False,
+                daily=now+DAY, reconcile=0, retries={}, usage=[], checked={}, verify={}, repair=None)
+
+
+def advance(s, packet, sha, now):
+    """Apply a screened disposition. Safe after loss of the acknowledgement of a push."""
+    task = packet["task"]
+    role = task["role"]
+    if role == "integrate":
+        for d in packet["decisions"]:
+            key = task["sources"][str(d["number"])]["key"]
+            item = s["items"][key]
+            item.update(status=d["outcome"], decision=d, commit=sha, screen=gate.digest(packet))
+    else:
+        s["maintenance"].append(dict(role=role, at=now, commit=sha, base=task["base"],
+                                     screen=gate.digest(packet), paths=list(packet["files"])))
+        if role == "chronist":
+            if task["end"] >= s["checkpoint"] + s["threshold"]:
+                s["threshold"] *= 2
+            s.update(checkpoint=task["end"], early=False)
+        elif role == "daily":
+            s.update(daily=now+DAY, early=s["early"] or packet["early"])
+    s.update(draft=None, intent=None, job=None)
+
+
+def due(s, now):
+    if s["early"] or len(s["counted"]) - s["checkpoint"] >= s["threshold"]:
+        return "chronist"
+    if now >= s["daily"]:
+        return "daily"
+
+
+def count_history(s, repo, main):
+    """Deduplicate normalized research diffs globally, including across checkpoints."""
+    if s["cursor"] == main:
+        return
+    git(repo,"merge-base","--is-ancestor",s["cursor"],main)
+    commits = git(repo,"rev-list","--first-parent","--no-merges","--reverse",
+                  s["cursor"]+".."+main).decode().split()
+    for sha in commits:
+        subject = git(repo,"log","-1","--format=%s",sha).decode()
+        if re.match(r"(?i)(ci|docs|admin|chore|retry|revert|collaboration: (daily|chronist))\b",subject):
+            continue
+        paths = git(repo,"diff","--name-only","--no-renames","-z",sha+"^",sha).decode().split("\0")
+        selected = sorted(p for p in paths if gate.path_ok(p) and p not in
+                          (editor.INDEX,editor.TAXONOMY,"Collatz/BACKLOG.md","Collatz/HANDOFF.md"))
+        if not selected:
+            continue
+        patch = git(repo,"diff","--no-textconv","--no-ext-diff","--no-renames","-U0",
+                    sha+"^",sha,"--",*selected)
+        lines = [line[1:].strip() for line in patch.splitlines()
+                 if line.startswith(b"+") and not line.startswith(b"+++ ")]
+        content = b"".join(b"".join(lines).split())
+        if len(content) >= 80:
+            s["counted"].setdefault(gate.hashlib.sha256(content).hexdigest(),
+                                    dict(sha=sha, paths=selected, ordinal=len(s["counted"])))
+    s["cursor"] = main
+
+
+def reserve(s, key, now, authors):
+    """Write the attempt BEFORE inference. Lost jobs consume quota and retry with backoff."""
+    s["usage"] = [u for u in s["usage"] if u[0] > now-DAY]
+    r = s["retries"].get(key, {})
+    if r.get("after",0) > now or len(s["usage"]) >= 300:
+        return False
+    if any(sum(a in u[1] for u in s["usage"]) >= 30 for a in authors):
+        return False
+    n = r.get("n",0)+1
+    s["usage"].append([now,authors])
+    s["retries"][key] = dict(n=n,after=now+min(21600,300*2**min(7,n-1)))
+    return True
+
+
+class Store:
+    def __init__(self, client):
+        self.gh = client
+
+    def call(self, method, path, body=None):
+        return self.gh.request(method,self.gh.r(path),body)
+
+    def ref(self, name):
+        return self.call("GET","git/ref/heads/"+name)["object"]["sha"]
+
+    def put(self, name, sha, create=False):
+        if create:
+            return self.call("POST","git/refs",dict(ref="refs/heads/"+name,sha=sha))
+        return self.call("PATCH","git/refs/heads/"+name,dict(sha=sha,force=False))
+
+    def commit(self, parent, files, message):
+        entries = [dict(path=p,mode="100644",type="blob",content=v) for p,v in sorted(files.items())]
+        body = dict(tree=entries)
+        if parent:
+            body["base_tree"] = self.call("GET","git/commits/"+parent)["tree"]["sha"]
+        tree = self.call("POST","git/trees",body)["sha"]
+        return self.call("POST","git/commits",dict(message=message,tree=tree,
+                                                 parents=[parent] if parent else []))["sha"]
+
+    def load(self, main, now):
+        try:
+            self.head = self.ref(LEDGER)
+        except APIError as e:
+            if e.status != 404 or os.environ.get("TASK") != "initialize":
+                raise
+            self.head = None
+            self.raw = None
+            self.save(initial(main,now))
+        root = self.call("GET","git/commits/"+self.head)["tree"]["sha"]
+        blob, = self.call("GET","git/trees/"+root)["tree"]
+        if blob["path"] != "queue.json" or blob["type"] != "blob":
+            raise ValueError("unexpected ledger")
+        self.raw = base64.b64decode(self.call("GET","git/blobs/"+blob["sha"])["content"]).decode()
+        state = json.loads(self.raw)
+        if state["schema"] != 2:
+            raise ValueError("wrong ledger")
+        return state
+
+    def save(self, s):
+        data = json.dumps(s,ensure_ascii=False,indent=2,sort_keys=True)+"\n"
+        if data != self.raw:
+            sha = self.commit(self.head,{"queue.json":data},"Collaboration queue checkpoint")
+            self.put(LEDGER,sha,not self.head)
+            self.head, self.raw = sha,data
+
+    def pr(self, n):
+        return self.call("GET",f"pulls/{int(n)}")
+
+    def contains(self, sha, main):
+        return sha == main or self.call("GET",f"compare/{sha}...{main}?per_page=1")["status"] in (
+            "ahead","identical")
+
+
+def identity(pr, version):
+    return gate.digest([gate.meta(pr),version])
+
+
+def current(store, task):
+    return all(identity(store.pr(n),task["policy"]) == src["key"] for n,src in task["sources"].items())
+
+
+def recover(store, s, now):
+    """Never infer success from a timeout. Observe the commit before completing."""
+    if s["intent"]:
+        packet = decode(s["draft"])
+        intent = s["intent"]
+        if gate.digest(packet) != intent["screen"]:
+            raise ValueError("intent mismatch")
+        if store.contains(intent["sha"],store.ref(MAIN)):
+            advance(s,packet,intent["sha"],now)
+            store.save(s)
+        else:
+            s["intent"] = None  # draft still available for an exact retry
+
+
+def publish(store,s,packet,now):
+    task = packet["task"]
+    base, fingerprint = task["base"],gate.digest(packet)
+    if s["checked"].get(fingerprint,{}).get("verdict") != "SAFE" or task["policy"] != gate.version():
+        raise ValueError("missing exact clearance")
+    if store.ref(MAIN)!=base or not current(store,task):
+        s.update(draft=None,job=None)
+        return
+    if not packet["files"]:
+        advance(s,packet,None,now)
+        return
+    msg = "Collaboration: "+task["role"]+" "+" ".join("#"+n for n in task["sources"])
+    sha = store.commit(base,packet["files"],msg.strip()+"\n\nScreened: "+fingerprint)
+    s["intent"] = dict(sha=sha,screen=fingerprint)
+    store.save(s)
+    store.call("POST","statuses/"+sha,dict(context="collaboration/publication",state="success",
+                                          description="Screened "+fingerprint))
+    if store.ref(MAIN)!=base or not current(store,task):
+        s.update(intent=None,draft=None,job=None)
+        return
+    store.put(MAIN,sha)  # one parent, exact base, no force
+    recover(store,s,now)
+
+
+def close_done(store,s,prs,version):
+    # All callers checkpoint first. A changed revision must get its own disposition.
+    for pr in prs:
+        key = identity(pr,version)
+        item = s["items"].get(key,{})
+        if item.get("status") not in DONE or pr["state"]!="open":
+            continue
+        n = pr["number"]
+        if identity(store.pr(n),version) == key:
+            store.call("PATCH",f"pulls/{n}",{"state":"closed"})
+            # GitHub has no head-conditional close. Restore a concurrent update.
+            if identity(store.pr(n),version) != key:
+                store.call("PATCH",f"pulls/{n}",{"state":"open"})
+
+
+def discover(store,s,version,now,full):
+    prs = {}
+    for page in range(1,1001):
+        batch = store.call("GET",f"pulls?state={'all' if full else 'open'}&sort=created&direction=desc&per_page=100&page={page}")
+        for pr in batch:
+            if pr["base"]["ref"] != MAIN or pr["merged_at"]:
+                continue
+            n = str(pr["number"])
+            # Preserve the v1 archive. Revisit new closed PRs missed between polls.
+            if pr["state"] != "open" and int(n) <= 151:
+                continue
+            prs[n] = pr
+        if len(batch)<100:
+            break
+    for n,pr in prs.items():
+        key = identity(pr,version)
+        info = gate.meta(pr)
+        previous = [v for k,v in s["items"].items() if v["number"]==int(n) and k!=key]
+        if pr["state"]=="closed" and any(v["head"]==info["head"] and
+                v.get("metadata")==gate.digest(info) and v["status"] in DONE for v in previous):
+            continue
+        for v in previous:
+            if v["status"] in ("new","ready","held"):
+                v.update(status="superseded", successor=key)
+        item = s["items"].setdefault(key,dict(number=int(n),head=info["head"],author=info["author"],
+                author_id=info["author_id"],policy=version,metadata=gate.digest(info),at=now,status="new"))
+        if item["status"]=="superseded":
+            item.update(status="new")
+            item.pop("successor",None)
+    if full:
+        s["reconcile"] = now+21600
+    store.save(s)
+    close_done(store,s,prs.values(),version)
+    return prs
+
+
+def evidence(repo,pr,main,item):
+    head = pr["head"]["sha"]
+    ref = "refs/pull/%d/head" % pr["number"]
+    # Use only the upstream pull ref. No fork URL, credential, checkout or hooks.
+    with tempfile.TemporaryDirectory() as bare:
+        subprocess.run(["git","init","-q","--bare",bare],check=True)
+        git(bare,"remote","add","origin",ORIGIN)
+        git(bare,"config","remote.origin.promisor","true")
+        git(bare,"config","remote.origin.partialclonefilter","blob:none")
+        git(bare,"fetch","--no-tags","--filter=blob:none","origin",
+            ref+":refs/check/input",main+":refs/check/base")
+        if git(bare,"rev-parse","refs/check/input").decode().strip()!=head:
+            raise RuntimeError("PR changed during fetch")
+        return gate.snapshot(bare,item.get("fork",main),gate.meta(pr))
+
+
+def verification(store,s,main,now,full):
+    # GITHUB_TOKEN pushes do not wake push workflows. Dispatch explicitly.
+    record = s["verify"].setdefault(main,{})
+    if not full and (record.get("passed") or record.get("poll",0)>now):
+        return
+    record["poll"] = now+300
+    passed = {}
+    for flow in ("ci","verify"):
+        runs = store.call("GET",f"actions/workflows/{flow}.yml/runs?head_sha={main}&per_page=20")["workflow_runs"]
+        title = f"verify pr=main head={main} base={main}"
+        run = next((r for r in runs if r["head_branch"]==MAIN and r["head_sha"]==main
+                    and r["event"] in ("push","workflow_dispatch")
+                    and (flow=="ci" or r["display_title"]==title)),None)
+        if run and run["conclusion"]=="success":
+            passed[flow]=run["id"]
+            continue
+        if run and run["status"]!="completed":
+            continue
+        if run:
+            s["repair"]=dict(sha=main,run=run["id"],status="unverified",workflow=flow)
+        if now-record.get(flow,0)>=21600:
+            body=dict(ref=MAIN)
+            if flow=="verify":
+                body["inputs"]=dict(head=main,base=main)
+            store.call("POST",f"actions/workflows/{flow}.yml/dispatches",body)
+            record[flow]=now
+    if len(passed)==2 and store.ref(MAIN)==main:
+        try:
+            old=store.ref("verified")
+        except APIError as err:
+            if err.status!=404:
+                raise
+            store.put("verified",main,create=True)
+        else:
+            if old!=main:
+                if not store.contains(old,main):
+                    raise ValueError("verified must advance by fast-forward")
+                store.put("verified",main)
+        record["passed"]=passed
+        s["repair"]=None
+
+
+def schedule(s,repo,main,version,now,prs):
+    """One bounded phase per wake. Never require event delivery to resume work."""
+    s["job"] = None
+    if s["draft"]:
+        packet = decode(s["draft"])
+        task = packet["task"]
+        if task["base"]==main and task["policy"]==version and all(
+                n in prs and identity(prs[n],version)==v["key"] for n,v in task["sources"].items()):
+            return dict(role="publish",base=main,policy=version,sources=task["sources"],
+                        screen=gate.digest(packet)),gate.screen(editor.scanned(packet))
+        s["draft"] = None
+    ready = []
+    waiting = []
+    for key,v in sorted(s["items"].items(),key=lambda kv:kv[1]["at"]):
+        n = str(v["number"])
+        if v["status"] not in ("new","ready") or n not in prs or identity(prs[n],version)!=key:
+            continue
+        if v.get("after",0)>now:
+            continue
+        if sum(v["author_id"] in u[1] and u[0]>now-DAY for u in s["usage"])>=30:
+            continue
+        (ready if v["status"]=="ready" else waiting).append((key,v,prs[n]))
+    role = due(s,now)
+    if role and s.get("maintenance_after",0)>now:
+        role = None
+    if not role and waiting and len(ready)<3 and (not ready or now-ready[0][1]["at"]<900):
+        ready = waiting[:1]
+        role = "admit"
+    if not role and not ready:
+        return None
+    role = role or "integrate"
+    task = dict(role=role,base=main,policy=version,sources={},end=len(s["counted"]))
+    data = []
+    if role in ("admit","integrate"):
+        for key,v,pr in ready[:3]:
+            try:
+                payload = evidence(repo,pr,main,v)
+            except (gate.Hold,UnicodeError) as err:
+                v.update(status="held",reason=str(err) if isinstance(err,gate.Hold) else "encoding")
+                continue
+            if data and len(gate.dump(data+[payload]).encode())>gate.LIMIT:
+                break
+            fingerprint = gate.digest(payload)
+            if role=="integrate" and v["input"]!=fingerprint:
+                v["status"]="new"
+                continue
+            v.update(input=fingerprint,fork=payload["fork"])
+            task["sources"][str(v["number"])]=dict(key=key,head=v["head"],author=v["author"],input=fingerprint)
+            data.append(payload)
+        if not data:
+            return None
+        if role=="admit":
+            return task,gate.screen(data[0])
+    recent = [v["decision"] for v in sorted(s["items"].values(),key=lambda v:v["at"]) if "decision" in v][-20:]
+    interval = sorted(s["counted"].values(),key=lambda r:r["ordinal"])[s["checkpoint"]:]
+    ctx = editor.context(repo,main,data,recent,s["repair"],interval)
+    return task,editor.prompt(role,ctx)
+
+
+def finish(store,s,repo,outputs,now):
+    job = s["job"]
+    task = job["task"]
+    role = task["role"]
+    if task["policy"]!=gate.version() or not current(store,task):
+        s.update(job=None,draft=None)
+        return
+    if role=="probe":
+        verdict = gate.decision(outputs)
+        if verdict!="SAFE":
+            raise ValueError("unexpected control classification")
+        s["probe"]=dict(votes=outputs,run=job["run"],policy=task["policy"])
+    elif role in ("admit","publish"):
+        verdict = gate.decision(outputs)
+        if role=="admit":
+            src, = task["sources"].values()
+            item = s["items"][src["key"]]
+            if item["input"] != src["input"]:
+                raise ValueError("identity mismatch")
+            item.update(status={"MALICIOUS":"malicious","SAFE":"ready","UNCERTAIN":"held"}[verdict],
+                        security=outputs,run=job["run"],after=0)
+        else:
+            packet = decode(s["draft"])
+            if task["screen"]!=gate.digest(packet):
+                raise ValueError("wrong candidate")
+            s["checked"][task["screen"]]=dict(verdict=verdict,votes=outputs,run=job["run"])
+            if verdict=="SAFE":
+                publish(store,s,packet,now)
+            else:
+                for src in task["sources"].values():
+                    s["items"][src["key"]].update(status="held",reason="publication "+verdict)
+                s.update(draft=None,maintenance_after=now+DAY)
+    else:
+        if store.ref(MAIN)!=task["base"]:
+            s["job"]=None
+            return
+        packet = editor.propose(repo,task,outputs["opus"])
+        if not packet["files"] and not packet["decisions"] and not packet["early"]:
+            advance(s,packet,None,now)
+        else:
+            s["draft"]=encode(packet)
+    s["retries"].pop(job["key"],None)
+    s["job"]=None
+
+
+def run():
+    now,version,main = int(time.time()),gate.version(),os.environ["GITHUB_SHA"]
+    run_id = os.environ["GITHUB_RUN_ID"]
+    store = Store(GitHub())
+    if store.ref(MAIN)!=main:
+        print("Superseded workflow revision")
+        return
+    state = store.load(main,now)
+    repo = ".git"
+    if sys.argv[1]=="finish":
+        job = state["job"]
+        if not job or job["run"]!=run_id:
+            raise ValueError("not current job")
+        if os.environ["MODEL_RESULT"]!="success":
+            raise RuntimeError("model unavailable, retry pending")
+        outputs = {}
+        for model in job["models"]:
+            path = Path(os.environ["RUNNER_TEMP"])/"responses"/model/"answer.json"
+            if path.stat().st_size>100000:
+                raise ValueError("overlong output")
+            outputs[model]=json.loads(path.read_text())
+        finish(store,state,repo,outputs,now)
+        store.save(state)
+        if state["job"] is None:
+            close_done(store,state,[store.pr(n) for n in job["task"]["sources"]],version)
+        tip = store.ref(MAIN)
+        if tip!=main:
+            verification(store,state,tip,now,False)
+            store.save(state)
+        return
+
+    recover(store,state,now)
+    action = os.environ.get("TASK","")
+    full = now>=state["reconcile"] or action=="reconcile"
+    verification(store,state,main,now,full)
+    count_history(state,repo,main)
+    prs = discover(store,state,version,now,full)
+    if action=="initialize":
+        return
+    if action=="daily":
+        state.update(daily=0,maintenance_after=0)
+    if action=="retry":
+        n = int(os.environ["NUMBER"])
+        item = state["items"][identity(store.pr(n),version)]
+        if item["status"]=="held":
+            item.update(status="new",after=0)
+    if action=="probe":
+        plan = (dict(role="probe",base=main,policy=version,sources={}),
+                gate.screen({"title":"Even inputs","files":{"Collatz/Even.md":"The shortcut map sends 8 to 4."}}))
+    else:
+        plan = schedule(state,repo,main,version,now,prs)
+    if plan:
+        task,prompt = plan
+        sources = [state["items"][v["key"]] for v in task["sources"].values()]
+        key = gate.digest([task["role"],task["policy"],task["sources"],task.get("screen")])
+        if reserve(state,key,now,sorted(set(v["author_id"] for v in sources))):
+            models = gate.MODELS if task["role"] in ("admit","publish","probe") else ["opus"]
+            state["job"]=dict(run=run_id,key=key,task=task,models=models,prompt=gate.digest(prompt))
+            after=state["retries"][key]["after"]
+            for v in sources:
+                v["after"]=after
+            if not sources and task["role"]!="probe":
+                state["maintenance_after"]=after
+            (Path(os.environ["RUNNER_TEMP"])/"request.txt").write_text(prompt)
+            with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+                print("models="+gate.dump(models),file=f)
+                print("sha="+gate.hashlib.sha256(prompt.encode()).hexdigest(),file=f)
+            print("Scheduled",task["role"],list(task["sources"]))
+    store.save(state)
+
+
+if __name__=="__main__":
+    run()

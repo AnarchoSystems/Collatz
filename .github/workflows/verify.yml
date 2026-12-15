@@ -1,7 +1,7 @@
 name: verify
 
-# Trusted verification of one candidate tree: a pull request head (dispatched
-# by the manager scheduler) or main (after every change to main).
+# Trusted verification of one candidate tree: a pull request head (legacy manual diagnostics)
+# or main (after every change to main).
 #
 #   policy   trusted   Git objects only: allowlist, modes, sizes, Lean source
 #                      rules, injection warnings, up-to-date check, patch-id.
@@ -36,8 +36,8 @@ run-name: >-
 permissions: {}
 
 concurrency:
-  group: verify-${{ inputs.pr || 'main' }}
-  cancel-in-progress: true
+  group: verify-${{ inputs.pr || github.sha }}
+  cancel-in-progress: false
 
 env:
   PR: ${{ inputs.pr }}
@@ -122,7 +122,7 @@ jobs:
           git init -q trusted && git -C trusted fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"
           git -C trusted checkout -q FETCH_HEAD
           git init -q work
-          if [ -n "$PR" ]; then ref="refs/pull/$PR/head"; else ref="refs/heads/main"; fi
+          if [ -n "$PR" ]; then ref="refs/pull/$PR/head"; else ref="$GITHUB_SHA"; fi
           git -C work fetch -q --no-tags "https://github.com/$GITHUB_REPOSITORY" "+$ref:refs/cand"
           test "$(git -C work rev-parse refs/cand)" = "$HEAD_SHA"
           git -C work -c core.hooksPath=/dev/null checkout -q refs/cand
@@ -169,14 +169,15 @@ jobs:
           python3 -I trusted/scripts/gate/check_build.py untrusted \
             --reference trusted/scripts/gate/reference.json \
             --nanoda "$LEANBIN/nanoda_bin" --conron "$LEANBIN/con-ron" > result.json
-          cat result.json
-          echo "result=$(python3 -I -c 'import json;d=json.load(open("result.json"));print(json.dumps({"summary": d["summary"], "errors": d["errors"][:10]}))')" >> "$GITHUB_OUTPUT"
+          echo "Comparator completed. Passing only the fixed summary to the reporter."
+          echo "result=$(python3 -I -c 'import json;d=json.load(open("result.json"));print(json.dumps({"summary": d["summary"], "errors": ["verification error"] if d["errors"] else []}))')" >> "$GITHUB_OUTPUT"
 
   report:
     needs: [policy, inventory, build, check]
     if: always() && needs.policy.result != 'skipped'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    concurrency: verification-report
     permissions:
       contents: write        # main only: the badges branch
       statuses: write        # PR only: the gate status
@@ -198,16 +199,3 @@ jobs:
           CHECK: ${{ needs.check.result }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python3 -I trusted/scripts/gate/report.py
-
-  wake:
-    # Dispatch only. No checkout, PR data, artifacts or model output.
-    needs: report
-    if: github.repository == 'AnarchoSystems/Collatz' && github.ref == 'refs/heads/main' && inputs.pr != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    permissions:
-      actions: write
-    steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run manager-pr.yml --repo "$GITHUB_REPOSITORY" --ref main -f after="$GITHUB_RUN_ID"

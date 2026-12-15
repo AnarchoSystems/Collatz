@@ -98,7 +98,7 @@ def publish_main(gh, head, result):
                                        ("collatz.svg", "Collatz proven", proof),
                                        ("axioms.svg", "standard axioms used", axioms)):
         import base64
-        svg = badge.render(label, msg, color, head)
+        svg = badge.render(label, msg + " " + head[:10], color, head)
         try:
             old = gh.get(gh.r(f"contents/{fname}?ref=badges"))
             if base64.b64decode(old["content"]).decode() == svg:
@@ -114,8 +114,16 @@ def publish_main(gh, head, result):
             body["sha"] = sha
         gh.request("PUT", gh.r(f"contents/{fname}"), body)
     print(f"badges: statement={statement[0]} proof={proof[0]} axioms={axioms[0]}")
-    # A broken statement or a nonstandard axiom is a real failure, after the badges are drawn.
-    return 0 if complete and s.get("statement") == "matches" and s.get("axioms") in ("standard", "sorry") and not result.get("errors") else 1
+    # A build with holes is useful evidence but cannot advance verified.
+    return 0 if certifiable(result) else 1
+
+
+def certifiable(result):
+    s = (result or {}).get("summary") or {}
+    return (s.get("ok") is True and s.get("conjecture_changed") is False
+            and s.get("build") == "ok" and s.get("kernel") == "ok"
+            and s.get("statement") == "matches" and s.get("axioms") == "standard"
+            and s.get("proof") in ("verified", "unverified") and not result.get("errors"))
 
 
 def load(name):
@@ -133,7 +141,7 @@ def main():
     gh = ghapi.GitHub()
     result = load("RESULT")
     if pr == "":
-        if os.environ.get("CHECK") != "success" or os.environ.get("BUILD") != "success":
+        if any(os.environ.get(k) != "success" for k in ("CHECK","BUILD","INVENTORY")):
             result = None
         return publish_main(gh, head, result)
     policy = load("POLICY")
