@@ -476,6 +476,14 @@
       ],
       "sha": "f51c3c62154e29eebbf43b3f245b849f8174dc5d"
     },
+    "e359e280299417d55984cecdd3d479e8e75b334605d1fa4d01156906ca3200ee": {
+      "ordinal": 21,
+      "paths": [
+        "Collatz/Shared/CofinalCover.lean",
+        "Collatz/Shared/README.md"
+      ],
+      "sha": "a11c472ed6c97c15a7c71cfb266aee581b91ba4d"
+    },
     "e8becdc63ac395e612d72539c5fd8c662e14cdd1b7b1c425c4bfac33bd13a0b3": {
       "ordinal": 19,
       "paths": [
@@ -485,7 +493,7 @@
       "sha": "37e871b000a46427b216f3f6f0378385343dc5e4"
     }
   },
-  "cursor": "1777cfc39d8d4824839b79c1cbe15873d9c0082b",
+  "cursor": "a11c472ed6c97c15a7c71cfb266aee581b91ba4d",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -6400,7 +6408,12 @@
     },
     "1777cfc39d8d4824839b79c1cbe15873d9c0082b": {
       "ci": 1797324969,
-      "poll": 1797325601,
+      "passed": {
+        "ci": 49502383309,
+        "verify": 49502387118
+      },
+      "poll": 1797325905,
+      "report": "reports/1777cfc39d8d4824839b79c1cbe15873d9c0082b/49502387118-1.json",
       "verify": 1797324969
     },
     "188cd82cf1fec236bd1367d96446e8c3e1a46b2e": {
