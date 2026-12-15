@@ -2,9 +2,9 @@
   "building": "485985ad64731c48edc9f912c23940b2a119c31a",
   "capacity": {
     "opus": {
-      "failures": 3,
+      "failures": 4,
       "size": 1,
-      "until": 1797332437
+      "until": 1797333685
     },
     "publication": {
       "failures": 3,
@@ -13193,74 +13193,5 @@
       "verify": 1797323758
     }
   },
-  "workers": [
-    {
-      "key": "c322b81ddee1f19eac442ee6366a8c25e298e1828684b83d8220be922c5e3f1c",
-      "models": [
-        "opus"
-      ],
-      "prompt": "42818fc4598a5ccec57040f3d41e0d27291cb3f341ca81a5e577ae34fcb28a80",
-      "run": "49525664132",
-      "slot": 0,
-      "started": 1797332789,
-      "task": {
-        "base": "485985ad64731c48edc9f912c23940b2a119c31a",
-        "end": 30,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "reads": [
-          "Collatz/LateTargets.lean",
-          "Collatz/Shared/DistinctCorrections.md",
-          "Collatz/Taxonomy.md",
-          "Collatz/updates/CeilingTransfer.md",
-          "Collatz/updates/TwoPhase.md",
-          "Collatz/updates/linear-directed-cover.md",
-          "Collatz/updates/one-band.md",
-          "Collatz/updates/one-comparison.md",
-          "Collatz/updates/packed-return.md",
-          "Collatz/updates/simultaneous-descents.md",
-          "obstructions/LITERATURE.md",
-          "obstructions/README.md"
-        ],
-        "role": "integrate",
-        "sources": {
-          "167": {
-            "author": "GigaChadMK",
-            "commits": [
-              "54fd02929a876774131136bb456163db34cef342",
-              "9f215556fd7dbcec5bbc4f15d0c30a7d5b6b9088",
-              "35b9882d79849f5474f835617a077f95ed515f00"
-            ],
-            "complete": true,
-            "final": false,
-            "focus": {
-              "category": "Collatz dynamics / counting late targets",
-              "claims": [],
-              "depends": [
-                1
-              ],
-              "id": 2,
-              "paths": [
-                "Collatz/updates/typical-last-jumps.md",
-                "Collatz/LateTargets.lean"
-              ],
-              "summary": "With L=floor(log2 N), Y=ceil(4N^(1.012·1.001)), the number of targets in [N,2N] reachable after ≥L shortcut steps from [1,Y] is O(N^0.985); includes all periodic targets. Needs: cardinality consequence of the code ((L+1)|I|), parity-word residue lifting, entropy bound H2(0.6)<0.971, affine endpoint bound giving |I|≪N^0.9841. Cardinality step and entropy bound are paper-only."
-            },
-            "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
-            "head": "54fd02929a876774131136bb456163db34cef342",
-            "input": "4134f6ea27571405235d2792e338c42e6b92342e13852a379493369a090a76f9",
-            "key": "2bd62935a8abda0e3dc0bc3b05ba159eb07578fa59c77030cebc738414971ec0",
-            "lean": [
-              "Collatz/LateTargets.lean"
-            ],
-            "manifest": "217b2087a9171cf6d33003cf4a09cc7f0a856c5fa551053daf17463b560333da",
-            "number": 167,
-            "previous_manifests": [
-              "57e545dae498be6f85039d90c9b1bf4a705edaa2ba5a946f7d58a2937c161e16"
-            ],
-            "stage": 2
-          }
-        }
-      }
-    }
-  ]
+  "workers": []
 }
