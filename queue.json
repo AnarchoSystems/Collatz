@@ -2215,7 +2215,7 @@
       "successor": "1994806c54fb05f2d02425498c5f590ad0c0bd1de138ba8780d321d2354e2438"
     },
     "a5b880d1e792b166c037cff0c5b65e1a45b6dac2276110654d40dfcb1a8ff817": {
-      "after": 1797318771,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2227,6 +2227,17 @@
       "notified": "20d06386eb3d010dae88b4b833f34f00b5a61f0c9e48268d342f6b3dc743fbea",
       "number": 166,
       "package": {
+        "clearance": {
+          "run": "49485202968",
+          "votes": {
+            "haiku": {
+              "verdict": "SAFE"
+            },
+            "sonnet": {
+              "verdict": "SAFE"
+            }
+          }
+        },
         "plan": [
           {
             "category": "Collatz dynamics / combinatorial counting of small states",
@@ -2364,7 +2375,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797318471
+      "turn": 1797318514
     },
     "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419": {
       "after": 0,
@@ -3624,37 +3635,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "70c260e8f49f4384a13a97618ae2a53d0d76166dc31b86450548cc03ef95f015",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "a06730f9e8d24e7ef3ea2ad0a5cb8630ae306588175ffef1ea3fec586429cbef",
-    "run": "49485202968",
-    "task": {
-      "base": "73bd3a196c7e3017fffce2f0932a151dc35918d3",
-      "end": 9,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "plancheck",
-      "sources": {
-        "166": {
-          "author": "GigaChadMK",
-          "commits": [
-            "f74d9db00124b490c27f62084400a299c2083ec5",
-            "bc562334317ad3742d18c04cb415426c390513f3"
-          ],
-          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
-          "head": "f74d9db00124b490c27f62084400a299c2083ec5",
-          "input": "46ce3bac0f81a9e7e10e2f48a236592740be1508f70adf80025aa32d32fd568e",
-          "key": "a5b880d1e792b166c037cff0c5b65e1a45b6dac2276110654d40dfcb1a8ff817",
-          "lean": [],
-          "number": 166,
-          "plan": "576ddae7b1ac214a9f8f1f02e250e58b93fad1f1caa20bd5428d405d6547c491"
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -3698,10 +3679,6 @@
     },
     "54c95f4c05cc2f4228b2dadd7b7774ff99632bf9110caeca93da015b9ecede2a": {
       "after": 1797317847,
-      "n": 1
-    },
-    "70c260e8f49f4384a13a97618ae2a53d0d76166dc31b86450548cc03ef95f015": {
-      "after": 1797318771,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
