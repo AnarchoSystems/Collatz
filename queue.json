@@ -3586,7 +3586,7 @@
       "status": "accepted"
     },
     "ce819fb144fefe8972fe940e5a7b70cf1cbd4d0bf5714f3a9f50a01949743c0f": {
-      "after": 1797324362,
+      "after": 0,
       "at": 1797314406,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3598,6 +3598,17 @@
       "notified": "1f281892241fe955ebf6b1b4c664d958a11ef6ce66715addd7694ba9ada8276b",
       "number": 176,
       "package": {
+        "clearance": {
+          "run": "49499754546",
+          "votes": {
+            "haiku": {
+              "verdict": "SAFE"
+            },
+            "sonnet": {
+              "verdict": "SAFE"
+            }
+          }
+        },
         "plan": [
           {
             "category": "Collatz dynamics: finite multiplier bounds (Lean)",
@@ -3775,7 +3786,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797324062
+      "turn": 1797324117
     },
     "cff91d31f375ac522d61014f85defb481ad21259d8781e9d507a7e1c5d7f0e6e": {
       "at": 1797306352,
@@ -4794,39 +4805,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "16bcc1f74136471f96e38ad44fa841af8a4464da05923c71578bb51668602277",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "86b0b46f3f109c097b12f530ed4f7f59d60a7b4729e0679e52a2a7d1e1006bb8",
-    "run": "49499754546",
-    "task": {
-      "base": "fd1379461d63f3e784ee11d8b03df4958f83a64c",
-      "end": 18,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "plancheck",
-      "sources": {
-        "176": {
-          "author": "GigaChadMK",
-          "commits": [
-            "f4199ebeee954a944510a2ae268a9e9c58fe4c2d",
-            "ad597b858d37d3b0252714ca101a384935062b3c"
-          ],
-          "fork": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
-          "head": "f4199ebeee954a944510a2ae268a9e9c58fe4c2d",
-          "input": "e887349b768dfebe48739654b8367461c21fec63b7b085ba30cbcd2fb30c7ea0",
-          "key": "ce819fb144fefe8972fe940e5a7b70cf1cbd4d0bf5714f3a9f50a01949743c0f",
-          "lean": [
-            "Collatz/SparseCube.lean"
-          ],
-          "number": 176,
-          "plan": "33f33b5f3bcc793a681f629fce653ae50233d651a0e0dd6526d742d00a0b34af"
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -4856,10 +4835,6 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
-    "16bcc1f74136471f96e38ad44fa841af8a4464da05923c71578bb51668602277": {
-      "after": 1797324362,
-      "n": 1
-    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
