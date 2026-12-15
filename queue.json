@@ -72,12 +72,7 @@
   },
   "reconcile": 1797319033,
   "repair": null,
-  "retries": {
-    "34cfc0aae9fca96b72b9c5b431a1e03a67607d7989543046045a6081e23b6c72": {
-      "after": 1797298049,
-      "n": 1
-    }
-  },
+  "retries": {},
   "schema": 2,
   "start": "b947b84786f50d3e44b0cfa8726c3c5fb2786f64",
   "threshold": 1000,
