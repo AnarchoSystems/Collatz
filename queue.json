@@ -98,7 +98,7 @@
       "status": "accepted"
     },
     "c6a43b92d1127469e1b66e78b30496c5133c31cad3bf827e99688920a489e42f": {
-      "after": 1797303557,
+      "after": 0,
       "at": 1797303257,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -108,7 +108,16 @@
       "metadata": "967a7c44f78c162ca245646225caecd763f6b1f1a83ff89ac5859e0078858bbe",
       "number": 154,
       "policy": "fa43d58946787d32bf5ac3e328d2a5c6dba5c48da1c2509df83b94e7132589f8",
-      "status": "new"
+      "run": "49450604877",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready"
     },
     "c7860553911fced17d7431c8524cf154f6bbdc9cd5293e1ce6d0423ffaf4506d": {
       "after": 1797301817,
@@ -163,29 +172,7 @@
       "status": "accepted"
     }
   },
-  "job": {
-    "key": "9b5743b599b40b0ae6e358f3ae9b029ea7748b6c4cc70749ee28de345c9a2331",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "27f51e8e21dcce0ca948eedd0c58aca56561c3979f00fd305b27556190bc2b37",
-    "run": "49450604877",
-    "task": {
-      "base": "bdee0746ab40cbfc39101b52cffabde618717288",
-      "end": 2,
-      "policy": "fa43d58946787d32bf5ac3e328d2a5c6dba5c48da1c2509df83b94e7132589f8",
-      "role": "admit",
-      "sources": {
-        "154": {
-          "author": "GigaChadMK",
-          "head": "2671480191b1ee720970337d9aa1ee8f5c99f981",
-          "input": "d4b4e6d52570bf7e1a030ede9f0a294dcf9c8bdfdfb15f2a269a7d722b72f49d",
-          "key": "c6a43b92d1127469e1b66e78b30496c5133c31cad3bf827e99688920a489e42f"
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -214,12 +201,7 @@
   },
   "reconcile": 1797323981,
   "repair": null,
-  "retries": {
-    "9b5743b599b40b0ae6e358f3ae9b029ea7748b6c4cc70749ee28de345c9a2331": {
-      "after": 1797303557,
-      "n": 1
-    }
-  },
+  "retries": {},
   "schema": 2,
   "start": "b947b84786f50d3e44b0cfa8726c3c5fb2786f64",
   "threshold": 1000,
