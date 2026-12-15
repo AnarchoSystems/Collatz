@@ -1635,7 +1635,7 @@
       "successor": "83ba9e1547625e8ceb84e7d15a87749a99f1a5b0e6113a4324bdeb7abf01dffc"
     },
     "e6b84e7280242027079966b2e5d2f5eaa7620977838b07923bea30910fcb767f": {
-      "after": 0,
+      "after": 1797311539,
       "at": 1797306933,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2002,7 +2002,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797310218
+      "turn": 1797311239
     },
     "f399aaaa97b1a5a4dc7156ed68db5aa86ee0b0e7eebca3546e5f7e310f227581": {
       "after": 0,
@@ -2122,7 +2122,65 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea",
+    "models": [
+      "opus"
+    ],
+    "prompt": "2fe6f03233b79fea98ffbf9e58b33e328894aee5659f50aa07ac3fd24050ce0b",
+    "run": "49468378762",
+    "task": {
+      "base": "433a9d354df7493740f571c388fcf37c550c34fe",
+      "end": 6,
+      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
+      "role": "integrate",
+      "sources": {
+        "161": {
+          "author": "GigaChadMK",
+          "commits": [
+            "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11"
+          ],
+          "complete": true,
+          "final": false,
+          "focus": {
+            "category": "Collatz shortcut map: 2-adic parity coding foundations",
+            "claims": [
+              {
+                "bridge": "identify residues mod 2^n with 2-adic cylinders",
+                "canonical": "parityVector_bijective_mod_pow_two (n) : Function.Bijective (parityWord n : ZMod (2^n) → Fin n → Bool)",
+                "original": "A length-n parity word is equivalent to x mod 2^n"
+              },
+              {
+                "bridge": "",
+                "canonical": "two_pow_mul_iterate_eq (w) : 2^L * T^[L] x = 3^(ones w) * x + C w when parityWord L x = w",
+                "original": "2^L T^L x = 3^a x + C(w)"
+              },
+              {
+                "bridge": "conditional bijection between parity block Q and bits a..a+n−1 given prefix P",
+                "canonical": "digitBlock_perm_of_prefix",
+                "original": "Given P, the digit block is a permutation of the possibilities for Q by triangularity"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "T(x)=x/2 (even), (3x+1)/2 (odd) on Z and Z_2. Claims: length-n parity word ↔ x mod 2^n is a bijection (lifting by 2^j keeps j parities and flips the next); triangularity, so given the first a parities the next n parities permute the digit block; affine identity 2^L T^L x = 3^a x + C(w) for a block w of weight a. Shared base for everything else. Unproved here: that exchange differences C(w')−C(w) are nonzero."
+          },
+          "fork": "1ae98ba2c03a1242546f3451827d6a44e340c465",
+          "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
+          "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
+          "key": "e6b84e7280242027079966b2e5d2f5eaa7620977838b07923bea30910fcb767f",
+          "lean": [],
+          "manifest": "0e99f03195f1abd5d6016b44c06fdd649fa72bd938e1841b051c51146da79dbe",
+          "number": 161,
+          "previous_manifests": [],
+          "stage": 1
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -2152,6 +2210,10 @@
   "reconcile": 1797323981,
   "repair": null,
   "retries": {
+    "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
+      "after": 1797311539,
+      "n": 1
+    },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
       "n": 1
@@ -2497,6 +2559,12 @@
     ],
     [
       1797311160,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797311239,
       [
         368770366
       ]
