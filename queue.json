@@ -1746,7 +1746,7 @@
       "turn": 1797312795
     },
     "b216410778e81e690c225ec9eaa01e136189d43013680025ab5c9bb9120112f5": {
-      "after": 1797313113,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1756,7 +1756,16 @@
       "metadata": "cdfc0dbb60275087e2587922f547934a3ce735c89cf5ecdb26ca16c5910fbf6e",
       "number": 165,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new",
+      "run": "49471937147",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready",
       "turn": 1797312813
     },
     "b4a205be318ce159c855d4b35b9b42d9b7c5d1c83a4b01205b6265121e6632b0": {
@@ -2559,29 +2568,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "b558a752109ca435670947a09289bd0f672dff0423122d6c4f53b44878c67f61",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "d570e4dbd1a50e3d25ca80fb8e666580d249f3af7dcca3acf2209dcb284094a8",
-    "run": "49471937147",
-    "task": {
-      "base": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
-      "end": 6,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "admit",
-      "sources": {
-        "165": {
-          "author": "GigaChadMK",
-          "head": "290e4d435cc6ae143c8b1e92d15dd8895dbd84df",
-          "input": "8305541016fe705cd2cbb9e2d82296f6cbe0f4a26d2c3635fba02b3ed5af4a33",
-          "key": "b216410778e81e690c225ec9eaa01e136189d43013680025ab5c9bb9120112f5"
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -2617,10 +2604,6 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
-      "n": 1
-    },
-    "b558a752109ca435670947a09289bd0f672dff0423122d6c4f53b44878c67f61": {
-      "after": 1797313113,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
