@@ -5073,7 +5073,7 @@
       "turn": 1797325605
     },
     "7fe391b82719287ee83b0a377116a28b16243f2bc96b8a925f5de3229643a1d1": {
-      "after": 0,
+      "after": 1797334077,
       "at": 1797329631,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -5350,7 +5350,7 @@
       "turn": 1797324747
     },
     "873181d6a2b9259fc1daf6d4a3ef1a5397ed0624c73c4d1b174f262adcf94252": {
-      "after": 1797330837,
+      "after": 1797334377,
       "at": 1797329631,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -5479,7 +5479,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797330537
+      "turn": 1797333777
     },
     "87530513dec75973c137c7049a5e0c179ed1ca846d82da53b1bac74c828c83df": {
       "after": 1797329818,
@@ -6778,7 +6778,7 @@
       "turn": 1797333449
     },
     "9c8a63f262e3f39c6953ef7ac136043ccc4ce8344c31b6069a5bc286e9475bd2": {
-      "after": 1797330837,
+      "after": 1797334377,
       "amended": true,
       "at": 1797329631,
       "author": "GigaChadMK",
@@ -7038,7 +7038,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797330537
+      "turn": 1797333777
     },
     "9ec7529ae4fe1a75f00a4aa7ca1a151c1f9ad3013346d4be31c7a7286d42adb9": {
       "after": 1797330882,
@@ -10736,8 +10736,8 @@
       "n": 3
     },
     "892e8fad561288d9bdf681344f5ec211de5595246df5215bdb57803471e2dca2": {
-      "after": 1797330837,
-      "n": 1
+      "after": 1797334377,
+      "n": 2
     },
     "983ac8f315a16c880377c1950eeb7ee10a855ef255349ed4ac374a0be0b46da5": {
       "after": 1797330882,
@@ -10768,8 +10768,8 @@
       "n": 1
     },
     "d1d2b828ff5b4aa1f2300d46932db8a24f332e3c7987fc058547d18288570edd": {
-      "after": 1797330837,
-      "n": 1
+      "after": 1797334377,
+      "n": 2
     },
     "dd8580d3038369a022c7211a8926dd846ad75545d8d1207f68e73ae552791a64": {
       "after": 1797327488,
@@ -10789,6 +10789,10 @@
     },
     "ea921faf71359b411c13ec9b7ab0f910ec006c1e1b2cdc35f3b1d92060b7d395": {
       "after": 1797331060,
+      "n": 1
+    },
+    "eb71fe237dedd29065b447ebbc6c43a1deca4163c7b36fbab4ffe72d295161b5": {
+      "after": 1797334077,
       "n": 1
     },
     "f79e3124af35a91e00a03621ade01e2563181820bc4c4437a4cacc2d5574efd8": {
@@ -13055,6 +13059,24 @@
       [
         368770366
       ]
+    ],
+    [
+      1797333777,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797333777,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797333777,
+      [
+        368770366
+      ]
     ]
   ],
   "verify": {
@@ -13458,5 +13480,180 @@
       "verify": 1797323758
     }
   },
-  "workers": []
+  "workers": [
+    {
+      "key": "d1d2b828ff5b4aa1f2300d46932db8a24f332e3c7987fc058547d18288570edd",
+      "models": [
+        "opus"
+      ],
+      "prompt": "5a043b974bf46f3911f4f598ebf41cddef5b2f9c2f3c4d27c5eb8c76122005c5",
+      "run": "49528593444",
+      "slot": 0,
+      "started": 1797333777,
+      "task": {
+        "base": "ce8129e3a77b6b0c7afc8c7701d139f7eb1e4208",
+        "end": 31,
+        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
+        "reads": [
+          "Collatz/Taxonomy.md",
+          "Collatz/updates/CeilingTransfer.md",
+          "Collatz/updates/linear-directed-cover.md",
+          "Collatz/updates/one-comparison.md",
+          "Collatz/updates/permanent-words.md",
+          "Collatz/updates/simultaneous-descents.md",
+          "Collatz/updates/unequal-islands.md",
+          "obstructions/LITERATURE.md",
+          "obstructions/README.md"
+        ],
+        "role": "integrate",
+        "sources": {
+          "171": {
+            "author": "GigaChadMK",
+            "commits": [
+              "60c636860c15280b29cb911d3c399af4d7921916",
+              "92772bf8ae7873342e543f3c9c1609b07aca8029"
+            ],
+            "complete": true,
+            "final": false,
+            "focus": {
+              "category": "Collatz shortcut map / finite adaptive coding mass identity",
+              "claims": [
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.AdaptiveDigits.flip",
+                  "original": "Collatz.AdaptiveDigits.flip"
+                },
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.AdaptiveDigits.siblings",
+                  "original": "Collatz.AdaptiveDigits.siblings"
+                },
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.AdaptiveDigits.mass",
+                  "original": "Collatz.AdaptiveDigits.mass"
+                }
+              ],
+              "depends": [],
+              "id": 1,
+              "paths": [
+                "Collatz/AdaptiveDigits.lean"
+              ],
+              "summary": "Model B with prefix-dependent choice useParity and Nat weights summing to B per prefix. flip: adding 2^k flips the chosen symbol at step k (uses Collatz.Core affine/run/odds). siblings: score(k+1) r + score(k+1)(2^k+r) = score k r * B for r<2^k. Private helper pairs sums the sibling identity over lists. mass: sum of score k over range 2^k = B^k. Claimed to pass locally with standard axioms; needs a build and axiom check."
+            },
+            "fork": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
+            "head": "60c636860c15280b29cb911d3c399af4d7921916",
+            "input": "4a989a8c49f97637b9c5012942192c1c290958c3202a920637b22243486941d8",
+            "key": "873181d6a2b9259fc1daf6d4a3ef1a5397ed0624c73c4d1b174f262adcf94252",
+            "lean": [
+              "Collatz/AdaptiveDigits.lean"
+            ],
+            "manifest": "1cb57bc4d2c74079f1adfe1318baa21e4d7ebc8834d6ac28585016ecb55cb6b4",
+            "number": 171,
+            "previous_manifests": [],
+            "stage": 1
+          }
+        }
+      }
+    },
+    {
+      "key": "892e8fad561288d9bdf681344f5ec211de5595246df5215bdb57803471e2dca2",
+      "models": [
+        "opus"
+      ],
+      "prompt": "a5ce0c04be7602a4aa952b1d6195373b5b1f4b6efee0eeefa4bdf91bcceacebc",
+      "run": "49528593444",
+      "slot": 1,
+      "started": 1797333777,
+      "task": {
+        "base": "ce8129e3a77b6b0c7afc8c7701d139f7eb1e4208",
+        "end": 31,
+        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
+        "reads": [
+          "Collatz/Taxonomy.md",
+          "Collatz/updates/CeilingTransfer.md",
+          "Collatz/updates/linear-directed-cover.md",
+          "Collatz/updates/one-comparison.md",
+          "Collatz/updates/packed-return.md",
+          "Collatz/updates/permanent-words.md",
+          "Collatz/updates/simultaneous-descents.md",
+          "Collatz/updates/terminal-excess.md",
+          "obstructions/LITERATURE.md",
+          "obstructions/README.md"
+        ],
+        "role": "integrate",
+        "sources": {
+          "168": {
+            "author": "GigaChadMK",
+            "commits": [
+              "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+              "f93de758be2c1eb6a2f41a6a137ab83fff3fd96d"
+            ],
+            "complete": true,
+            "final": false,
+            "focus": {
+              "category": "Collatz inverse words / integrality criterion",
+              "claims": [],
+              "depends": [],
+              "id": 4,
+              "paths": [
+                "Collatz/updates/terminal-excess.md"
+              ],
+              "summary": "Sets y=(2^E−1)/3 with E=1+3^b and undoes b gaps one, then a+1 positions with gap two at j0=0 and j_i=a+1−r_i. In the coordinate X=z+1, final integrality is claimed to be equivalent to 2X_b ≡ 1+D mod 3^(a+1), with D=Σ3^(j_i)/2^(j_i+i). Also claims that final integrality suffices and that predecessors stay odd and ≥3. Obligation: verify the unrolled closed form 2^(a+k+2)/3^(a+1)·(X_b−(1+D)/2)."
+            },
+            "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+            "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+            "input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
+            "key": "9c8a63f262e3f39c6953ef7ac136043ccc4ce8344c31b6069a5bc286e9475bd2",
+            "lean": [
+              "Collatz/TerminalPower.lean"
+            ],
+            "manifest": "155acb6ec8b95c804f575493a3e77597fde2f3ac36b34ac3d349f3d1df0af56f",
+            "number": 168,
+            "previous_manifests": [
+              "b4ed5713d36c2cb6a149ecd79a1e37fa69328d0def31bc70a4330031a6c72bf3",
+              "991d4e90533c677ae9babaeade7fd5ce9625c724172af638389cfb48e7d932af",
+              "a9e62f1bf2c9e43c997d4ec88c3082957b7a65c812b608badf88b16db95f7a4a"
+            ],
+            "stage": 4
+          }
+        }
+      }
+    },
+    {
+      "key": "eb71fe237dedd29065b447ebbc6c43a1deca4163c7b36fbab4ffe72d295161b5",
+      "models": [
+        "haiku",
+        "sonnet"
+      ],
+      "prompt": "ea083126dc40dbfcd326ed5e2f173444607a8ec3620ae10cea63554bf7a373f1",
+      "run": "49528593444",
+      "slot": 2,
+      "started": 1797333777,
+      "task": {
+        "base": "ce8129e3a77b6b0c7afc8c7701d139f7eb1e4208",
+        "end": 31,
+        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
+        "role": "plancheck",
+        "sources": {
+          "190": {
+            "author": "GigaChadMK",
+            "commits": [
+              "64eb9cb8761cb5af74e1fa3f2c6c554f84a40dc2",
+              "e1a64c8ae5121b51f610e0daee16bc606859d590"
+            ],
+            "fork": "c41896c2c460d8be89ffad877334a032bc2f3b42",
+            "head": "64eb9cb8761cb5af74e1fa3f2c6c554f84a40dc2",
+            "input": "b9852f2622abc948cd4996916bd4c586fafddc41fc7f3268573dc6defd9a9166",
+            "key": "7fe391b82719287ee83b0a377116a28b16243f2bc96b8a925f5de3229643a1d1",
+            "lean": [
+              "Collatz/ReturnProjection.lean"
+            ],
+            "number": 190,
+            "plan": "f93ddea078aec5febe2224e24376fd701a69be1b43c7268c23ddcf87b719f8e7"
+          }
+        }
+      }
+    }
+  ]
 }
