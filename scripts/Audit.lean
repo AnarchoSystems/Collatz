@@ -2,6 +2,7 @@ import Collatz.polymaps.OddConjugacy
 import Collatz.polymaps.RunEntry
 import Collatz.polymaps.UniformParity
 import Collatz.polymaps.PeriodicLift
+import Collatz.PrimitiveProbes
 import Collatz.PrimeAssignment
 import Collatz.TurnHits
 import Collatz.SmallHits
@@ -769,3 +770,8 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.PrimeAssignment.row_dvd
 #print axioms Collatz.PrimeAssignment.aggregate
 #print axioms Collatz.PrimeAssignment.cylinder
+#print axioms Collatz.PrimitiveProbes.residue
+#print axioms Collatz.PrimitiveProbes.primitive
+#print axioms Collatz.PrimitiveProbes.distinct
+#print axioms Collatz.PrimitiveProbes.extract
+#print axioms Collatz.PrimitiveProbes.loss
