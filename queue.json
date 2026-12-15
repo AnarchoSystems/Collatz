@@ -4303,14 +4303,26 @@
       "turn": 1797311008
     },
     "930a3de3921e08b690ef6acf1db29fdbad1283e5d87449db270250cdba03cfee": {
+      "after": 1797328498,
       "at": 1797327716,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
       "head": "bdc6b36c237a6ad00f8afbd193efaf2b7549e1ba",
+      "input": "299629182fb077f0ca4e24e984bd3ad4aff18af398a0c6a79f4330c3a0a56eda",
       "metadata": "6d9f911efd375335bdad65c6f609f86c200978ecaf443539fbd098400562cef7",
       "number": 179,
+      "package": {
+        "results": [],
+        "units": [
+          "a0c7b1d43284e45743936a6870e5e0a9a8d9b378b34d58f7fe48a1eecc854ed2",
+          "3c1732b3d1c3f1f60225c5892f4912b79b7b4f765493d7b09a02c41e52cf6fbc"
+        ],
+        "votes": []
+      },
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-      "status": "new"
+      "status": "new",
+      "turn": 1797328198
     },
     "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b": {
       "after": 1797326390,
@@ -4652,24 +4664,32 @@
       "successor": "1994806c54fb05f2d02425498c5f590ad0c0bd1de138ba8780d321d2354e2438"
     },
     "a0eb984a1860ce189a31988f49dd2f5d8547b95f282368e2016a8b129287bd69": {
+      "after": 1797328498,
       "at": 1797327716,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "a11c472ed6c97c15a7c71cfb266aee581b91ba4d",
       "head": "d5df4c3d917cb6c5c54e9349adcba1869b35c1f0",
+      "input": "637a9fa4fe5f11a69e6f731d74c2d8f50c99700113babaca66f932614efd5c80",
       "metadata": "399fb6d436707aaabbd41983060184b85738dcf45f08a6fabe15f88028721a8a",
       "number": 194,
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-      "status": "new"
+      "status": "new",
+      "turn": 1797328198
     },
     "a15cb4bef35e89bfcdf92fb9c58aef6bf1cc48f4c926b6d5422de0e20d16c214": {
+      "after": 1797328498,
       "at": 1797327716,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "ed8f8989f3ed93653f53216947e10794dc4aa54c",
       "head": "7d82d1e5806b3502809dca291ccef2642eb06e60",
+      "input": "f0786d911ba8ee5f0e01ae861da439faff0155fbf59068d240e7f8d4c1cfa866",
       "metadata": "5ba0117d027528290b3e61e2b0c46a9b1ae710e3657a43751b80582be3919e43",
       "number": 195,
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-      "status": "new"
+      "status": "new",
+      "turn": 1797328198
     },
     "a2d14206a3919bcd76b84423898402ed602dfa133ee57b213abfb6766a5b35cb": {
       "after": 1797326754,
@@ -4930,14 +4950,26 @@
       "turn": 1797326693
     },
     "a6e94bce96fac2115847eda6a7f15d802af99b9380197a9ad6f7bcec32aa7249": {
+      "after": 1797328498,
       "at": 1797327716,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
       "head": "f4199ebeee954a944510a2ae268a9e9c58fe4c2d",
+      "input": "e887349b768dfebe48739654b8367461c21fec63b7b085ba30cbcd2fb30c7ea0",
       "metadata": "518b58d0af2b3215065016781bcf20aace5ac7ab7406af1c8568cc2f57662a2e",
       "number": 176,
+      "package": {
+        "results": [],
+        "units": [
+          "9732d77cbdb171cf8a2e54720b84443466dda4b38e57e54cb98b65b37926bfcb",
+          "ccb793804f600ea6cc7bcc92a241be8aecb4b9feee51b4b450b95e507061f232"
+        ],
+        "votes": []
+      },
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-      "status": "new"
+      "status": "new",
+      "turn": 1797328198
     },
     "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419": {
       "after": 1797327488,
@@ -7035,6 +7067,10 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
+    "0a664c575719aa81fb72cc61a3e96659edfb0e318d1900d864c09933f44b112e": {
+      "after": 1797328498,
+      "n": 1
+    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
@@ -7047,9 +7083,21 @@
       "after": 1797306087,
       "n": 2
     },
+    "d3bb1172b832fb54c159a81345c27525472f9ea5f67cc27c968f936292bef469": {
+      "after": 1797328498,
+      "n": 1
+    },
     "dd8580d3038369a022c7211a8926dd846ad75545d8d1207f68e73ae552791a64": {
       "after": 1797327488,
       "n": 2
+    },
+    "e2e3a7766ba9fbedc4285b4c68a526dfcf8322267a3f8f22d924e34a3841a674": {
+      "after": 1797328498,
+      "n": 1
+    },
+    "e2f4e0f924a26dea2a78dbdc8570817a74fee38b863c9184a080faa9094652da": {
+      "after": 1797328498,
+      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
@@ -8265,6 +8313,30 @@
       [
         368770366
       ]
+    ],
+    [
+      1797328198,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797328198,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797328198,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797328198,
+      [
+        368770366
+      ]
     ]
   ],
   "verify": {
@@ -8600,5 +8672,104 @@
       "verify": 1797323758
     }
   },
-  "wave": []
+  "wave": [
+    {
+      "key": "0a664c575719aa81fb72cc61a3e96659edfb0e318d1900d864c09933f44b112e",
+      "models": [
+        "haiku",
+        "sonnet"
+      ],
+      "prompt": "82250974d973afc6386b6ff2202c111c0701206b99b7d29f9fc7acbcc486b92f",
+      "run": "49511859724",
+      "slot": 0,
+      "task": {
+        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
+        "end": 25,
+        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+        "role": "admit",
+        "sources": {
+          "179": {
+            "author": "GigaChadMK",
+            "head": "bdc6b36c237a6ad00f8afbd193efaf2b7549e1ba",
+            "input": "299629182fb077f0ca4e24e984bd3ad4aff18af398a0c6a79f4330c3a0a56eda",
+            "key": "930a3de3921e08b690ef6acf1db29fdbad1283e5d87449db270250cdba03cfee",
+            "part": 0
+          }
+        }
+      }
+    },
+    {
+      "key": "e2e3a7766ba9fbedc4285b4c68a526dfcf8322267a3f8f22d924e34a3841a674",
+      "models": [
+        "haiku",
+        "sonnet"
+      ],
+      "prompt": "d39df5575667a60508ef6217c516990fc6408d5324b294aa0c3146483fe44b46",
+      "run": "49511859724",
+      "slot": 1,
+      "task": {
+        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
+        "end": 25,
+        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+        "role": "admit",
+        "sources": {
+          "194": {
+            "author": "GigaChadMK",
+            "head": "d5df4c3d917cb6c5c54e9349adcba1869b35c1f0",
+            "input": "637a9fa4fe5f11a69e6f731d74c2d8f50c99700113babaca66f932614efd5c80",
+            "key": "a0eb984a1860ce189a31988f49dd2f5d8547b95f282368e2016a8b129287bd69"
+          }
+        }
+      }
+    },
+    {
+      "key": "e2f4e0f924a26dea2a78dbdc8570817a74fee38b863c9184a080faa9094652da",
+      "models": [
+        "haiku",
+        "sonnet"
+      ],
+      "prompt": "0775e09458058418cdf20999bab345fbfa32bb26d1c13eaef2a1006b21fbce25",
+      "run": "49511859724",
+      "slot": 2,
+      "task": {
+        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
+        "end": 25,
+        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+        "role": "admit",
+        "sources": {
+          "195": {
+            "author": "GigaChadMK",
+            "head": "7d82d1e5806b3502809dca291ccef2642eb06e60",
+            "input": "f0786d911ba8ee5f0e01ae861da439faff0155fbf59068d240e7f8d4c1cfa866",
+            "key": "a15cb4bef35e89bfcdf92fb9c58aef6bf1cc48f4c926b6d5422de0e20d16c214"
+          }
+        }
+      }
+    },
+    {
+      "key": "d3bb1172b832fb54c159a81345c27525472f9ea5f67cc27c968f936292bef469",
+      "models": [
+        "haiku",
+        "sonnet"
+      ],
+      "prompt": "f9fd35f129e7f90b2aba253f32fa1b133e3febece59901186db42bf6cf61712b",
+      "run": "49511859724",
+      "slot": 3,
+      "task": {
+        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
+        "end": 25,
+        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+        "role": "admit",
+        "sources": {
+          "176": {
+            "author": "GigaChadMK",
+            "head": "f4199ebeee954a944510a2ae268a9e9c58fe4c2d",
+            "input": "e887349b768dfebe48739654b8367461c21fec63b7b085ba30cbcd2fb30c7ea0",
+            "key": "a6e94bce96fac2115847eda6a7f15d802af99b9380197a9ad6f7bcec32aa7249",
+            "part": 0
+          }
+        }
+      }
+    }
+  ]
 }
