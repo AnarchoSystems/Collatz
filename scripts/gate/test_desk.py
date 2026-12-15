@@ -569,3 +569,11 @@ class PackageTest(unittest.TestCase):
         self.finish(dict(SAFE,sonnet={"verdict":"UNCERTAIN"}))
         desk.continue_packages(self.h,self.s,NOW+3700)
         self.assertEqual(len(self.h.dispatch),25)
+
+    def test_inventory_prose_is_not_a_lean_mapping(self):
+        row=dict(paths=["Collatz/Proof.lean"],claims=[
+            dict(original="Collatz.Example.result (n : Nat) : n = n"),
+            dict(original="note: the three sets cover Nat")])
+        self.assertEqual(desk.packages.planned_names(row),{"Collatz.Example.result"})
+        row["paths"]=["Collatz/Proof.md"]
+        self.assertFalse(desk.packages.planned_names(row))

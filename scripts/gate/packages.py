@@ -1,5 +1,6 @@
 """Plan screened packages and checkpoint one coherent result per publication."""
 import json
+import re
 import admission as gate
 from admission import require, digest, dump, LIMIT
 import editor
@@ -14,6 +15,9 @@ paths relevant to this result (at most 40, together below 120000 bytes). Use sum
 for the precise objective, assumptions and unresolved obligations (max 500 chars),
 category for subject (80 chars), status for mathematical kind, claims for anticipated
 Lean theorem mappings (original, canonical, bridge, empty bridge for identical claims).
+Use claims=[] for all informal results. For submitted Lean, use only fully qualified
+declaration names in claims. No signatures, prose, applications or imported theorems.
+Group tightly related lemmas, aiming for 2 to 6 coherent stages for a typical package.
 Use outcome="pending". Encode dependency indices as a JSON array in the omitted
 STRING, e.g. "[]" or "[1,2]" using earlier 1-based rows. No decisions on merit yet.
 Keep the plan below 30000 bytes. JSON evidence follows.
@@ -122,3 +126,15 @@ def records(state):
         yield from item.get("package",{}).get("results",[])
         if "obligation" in item:
             yield item
+
+def planned_names(row):
+    # Prose is a planning hint only. Actual mappings are validated by the
+    # editor and compared with the submitted kernel export independently.
+    if not any(path.endswith(".lean") for path in row["paths"]):
+        return set()
+    names=set()
+    for claim in row["claims"]:
+        name=claim["original"].split(maxsplit=1)
+        if name and re.fullmatch(r"[a-zA-Z_α-ωΑ-Ω][\w'.₀-₉]*",name[0]) and "." in name[0]:
+            names.add(name[0])
+    return names

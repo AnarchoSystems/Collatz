@@ -542,7 +542,7 @@ def finish(store,s,repo,outputs,now):
             if "stage" in src:
                 pkg=s["items"][src["key"]]["package"]
                 prior={c["original"] for r in pkg["results"] for c in r["decision"]["claims"]}
-                expected={c["original"] for c in src["focus"]["claims"]}
+                expected=packages.planned_names(src["focus"])
                 if d["outcome"]=="accepted":
                     gate.require(expected<={c["original"] for c in d["claims"]},"missing planned claims")
                 gate.require(not prior.intersection(c["original"] for c in d["claims"]),"duplicate claim")
