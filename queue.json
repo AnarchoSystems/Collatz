@@ -727,7 +727,7 @@
       "turn": 1797311214
     },
     "0cd86d7d6b948ebbf8e3662434bab680b67e0358b89958d11676f345b420049d": {
-      "after": 0,
+      "after": 1797330568,
       "amended": true,
       "at": 1797329631,
       "author": "GigaChadMK",
@@ -944,7 +944,7 @@
       "turn": 1797330268
     },
     "0e6b2b21a198f03c5284c974e950f10a250bdca814f6e4b1b822edb6e74dd23e": {
-      "after": 0,
+      "after": 1797330568,
       "amended": true,
       "at": 1797329631,
       "author": "GigaChadMK",
@@ -1205,7 +1205,7 @@
       "turn": 1797329718
     },
     "1395e03e8ecb9899520e5b13110dfae4bb8b4db4ea63bd6b446dd5e6e347a866": {
-      "after": 0,
+      "after": 1797330568,
       "at": 1797329631,
       "author": "AnarchoSystems",
       "author_id": 60389666,
@@ -2846,7 +2846,7 @@
       "turn": 1797329020
     },
     "35da7dad7619c83c9c1df2428bda3bc48c7b1758173cc0703f39d672b57b6f75": {
-      "after": 0,
+      "after": 1797330568,
       "at": 1797329631,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3488,6 +3488,7 @@
       "turn": 1797328963
     },
     "46997bc6d6fd0696281c58091baa74dcf1cb1802e2e78ab58b9a7f6d68abc749": {
+      "after": 1797330568,
       "at": 1797330197,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3497,7 +3498,8 @@
       "metadata": "31b3a60c1d35b83d6094f188881cffa33300ac3c74453be512ca4f367a9a1b07",
       "number": 204,
       "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-      "status": "new"
+      "status": "new",
+      "turn": 1797330268
     },
     "49145a804d3879a6e6ff3de9fb076f80aedb4f8dce317f4f40a6a372bba643c3": {
       "after": 0,
@@ -5217,7 +5219,7 @@
       "turn": 1797324747
     },
     "873181d6a2b9259fc1daf6d4a3ef1a5397ed0624c73c4d1b174f262adcf94252": {
-      "after": 0,
+      "after": 1797330568,
       "at": 1797329631,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -5270,7 +5272,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797330158
+      "turn": 1797330268
     },
     "87530513dec75973c137c7049a5e0c179ed1ca846d82da53b1bac74c828c83df": {
       "after": 1797329818,
@@ -10061,6 +10063,10 @@
       "after": 1797330526,
       "n": 1
     },
+    "247e5acf353168aadf0b937a7181a856783e3860bc40cd794ba30d2d81a2cb84": {
+      "after": 1797330568,
+      "n": 1
+    },
     "2d1eda4c1411de125b54c44f83fa94ddffe8db6b4cc7d13c3c38a14b433235b9": {
       "after": 1797330526,
       "n": 1
@@ -10085,12 +10091,20 @@
       "after": 1797329818,
       "n": 1
     },
+    "6244f4c26d6d19540cbd65de81f2e18a679c467fab008045e57a4a368785f179": {
+      "after": 1797330568,
+      "n": 1
+    },
     "6ec9d8b2564590947972d6538bfde81bda1502e007afd909cc8cba54fcd6facf": {
       "after": 1797330526,
       "n": 1
     },
     "9d159ded3533729de018112f704312493055835d53ac7473bb7be05f4c1812e7": {
       "after": 1797330526,
+      "n": 1
+    },
+    "9f9965c1de2becf136bcfde028edc1969f10b387ff22a747e1b7a8603b00b782": {
+      "after": 1797330568,
       "n": 1
     },
     "a2929eb20bda2769ab09d41a378408c15d80e27482e681b998595573ef21d737": {
@@ -10100,6 +10114,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "baefc92837a1153c6ba3a496d648186cb62a784092856450fdccbf7ea9b88e8f": {
+      "after": 1797330568,
+      "n": 1
     },
     "c322b81ddee1f19eac442ee6366a8c25e298e1828684b83d8220be922c5e3f1c": {
       "after": 1797330526,
@@ -10125,8 +10143,16 @@
       "after": 1797330299,
       "n": 1
     },
+    "e5f023fd21cfe7bebb991497678c7f6c5a57efd97216d18647c121103e670dd8": {
+      "after": 1797330568,
+      "n": 1
+    },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
+      "n": 1
+    },
+    "f79e3124af35a91e00a03621ade01e2563181820bc4c4437a4cacc2d5574efd8": {
+      "after": 1797330568,
       "n": 1
     },
     "fd5bce24f780d70c9e4524597599d75b7d7e6b8b4a5c39be3257c3e9643ea3ac": {
@@ -12045,6 +12071,42 @@
       [
         368770366
       ]
+    ],
+    [
+      1797330268,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797330268,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797330268,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797330268,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797330268,
+      [
+        60389666
+      ]
+    ],
+    [
+      1797330268,
+      [
+        368770366
+      ]
     ]
   ],
   "verify": {
@@ -12833,6 +12895,266 @@
               "b316fe054577818f2a1bb99a1e607c26255b7af5deafaaf2d8a838df69de9442"
             ],
             "stage": 2
+          }
+        }
+      }
+    },
+    {
+      "key": "6244f4c26d6d19540cbd65de81f2e18a679c467fab008045e57a4a368785f179",
+      "models": [
+        "opus"
+      ],
+      "prompt": "f92609412f0255438287b448d592f539639b5094541602ff66b289b17b9dc85c",
+      "run": "49518099553",
+      "slot": 0,
+      "started": 1797330268,
+      "task": {
+        "base": "4bf92b6bbe7b2201d51623f865cdfcc16c803442",
+        "end": 28,
+        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
+        "role": "inventory",
+        "sources": {
+          "171": {
+            "author": "GigaChadMK",
+            "commits": [
+              "60c636860c15280b29cb911d3c399af4d7921916",
+              "92772bf8ae7873342e543f3c9c1609b07aca8029"
+            ],
+            "fork": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
+            "head": "60c636860c15280b29cb911d3c399af4d7921916",
+            "input": "4a989a8c49f97637b9c5012942192c1c290958c3202a920637b22243486941d8",
+            "key": "873181d6a2b9259fc1daf6d4a3ef1a5397ed0624c73c4d1b174f262adcf94252",
+            "lean": [
+              "Collatz/AdaptiveDigits.lean"
+            ],
+            "number": 171,
+            "sizes": {
+              "Collatz/AdaptiveDigits.lean": 2399,
+              "Collatz/updates/adaptive-digits.md": 8418
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "9f9965c1de2becf136bcfde028edc1969f10b387ff22a747e1b7a8603b00b782",
+      "models": [
+        "haiku",
+        "sonnet"
+      ],
+      "prompt": "5bfeebe0eb14b97a721e0d5aaf719e471dbd240990b943230bb13a1b7506ab4f",
+      "run": "49518099553",
+      "slot": 1,
+      "started": 1797330268,
+      "task": {
+        "base": "4bf92b6bbe7b2201d51623f865cdfcc16c803442",
+        "end": 28,
+        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
+        "role": "admit",
+        "sources": {
+          "204": {
+            "author": "GigaChadMK",
+            "head": "b19be60b999bb3ae69f3261b4e878b007e762e16",
+            "input": "be0e901d1b3ecf7e634a348f66183cced2b1ebb990daad4dd2808c013c5cf568",
+            "key": "46997bc6d6fd0696281c58091baa74dcf1cb1802e2e78ab58b9a7f6d68abc749"
+          }
+        }
+      }
+    },
+    {
+      "key": "e5f023fd21cfe7bebb991497678c7f6c5a57efd97216d18647c121103e670dd8",
+      "models": [
+        "opus"
+      ],
+      "prompt": "44570f3c4e35f1e5875861de4a35261ada7afb6bba9ac5eadeec3668fa45eaaf",
+      "run": "49518099553",
+      "slot": 2,
+      "started": 1797330268,
+      "task": {
+        "base": "4bf92b6bbe7b2201d51623f865cdfcc16c803442",
+        "end": 28,
+        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
+        "reads": [
+          "Collatz/Taxonomy.md",
+          "Collatz/updates/CeilingTransfer.md",
+          "Collatz/updates/ClockedDecision.md",
+          "Collatz/updates/DriftFreeTiles.md",
+          "Collatz/updates/fast-join.md",
+          "Collatz/updates/logarithmic-digits.md",
+          "obstructions/LITERATURE.md",
+          "obstructions/README.md"
+        ],
+        "role": "integrate",
+        "sources": {
+          "166": {
+            "author": "GigaChadMK",
+            "commits": [
+              "f74d9db00124b490c27f62084400a299c2083ec5",
+              "bc562334317ad3742d18c04cb415426c390513f3"
+            ],
+            "complete": true,
+            "final": false,
+            "focus": {
+              "category": "Collatz dynamics / binary run deficit",
+              "claims": [],
+              "depends": [
+                2,
+                3
+              ],
+              "id": 4,
+              "paths": [
+                "Collatz/updates/logarithmic-digits.md"
+              ],
+              "summary": "For b=±1 with B_0=O(N) or on a primitive lap: 2A/3 − R ≥ (c/6−o(1)) N log₂N. Uses low-part inequality 2L_i+L_(i+1) ≤ 2d_i+O(1) via surrogate odd integer and paper 284 Thm 1 (imported, unverified here), plus leading-window runs (1/2+o(1))l. Obligations: surrogate run-count difference ≤1, d_(i+1) ≤ max(0,d_i+2−v_i), endpoint and joining costs."
+            },
+            "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+            "head": "f74d9db00124b490c27f62084400a299c2083ec5",
+            "input": "46ce3bac0f81a9e7e10e2f48a236592740be1508f70adf80025aa32d32fd568e",
+            "key": "0cd86d7d6b948ebbf8e3662434bab680b67e0358b89958d11676f345b420049d",
+            "lean": [],
+            "manifest": "9469976333b413d7a010d2ace227225d722ef7f9872f29e8839634dd64b55ed3",
+            "number": 166,
+            "previous_manifests": [],
+            "stage": 4
+          }
+        }
+      }
+    },
+    {
+      "key": "f79e3124af35a91e00a03621ade01e2563181820bc4c4437a4cacc2d5574efd8",
+      "models": [
+        "opus"
+      ],
+      "prompt": "b396bdb3baab96522fa8e7ff07539e8c08107d6effcc28c38e64481586178f7d",
+      "run": "49518099553",
+      "slot": 3,
+      "started": 1797330268,
+      "task": {
+        "base": "4bf92b6bbe7b2201d51623f865cdfcc16c803442",
+        "end": 28,
+        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
+        "reads": [
+          "Collatz/PrimeReturns.lean",
+          "Collatz/Shared/CofinalCover.lean",
+          "Collatz/Shared/SUnitSeparation.md",
+          "Collatz/Taxonomy.md",
+          "Collatz/updates/fast-join.md",
+          "Collatz/updates/one-band.md",
+          "Collatz/updates/packed-return.md",
+          "obstructions/LITERATURE.md",
+          "obstructions/README.md"
+        ],
+        "role": "integrate",
+        "sources": {
+          "156": {
+            "author": "GigaChadMK",
+            "commits": [
+              "1802d9d45350ba725a50d20e7a0f45c4b167b47b"
+            ],
+            "complete": true,
+            "final": false,
+            "focus": {
+              "category": "Collatz dynamics: prime-return deadlines for escaping orbits",
+              "claims": [
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.TurnHits.escape_fixed_prime_deadlines",
+                  "original": "Collatz.TurnHits.escape_fixed_prime_deadlines"
+                }
+              ],
+              "depends": [
+                1
+              ],
+              "id": 2,
+              "paths": [
+                "Collatz/CofinalReturns.lean",
+                "Collatz/Shared/CofinalCover.lean"
+              ],
+              "summary": "Objective: for Escapes x there is a fixed p in {5,7,11} such that for every m some k ≥ m has k < primeVisits x p (7^k*(5*log2 x+74)). Assumes Escapes x, plus the prime-return lemma Collatz.TurnHits.escape_prime_returns from Collatz/PrimeReturns.lean, which is not in this diff. Unresolved: compilation; that the external lemma's signature matches (implicit k, t, hypothesis t ≤ D(k)); the rcases rfl substitution; and the decide proofs of the disjunctions."
+            },
+            "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
+            "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
+            "input": "5f6425c5418df17da6d31a93b33979a44e93bf06ba25d300b2359905cb1d5314",
+            "key": "0e6b2b21a198f03c5284c974e950f10a250bdca814f6e4b1b822edb6e74dd23e",
+            "lean": [
+              "Collatz/CofinalReturns.lean",
+              "Collatz/Shared/CofinalCover.lean"
+            ],
+            "manifest": "dfa9f5fffa4c92dd192b5764b9495498f4e9eac62e13e22548b273d385bb247b",
+            "number": 156,
+            "previous_manifests": [
+              "9731f2f8aaa993f2b5f0fd08c70ee943a9888618efbca5a1ce2e56126d8e99d9"
+            ],
+            "stage": 2
+          }
+        }
+      }
+    },
+    {
+      "key": "baefc92837a1153c6ba3a496d648186cb62a784092856450fdccbf7ea9b88e8f",
+      "models": [
+        "haiku",
+        "sonnet"
+      ],
+      "prompt": "99a2ac7203b686ad61b8218c61d89264754f11885b82830f949f5f27ea566676",
+      "run": "49518099553",
+      "slot": 4,
+      "started": 1797330268,
+      "task": {
+        "base": "4bf92b6bbe7b2201d51623f865cdfcc16c803442",
+        "end": 28,
+        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
+        "role": "plancheck",
+        "sources": {
+          "198": {
+            "author": "AnarchoSystems",
+            "commits": [
+              "7ed181ce4433223383cd8b33f5844bddd051f587"
+            ],
+            "fork": "ed8f8989f3ed93653f53216947e10794dc4aa54c",
+            "head": "7ed181ce4433223383cd8b33f5844bddd051f587",
+            "input": "7bcbf06aba59704eda3bcbd86fc57563fcecfa38568b66837169d0b9a82d2190",
+            "key": "1395e03e8ecb9899520e5b13110dfae4bb8b4db4ea63bd6b446dd5e6e347a866",
+            "lean": [
+              "Collatz/SieveGrowth.lean"
+            ],
+            "number": 198,
+            "plan": "8f849994f724745477e4205035d2df072c7f2789694988b82e4f59e4bacc9654"
+          }
+        }
+      }
+    },
+    {
+      "key": "247e5acf353168aadf0b937a7181a856783e3860bc40cd794ba30d2d81a2cb84",
+      "models": [
+        "haiku",
+        "sonnet"
+      ],
+      "prompt": "aeea6c9e6264d8a7f5eca1b15820711c0863ced1dea3098f795e05f7643189c8",
+      "run": "49518099553",
+      "slot": 5,
+      "started": 1797330268,
+      "task": {
+        "base": "4bf92b6bbe7b2201d51623f865cdfcc16c803442",
+        "end": 28,
+        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
+        "role": "plancheck",
+        "sources": {
+          "192": {
+            "author": "GigaChadMK",
+            "commits": [
+              "f1ca3ecd55707083fac4c9c4ecfc9a90786f5bd5",
+              "a1bf8d33de0ca37b4705875a45be3b8a63ab62bf"
+            ],
+            "fork": "2f9d234b8baef6decc5e776250eaa22291097696",
+            "head": "f1ca3ecd55707083fac4c9c4ecfc9a90786f5bd5",
+            "input": "3579b5020fffe81e04b60ac2c160f003a28ed8c64c09392eb5e06d1011d6c508",
+            "key": "35da7dad7619c83c9c1df2428bda3bc48c7b1758173cc0703f39d672b57b6f75",
+            "lean": [
+              "Collatz/CoinSplice.lean"
+            ],
+            "number": 192,
+            "plan": "32d096c1c45812e01425d1e6c7816b274ebd30e8829b93710d4157f6da847f7f"
           }
         }
       }
