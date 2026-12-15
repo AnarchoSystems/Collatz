@@ -453,6 +453,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
+      "comment": 7726142903,
       "commit": "73bd3a196c7e3017fffce2f0932a151dc35918d3",
       "decision": {
         "category": "transcendence of the inverse parity series",
@@ -472,6 +473,7 @@
       "head": "09ecca222d8b452d2ab2a7aa8365fd57dd98a803",
       "input": "d5a9a6df008241e064733afe3c577b8978b59d7b28ade7db85d1940dc810d9b4",
       "metadata": "f6cd807014fb72f45e86755cca3c5f16c3a29ac4a71e8afd6f1b38c8b9e60941",
+      "notified": "7f946d669f8f14b35bb45b95fc855ae78e79b1e349451fa1fdbba7801b7f1da3",
       "number": 174,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "run": "49476472866",
