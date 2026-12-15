@@ -2,6 +2,7 @@ import Collatz.polymaps.OddConjugacy
 import Collatz.polymaps.RunEntry
 import Collatz.polymaps.UniformParity
 import Collatz.polymaps.PeriodicLift
+import Collatz.PrimeAssignment
 import Collatz.TurnHits
 import Collatz.SmallHits
 import Collatz.ForcedOverlap
@@ -765,3 +766,6 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.TurnHits.cycle
 #print axioms Collatz.TurnHits.escape
 #print axioms Collatz.TurnHits.leaves
+#print axioms Collatz.PrimeAssignment.row_dvd
+#print axioms Collatz.PrimeAssignment.aggregate
+#print axioms Collatz.PrimeAssignment.cylinder
