@@ -431,6 +431,17 @@
       ],
       "sha": "72e7d90ba4223e12ee500b382d9bd171d76b75e7"
     },
+    "48a5840ef3638ba20e7707dd340e3bad8c6601a5557a7428dd5273ef341a7847": {
+      "ordinal": 26,
+      "paths": [
+        "Collatz/updates/one-band.md",
+        "Collatz/updates/resonant-landings.md",
+        "Collatz/updates/robust-repeat.md",
+        "Collatz/updates/unequal-islands.md",
+        "obstructions/README.md"
+      ],
+      "sha": "beacf9a8566f56f368bd9fe63514f97f358d93e2"
+    },
     "4a318b34c14bb6bf2e041b8c7631dd9858c9af6bb375857655cd28b96ca2aef0": {
       "ordinal": 13,
       "paths": [
@@ -584,7 +595,7 @@
       "sha": "37e871b000a46427b216f3f6f0378385343dc5e4"
     }
   },
-  "cursor": "e97124b0ea78c3245cd3d4265dcdbb8be4fee11f",
+  "cursor": "beacf9a8566f56f368bd9fe63514f97f358d93e2",
   "daily": 1797384935,
   "draft": null,
   "early": false,
