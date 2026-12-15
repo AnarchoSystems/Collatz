@@ -612,6 +612,13 @@
       ],
       "sha": "433a9d354df7493740f571c388fcf37c550c34fe"
     },
+    "d5378cea3516794e3bdf47bbad5687f5d297e8a2e3b0c0eff3892ad49d781d17": {
+      "ordinal": 29,
+      "paths": [
+        "Collatz/LocalFactors.lean"
+      ],
+      "sha": "485985ad64731c48edc9f912c23940b2a119c31a"
+    },
     "dcb5241e49306aa81e3e29f3654759f52554d3b254ef36a7b4e7bba097ffc58f": {
       "ordinal": 23,
       "paths": [
@@ -670,7 +677,7 @@
       "sha": "4bf92b6bbe7b2201d51623f865cdfcc16c803442"
     }
   },
-  "cursor": "f04e958ead14ffff86b98de9a666941f4fe50920",
+  "cursor": "485985ad64731c48edc9f912c23940b2a119c31a",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -10126,7 +10133,7 @@
       "head": "db0c9a3a66ebaf8b385df0c45a728a00733956ab",
       "input": "a5af14427d95b861ce4e2da1ec0b727f166e0140c474a64190dd42022f8b843f",
       "metadata": "afda4f1691b80f3d796da9b2f1599f2d25f18f5c57d193b05274b4608f014f82",
-      "notified": "f3ee1a84558859c4559a4705c6008c996f383ebe90c24082c998ae35b6ac02da",
+      "notified": "e6a35f16c39475dc07470bdb9625a3d24a34e35d917fb9fb699181ba0f58299e",
       "number": 175,
       "package": {
         "results": [],
@@ -10379,7 +10386,7 @@
     }
   ],
   "maintenance_after": 1797298792,
-  "next_build": "f04e958ead14ffff86b98de9a666941f4fe50920",
+  "next_build": "485985ad64731c48edc9f912c23940b2a119c31a",
   "parked": {},
   "probe": {
     "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
