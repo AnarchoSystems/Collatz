@@ -46,7 +46,7 @@ theorem contracts {x t : Nat} (ht : Record x t) (j : Nat) (hj : j ≤ t) :
 
 /-- Starting at a record, either a later record gains at least k bits
 of multiplier drop, or a full length-h high-count word is available. -/
-theorem alternative (x v k h : Nat) (hv : Record x v) :
+theorem dropOrDense (x v k h : Nat) (hv : Record x v) :
     ∃ t, v ≤ t ∧ t ≤ v+25000*k+h ∧ Record x t ∧
       (158497 * (odds x t - odds x v) + 100000*k ≤ 100000*(t-v) ∨
        (t < v+25000*k ∧
