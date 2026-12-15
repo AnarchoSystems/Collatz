@@ -28,9 +28,12 @@ followed by its disappearance from the next state and from that state
 plus one. The case k = 1 is the repetition above. Even inputs are
 observed as y+1, so this does not force recurrent divisibility of
 unshifted orbit values. It has no cycle content and excludes no escape.
-Formalization obligation (open): derive this corollary in Lean from the
-TurnDeadline inequality, via the integer comparison 1331^k < 7^k·216^k
-and a pigeonhole over the three primes. No such Lean has been checked.
+[PrimeReturns](../PrimeReturns.lean) states this in Lean (pending
+verification). `escape_many_hits` gives 3k < F whenever
+7^k(5h+74) ≤ t, for every natural k including k = 0. The strict
+slack comes from the additive 25 in the deadline. `escape_prime_returns`
+counts shifted observations divisible by p (`primeVisits`) and gives
+some p in {5,7,11} with more than k of them. The prime may depend on k.
 
 ## Accounting for long odd runs
 
