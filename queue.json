@@ -2356,7 +2356,7 @@
       "turn": 1797328064
     },
     "579242140b85b3e01ee805e44a88d54e9835978d36e15c5f26a3f5a27c5a05d9": {
-      "after": 1797328403,
+      "after": 0,
       "at": 1797327716,
       "author": "AnarchoSystems",
       "author_id": 60389666,
@@ -2376,7 +2376,16 @@
         "votes": []
       },
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-      "status": "new",
+      "run": "49511563359",
+      "security": {
+        "haiku": {
+          "verdict": "UNCERTAIN"
+        },
+        "sonnet": {
+          "verdict": "UNCERTAIN"
+        }
+      },
+      "status": "held",
       "turn": 1797328103
     },
     "57adf954950f8ddcebf9b2eb9ad1e9f8cf053b95998c24cfc8e952663adfd758": {
@@ -6999,10 +7008,6 @@
       "after": 1797311539,
       "n": 1
     },
-    "496b249c61d02f53019bdf5e15640e288e93f874ca1b75e9ec2ed6365ba85f70": {
-      "after": 1797328403,
-      "n": 1
-    },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
       "n": 1
@@ -8577,31 +8582,6 @@
     }
   },
   "wave": [
-    {
-      "key": "496b249c61d02f53019bdf5e15640e288e93f874ca1b75e9ec2ed6365ba85f70",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "003e7dad4ceb49d5e091551c2d9732c32f0fd2fd558fe01656da4ef4badaecce",
-      "run": "49511563359",
-      "slot": 0,
-      "task": {
-        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
-        "end": 25,
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "admit",
-        "sources": {
-          "196": {
-            "author": "AnarchoSystems",
-            "head": "51afd63b4efb14250c9ce667ae4d4a79471e2a79",
-            "input": "88f86599dc4fe939c95cd904a86002959aa87cceed84387261d9a146beb4d9bf",
-            "key": "579242140b85b3e01ee805e44a88d54e9835978d36e15c5f26a3f5a27c5a05d9",
-            "part": 0
-          }
-        }
-      }
-    },
     {
       "key": "b99da8e5aba0269bffa18604603ccb8d9bf80e52c52a3d1c92d6a107e937f97e",
       "models": [
