@@ -3809,6 +3809,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "07930746e11407ab9d712ef32bc4575a9a4402a0",
+      "comment": 7728312905,
       "commit": "5588ac7a272f3cc8c8071314a6ddedad9289f68a",
       "decision": {
         "category": "mixed-base digits of small orbit values",
@@ -3828,6 +3829,7 @@
       "head": "830cc5ce99eb0f6026766e21d5ac973cf67f50b0",
       "input": "33631340d39b55343894a0d9f2de5b1076dc1995f31f98bac8981361cb23bb30",
       "metadata": "2a2c0292fd001f22576a6aaeefe1391633760e3da449ba28104e2937779fbec7",
+      "notified": "29491b4a3568e063643aa77797423d8b141a90676b3b71cec38c31afd1e84d51",
       "number": 181,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "run": "49489468301",
@@ -4276,6 +4278,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "07930746e11407ab9d712ef32bc4575a9a4402a0",
+      "comment": 7728313305,
       "commit": "5588ac7a272f3cc8c8071314a6ddedad9289f68a",
       "decision": {
         "category": "cycle length versus visits to 7 mod 8",
@@ -4294,6 +4297,7 @@
       "head": "208cc2de5b3b7bf368c36c0f45d792f11a18f88b",
       "input": "599e6187aaa7074461fbc1b8729cc2c4312b896bdc3f43af26c6f65523a395ab",
       "metadata": "4f9030a348f5ff51ef44691a44c003b250bac569a8311a19b7420de7ddbdac27",
+      "notified": "b7cf5b9d2855eb94939cc0dccc6e75c204a6d33520d3124272034e763ced47f6",
       "number": 180,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "run": "49489290060",
