@@ -13,7 +13,7 @@
     },
     "security": {
       "failures": 0,
-      "size": 7,
+      "size": 8,
       "until": 1797333269
     }
   },
@@ -5073,7 +5073,7 @@
       "turn": 1797325605
     },
     "7fe391b82719287ee83b0a377116a28b16243f2bc96b8a925f5de3229643a1d1": {
-      "after": 1797334077,
+      "after": 0,
       "at": 1797329631,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -5086,6 +5086,17 @@
       "notified": "f0cc044f15880cd13a2bfc3abc5f68a4b8fdabe34a5ac5b67021e6afbc68ea50",
       "number": 190,
       "package": {
+        "clearance": {
+          "run": "49528593444",
+          "votes": {
+            "haiku": {
+              "verdict": "SAFE"
+            },
+            "sonnet": {
+              "verdict": "SAFE"
+            }
+          }
+        },
         "plan": [
           {
             "category": "Integer arithmetic / 2-adic divisibility for projected Collatz returns",
@@ -5204,7 +5215,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797333777
+      "turn": 1797333843
     },
     "81188994b34407dc4062e84a2ea6384046d8db6ec5c3e32c8070e19acf788f7d": {
       "after": 1797329587,
@@ -10791,10 +10802,6 @@
       "after": 1797331060,
       "n": 1
     },
-    "eb71fe237dedd29065b447ebbc6c43a1deca4163c7b36fbab4ffe72d295161b5": {
-      "after": 1797334077,
-      "n": 1
-    },
     "f79e3124af35a91e00a03621ade01e2563181820bc4c4437a4cacc2d5574efd8": {
       "after": 1797332367,
       "n": 2
@@ -13616,41 +13623,6 @@
               "a9e62f1bf2c9e43c997d4ec88c3082957b7a65c812b608badf88b16db95f7a4a"
             ],
             "stage": 4
-          }
-        }
-      }
-    },
-    {
-      "key": "eb71fe237dedd29065b447ebbc6c43a1deca4163c7b36fbab4ffe72d295161b5",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "ea083126dc40dbfcd326ed5e2f173444607a8ec3620ae10cea63554bf7a373f1",
-      "run": "49528593444",
-      "slot": 2,
-      "started": 1797333777,
-      "task": {
-        "base": "ce8129e3a77b6b0c7afc8c7701d139f7eb1e4208",
-        "end": 31,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "role": "plancheck",
-        "sources": {
-          "190": {
-            "author": "GigaChadMK",
-            "commits": [
-              "64eb9cb8761cb5af74e1fa3f2c6c554f84a40dc2",
-              "e1a64c8ae5121b51f610e0daee16bc606859d590"
-            ],
-            "fork": "c41896c2c460d8be89ffad877334a032bc2f3b42",
-            "head": "64eb9cb8761cb5af74e1fa3f2c6c554f84a40dc2",
-            "input": "b9852f2622abc948cd4996916bd4c586fafddc41fc7f3268573dc6defd9a9166",
-            "key": "7fe391b82719287ee83b0a377116a28b16243f2bc96b8a925f5de3229643a1d1",
-            "lean": [
-              "Collatz/ReturnProjection.lean"
-            ],
-            "number": 190,
-            "plan": "f93ddea078aec5febe2224e24376fd701a69be1b43c7268c23ddcf87b719f8e7"
           }
         }
       }
