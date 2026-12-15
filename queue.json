@@ -4652,7 +4652,7 @@
       "successor": "9f25de90442b4abc6d8121e7c5be3ee48688364096587bd6420496d93f6511f9"
     },
     "72c62c43177963350d8a6e86c0f2cbad6ecddd1a806a38ee85ae03cd72d00a9c": {
-      "after": 1797330644,
+      "after": 0,
       "at": 1797329631,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -4664,6 +4664,17 @@
       "notified": "9306ca61f95d6c7191526a274ddc182b70beb99b31236d5752b2966f7613c584",
       "number": 177,
       "package": {
+        "clearance": {
+          "run": "49518350700",
+          "votes": {
+            "haiku": {
+              "verdict": "SAFE"
+            },
+            "sonnet": {
+              "verdict": "SAFE"
+            }
+          }
+        },
         "plan": [
           {
             "category": "Collatz odd map: paired-path ancestor comparison",
@@ -4782,7 +4793,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797330344
+      "turn": 1797330432
     },
     "7418cdad19874661077bd4e85b203791de9dd18ee24444ddcfaa575e1d7238f1": {
       "at": 1797311160,
@@ -5061,7 +5072,7 @@
       "turn": 1797324747
     },
     "873181d6a2b9259fc1daf6d4a3ef1a5397ed0624c73c4d1b174f262adcf94252": {
-      "after": 1797330644,
+      "after": 0,
       "at": 1797329631,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -5073,6 +5084,17 @@
       "notified": "21fe39244e180106c08ff07deb2a226798403d8658f43f170b146c449a6d6695",
       "number": 171,
       "package": {
+        "clearance": {
+          "run": "49518350700",
+          "votes": {
+            "haiku": {
+              "verdict": "SAFE"
+            },
+            "sonnet": {
+              "verdict": "SAFE"
+            }
+          }
+        },
         "plan": [
           {
             "category": "Collatz shortcut map / finite adaptive coding mass identity",
@@ -5178,7 +5200,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797330344
+      "turn": 1797330432
     },
     "87530513dec75973c137c7049a5e0c179ed1ca846d82da53b1bac74c828c83df": {
       "after": 1797329818,
@@ -6713,7 +6735,7 @@
       "turn": 1797330344
     },
     "9ec7529ae4fe1a75f00a4aa7ca1a151c1f9ad3013346d4be31c7a7286d42adb9": {
-      "after": 1797330644,
+      "after": 0,
       "at": 1797329631,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -6725,6 +6747,17 @@
       "notified": "c9e0ea518d296c3d965afe25106c080affc88f68a324530e7ab85fc776c2aee3",
       "number": 191,
       "package": {
+        "clearance": {
+          "run": "49518350700",
+          "votes": {
+            "haiku": {
+              "verdict": "SAFE"
+            },
+            "sonnet": {
+              "verdict": "SAFE"
+            }
+          }
+        },
         "plan": [
           {
             "category": "Collatz parity records: integer score maximization (Lean)",
@@ -6874,7 +6907,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797330344
+      "turn": 1797330432
     },
     "9f25de90442b4abc6d8121e7c5be3ee48688364096587bd6420496d93f6511f9": {
       "after": 1797306087,
@@ -7954,7 +7987,7 @@
       "turn": 1797324703
     },
     "b63922dce7b01cb14c79290abffce418450abddc924758c5ec3674e41fbd6da8": {
-      "after": 1797330644,
+      "after": 0,
       "at": 1797329631,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -7966,6 +7999,96 @@
       "notified": "19d9dc234a18d62b4b82a6c887c3bb9db6888d9e51a0f4742654265c4f58079e",
       "number": 184,
       "package": {
+        "plan": [
+          {
+            "category": "Elementary number theory: divisibility from cross-multiplied equal errors",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.ValleyPredictors.rough_transfer",
+                "original": "Collatz.ValleyPredictors.rough_transfer"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.ValleyPredictors.binary_charge",
+                "original": "Collatz.ValleyPredictors.binary_charge"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.ValleyPredictors.odd_charge",
+                "original": "Collatz.ValleyPredictors.odd_charge"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/ValleyPredictors.lean"
+            ],
+            "summary": "Defines SameError t a w d z e := 2^t*(d*z)=3^a*(e*w). Proves: rough_transfer (R coprime to 2,3; w⊥d, z⊥e ⇒ R∣w ↔ R∣z); binary_charge (2^k∣z, R∣z, R⊥6 ⇒ R*2^k*3^a ∣ d*z); odd_charge (p^k∣w, R∣w, R⊥2, R⊥p, p⊥2 ⇒ R*p^k*2^t ∣ e*w). Obligations: build and axiom check; confirm hypotheses match paper use for p=3 and for the Collatz normalization."
+          },
+          {
+            "category": "Collatz dynamics: in-window group cost estimates for rational predictors",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/valley-predictors.md",
+              "Collatz/ValleyPredictors.lean"
+            ],
+            "summary": "In a window with log heights in [cn,Cn], group consecutive counted dates by equal X_t=M_t w_t/d_t; show b ≤ eH+O(1) and log P(X)+log max(1,|u_k|/d_k) ≤ rH−b+O(1) (estimate (2)), for p=2 and odd p including p=3. Unresolved: rigor of log M_t=h_0−h_t+o(1) uniformly, positivity of w_t, valuation bounds v3(w_j)≥a_j−a_i−v3(d_i), group size counts, the claim that the rough numerator is invariant and no double charge of R(d_k)."
+          },
+          {
+            "category": "Diophantine approximation: p-adic Subspace Theorem gap between adjacent groups",
+            "claims": [],
+            "depends": [
+              2
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/valley-predictors.md"
+            ],
+            "summary": "For adjacent groups with distinct X≠Y, prove |1−Y/X|·P(Y/X) ≥ 2^(−o(n)) (4) via the p-adic Subspace Theorem (Schlickewei/Evertse) on primitive (s,t) over S={2,3,p}, then derive m ≤ r(H+H')−b−b'+o(n) (3) using the increment formula. Unresolved: uniformity of the subsequence argument, the case of fixed ratio, X,Y=x_0(1+o(1)), the bound P(Y/X) ≤ P(X)P(Y), and the bound on |1−Y/X|."
+          },
+          {
+            "category": "Collatz dynamics: upper frequency bounds for admissible rational predictors",
+            "claims": [],
+            "depends": [
+              2,
+              3
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/valley-predictors.md"
+            ],
+            "summary": "Combine (2),(3): boundedly many groups per window, U ≤ h_0+V+2rU−2W, W ≤ eU ⇒ W ≤ f(h_0+V)+o(n) (5); join windows by random-offset 1/h_t clock bins to get λJ ≤ fβO+o(N) (p=2), J ≤ fβO+o(N) (odd p) (1). Corollaries: 0.0923 odd-date parity bound, β/4 ternary bound (β/(4λ) on cycles), integer-predictor bound and zero frequency for |u|≤x^(1/2−ε). Unresolved: bin expectation argument, o(n) uniformity, escape and cycle reductions, constant arithmetic."
+          },
+          {
+            "category": "Collatz dynamics: local-drift refinement via sliding parity means",
+            "claims": [],
+            "depends": [
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/valley-predictors.md"
+            ],
+            "summary": "Replace βO in (1) by Σ_t max(0,(1/d)Σ_{i<d}(λ[x_{t+i} odd]−1)) for each fixed d, then via the ergodic theorem along a convergent empirical parity law by E(λp_*−1)_+. Unresolved: O(d) end costs on disjoint rises, o(n) per bin, existence and meaning of the convergent empirical law and component frequency p_*."
+          },
+          {
+            "category": "Scope, variants and numerical evidence",
+            "claims": [],
+            "depends": [
+              4
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/valley-predictors.md"
+            ],
+            "summary": "Claims the argument transfers to high positive orbits of the mirror (3x−1) and 3x+5 maps; it cannot force descent or produce predictors. Reports exact arithmetic tests (1500 paths, 180000 identities, 43500 valuation pairs, 6000 quotient checks) not in the repository. Open question: whether many odd steps can yield enough short predictors to violate (1). Unresolved: no reproducible test code; variant transfer unverified; references to PR 183 and local-repeats.md."
+          }
+        ],
         "results": [],
         "units": [
           "47a55d98da65c68d1fe58b92c49a4b20b702af9fadd13b1aac2d46670f633a0c",
@@ -8007,7 +8130,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797330344
+      "turn": 1797330432
     },
     "bb5d60a6872b77f3c377dc187008b747cdd5c4fba2cd1df194d7db20cac88e48": {
       "after": 0,
@@ -10044,7 +10167,7 @@
       "turn": 1797318644
     },
     "ff1e82b5031e2aa66dd51ef00fd09ad3a7eb1b23afb9322f10e966e91caad79a": {
-      "after": 1797330644,
+      "after": 0,
       "at": 1797329631,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -10056,6 +10179,65 @@
       "notified": "eb811a1e988d160b7065c19a898faa497de0343c8ef4dd6d0e88501007995918",
       "number": 161,
       "package": {
+        "plan": [
+          {
+            "category": "Collatz dynamics / entropy of empirical parity processes",
+            "claims": [],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Objective: if N consecutive distinct shortcut-trajectory states have empirical parity processes converging on cylinders to ν (stationary by telescoping), and at least δN of them are ≤ N^D, then h(ν) ≥ δ/D bits. Route: L-word entropy ≥ δlog2(δN) with L=ceil(D log2 N)+1; split into n-blocks; shift TV ≤ L/N; subadditivity and continuity. Obligations: stationarity of limit, the uniform shift estimate, passage to the limit."
+          },
+          {
+            "category": "Collatz dynamics / height-averaged 2-adic digit laws",
+            "claims": [],
+            "depends": [],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "For ergodic parity law ν with h>0: (a) for b<h, the probability that bits a..a+n-1 lie in a set of ≤2^(bn) strings tends to 0 uniformly in a (SMB, I(P;Q)=o(n), event divergence bound), also under conditioning; (b) height-interval averages of (w_d)_*ν_o tend to Lebesgue uniformly in start height, using ×2,×3 invariance, Rudolph decomposition (paper 170), extended to ν and to conditioning. Obligations: invariance error terms, open-arc covering count, even-part domination."
+          },
+          {
+            "category": "Collatz dynamics / single-height Fourier cancellation of digits",
+            "claims": [],
+            "depends": [],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "For stationary ergodic edge processes on a finite strongly connected 0/1-labeled graph (Markov, or next-edge probs ≥p with summable log-variation v_l), positive entropy: mean of exp(2πik w_d)→0 for each k≠0, also conditional on the odd bit. Steps: equal-count path exchanges B_q≠0; quiet runs short via Bugeaud–Evertse–Győry Thm 2.1(i) S-part bound for X(X−K); greedy m successes; product-weight approximation with error m∑_{l≥R}v_l. Obligations: all of these, uniformity a.s."
+          },
+          {
+            "category": "Collatz dynamics / consequences for an individual orbit",
+            "claims": [],
+            "depends": [
+              1,
+              2,
+              3
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Combine rows 1–3: for an ergodic limit ν of empirical parity processes with δN states ≤N^D, odd-state time statistics give Lebesgue binary windows after long height averaging (time limit first at fixed height); single heights for finite-state Markov outputs; conversely failure of uniform averages forces o(N) visits below N^D for every D (along a subsequence). Unresolved: heights moving with N; no drift, cycle or escape exclusion claimed."
+          },
+          {
+            "category": "Collatz dynamics / method limits, translation controls, finite checks",
+            "claims": [],
+            "depends": [
+              2,
+              3
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Remarks: biased i.i.d. parities already give uniform digits (paper 170 Prop 5); block sources with constant counts covered; arguments transfer to odd translations b (−1,5,7), so cannot separate 3x+1 from controls; periodic orbits zero entropy. Finite checks of affine identities: all length-14 words for b=1,−1,5,7, aligned 01/10 exchanges mod 2^14, block-transport sums for lengths 2,3,4 (32, 243, 1024 words). No script included; checks unverified."
+          }
+        ],
         "results": [],
         "units": [
           "09c2709ff542aca78dff1bfff0c6c61500f990d554f9009e081864c9651e4ac9",
@@ -10097,7 +10279,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797330344
+      "turn": 1797330432
     },
     "ff25bacd352db7dc5871e284527fc541155daa71efc66b3e7afc4e6dd660fd22": {
       "after": 0,
@@ -10152,7 +10334,9 @@
       }
     }
   },
-  "proposals": [],
+  "proposals": [
+    "eyJkZWNpc2lvbnMiOlt7ImNhdGVnb3J5IjoibG9jYWwgZmFjdG9yIGNvbXBsZXhpdHkgdHJhbnNmZXIgKExlYW4pIiwiY2xhaW1zIjpbeyJicmlkZ2UiOiIiLCJjYW5vbmljYWwiOiJDb2xsYXR6LkZhY3RvcnMubG9jYWxfb2ZfaGlnaCIsIm9yaWdpbmFsIjoiQ29sbGF0ei5GYWN0b3JzLmxvY2FsX29mX2hpZ2gifV0sIm51bWJlciI6MTYyLCJvbWl0dGVkIjoiIiwib3V0Y29tZSI6ImFjY2VwdGVkIiwicGF0aHMiOlsiQ29sbGF0ei9Mb2NhbEZhY3RvcnMubGVhbiJdLCJzdGF0dXMiOiJmb3JtYWwtcGVuZGluZyIsInN1bW1hcnkiOiJPbmx5IHNjaGVkdWxlZCByZXN1bHQgMiBpcyBpbnRlZ3JhdGVkLiBDb2xsYXR6LkZhY3RvcnMubG9jYWxfb2ZfaGlnaCBpcyBhZGRlZCB0byBDb2xsYXR6L0xvY2FsRmFjdG9ycy5sZWFuLCBhZnRlciB0aGUgaGVscGVycyBzaGlmdF9iZWZvcmUgYW5kIGxvd19kYXRlcyBmcm9tIHJlc3VsdCAxLiBIeXBvdGhlc2VzOiBoK2gg4omkIEIgYW5kIHggPCAyXkIuIFRoZSBoaWdoLWludGVydmFsIGZhY3RvciBlc3RpbWF0ZSBpcyBhbiBleHBsaWNpdCBoeXBvdGhlc2lzOiBldmVyeSB5IGluIFsyXmgsMl5CKSB0aGF0IHN0YXlzIOKJpSAyXmggZm9yIFcgc3RlcHMgaGFzIErCt2ggZGlzdGluY3QgMmgtYmxvY2tzIHN0YXJ0aW5nIGJlZm9yZSBXLiBUaGUgc3RhdGVzIHJ1biB4IGkgbXVzdCBhbHNvIGJlIHBhaXJ3aXNlIGRpc3RpbmN0IGZvciBpIDwgVytKKFcraCkuIENvbmNsdXNpb246IE1hbnlCZWZvcmUgeCAoMmgpIChKaCkgKFcrSihXK2gpKS4gVGhlIHByb29mIGlzIGJ5IGNvbnRyYWRpY3Rpb24uIFdpdGhvdXQgZW5vdWdoIGZhY3RvcnMsIGV2ZXJ5IGRhdGUgcmV0dXJucyBiZWxvdyAyXmggd2l0aGluIFcgc3RlcHMuIGxvd19kYXRlcyB0aGVuIGNvbGxlY3RzIErCt2ggbG93IGRhdGVzLCBhbmQgdGhlIHBhcml0eS1ibG9jayBsZW1tYSBgZGlzdGluY3RgIGZyb20gQ29sbGF0ei5GYWN0b3JzIG1ha2VzIHRoZWlyIGJsb2NrcyBwYWlyd2lzZSBkaWZmZXJlbnQuIEkgaGF2ZSBub3QgY29tcGlsZWQgaXQuIFRoZSBQUiByZXBvcnRzIGEgY29tcGlsZSB1c2luZyBvbmx5IHN0YW5kYXJkIGF4aW9tcy4gVGhhdCByZXBvcnQgaGFzIG5vdCBiZWVuIHZlcmlmaWVkLCBhbmQgdGhlIGV4YWN0IHNpZ25hdHVyZSBvZiBgZGlzdGluY3RgIGhhcyBub3QgYmVlbiBjaGVja2VkIGhlcmUuIFRoZSBhcml0aG1ldGljIGhpZ2ggaW5wdXQgc3RheXMgb3Blbi4gQnkgaXRzZWxmIHRoZSB0aGVvcmVtIGV4Y2x1ZGVzIG5vIGN5Y2xlIG9yIGVzY2FwZS4ifV0sImVhcmx5IjpmYWxzZSwiZmlsZXMiOnsiQ29sbGF0ei9Mb2NhbEZhY3RvcnMubGVhbiI6ImltcG9ydCBDb2xsYXR6LkZhY3RvcnNcblxubmFtZXNwYWNlIENvbGxhdHouRmFjdG9yc1xuXG4vLS0gQXQgbGVhc3QgbSBkaWZmZXJlbnQgbGVuZ3RoLWsgd29yZHMgd2l0aCBzdGFydGluZyBkYXRlcyBzdHJpY3RseSBiZWxvdyBOLiAtL1xuZGVmIE1hbnlCZWZvcmUgKHggayBtIE4gOiBOYXQpIDogUHJvcCA6PVxuICDiiIMgZiA6IE5hdCDihpIgTmF0LCAo4oiAIGksIGkgPCBtIOKGkiBmIGkgPCBOKSDiiKdcbiAgICDiiIAgaSBqLCBpIDwgaiDihpIgaiA8IG0g4oaSIGJsb2NrIChydW4geCAoZiBpKSkgayDiiaAgYmxvY2sgKHJ1biB4IChmIGopKSBrXG5cbnRoZW9yZW0gc2hpZnRfYmVmb3JlIHt4IGsgbSBOIHMgVyA6IE5hdH0gKHRpbWUgOiBzICsgVyDiiaQgTilcbiAgICAobWFueSA6IE1hbnlCZWZvcmUgKHJ1biB4IHMpIGsgbSBXKSA6IE1hbnlCZWZvcmUgeCBrIG0gTiA6PSBieVxuICBvYnRhaW4g4p+oZiwgYm91bmQsIGRpZmbin6kgOj0gbWFueVxuICByZWZpbmUg4p+oZnVuIGkgPT4gcyArIGYgaSwgZnVuIGkgaGkgPT4gP18sIGZ1biBpIGogaCBsID0+ID9f4p+pXG4gIMK3IGhhdmUgOj0gYm91bmQgaSBoaVxuICAgIGRzaW1wXG4gICAgb21lZ2FcbiAgwrcgc2ltcCBvbmx5IFtydW5fYWRkXVxuICAgIGV4YWN0IGRpZmYgaSBqIGggbFxuXG4vLS0gRWFjaCByZXR1cm4gYmVsb3cgMl5oIGJ1eXMgaCBjb25zZWN1dGl2ZSBkYXRlcyBiZWxvdyAyXihoK2gpLiAtL1xudGhlb3JlbSBsb3dfZGF0ZXMge3ggaCBXIE4gOiBOYXR9XG4gICAgKHJldHVybnMgOiDiiIAgcywgcyArIFcg4omkIE4g4oaSIHJ1biB4IHMgPCAyXihoK2gpIOKGklxuICAgICAg4oiDIHQsIHMg4omkIHQg4oinIHQg4omkIHMgKyBXIOKIpyBydW4geCB0IDwgMl5oKVxuICAgIChqIDogTmF0KSAodGltZSA6IGogKiAoVytoKSDiiaQgTikgKHN0YXJ0IDogeCA8IDJeKGgraCkpIDpcbiAgICDiiIMgZW5kVGltZSwgZW5kVGltZSDiiaQgaiAqIChXK2gpIOKIpyBydW4geCBlbmRUaW1lIDwgMl4oaCtoKSDiiKdcbiAgICAgIOKIgyBmIDogTmF0IOKGkiBOYXQsICjiiIAgaSwgaSA8IGoqaCDihpIgZiBpIDwgZW5kVGltZSDiiKcgcnVuIHggKGYgaSkgPCAyXihoK2gpKSDiiKdcbiAgICAgICAg4oiAIGkgbCwgaSA8IGwg4oaSIGwgPCBqKmgg4oaSIGYgaSA8IGYgbCA6PSBieVxuICBpbmR1Y3Rpb24gaiB3aXRoXG4gIHwgemVybyA9PlxuICAgIGV4YWN0IOKfqDAsIE5hdC56ZXJvX2xlIF8sIHN0YXJ0LCBmdW4gXyA9PiAwLCBieSBzaW1wLCBieSBzaW1w4p+pXG4gIHwgc3VjYyBqIGloID0+XG4gICAgcncgW05hdC5zdWNjX211bF0gYXQgdGltZVxuICAgIG9idGFpbiDin6hzLCBocywgc21hbGwsIGYsIGJvdW5kLCBpbmPin6kgOj0gaWggKGJ5IG9tZWdhKVxuICAgIG9idGFpbiDin6h0LCBzdCwgdHMsIGh04p+pIDo9IHJldHVybnMgcyAoYnkgb21lZ2EpIHNtYWxsXG4gICAgaGF2ZSBncm93IChpIDogTmF0KSAobGUgOiBpIOKJpCBoKSA6IHJ1biB4ICh0K2kpIDwgMl4oaCtoKSA6PSBieVxuICAgICAgcncgW3J1bl9hZGRdXG4gICAgICBhcHBseSBhaGVhZCBodCBfIGxlXG4gICAgICBydyBbTmF0LnBvd19hZGQsIOKGkCBOYXQubXVsX3Bvd11cbiAgICAgIGV4YWN0IE5hdC5wb3dfbGVfcG93X2xlZnQgKGJ5IGRlY2lkZSA6IDMg4omkIDIqMikgaFxuICAgIHJ3IFtOYXQuc3VjY19tdWwsIE5hdC5zdWNjX211bF1cbiAgICByZWZpbmUg4p+odCtoLCBieSBvbWVnYSwgZ3JvdyBoIChOYXQubGVfcmVmbCBfKSxcbiAgICAgIGZ1biBpID0+IGlmIGkgPCBqKmggdGhlbiBmIGkgZWxzZSB0ICsgKGktaipoKSwgP18sID9f4p+pXG4gICAgwrcgaW50cm8gaSBoaVxuICAgICAgZHNpbXBcbiAgICAgIHNwbGl0XG4gICAgICDCtyBuZXh0IGwgPT5cbiAgICAgICAgICBvYnRhaW4g4p+oYSxi4p+pIDo9IGJvdW5kIGkgbFxuICAgICAgICAgIGV4YWN0IOKfqGJ5IG9tZWdhLGLin6lcbiAgICAgIMK3IGV4YWN0IOKfqGJ5IG9tZWdhLCBncm93IF8gKGJ5IG9tZWdhKeKfqVxuICAgIMK3IGludHJvIGkgbCBpbCBobFxuICAgICAgZHNpbXBcbiAgICAgIHNwbGl0XG4gICAgICDCtyBuZXh0IGEgPT5cbiAgICAgICAgICBoYXZlIDo9IChib3VuZCBpIGEpLjFcbiAgICAgICAgICBzcGxpdFxuICAgICAgICAgIMK3IG5leHQgYiA9PiBleGFjdCBpbmMgaSBsIGlsIGJcbiAgICAgICAgICDCtyBvbWVnYVxuICAgICAgwrcgc3BsaXQgPDs+IG9tZWdhXG5cbi8tLSBDb25kaXRpb25hbCBmaW5pdGUgdHJhbnNmZXIgKFBSICMxNjIsIHJlc3VsdCAyKS4gVGhlIGFyaXRobWV0aWNcbmhpZ2gtaW50ZXJ2YWwgaW5wdXQgYGhpZ2hgIHN0YXlzIGFuIGV4cGxpY2l0IGh5cG90aGVzaXMuIEl0IGlzIG9wZW46IGFcbmZpbml0ZS13aW5kb3cgZmFjdG9yIGJvdW5kIGZvciBzdGF0ZXMga2VwdCBhYm92ZSAyXmguIElmIHRoZSBzdGF0ZXMgYmVmb3JlXG5XICsgSihXK2gpIGFyZSBkaXN0aW5jdCwgZWl0aGVyIHNvbWUgd2luZG93IHN0YXlzIGhpZ2gsIHdoaWNoIGdpdmVzIHRoZVxuZmFjdG9ycyBkaXJlY3RseSwgb3IgdGhlIG9yYml0IGtlZXBzIHJldHVybmluZyBsb3csIGFuZCBgbG93X2RhdGVzYCB3aXRoXG5gZGlzdGluY3RgIGdpdmVzIErCt2ggZGlzdGluZ3Vpc2hhYmxlIDJoLWJsb2Nrcy4gUGVuZGluZyB2ZXJpZmljYXRpb24uIC0vXG50aGVvcmVtIGxvY2FsX29mX2hpZ2gge3ggaCBXIEogQiA6IE5hdH1cbiAgICAoc2l6ZSA6IGgraCDiiaQgQikgKHN0YXJ0IDogeCA8IDJeQilcbiAgICAoaGlnaCA6IOKIgCB5LCAyXmgg4omkIHkg4oaSIHkgPCAyXkIg4oaSXG4gICAgICAo4oiAIGksIGkg4omkIFcg4oaSIDJeaCDiiaQgcnVuIHkgaSkg4oaSIE1hbnlCZWZvcmUgeSAoaCtoKSAoSipoKSBXKVxuICAgIChmcmVzaCA6IOKIgCBpIGosIGkgPCBqIOKGkiBqIDwgVyArIEoqKFcraCkg4oaSIHJ1biB4IGkg4omgIHJ1biB4IGopIDpcbiAgICBNYW55QmVmb3JlIHggKGgraCkgKEoqaCkgKFcgKyBKKihXK2gpKSA6PSBieVxuICBhcHBseSBDbGFzc2ljYWwuYnlDb250cmFkaWN0aW9uXG4gIGludHJvIGZld1xuICBsZXQgTiA6PSBXICsgSiooVytoKVxuICBoYXZlIGRyb3AgKHMgOiBOYXQpIChocyA6IHMgKyBXIOKJpCBOKSAoc21hbGwgOiBydW4geCBzIDwgMl5CKSA6XG4gICAgICDiiIMgdCwgcyDiiaQgdCDiiKcgdCDiiaQgcyArIFcg4oinIHJ1biB4IHQgPCAyXmggOj0gYnlcbiAgICBhcHBseSBDbGFzc2ljYWwuYnlDb250cmFkaWN0aW9uXG4gICAgaW50cm8gbm9cbiAgICBoYXZlIGZsb29yQXQgKGkgOiBOYXQpIChoaSA6IGkg4omkIFcpIDogMl5oIOKJpCBydW4gKHJ1biB4IHMpIGkgOj0gYnlcbiAgICAgIHJ3IFvihpAgcnVuX2FkZF1cbiAgICAgIGV4YWN0IE5hdC5sZV9vZl9ub3RfZ3QgKGZ1biB6ID0+IG5vIOKfqHMraSwgYnkgb21lZ2EsIGJ5IG9tZWdhLCB64p+pKVxuICAgIGV4YWN0IGZldyAoc2hpZnRfYmVmb3JlIGhzIChoaWdoIF8gKGZsb29yQXQgMCAoTmF0Lnplcm9fbGUgXykpIHNtYWxsIGZsb29yQXQpKVxuICBvYnRhaW4g4p+odCwgXywgdHcsIGxvd+KfqSA6PSBkcm9wIDAgKGJ5IHVuZm9sZCBOOyBvbWVnYSkgc3RhcnRcbiAgaGF2ZSByZXRzIChzIDogTmF0KSAodGltZSA6IHMrVyDiiaQgSiooVytoKSkgKGwgOiBydW4gKHJ1biB4IHQpIHMgPCAyXihoK2gpKSA6XG4gICAgICDiiIMgdSwgcyDiiaQgdSDiiKcgdSDiiaQgcytXIOKIpyBydW4gKHJ1biB4IHQpIHUgPCAyXmggOj0gYnlcbiAgICBydyBb4oaQIHJ1bl9hZGRdIGF0IGxcbiAgICBvYnRhaW4g4p+odixhLGIsY+KfqSA6PSBkcm9wICh0K3MpIChieSB1bmZvbGQgTjsgb21lZ2EpXG4gICAgICAoTmF0Lmx0X29mX2x0X29mX2xlIGwgKE5hdC5wb3dfbGVfcG93X3JpZ2h0IChieSBkZWNpZGUpIHNpemUpKVxuICAgIGV4YWN0IOKfqHYtdCwgYnkgb21lZ2EsIGJ5IG9tZWdhLCBieSBydyBb4oaQIHJ1bl9hZGQsIHNob3cgdCsodi10KT12IGJ5IG9tZWdhXTsgZXhhY3QgY+KfqVxuICBvYnRhaW4g4p+oZSwgaGUsIF8sIGYsIGJvdW5kLCBpbmPin6kgOj0gbG93X2RhdGVzIHJldHMgSiAoTmF0LmxlX3JlZmwgXylcbiAgICAoTmF0Lmx0X29mX2x0X29mX2xlIGxvdyAoTmF0LnBvd19sZV9wb3dfcmlnaHQgKGJ5IGRlY2lkZSkgKGJ5IG9tZWdhKSkpXG4gIGFwcGx5IGZld1xuICBhcHBseSBzaGlmdF9iZWZvcmUgKHMgOj0gdCkgKFcgOj0gZSkgKGJ5IG9tZWdhKVxuICByZWZpbmUg4p+oZiwgZnVuIGkgaGkgPT4gKGJvdW5kIGkgaGkpLjEsIGZ1biBpIGogaWogaGogPT4gP1/in6lcbiAgYXBwbHkgZGlzdGluY3QgKGJvdW5kIGkgKGJ5IG9tZWdhKSkuMiAoYm91bmQgaiBoaikuMlxuICBydyBb4oaQIHJ1bl9hZGQsIOKGkCBydW5fYWRkXVxuICBoYXZlIDo9IGluYyBpIGogaWogaGpcbiAgaGF2ZSA6PSAoYm91bmQgaiBoaikuMVxuICBhcHBseSBmcmVzaCA8Oz4gb21lZ2FcblxuZW5kIENvbGxhdHouRmFjdG9yc1xuIiwiQ29sbGF0ei9jYXRhbG9nL3ByLTE2Mi0zOTU2NDk5ZTE1NmMubWQiOiIjIEluY29ycG9yYXRlZCByZXNlYXJjaFxuXG4qICMxNjIgwrcgR2lnYUNoYWRNSyDCtyBbYjkwNzA0NzAxOTZkXShodHRwczovL2dpdGh1Yi5jb20vQW5hcmNob1N5c3RlbXMvQ29sbGF0ei9wdWxsLzE2Mi9jb21taXRzL2I5MDcwNDcwMTk2ZDI2ZTZhNmM0NDRlMjI0Yjk4Mjc3NDE3MDdmOTMpIMK3IGFjY2VwdGVkIMK3IGxvY2FsIGZhY3RvciBjb21wbGV4aXR5IHRyYW5zZmVyIChMZWFuKSDCtyBmb3JtYWwtcGVuZGluZyDCtyBbQ29sbGF0ei9Mb2NhbEZhY3RvcnMubGVhbl0oLi4vLi4vQ29sbGF0ei9Mb2NhbEZhY3RvcnMubGVhbilcbiAgT25seSBzY2hlZHVsZWQgcmVzdWx0IDIgaXMgaW50ZWdyYXRlZC4gQ29sbGF0ei5GYWN0b3JzLmxvY2FsX29mX2hpZ2ggaXMgYWRkZWQgdG8gQ29sbGF0ei9Mb2NhbEZhY3RvcnMubGVhbiwgYWZ0ZXIgdGhlIGhlbHBlcnMgc2hpZnRfYmVmb3JlIGFuZCBsb3dfZGF0ZXMgZnJvbSByZXN1bHQgMS4gSHlwb3RoZXNlczogaCtoIOKJpCBCIGFuZCB4IDwgMl5CLiBUaGUgaGlnaC1pbnRlcnZhbCBmYWN0b3IgZXN0aW1hdGUgaXMgYW4gZXhwbGljaXQgaHlwb3RoZXNpczogZXZlcnkgeSBpbiBbMl5oLDJeQikgdGhhdCBzdGF5cyDiiaUgMl5oIGZvciBXIHN0ZXBzIGhhcyBKwrdoIGRpc3RpbmN0IDJoLWJsb2NrcyBzdGFydGluZyBiZWZvcmUgVy4gVGhlIHN0YXRlcyBydW4geCBpIG11c3QgYWxzbyBiZSBwYWlyd2lzZSBkaXN0aW5jdCBmb3IgaSA8IFcrSihXK2gpLiBDb25jbHVzaW9uOiBNYW55QmVmb3JlIHggKDJoKSAoSmgpIChXK0ooVytoKSkuIFRoZSBwcm9vZiBpcyBieSBjb250cmFkaWN0aW9uLiBXaXRob3V0IGVub3VnaCBmYWN0b3JzLCBldmVyeSBkYXRlIHJldHVybnMgYmVsb3cgMl5oIHdpdGhpbiBXIHN0ZXBzLiBsb3dfZGF0ZXMgdGhlbiBjb2xsZWN0cyBKwrdoIGxvdyBkYXRlcywgYW5kIHRoZSBwYXJpdHktYmxvY2sgbGVtbWEgYGRpc3RpbmN0YCBmcm9tIENvbGxhdHouRmFjdG9ycyBtYWtlcyB0aGVpciBibG9ja3MgcGFpcndpc2UgZGlmZmVyZW50LiBJIGhhdmUgbm90IGNvbXBpbGVkIGl0LiBUaGUgUFIgcmVwb3J0cyBhIGNvbXBpbGUgdXNpbmcgb25seSBzdGFuZGFyZCBheGlvbXMuIFRoYXQgcmVwb3J0IGhhcyBub3QgYmVlbiB2ZXJpZmllZCwgYW5kIHRoZSBleGFjdCBzaWduYXR1cmUgb2YgYGRpc3RpbmN0YCBoYXMgbm90IGJlZW4gY2hlY2tlZCBoZXJlLiBUaGUgYXJpdGhtZXRpYyBoaWdoIGlucHV0IHN0YXlzIG9wZW4uIEJ5IGl0c2VsZiB0aGUgdGhlb3JlbSBleGNsdWRlcyBubyBjeWNsZSBvciBlc2NhcGUuXG4iLCJjb29yZGluYXRpb24vcHJvb2ZzLzE2Mi0yODE5NTM3N2Y1NGM2MGMwYzJkZWFhNTY2YTk2ZjFhYTZjN2I4MDA2OTQ2NjM2ZDI1MjQzN2NkMjE4MGFjZTg5Lmpzb24iOiJ7XCJjbGFpbXNcIjpbe1wiYnJpZGdlXCI6XCJcIixcImNhbm9uaWNhbFwiOlwiQ29sbGF0ei5GYWN0b3JzLmxvY2FsX29mX2hpZ2hcIixcIm9yaWdpbmFsXCI6XCJDb2xsYXR6LkZhY3RvcnMubG9jYWxfb2ZfaGlnaFwifV0sXCJmb3JrXCI6XCJlNTQ0YTE1NGFhYjA0YzI0YmU1ZmZkNjk3MmU0NGI3ZmVmMmVkYzRlXCIsXCJoZWFkXCI6XCJiOTA3MDQ3MDE5NmQyNmU2YTZjNDQ0ZTIyNGI5ODI3NzQxNzA3ZjkzXCIsXCJpbnB1dFwiOlwiMDFmN2Y2YzFjY2I2MzAzZTI0OTczNmU5NTc0MGVkM2M0NjVlZGYxMTYyYWU1ZTMyZDQ5MTIxMTljMzk0Y2Q2N1wiLFwibGVhblwiOltcIkNvbGxhdHovTG9jYWxGYWN0b3JzLmxlYW5cIl0sXCJudW1iZXJcIjoxNjIsXCJwYXJ0aWFsXCI6dHJ1ZX1cbiJ9LCJ0YXNrIjp7ImJhc2UiOiJmMDRlOTU4ZWFkMTRmZmZmODZiOThkZTlhNjY2OTQxZjRmZTUwOTIwIiwiZW5kIjoyOSwicG9saWN5IjoiZTk3ODZkMTBkMTEyMTliYjEyMjIzMmEyZGJkYTA5YjNhOWJiNjE1NzdhYjdiYjg2ZTc1YWQzNGVjZTlkM2IwZCIsInJlYWRzIjpbIkNvbGxhdHovTG9jYWxGYWN0b3JzLmxlYW4iLCJDb2xsYXR6L1NoYXJlZC9TVW5pdFNlcGFyYXRpb24ubWQiLCJDb2xsYXR6L1RheG9ub215Lm1kIiwiQ29sbGF0ei91cGRhdGVzL0NlaWxpbmdUcmFuc2Zlci5tZCIsIkNvbGxhdHovdXBkYXRlcy9XZWlnaHRSZWxhdGlvbnMubWQiLCJDb2xsYXR6L3VwZGF0ZXMvbGluZWFyLWRpcmVjdGVkLWNvdmVyLm1kIiwiQ29sbGF0ei91cGRhdGVzL29uZS1iYW5kLm1kIiwiQ29sbGF0ei91cGRhdGVzL29uZS1jb21wYXJpc29uLm1kIiwiQ29sbGF0ei91cGRhdGVzL3NpbXVsdGFuZW91cy1kZXNjZW50cy5tZCIsIm9ic3RydWN0aW9ucy9MSVRFUkFUVVJFLm1kIiwib2JzdHJ1Y3Rpb25zL1JFQURNRS5tZCJdLCJyb2xlIjoiaW50ZWdyYXRlIiwic291cmNlcyI6eyIxNjIiOnsiYXV0aG9yIjoiR2lnYUNoYWRNSyIsImNvbW1pdHMiOlsiYjkwNzA0NzAxOTZkMjZlNmE2YzQ0NGUyMjRiOTgyNzc0MTcwN2Y5MyIsImU1MjFkYTQzNTI2MDlmNzkxNmNmMjYzODQxN2UwN2ViMjgwZDlhMGQiXSwiY29tcGxldGUiOnRydWUsImNyZWRpdCI6W3siZW1haWwiOiIzNjg3NzAzNjYrR2lnYUNoYWRNS0B1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20iLCJuYW1lIjoiR2lnYUNoYWRNSyJ9XSwiZmluYWwiOmZhbHNlLCJmb2N1cyI6eyJjYXRlZ29yeSI6IkNvbGxhdHogZHluYW1pY3MgLyBsb2NhbCBmYWN0b3IgY29tcGxleGl0eSB0cmFuc2ZlciAoTGVhbikiLCJjbGFpbXMiOlt7ImJyaWRnZSI6IiIsImNhbm9uaWNhbCI6IkNvbGxhdHouRmFjdG9ycy5sb2NhbF9vZl9oaWdoIiwib3JpZ2luYWwiOiJDb2xsYXR6LkZhY3RvcnMubG9jYWxfb2ZfaGlnaCJ9XSwiZGVwZW5kcyI6WzFdLCJpZCI6MiwicGF0aHMiOlsiQ29sbGF0ei9Mb2NhbEZhY3RvcnMubGVhbiJdLCJzdW1tYXJ5IjoibG9jYWxfb2ZfaGlnaDogYXNzdW1lIGgraCDiiaQgQiwgeCA8IDJeQiwgYW5kIGFuIGV4cGxpY2l0IGhpZ2ggaHlwb3RoZXNpcyAoZXZlcnkgeSBpbiBbMl5oLDJeQikgdGhhdCBzdGF5cyDiiaUgMl5oIHRocm91Z2ggVyBnaXZlcyBKKmggZGlzdGluY3QgMmgtd29yZHMgYmVmb3JlIFcpLiBJZiB0aGUgc3RhdGVzIGJlZm9yZSBXK0ooVytoKSBhcmUgcGFpcndpc2UgZGlzdGluY3QsIHRoZW4gTWFueUJlZm9yZSB4ICgyaCkgKEpoKSAoVytKKFcraCkpLiBVc2VzIHRoZSBwYXJpdHkgY29uZ3J1ZW5jZSBsZW1tYSAnZGlzdGluY3QnIGZyb20gQ29sbGF0ei5GYWN0b3JzLCB3aGljaCBpcyBvdXRzaWRlIHRoaXMgZGlmZi4gVGhlIGFyaXRobWV0aWMgaGlnaCBpbnB1dCBzdGF5cyBhIGh5cG90aGVzaXMuIFRoZSBQUiBjbGFpbXMgaXQgdXNlcyBzdGFuZGFyZCBheGlvbXMgb25seTsgdGhpcyBuZWVkcyBjaGVja2luZy4ifSwiZm9yayI6ImU1NDRhMTU0YWFiMDRjMjRiZTVmZmQ2OTcyZTQ0YjdmZWYyZWRjNGUiLCJoZWFkIjoiYjkwNzA0NzAxOTZkMjZlNmE2YzQ0NGUyMjRiOTgyNzc0MTcwN2Y5MyIsImlucHV0IjoiMDFmN2Y2YzFjY2I2MzAzZTI0OTczNmU5NTc0MGVkM2M0NjVlZGYxMTYyYWU1ZTMyZDQ5MTIxMTljMzk0Y2Q2NyIsImtleSI6IjZmYzViODMzZTBiNWI2YTM5MDQ3Mzc4OTA4NDM4ZDNkZGRlYzFhNzVkMTcyZDlmZTdkZmYwMjRkZWEwYzc3NzkiLCJsZWFuIjpbIkNvbGxhdHovTG9jYWxGYWN0b3JzLmxlYW4iXSwibWFuaWZlc3QiOiIyODE5NTM3N2Y1NGM2MGMwYzJkZWFhNTY2YTk2ZjFhYTZjN2I4MDA2OTQ2NjM2ZDI1MjQzN2NkMjE4MGFjZTg5IiwibnVtYmVyIjoxNjIsInByZXZpb3VzX21hbmlmZXN0cyI6WyJiMzE2ZmUwNTQ1Nzc4MThmMmExYmI5OWExZTYwN2MyNjI1NWI3YWY1ZGVhZmFhZjJkOGE4MzhkZjY5ZGU5NDQyIl0sInN0YWdlIjoyfX19fQ=="
+  ],
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
@@ -10160,16 +10344,8 @@
       "after": 1797329818,
       "n": 1
     },
-    "2d1eda4c1411de125b54c44f83fa94ddffe8db6b4cc7d13c3c38a14b433235b9": {
-      "after": 1797330644,
-      "n": 1
-    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
-      "n": 1
-    },
-    "45fa3b7777f64d2b9d9ec00253f98a5aea8a22b415fc18e2e4bc006a38da6910": {
-      "after": 1797330644,
       "n": 1
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
@@ -10178,14 +10354,6 @@
     },
     "4de6083b0de91dc25d92f7ed2dc82eee49af7b35238a1ad92a8a9e05a87b3eb0": {
       "after": 1797330526,
-      "n": 1
-    },
-    "5150d63a060ed3103be3868621cd58467d5dc984b88988f5c85adba08414240e": {
-      "after": 1797330644,
-      "n": 1
-    },
-    "564a5d9d902e3e3cd5e09daac847726f4f493d5f3b35ea3f3c85d10bdb45d79e": {
-      "after": 1797330644,
       "n": 1
     },
     "57701cf35b6646c1b4451d007a263cf9ae22fbb0766fedb61edf191c78aa0525": {
@@ -10218,14 +10386,6 @@
     },
     "c55f23ac6c86531990e5ee5ecfb86c427ad4ed1ba91c73e5ff01aff845622c76": {
       "after": 1797329818,
-      "n": 1
-    },
-    "da814da124b606a42929aebc2b1705c6dfee601d2df95af30175699e5b315f66": {
-      "after": 1797330644,
-      "n": 1
-    },
-    "dbb208f3cbd1e6af4e8e89017221b7b9b87644072310a72a6a0d8f4294befcae": {
-      "after": 1797330644,
       "n": 1
     },
     "dd8580d3038369a022c7211a8926dd846ad75545d8d1207f68e73ae552791a64": {
@@ -12628,114 +12788,6 @@
   },
   "workers": [
     {
-      "key": "2d1eda4c1411de125b54c44f83fa94ddffe8db6b4cc7d13c3c38a14b433235b9",
-      "models": [
-        "opus"
-      ],
-      "prompt": "f687ca9baa3acbd09062417f71114c55ae8095689464a290791c07290233f59c",
-      "run": "49518350700",
-      "slot": 0,
-      "started": 1797330344,
-      "task": {
-        "base": "f04e958ead14ffff86b98de9a666941f4fe50920",
-        "end": 29,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "reads": [
-          "Collatz/LocalFactors.lean",
-          "Collatz/Shared/SUnitSeparation.md",
-          "Collatz/Taxonomy.md",
-          "Collatz/updates/CeilingTransfer.md",
-          "Collatz/updates/WeightRelations.md",
-          "Collatz/updates/linear-directed-cover.md",
-          "Collatz/updates/one-band.md",
-          "Collatz/updates/one-comparison.md",
-          "Collatz/updates/simultaneous-descents.md",
-          "obstructions/LITERATURE.md",
-          "obstructions/README.md"
-        ],
-        "role": "integrate",
-        "sources": {
-          "162": {
-            "author": "GigaChadMK",
-            "commits": [
-              "b9070470196d26e6a6c444e224b9827741707f93",
-              "e521da4352609f7916cf2638417e07eb280d9a0d"
-            ],
-            "complete": true,
-            "final": false,
-            "focus": {
-              "category": "Collatz dynamics / local factor complexity transfer (Lean)",
-              "claims": [
-                {
-                  "bridge": "",
-                  "canonical": "Collatz.Factors.local_of_high",
-                  "original": "Collatz.Factors.local_of_high"
-                }
-              ],
-              "depends": [
-                1
-              ],
-              "id": 2,
-              "paths": [
-                "Collatz/LocalFactors.lean"
-              ],
-              "summary": "local_of_high: assume h+h ≤ B, x < 2^B, and an explicit high hypothesis (every y in [2^h,2^B) that stays ≥ 2^h through W gives J*h distinct 2h-words before W). If the states before W+J(W+h) are pairwise distinct, then ManyBefore x (2h) (Jh) (W+J(W+h)). Uses the parity congruence lemma 'distinct' from Collatz.Factors, which is outside this diff. The arithmetic high input stays a hypothesis. The PR claims it uses standard axioms only; this needs checking."
-            },
-            "fork": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
-            "head": "b9070470196d26e6a6c444e224b9827741707f93",
-            "input": "01f7f6c1ccb6303e249736e95740ed3c465edf1162ae5e32d4912119c394cd67",
-            "key": "6fc5b833e0b5b6a39047378908438d3dddec1a75d172d9fe7dff024dea0c7779",
-            "lean": [
-              "Collatz/LocalFactors.lean"
-            ],
-            "manifest": "28195377f54c60c0c2deaa566a96f1aa6c7b8006946636d252437cd2180ace89",
-            "number": 162,
-            "previous_manifests": [
-              "b316fe054577818f2a1bb99a1e607c26255b7af5deafaaf2d8a838df69de9442"
-            ],
-            "stage": 2
-          }
-        }
-      }
-    },
-    {
-      "key": "5150d63a060ed3103be3868621cd58467d5dc984b88988f5c85adba08414240e",
-      "models": [
-        "opus"
-      ],
-      "prompt": "b9a2c28666d2db335ec7f6eb9a0a296c8132ad3316d28626fc327237705bfa26",
-      "run": "49518350700",
-      "slot": 1,
-      "started": 1797330344,
-      "task": {
-        "base": "f04e958ead14ffff86b98de9a666941f4fe50920",
-        "end": 29,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "role": "inventory",
-        "sources": {
-          "184": {
-            "author": "GigaChadMK",
-            "commits": [
-              "6bb8b5815ccad7e6e574c43434f6e35748c2cb51",
-              "126273506471db56efcc31cabd28d260e97bf222"
-            ],
-            "fork": "23e23ecbf2ff504a96b90bfdf502198cc7943a5a",
-            "head": "6bb8b5815ccad7e6e574c43434f6e35748c2cb51",
-            "input": "085f35f9026f285917739e4934215de26380533e98299791f81c97fd0102f34c",
-            "key": "b63922dce7b01cb14c79290abffce418450abddc924758c5ec3674e41fbd6da8",
-            "lean": [
-              "Collatz/ValleyPredictors.lean"
-            ],
-            "number": 184,
-            "sizes": {
-              "Collatz/ValleyPredictors.lean": 2915,
-              "Collatz/updates/valley-predictors.md": 10397
-            }
-          }
-        }
-      }
-    },
-    {
       "key": "9ff2a0db3a657494fd0981964f67a1d698868bede68ece1906972ac4c8b1d7d0",
       "models": [
         "opus"
@@ -12767,39 +12819,6 @@
             "sizes": {
               "Collatz/FirstRepeat.lean": 1931,
               "Collatz/updates/first-repeat.md": 8754
-            }
-          }
-        }
-      }
-    },
-    {
-      "key": "564a5d9d902e3e3cd5e09daac847726f4f493d5f3b35ea3f3c85d10bdb45d79e",
-      "models": [
-        "opus"
-      ],
-      "prompt": "4cbead8bd697022fe81fba75adb2f12eef52df9cde906e96abeedea0d22a1979",
-      "run": "49518350700",
-      "slot": 3,
-      "started": 1797330344,
-      "task": {
-        "base": "f04e958ead14ffff86b98de9a666941f4fe50920",
-        "end": 29,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "role": "inventory",
-        "sources": {
-          "161": {
-            "author": "GigaChadMK",
-            "commits": [
-              "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11"
-            ],
-            "fork": "1ae98ba2c03a1242546f3451827d6a44e340c465",
-            "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
-            "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
-            "key": "ff1e82b5031e2aa66dd51ef00fd09ad3a7eb1b23afb9322f10e966e91caad79a",
-            "lean": [],
-            "number": 161,
-            "sizes": {
-              "Collatz/updates/entropy-windows.md": 14020
             }
           }
         }
@@ -12920,41 +12939,6 @@
       }
     },
     {
-      "key": "dbb208f3cbd1e6af4e8e89017221b7b9b87644072310a72a6a0d8f4294befcae",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "6bb7467623309d1d026364dcf1eee548ee1672acea0e6e0689df6324e06d4fa8",
-      "run": "49518350700",
-      "slot": 6,
-      "started": 1797330344,
-      "task": {
-        "base": "f04e958ead14ffff86b98de9a666941f4fe50920",
-        "end": 29,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "role": "plancheck",
-        "sources": {
-          "177": {
-            "author": "GigaChadMK",
-            "commits": [
-              "a6c6386b3aea895a695091b4e2d40ff720132b4a",
-              "42a420bb1ef009795b7352d4dba944ebe425bea4"
-            ],
-            "fork": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
-            "head": "a6c6386b3aea895a695091b4e2d40ff720132b4a",
-            "input": "b11908e95cb98761fbc4ee111d1853f0207dea4be63ac330041ff684d93164db",
-            "key": "72c62c43177963350d8a6e86c0f2cbad6ecddd1a806a38ee85ae03cd72d00a9c",
-            "lean": [
-              "Collatz/Seven.lean"
-            ],
-            "number": 177,
-            "plan": "5265637efab6fb383f1272fde3fb69a52cf1d14640804450f2fae1958d685eb7"
-          }
-        }
-      }
-    },
-    {
       "key": "892e8fad561288d9bdf681344f5ec211de5595246df5215bdb57803471e2dca2",
       "models": [
         "opus"
@@ -13015,78 +12999,6 @@
               "a9e62f1bf2c9e43c997d4ec88c3082957b7a65c812b608badf88b16db95f7a4a"
             ],
             "stage": 4
-          }
-        }
-      }
-    },
-    {
-      "key": "45fa3b7777f64d2b9d9ec00253f98a5aea8a22b415fc18e2e4bc006a38da6910",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "f0459ed206bcadff41d1025ac8bc832d697059af22a7f88c817e492e14be5227",
-      "run": "49518350700",
-      "slot": 8,
-      "started": 1797330344,
-      "task": {
-        "base": "f04e958ead14ffff86b98de9a666941f4fe50920",
-        "end": 29,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "role": "plancheck",
-        "sources": {
-          "171": {
-            "author": "GigaChadMK",
-            "commits": [
-              "60c636860c15280b29cb911d3c399af4d7921916",
-              "92772bf8ae7873342e543f3c9c1609b07aca8029"
-            ],
-            "fork": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
-            "head": "60c636860c15280b29cb911d3c399af4d7921916",
-            "input": "4a989a8c49f97637b9c5012942192c1c290958c3202a920637b22243486941d8",
-            "key": "873181d6a2b9259fc1daf6d4a3ef1a5397ed0624c73c4d1b174f262adcf94252",
-            "lean": [
-              "Collatz/AdaptiveDigits.lean"
-            ],
-            "number": 171,
-            "plan": "fbcbda757c5504c520f7c872d3cef8988f6c9a1e0cdb9aec13858ab1434f9aad"
-          }
-        }
-      }
-    },
-    {
-      "key": "da814da124b606a42929aebc2b1705c6dfee601d2df95af30175699e5b315f66",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "c8310297660fff9e07aeb2647ef3eb7b7daea2d4c0535545eee17842d7bbe6cf",
-      "run": "49518350700",
-      "slot": 9,
-      "started": 1797330344,
-      "task": {
-        "base": "f04e958ead14ffff86b98de9a666941f4fe50920",
-        "end": 29,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "role": "plancheck",
-        "sources": {
-          "191": {
-            "author": "GigaChadMK",
-            "commits": [
-              "5b8a2a0c981ca839976557618d8c2cd4e3582380",
-              "6b32b7037fb11fdb2eac9b4f9eceae94f3dbbe4f",
-              "ca21b020f730f5301e2f12bc900c9a7b639a8d18",
-              "5e8e35764d4cec2c91badd2b70247998f2135617"
-            ],
-            "fork": "fd1379461d63f3e784ee11d8b03df4958f83a64c",
-            "head": "5b8a2a0c981ca839976557618d8c2cd4e3582380",
-            "input": "2525b03ee4eb72abd5a564ac2549b188044115deb70559e1c70b496e9b9c058d",
-            "key": "9ec7529ae4fe1a75f00a4aa7ca1a151c1f9ad3013346d4be31c7a7286d42adb9",
-            "lean": [
-              "Collatz/LastTilt.lean"
-            ],
-            "number": 191,
-            "plan": "5762e30d90fbd2dcf41d409c28f7a04e00fc1278a790f49ca6234dbdc1a0badd"
           }
         }
       }
