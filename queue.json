@@ -55,7 +55,7 @@
       "sha": "52807edeb4aef467db8305262579ea0e80701070"
     }
   },
-  "cursor": "72e7d90ba4223e12ee500b382d9bd171d76b75e7",
+  "cursor": "a580472f4a373fd39f5e6b42bf9c4f570bc9b15e",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -275,6 +275,9 @@
       },
       "poll": 1797299734,
       "report": "reports/86a9f37965b9d43c483e8b66db6b0baac1c1c8bd/49439983364-1.json"
+    },
+    "a580472f4a373fd39f5e6b42bf9c4f570bc9b15e": {
+      "poll": 1797303121
     },
     "b50c17fb9718854f1812e30a405fe3664f4ccfa8": {
       "passed": {
