@@ -187,6 +187,15 @@
       ],
       "sha": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a"
     },
+    "a209314cc131276ef5c368a66f1d223c0d303be1d9d591bcdc6eba8bcdf85230": {
+      "ordinal": 7,
+      "paths": [
+        "Collatz/updates/ternary-entropy.md",
+        "Collatz/updates/ternary-history.md",
+        "obstructions/README.md"
+      ],
+      "sha": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b"
+    },
     "a8f590b6e838baea7816d8f14fbfd7e25fb1834f6721d5fb82c9ffe059846ab0": {
       "ordinal": 0,
       "paths": [
@@ -203,7 +212,7 @@
       "sha": "433a9d354df7493740f571c388fcf37c550c34fe"
     }
   },
-  "cursor": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
+  "cursor": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
   "daily": 1797384935,
   "draft": null,
   "early": false,
