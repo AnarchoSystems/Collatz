@@ -514,6 +514,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "5e9acff74c7daad1e345641d2177316a09783d81",
+      "comment": 7723478311,
       "commit": "9ce9c766b081696406e2cae5e5964f99bc738cba",
       "decision": {
         "category": "parity templates with moving edits (S-unit)",
@@ -532,6 +533,7 @@
       "head": "d5043d46ac83ed6c48073273620314d63e8b811d",
       "input": "f7246a4318b7ea20a5ac4552f73db0b14312031095dabf550e6da366ff51f63f",
       "metadata": "efc9ca4fb2f1349aeed1392d4c71f603fa9a0c5db0848b1e504de276c74968be",
+      "notified": "ca1603e98aec9f8c17e3348af181183a4b03363f4ddd7bbc0bbcf785094abdc2",
       "number": 163,
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
       "run": "49461853532",
