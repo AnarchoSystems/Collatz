@@ -290,7 +290,7 @@ class DeskTest(unittest.TestCase):
         self.assertFalse(desk.reserve(self.s,"x",NOW+1,[3]))
         self.assertTrue(desk.reserve(self.s,"x",NOW+301,[3]))
         self.assertEqual(self.plan(),"integrate")
-        self.s["usage"]=[[NOW,[3]]]*30
+        self.s["usage"]=[[NOW,[3]]]*desk.AUTHOR_LIMIT
         self.assertIsNone(self.plan())
         self.assertFalse(desk.reserve(self.s,"new",NOW,[3]))
         self.assertTrue(desk.reserve(self.s,"new",NOW+desk.DAY,[3]))
@@ -546,3 +546,26 @@ class PackageTest(unittest.TestCase):
         self.add(153)
         self.assertEqual(self.plan(),"admit")
         self.assertIn("153",self.s["job"]["task"]["sources"])
+
+    def test_expanded_rolling_limits(self):
+        self.s["usage"]=[[NOW,[3]]]*239
+        self.assertTrue(desk.reserve(self.s,"last",NOW,[3]))
+        self.assertFalse(desk.reserve(self.s,"over",NOW,[3]))
+        self.assertTrue(desk.reserve(self.s,"other",NOW,[4]))
+        self.s["usage"]=[[NOW,[]]]*899
+        self.assertTrue(desk.reserve(self.s,"global",NOW,[4]))
+        self.assertFalse(desk.reserve(self.s,"full",NOW,[5]))
+        self.assertTrue(desk.reserve(self.s,"next",NOW+desk.DAY,[5]))
+
+    def test_bounded_package_continuation(self):
+        desk.continue_packages(self.h,self.s,NOW)
+        self.assertFalse(self.h.dispatch)
+        self.package()
+        for i in range(25):
+            desk.continue_packages(self.h,self.s,NOW+i)
+        self.assertEqual(len(self.h.dispatch),24)
+        desk.continue_packages(self.h,self.s,NOW+3601)
+        self.assertEqual(len(self.h.dispatch),25)
+        self.finish(dict(SAFE,sonnet={"verdict":"UNCERTAIN"}))
+        desk.continue_packages(self.h,self.s,NOW+3700)
+        self.assertEqual(len(self.h.dispatch),25)

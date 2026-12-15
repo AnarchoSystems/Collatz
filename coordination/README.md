@@ -76,7 +76,7 @@ commit being applied. `maintenance` holds completed editorial work.
 Check the Actions run for failures. Malformed results, failed calls,
 usage exhaustion and cancellation never authorize publication. Delays
 double from five minutes to six hours. Per rolling day the desk permits
-30 phase attempts per author ID and 300 overall, including retries.
+240 phase attempts per author ID and 900 overall, including retries.
 A two-model panel counts as one phase. Quota deferrals reset as attempts
 expire. Unrelated work can proceed around parked proposals.
 
@@ -234,3 +234,9 @@ Stage checks cover explicitly mapped claims. A fully accepted package ending
 in a formal stage additionally checks the combined inventory. Paper results
 are never certified. Inspect holds and model retries in the ledger. Resource
 limits apply across all stages and daily budgets can defer work.
+
+While a package is active, a completed phase can request one ordinary
+follow-up tick (up to 24 such requests per rolling hour). The same
+serialized planner, per-author limits, total limits and retry delays
+apply. Idle ticks do not dispatch more ticks. Scheduled reconciliation
+remains the fallback.

@@ -22,6 +22,8 @@ from policy import git
 LEDGER = "collaboration-ledger"
 MAIN = "main"
 DAY = 86400
+AUTHOR_LIMIT = 240
+GLOBAL_LIMIT = 900
 ORIGIN = "https://github.com/AnarchoSystems/Collatz.git"
 DONE = editor.ACCEPT | editor.REJECT | {"malicious","declined"}
 
@@ -105,9 +107,9 @@ def reserve(s, key, now, authors):
     """Write the attempt BEFORE inference. Lost jobs consume quota and retry with backoff."""
     s["usage"] = [u for u in s["usage"] if u[0] > now-DAY]
     r = s["retries"].get(key, {})
-    if r.get("after",0) > now or len(s["usage"]) >= 300:
+    if r.get("after",0) > now or len(s["usage"]) >= GLOBAL_LIMIT:
         return False
-    if any(sum(a in u[1] for u in s["usage"]) >= 30 for a in authors):
+    if any(sum(a in u[1] for u in s["usage"]) >= AUTHOR_LIMIT for a in authors):
         return False
     n = r.get("n",0)+1
     s["usage"].append([now,authors])
@@ -407,7 +409,7 @@ def schedule(s,repo,main,version,now,prs):
             continue
         if v.get("after",0)>now or any(key in entry["sources"] for entry in parked.values()):
             continue
-        if sum(v["author_id"] in u[1] and u[0]>now-DAY for u in s["usage"])>=30:
+        if sum(v["author_id"] in u[1] and u[0]>now-DAY for u in s["usage"])>=AUTHOR_LIMIT:
             continue
         (ready if v["status"]=="ready" else waiting).append((key,v,prs[n]))
     role = due(s,now)
@@ -552,6 +554,24 @@ def finish(store,s,repo,outputs,now):
     s["job"]=None
 
 
+def continue_packages(store,state,now):
+    # One ordinary tick after a completed phase, never after an idle or failed job.
+    # A missing dispatch is harmless: the regular schedule also resumes work.
+    if not any(item.get("package") and item["status"] in ("new","ready")
+               for item in state["items"].values()):
+        return
+    recent=[t for t in state.get("continuations",[]) if t>now-3600]
+    if len(recent)>=24 or len(state["usage"])>=GLOBAL_LIMIT:
+        return
+    state["continuations"]=recent+[now]
+    store.save(state)
+    try:
+        store.call("POST","actions/workflows/collaboration.yml/dispatches",
+                   dict(ref=MAIN,inputs=dict(task="tick")))
+    except (APIError,urllib.error.URLError,TimeoutError):
+        print("Continuation unavailable, awaiting scheduled tick")
+
+
 def run():
     now,version,main = int(time.time()),gate.version(),os.environ["GITHUB_SHA"]
     run_id = os.environ["GITHUB_RUN_ID"]
@@ -582,6 +602,8 @@ def run():
         if tip!=main:
             verification(store,state,tip,now,False)
             store.save(state)
+        if job["task"]["role"]!="probe":
+            continue_packages(store,state,now)
         return
 
     recover(store,state,now)
