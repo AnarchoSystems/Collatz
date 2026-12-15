@@ -2940,7 +2940,7 @@
       "turn": 1797321294
     },
     "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03": {
-      "after": 1797322530,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2953,6 +2953,95 @@
       "notified": "b680204fb4b0eb7fce12341fa007ae6d3b863c1ce7541a25fff2c79b9bf57226",
       "number": 161,
       "package": {
+        "plan": [
+          {
+            "category": "Collatz 2-adic dynamics: parity coding and affine identities",
+            "claims": [],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Shortcut map T on Z_2. Claims: length-n parity words correspond bijectively to x mod 2^n (lifting by 2^j keeps j parities, flips the next); 2^L T^L x = 3^a x + C(w) for a block w of weight a; w_d(Tx) = 3^v w_(d+1)(x) + v/2^(d+1) mod 1; given the prefix P, the digit block is a permutation of the next parity block Q (triangularity). Still to do: give proofs and state the same identities for odd translations b."
+          },
+          {
+            "category": "Symbolic dynamics / entropy of empirical parity processes",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Take N consecutive distinct states of a shortcut trajectory whose empirical parity processes converge on cylinders to ν, which is stationary. If ≥δN of the states are ≤N^D, then h(ν) ≥ δ/D bits. Still to do: the L-word entropy bound with L≈D log2 N, a total-variation shift error ≤L/N, the subadditivity and continuity passage to the limit, and a check that the states really are distinct."
+          },
+          {
+            "category": "Ergodic theory / information theory of digit blocks",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "ν ergodic with entropy h>0, 0<b<h. Uniformly over offsets a, and over sets of ≤2^(bn) n-bit strings, P(digit block at offset a lies in the set) → 0, also after conditioning on a fixed positive-probability event. Still to do: Shannon–McMillan–Breiman typical set, I(P;Q) ≤ H(n)−nh = o(n) uniformly in a, the binary-event divergence bound, and the reversed digit order."
+          },
+          {
+            "category": "Ergodic theory: ×2,×3 invariance and Rudolph's theorem",
+            "claims": [],
+            "depends": [
+              1,
+              3
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "For ergodic positive-entropy ν, averages of (w_d)_*ν over long height intervals converge to Lebesgue measure, uniformly in the starting height, with or without odd conditioning. Still to do: ×2/×3 invariance of the limits with a moving lower boundary, Rudolph's decomposition (cited from paper 170), the arc-covering argument against the zero-entropy part η, the even part via first odd time with domination and a truncated tail, and uniformity via compactness."
+          },
+          {
+            "category": "Fourier analysis of 2-adic digits / S-unit Diophantine bounds",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Positive-entropy output of a strongly connected finite labeled graph (Markov, or with lower bound p and summable memory variation v_l; aperiodicity not needed). For each k≠0, E exp(2πik w_d) → 0 at single heights, also conditional on the odd bit. Still to do: equal-count exchanges, the quiet-run rigidity via the Bugeaud–Evertse–Győry S-part bound (external citation), greedy success collection, cube factorization, and the likelihood-ratio error m∑_{l≥R} v_l."
+          },
+          {
+            "category": "Collatz orbit statistics: consequence for an individual orbit",
+            "claims": [],
+            "depends": [
+              2,
+              4,
+              5
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Combine the entropy bound with the digit theorems. If an ergodic empirical limit has a positive fraction of states ≤N^D, then the odd-state time statistics give uniform binary windows under height averaging, or at single heights in the finite-state Markov case. Conversely, if uniformity fails, visits below N^D are o(N) for every D (after taking a subsequence). Still to do: the order of limits, which does not control heights that move with N."
+          },
+          {
+            "category": "Scope remarks, translation controls and finite computational checks",
+            "claims": [],
+            "depends": [
+              1,
+              4,
+              5
+            ],
+            "id": 7,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Non-results and controls. Biased i.i.d. and 01/10-block sources are covered. The method does not force the critical drift or exclude zero-entropy escape or cycles. The arguments carry over to odd translations b (−1, 5, ...), so they cannot separate these from the ordinary map. Finite checks: all 14-bit words for b=1,−1,5,7, and block-additivity checks. No Lean certificate. Still to do: reproduce the checks."
+          }
+        ],
         "results": [],
         "units": [
           "09c2709ff542aca78dff1bfff0c6c61500f990d554f9009e081864c9651e4ac9",
@@ -2994,7 +3083,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797321330
+      "turn": 1797321391
     },
     "b216410778e81e690c225ec9eaa01e136189d43013680025ab5c9bb9120112f5": {
       "after": 1797313460,
@@ -4226,37 +4315,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "04bc90380bdbb8d2882b52aeb4443c54408e3fe78d86602efe9811a5dc2a2db0",
-    "models": [
-      "opus"
-    ],
-    "prompt": "9009ee5996ac337186a6c86232b9676da3659af5994ea0c4ba8f0e27f779ab05",
-    "run": "49492376892",
-    "task": {
-      "base": "188cd82cf1fec236bd1367d96446e8c3e1a46b2e",
-      "end": 14,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "inventory",
-      "sources": {
-        "161": {
-          "author": "GigaChadMK",
-          "commits": [
-            "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11"
-          ],
-          "fork": "1ae98ba2c03a1242546f3451827d6a44e340c465",
-          "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
-          "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
-          "key": "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03",
-          "lean": [],
-          "number": 161,
-          "sizes": {
-            "Collatz/updates/entropy-windows.md": 14020
-          }
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -4286,10 +4345,6 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
-    "04bc90380bdbb8d2882b52aeb4443c54408e3fe78d86602efe9811a5dc2a2db0": {
-      "after": 1797322530,
-      "n": 3
-    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
