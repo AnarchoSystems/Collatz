@@ -168,6 +168,9 @@ to central error minus the individual allowance C₀(1+σ²)/√k. The ends cost
   cycle or a frequently occupied escape band? Such a lower bound would
   conflict with (1). None is known. An effective rate in (1) without a
   log-height moment is also open.
+* [Ternary entropy](ternary-entropy.md) (#172) removes the height band
+  for stationary limits: H(g|X) ≤ E(G−λ)_+, the source dimension is
+  h/λ < 1, and digits are equidistributed jointly with the aligned gaps.
 * The submission reports exact checks of the offset bound, fixed-total
   injectivity and residue inversion for k ≤ 7, words on {1,2,3,4} and
   translations 1, −1, 5, 7, and checks of the resampling constraint and (4)
