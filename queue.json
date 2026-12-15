@@ -564,7 +564,8 @@
           "verdict": "SAFE"
         }
       },
-      "status": "held",
+      "status": "superseded",
+      "successor": "f399aaaa97b1a5a4dc7156ed68db5aa86ee0b0e7eebca3546e5f7e310f227581",
       "turn": 1797307298
     },
     "d77140fd0547803c4e2028dcd4f80a9e0658b368df3e75ba7e8a674fa005ce89": {
@@ -658,6 +659,16 @@
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
       "status": "new",
       "turn": 1797307457
+    },
+    "f399aaaa97b1a5a4dc7156ed68db5aa86ee0b0e7eebca3546e5f7e310f227581": {
+      "at": 1797307474,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
+      "metadata": "c62ad4393cd4eb534dbf423aed3cc0dfab182ae58d10779a667948dff8df28d1",
+      "number": 156,
+      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
+      "status": "new"
     },
     "f62de18db7119b185cebefcab1b919da36b526a60d381b205b79bdebf2e121fb": {
       "at": 1797305908,
