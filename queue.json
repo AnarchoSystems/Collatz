@@ -2682,7 +2682,7 @@
       "turn": 1797313160
     },
     "b4a205be318ce159c855d4b35b9b42d9b7c5d1c83a4b01205b6265121e6632b0": {
-      "after": 1797319996,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2695,6 +2695,104 @@
       "notified": "eaf3f993bcfdc64bd06b28634827139971affd866811c18a1b021af49fe64fac",
       "number": 162,
       "package": {
+        "plan": [
+          {
+            "category": "Collatz dynamics / combinatorics on parity words (Lean helpers)",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.shift_before",
+                "original": "Collatz.Factors.shift_before"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.low_dates",
+                "original": "Collatz.Factors.low_dates"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/LocalFactors.lean"
+            ],
+            "summary": "Lemma group. shift_before: a ManyBefore count for run x s inside window W carries over to x when s+W ≤ N. low_dates: if every date s with s+W ≤ N and run x s < 2^(2h) returns below 2^h within W steps, then j rounds give j*h increasing dates before some endTime ≤ j(W+h), all with states < 2^(2h). Depends on block, run, run_add and ahead from Collatz.Factors, which are not in this diff."
+          },
+          {
+            "category": "Collatz dynamics / local factor complexity transfer (Lean)",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.local_of_high",
+                "original": "Collatz.Factors.local_of_high"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/LocalFactors.lean"
+            ],
+            "summary": "local_of_high: assume h+h ≤ B, x < 2^B, and an explicit high hypothesis (every y in [2^h,2^B) that stays ≥ 2^h through W gives J*h distinct 2h-words before W). If the states before W+J(W+h) are pairwise distinct, then ManyBefore x (2h) (Jh) (W+J(W+h)). Uses the parity congruence lemma 'distinct' from Collatz.Factors, which is outside this diff. The arithmetic high input stays a hypothesis. The PR claims it uses standard axioms only; this needs checking."
+          },
+          {
+            "category": "Collatz / Diophantine approximation (Subspace Theorem) input",
+            "claims": [],
+            "depends": [],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Goal: for fixed J and B1 ≥ 2 there is W = Ch such that any positive y in [2^h,2^(B1 h)) staying ≥ 2^h through W has at least Jh length-2h factors starting before W. B1=2 is said to follow directly from Weaver paper 173 with η=1/2. General B1 needs a rescaled rerun of paper 173 §§3–8: θ in [1/2,B1], slope exponent gap 1/2, anchor height bounds. Not verified; constants ineffective; relies on the unchecked external paper."
+          },
+          {
+            "category": "Collatz / finite-window superlinear factor complexity",
+            "claims": [],
+            "depends": [
+              2,
+              3
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Main statement: fix A,B > 0. For large n there is K(A,B) such that from any positive x < 2^(Bn), either two of the first Kn states coincide, or more than An distinct length-n factors lie within the first Kn parity bits of the shortcut map. Choose h=floor(n/2), J>3A, B1>3B+2, B0=B1 h, and apply local_of_high with the high input. Open obligations: extending factors to length n, the choice of K, and ineffectivity."
+          },
+          {
+            "category": "Collatz / bounded tile dictionaries",
+            "claims": [],
+            "depends": [
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Fix r and C ≥ 1. Concatenating at most r tiles with lengths in [n,Cn] from a start x < 2^(Bn) allows only boundedly many tiles before a state repeats. A length-n factor meets at most two tiles, giving at most (r+r²)ceil(Cn) factors, then apply the main statement. Claimed to remove the restrictions in EqualTiles/WeightRelations for equal lengths. Ineffective. The counting bound and handling of the final tile need checking."
+          },
+          {
+            "category": "Collatz / S-unit and Subspace Theorem, Laurent rows",
+            "claims": [],
+            "depends": [],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Boundary collision: with r tiles of comparable lengths and signed rational starts with odd denominator and height ≤ 2^(Bn), two tile-boundary states coincide within a bounded number of tiles. Steps: diagonal extraction to an eventual-equality domain; free group Γ of slopes; S-unit independence of monomials; vanishing of every coefficient of the shifted rows (2) via the Subspace Theorem; reconstructing a boundary state from a bounded past; pigeonhole. Many delicate unverified steps."
+          },
+          {
+            "category": "Collatz / scope remarks: escapes, cycles, variant maps",
+            "claims": [],
+            "depends": [
+              4
+            ],
+            "id": 7,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Remarks: (a) a fixed escaping orbit has superlinear n-factor counts in windows N with N/n → ∞. (b) Hypothetical primitive cycles of period t, cut at their minimum and using paper 210 eq. (2), give superlinear counts inside one lap when c log t ≤ n = o(t). (c) The transfer adapts to the mirror and +5 maps, which have small cycles at 5 and 19; the arithmetic input is invoked only for the ordinary map. High-complexity escapes and cycles are not excluded."
+          }
+        ],
         "results": [],
         "units": [
           "6b2a65849369fc40b9b140284026ac948156510bcfb74ffa2246638fa6132804",
@@ -2736,7 +2834,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797319396
+      "turn": 1797319465
     },
     "c130e5507431c144a30ba76671e0e0080f3095579d550022c4b70f1775fed365": {
       "at": 1797306352,
@@ -3725,41 +3823,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "54c95f4c05cc2f4228b2dadd7b7774ff99632bf9110caeca93da015b9ecede2a",
-    "models": [
-      "opus"
-    ],
-    "prompt": "af08f13b0b53dbcb9ae8d6e108f88373bd5c9b58e2b8cc8dc83e7907bfcd8652",
-    "run": "49487500942",
-    "task": {
-      "base": "ce6846a42bf3f63c4da05d36546cbe9721fe69f9",
-      "end": 10,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "inventory",
-      "sources": {
-        "162": {
-          "author": "GigaChadMK",
-          "commits": [
-            "b9070470196d26e6a6c444e224b9827741707f93",
-            "e521da4352609f7916cf2638417e07eb280d9a0d"
-          ],
-          "fork": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
-          "head": "b9070470196d26e6a6c444e224b9827741707f93",
-          "input": "01f7f6c1ccb6303e249736e95740ed3c465edf1162ae5e32d4912119c394cd67",
-          "key": "b4a205be318ce159c855d4b35b9b42d9b7c5d1c83a4b01205b6265121e6632b0",
-          "lean": [
-            "Collatz/LocalFactors.lean"
-          ],
-          "number": 162,
-          "sizes": {
-            "Collatz/LocalFactors.lean": 4247,
-            "Collatz/updates/local-factors.md": 13203
-          }
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -3800,10 +3864,6 @@
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
       "n": 1
-    },
-    "54c95f4c05cc2f4228b2dadd7b7774ff99632bf9110caeca93da015b9ecede2a": {
-      "after": 1797319996,
-      "n": 2
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
