@@ -794,7 +794,7 @@
       "turn": 1797311594
     },
     "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82": {
-      "after": 0,
+      "after": 1797317958,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -920,7 +920,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797316523
+      "turn": 1797317658
     },
     "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1": {
       "after": 0,
@@ -3546,36 +3546,31 @@
     }
   },
   "job": {
-    "key": "54c95f4c05cc2f4228b2dadd7b7774ff99632bf9110caeca93da015b9ecede2a",
+    "key": "1db6468b014c8ebfecf6fa6f0e1d5be29ec3bf2eda3e6445f290335603b4758b",
     "models": [
-      "opus"
+      "haiku",
+      "sonnet"
     ],
-    "prompt": "af08f13b0b53dbcb9ae8d6e108f88373bd5c9b58e2b8cc8dc83e7907bfcd8652",
-    "run": "49482931594",
+    "prompt": "f93359c15155ed50f88a78ef4e0225c425b9256b258985684f4f0fdbeff10776",
+    "run": "49483191557",
     "task": {
       "base": "73bd3a196c7e3017fffce2f0932a151dc35918d3",
       "end": 9,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "inventory",
+      "role": "plancheck",
       "sources": {
-        "162": {
+        "158": {
           "author": "GigaChadMK",
           "commits": [
-            "b9070470196d26e6a6c444e224b9827741707f93",
-            "e521da4352609f7916cf2638417e07eb280d9a0d"
+            "b4683ebd0540a592419dd0a149bacb4f61acb016"
           ],
-          "fork": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
-          "head": "b9070470196d26e6a6c444e224b9827741707f93",
-          "input": "01f7f6c1ccb6303e249736e95740ed3c465edf1162ae5e32d4912119c394cd67",
-          "key": "b4a205be318ce159c855d4b35b9b42d9b7c5d1c83a4b01205b6265121e6632b0",
-          "lean": [
-            "Collatz/LocalFactors.lean"
-          ],
-          "number": 162,
-          "sizes": {
-            "Collatz/LocalFactors.lean": 4247,
-            "Collatz/updates/local-factors.md": 13203
-          }
+          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
+          "head": "b4683ebd0540a592419dd0a149bacb4f61acb016",
+          "input": "ccdd1ebd5fab3387c6ca42747f40393ded96fc72d3773eb094eb65b8b24befbb",
+          "key": "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82",
+          "lean": [],
+          "number": 158,
+          "plan": "d2a13e7dbcb37b76f5d6074054fc1c008f89e1950aaf27825ce7cddaa3a2804e"
         }
       }
     }
@@ -3611,6 +3606,10 @@
   "retries": {
     "04bc90380bdbb8d2882b52aeb4443c54408e3fe78d86602efe9811a5dc2a2db0": {
       "after": 1797317664,
+      "n": 1
+    },
+    "1db6468b014c8ebfecf6fa6f0e1d5be29ec3bf2eda3e6445f290335603b4758b": {
+      "after": 1797317958,
       "n": 1
     },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
@@ -4286,6 +4285,12 @@
     ],
     [
       1797317547,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797317658,
       [
         368770366
       ]
