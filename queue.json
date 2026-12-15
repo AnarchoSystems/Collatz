@@ -722,7 +722,7 @@
       "turn": 1797311594
     },
     "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82": {
-      "after": 0,
+      "after": 1797316756,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -775,7 +775,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797314744
+      "turn": 1797316456
     },
     "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1": {
       "after": 0,
@@ -3048,7 +3048,37 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "df8d75761ba89f737b4afb393715691a3f994fc1a37139a3dfc6c781f2928d18",
+    "models": [
+      "opus"
+    ],
+    "prompt": "a15426eed9eb10688ad296959604e247d0ecd409c07c81f8ca7d86a908e7d9c0",
+    "run": "49480358128",
+    "task": {
+      "base": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
+      "end": 8,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "inventory",
+      "sources": {
+        "158": {
+          "author": "GigaChadMK",
+          "commits": [
+            "b4683ebd0540a592419dd0a149bacb4f61acb016"
+          ],
+          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
+          "head": "b4683ebd0540a592419dd0a149bacb4f61acb016",
+          "input": "ccdd1ebd5fab3387c6ca42747f40393ded96fc72d3773eb094eb65b8b24befbb",
+          "key": "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82",
+          "lean": [],
+          "number": 158,
+          "sizes": {
+            "Collatz/updates/odd-octave-pressure.md": 10049
+          }
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -3089,6 +3119,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "df8d75761ba89f737b4afb393715691a3f994fc1a37139a3dfc6c781f2928d18": {
+      "after": 1797316756,
+      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
@@ -3665,6 +3699,12 @@
     ],
     [
       1797316394,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797316456,
       [
         368770366
       ]
