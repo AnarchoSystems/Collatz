@@ -1312,7 +1312,7 @@
       "turn": 1797308053
     },
     "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab": {
-      "after": 1797313680,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1340,12 +1340,23 @@
                 "verdict": "SAFE"
               }
             }
+          },
+          {
+            "run": "49473119750",
+            "votes": {
+              "haiku": {
+                "verdict": "SAFE"
+              },
+              "sonnet": {
+                "verdict": "SAFE"
+              }
+            }
           }
         ]
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "status": "new",
-      "turn": 1797313380
+      "turn": 1797313426
     },
     "92f1e53f66a12cfa583402282c883a3f2a758c4e2f8acfad48d9b08e79f41fbd": {
       "after": 0,
@@ -2740,30 +2751,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "a2563ed617bd279338c38dbd469f4da2940593b6896a8c8def1fdcd452ede0a7",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "fbf5bd4b2d0d100d0f21c13fa800b21dbb5ea6439aac71ed87da0b545029da49",
-    "run": "49473119750",
-    "task": {
-      "base": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
-      "end": 7,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "admit",
-      "sources": {
-        "156": {
-          "author": "GigaChadMK",
-          "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
-          "input": "5f6425c5418df17da6d31a93b33979a44e93bf06ba25d300b2359905cb1d5314",
-          "key": "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab",
-          "part": 1
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -2799,10 +2787,6 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
-      "n": 1
-    },
-    "a2563ed617bd279338c38dbd469f4da2940593b6896a8c8def1fdcd452ede0a7": {
-      "after": 1797313680,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
