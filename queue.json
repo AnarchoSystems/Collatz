@@ -2423,7 +2423,7 @@
       "successor": "1994806c54fb05f2d02425498c5f590ad0c0bd1de138ba8780d321d2354e2438"
     },
     "a5b880d1e792b166c037cff0c5b65e1a45b6dac2276110654d40dfcb1a8ff817": {
-      "after": 0,
+      "after": 1797321167,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2583,7 +2583,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797318514
+      "turn": 1797320867
     },
     "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419": {
       "after": 0,
@@ -4024,7 +4024,50 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "b01813ffa145682190cce03f9965958388c366b09f65225ecf335c878b9d7a96",
+    "models": [
+      "opus"
+    ],
+    "prompt": "5a0d8f43a66aa903fb99748df5b10c72ad7c47a160f4d4eb28c7314c87c2cc16",
+    "run": "49491196196",
+    "task": {
+      "base": "f51c3c62154e29eebbf43b3f245b849f8174dc5d",
+      "end": 12,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "integrate",
+      "sources": {
+        "166": {
+          "author": "GigaChadMK",
+          "commits": [
+            "f74d9db00124b490c27f62084400a299c2083ec5",
+            "bc562334317ad3742d18c04cb415426c390513f3"
+          ],
+          "complete": true,
+          "final": false,
+          "focus": {
+            "category": "Collatz dynamics / combinatorial counting of small states",
+            "claims": [],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/updates/logarithmic-digits.md"
+            ],
+            "summary": "On any segment of distinct positive shortcut inputs for 2^v y'=3y+b (b fixed odd), count F(Y) of inputs ≤Y is O_b(Y^θ), θ=H₂(1/log₂3), uniformly in length; transfers to odd clock via distinctness of shortcut strings; dyadic summation gives Σ_{y>Y}1/y=O_b(Y^(θ−1)). Obligations: affine iteration bound, binomial tail count, uniqueness of start per residue class mod 2^k, terminal-date handling."
+          },
+          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+          "head": "f74d9db00124b490c27f62084400a299c2083ec5",
+          "input": "46ce3bac0f81a9e7e10e2f48a236592740be1508f70adf80025aa32d32fd568e",
+          "key": "a5b880d1e792b166c037cff0c5b65e1a45b6dac2276110654d40dfcb1a8ff817",
+          "lean": [],
+          "manifest": "e37181f123632f6260033f3442de837a39f60d46f9625d0f9a8b4e275d5bc087",
+          "number": 166,
+          "previous_manifests": [],
+          "stage": 1
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4064,6 +4107,10 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
+      "n": 1
+    },
+    "b01813ffa145682190cce03f9965958388c366b09f65225ecf335c878b9d7a96": {
+      "after": 1797321167,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
@@ -4855,6 +4902,12 @@
     ],
     [
       1797320437,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797320867,
       [
         368770366
       ]
