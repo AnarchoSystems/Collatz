@@ -3605,6 +3605,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "73bd3a196c7e3017fffce2f0932a151dc35918d3",
+      "comment": 7726846115,
       "commit": "ce6846a42bf3f63c4da05d36546cbe9721fe69f9",
       "decision": {
         "category": "density of first meetings at fixed clocks",
@@ -3623,6 +3624,7 @@
       "head": "88114352bbba9f2a51b0de647acccf98a320368f",
       "input": "075e94d87e2d1178c0b8f49c00cf1a1a6c1c86720e4eeb818ec745723f43dda8",
       "metadata": "b76b7842701199ec4931950165cc9af2ed7789263ae157a7cfc054724c6c8f81",
+      "notified": "fd0fd52331ae96e9753fc41a656006a089dab85276dd89e39b6765c53501bbfb",
       "number": 178,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "run": "49481954820",
