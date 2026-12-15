@@ -281,6 +281,16 @@
       ],
       "sha": "5e9acff74c7daad1e345641d2177316a09783d81"
     },
+    "271d702947114dc18676a95c73172160020e666fadfb528d28a2adb677e9d59e": {
+      "ordinal": 18,
+      "paths": [
+        "Collatz/updates/flat-complexity.md",
+        "Collatz/updates/mixed-numerals.md",
+        "Collatz/updates/signed-density.md",
+        "obstructions/README.md"
+      ],
+      "sha": "2f9d234b8baef6decc5e776250eaa22291097696"
+    },
     "2725f6ba4e912c9439711adb509f1f4aeb0bd1aac0e33ae958d3ae3f1109639b": {
       "ordinal": 2,
       "paths": [
@@ -424,7 +434,7 @@
       "sha": "f51c3c62154e29eebbf43b3f245b849f8174dc5d"
     }
   },
-  "cursor": "fd1379461d63f3e784ee11d8b03df4958f83a64c",
+  "cursor": "2f9d234b8baef6decc5e776250eaa22291097696",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -6122,7 +6132,7 @@
     },
     "fd1379461d63f3e784ee11d8b03df4958f83a64c": {
       "ci": 1797323758,
-      "poll": 1797324362,
+      "poll": 1797324724,
       "verify": 1797323758
     }
   }
