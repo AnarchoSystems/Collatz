@@ -2896,6 +2896,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "comment": 7724717056,
+      "delayed": true,
       "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
       "head": "54fd02929a876774131136bb456163db34cef342",
       "input": "4134f6ea27571405235d2792e338c42e6b92342e13852a379493369a090a76f9",
