@@ -806,7 +806,7 @@
       "successor": "83ba9e1547625e8ceb84e7d15a87749a99f1a5b0e6113a4324bdeb7abf01dffc"
     },
     "e6b84e7280242027079966b2e5d2f5eaa7620977838b07923bea30910fcb767f": {
-      "after": 1797308431,
+      "after": 0,
       "at": 1797306933,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -849,7 +849,16 @@
         ]
       },
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "status": "new",
+      "run": "49461569042",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready",
       "turn": 1797308131
     },
     "f399aaaa97b1a5a4dc7156ed68db5aa86ee0b0e7eebca3546e5f7e310f227581": {
@@ -924,30 +933,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "299ae64f0501cbbc74173dc9813706ae6b77312738a41cf7f3b6bd12fe58084f",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "d06e90abfa8d47fa2be69b1fb3b14f5324202784ebd22f2099a7f21979863bf9",
-    "run": "49461569042",
-    "task": {
-      "base": "5e9acff74c7daad1e345641d2177316a09783d81",
-      "end": 4,
-      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "role": "admit",
-      "sources": {
-        "161": {
-          "author": "GigaChadMK",
-          "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
-          "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
-          "key": "e6b84e7280242027079966b2e5d2f5eaa7620977838b07923bea30910fcb767f",
-          "part": 2
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -977,10 +963,6 @@
   "reconcile": 1797323981,
   "repair": null,
   "retries": {
-    "299ae64f0501cbbc74173dc9813706ae6b77312738a41cf7f3b6bd12fe58084f": {
-      "after": 1797308431,
-      "n": 1
-    },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
       "n": 1
