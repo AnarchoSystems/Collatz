@@ -1974,7 +1974,7 @@
       "turn": 1797311008
     },
     "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b": {
-      "after": 1797318641,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1986,6 +1986,17 @@
       "notified": "7294a10c26832e96db59e270aeccff5e187e096687b6f17ff8ef70e4fc71685b",
       "number": 168,
       "package": {
+        "clearance": {
+          "run": "49484879176",
+          "votes": {
+            "haiku": {
+              "verdict": "SAFE"
+            },
+            "sonnet": {
+              "verdict": "SAFE"
+            }
+          }
+        },
         "plan": [
           {
             "category": "Collatz inverse dynamics / Lean path realization",
@@ -2145,7 +2156,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797318341
+      "turn": 1797318392
     },
     "971fc6f89a79c9ca60e643712248ae9407aa0389c6f89157825845e5e1d98757": {
       "after": 0,
@@ -3605,39 +3616,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "322a6e4863d56afe0f0e4a8877cb228b631db90067eb35858cfde4829e19cb2f",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "b81e956c07e2e9109c1aabfde99910d1f9b33c54ad4a6229ce2818010f10e277",
-    "run": "49484879176",
-    "task": {
-      "base": "73bd3a196c7e3017fffce2f0932a151dc35918d3",
-      "end": 9,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "plancheck",
-      "sources": {
-        "168": {
-          "author": "GigaChadMK",
-          "commits": [
-            "7117568d9225266a1d681b8dd1dd0a178a647cc2",
-            "f93de758be2c1eb6a2f41a6a137ab83fff3fd96d"
-          ],
-          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
-          "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
-          "input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
-          "key": "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b",
-          "lean": [
-            "Collatz/TerminalPower.lean"
-          ],
-          "number": 168,
-          "plan": "b68aca376271f9295f16275530c01885646f302bb491f195e2309bbd86c0d5f5"
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -3669,10 +3648,6 @@
   "retries": {
     "04bc90380bdbb8d2882b52aeb4443c54408e3fe78d86602efe9811a5dc2a2db0": {
       "after": 1797317664,
-      "n": 1
-    },
-    "322a6e4863d56afe0f0e4a8877cb228b631db90067eb35858cfde4829e19cb2f": {
-      "after": 1797318641,
       "n": 1
     },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
