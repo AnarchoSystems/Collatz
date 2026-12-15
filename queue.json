@@ -2715,7 +2715,7 @@
       "status": "accepted"
     },
     "ce819fb144fefe8972fe940e5a7b70cf1cbd4d0bf5714f3a9f50a01949743c0f": {
-      "after": 1797317776,
+      "after": 0,
       "at": 1797314406,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2743,12 +2743,23 @@
                 "verdict": "SAFE"
               }
             }
+          },
+          {
+            "run": "49482770072",
+            "votes": {
+              "haiku": {
+                "verdict": "SAFE"
+              },
+              "sonnet": {
+                "verdict": "SAFE"
+              }
+            }
           }
         ]
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "status": "new",
-      "turn": 1797317476
+      "turn": 1797317527
     },
     "cff91d31f375ac522d61014f85defb481ad21259d8781e9d507a7e1c5d7f0e6e": {
       "at": 1797306352,
@@ -3532,30 +3543,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "63c304088719fe1ac5efad99e55fd3d9b2232631c1e8a45bacbb700d890ab358",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "65d11c5c828921df08554b0092eaa461608508d5d1ffed2f3028ad1093955b21",
-    "run": "49482770072",
-    "task": {
-      "base": "73bd3a196c7e3017fffce2f0932a151dc35918d3",
-      "end": 9,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "admit",
-      "sources": {
-        "176": {
-          "author": "GigaChadMK",
-          "head": "f4199ebeee954a944510a2ae268a9e9c58fe4c2d",
-          "input": "e887349b768dfebe48739654b8367461c21fec63b7b085ba30cbcd2fb30c7ea0",
-          "key": "ce819fb144fefe8972fe940e5a7b70cf1cbd4d0bf5714f3a9f50a01949743c0f",
-          "part": 1
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -3595,10 +3583,6 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
-      "n": 1
-    },
-    "63c304088719fe1ac5efad99e55fd3d9b2232631c1e8a45bacbb700d890ab358": {
-      "after": 1797317776,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
