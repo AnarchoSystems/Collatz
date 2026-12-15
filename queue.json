@@ -436,7 +436,7 @@
       "turn": 1797310686
     },
     "2aabf51e0da2cd9e443e99ba0c18e2c22a016e93328de7fa266e9a5cecdbfec8": {
-      "after": 0,
+      "after": 1797316839,
       "at": 1797313380,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -456,7 +456,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797314814
+      "turn": 1797316539
     },
     "2f7ae49cb02ad5084d6a8187acfccc51eb0dc5fee42b0eecb43975e19f8e4fd5": {
       "after": 1797307965,
@@ -3120,7 +3120,33 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "8e939a781dc3a1341fe9384aa184b9f6725a4cd82e821c71591417088a21c5ee",
+    "models": [
+      "opus"
+    ],
+    "prompt": "abb57557d35633a8a9efea0339525f2dd2acdf1766320958518cc85a64b9196c",
+    "run": "49480554801",
+    "task": {
+      "base": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
+      "end": 8,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "integrate",
+      "sources": {
+        "174": {
+          "author": "GigaChadMK",
+          "commits": [
+            "09ecca222d8b452d2ab2a7aa8365fd57dd98a803"
+          ],
+          "fork": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
+          "head": "09ecca222d8b452d2ab2a7aa8365fd57dd98a803",
+          "input": "d5a9a6df008241e064733afe3c577b8978b59d7b28ade7db85d1940dc810d9b4",
+          "key": "2aabf51e0da2cd9e443e99ba0c18e2c22a016e93328de7fa266e9a5cecdbfec8",
+          "lean": []
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -3156,6 +3182,10 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
+      "n": 1
+    },
+    "8e939a781dc3a1341fe9384aa184b9f6725a4cd82e821c71591417088a21c5ee": {
+      "after": 1797316839,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
@@ -3743,6 +3773,12 @@
     ],
     [
       1797316456,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797316539,
       [
         368770366
       ]
