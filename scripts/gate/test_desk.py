@@ -30,6 +30,7 @@ class Hub:
         self.fault=None
         self.runs={}
         self.dispatch=[]
+        self.comments={}
 
     def pr(self,n):
         return self.prs[int(n)]
@@ -43,7 +44,8 @@ class Hub:
     def save(self,s):
         self.saved=copy.deepcopy(s)
 
-    def commit(self,base,files,msg):
+    def commit(self,base,files,msg,author=None):
+        self.author,self.message=author,msg
         self.pending=base
         return gate.digest([base,files,msg])[:40]
 
@@ -57,6 +59,14 @@ class Hub:
             raise RuntimeError("after")
 
     def call(self,op,path,body=None):
+        if path.startswith("commits/"):
+            return dict(sha=path.split("/")[1],author=None)
+        if path.startswith("issues/"):
+            if op=="GET":
+                return list(self.comments.values())
+            idx=len(self.comments)+1 if op=="POST" else int(path.split("/")[-1])
+            self.comments[idx]=dict(body=body["body"],id=idx,user=dict(login="github-actions[bot]"))
+            return self.comments[idx]
         if path.startswith("pulls?"):
             return [x for x in self.prs.values() if "state=all" in path or x["state"]=="open"]
         if path.startswith("pulls/"):
@@ -118,7 +128,7 @@ class DeskTest(unittest.TestCase):
         if out=="duplicate":
             paths=["optional/sieve/Sieve/Old.lean"]
         ds=[dict(number=n,outcome=out,category="cycles",status="unfinished",
-                 paths=paths,summary="Preserved the bound. Final step missing.") for n in ns]
+                 paths=paths,claims=[],omitted="Missing last step" if out=="partial" else "",summary="Preserved the bound. Final step missing.") for n in ns]
         edits=[dict(path=self.path,old="",new="Canonical lemma\n")] if out in editor.ACCEPT else []
         return dict(opus=dict(decisions=ds,edits=edits,early=False))
 
@@ -332,7 +342,7 @@ class DeskTest(unittest.TestCase):
         self.assertEqual(self.h.ref("verified"),"old")
 
     def test_compilation_is_not_proof(self):
-        v=dict(ok=True,conjecture_changed=False,build="ok",kernel="ok",statement="matches",
+        v=dict(preserved=0,ok=True,conjecture_changed=False,build="ok",kernel="ok",statement="matches",
                axioms="standard",proof="unverified")
         self.assertTrue(report.certifiable(dict(summary=v)))
         for k,bad in [("axioms","sorry"),("kernel","fail"),("statement","broken"),
@@ -346,7 +356,7 @@ class DeskTest(unittest.TestCase):
         self.h.runs={"ci.yml":[run],"verify.yml":[run]}
         self.h.refs["verified"]="old"
         cert=dict(sha=self.main,run="19",attempt="1",mechanical=True,
-            summary=dict(ok=True,conjecture_changed=False,build="ok",kernel="ok",statement="matches",
+            summary=dict(preserved=0,ok=True,conjecture_changed=False,build="ok",kernel="ok",statement="matches",
                          axioms="standard",proof="unverified"))
         call=self.h.call
         def replies(op,path,body=None):
@@ -424,7 +434,7 @@ class DeskTest(unittest.TestCase):
                 posted[path]=base64.b64decode(body["content"]).decode()
         self_main=self.main
         self_method=self.assertEqual
-        v=dict(ok=True,conjecture_changed=False,build="ok",kernel="ok",statement="matches",
+        v=dict(preserved=0,ok=True,conjecture_changed=False,build="ok",kernel="ok",statement="matches",
                axioms="standard",proof="unverified")
         with patch.dict(os.environ,GITHUB_RUN_ID="42",GITHUB_RUN_ATTEMPT="1"):
             self.assertEqual(report.publish_main(Badges(),self.main,dict(summary=v)),0)

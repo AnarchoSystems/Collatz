@@ -15,6 +15,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import comparator  # noqa: E402
+import preservation
 
 MAX_EXPORT = 6 << 30      # decompressed bytes
 MAX_DECLS_FILE = 8 << 20
@@ -62,7 +63,12 @@ def judge(d, reference, nanoda, conron, required):
         except Exception as e:  # noqa: BLE001
             out["errors"].append(f"export unusable: {type(e).__name__}: {str(e)[:200]}")
             return out
-        res, _ = comparator.evaluate(path, reference, expect, nanoda, conron, kernel_check=True)
+        res, current = comparator.evaluate(path, reference, expect, nanoda, conron, kernel_check=True)
+    if res["ok"]:
+        try:
+            summary["preserved"],summary["obligations"]=preservation.verify(current,reference,nanoda)
+        except (ValueError,TypeError,KeyError,OSError,EOFError,RecursionError,comparator.ExportError):
+            out["errors"].append("original result preservation failed")
     out["comparator"] = {k: v for k, v in res.items() if k != "kernel"}
     out["kernel"] = {k: {"ok": v["ok"], "log": v["log"][-400:]} for k, v in res.get("kernel", {}).items()}
     out["errors"] += res["errors"]

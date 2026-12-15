@@ -13,6 +13,7 @@ import urllib.error
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import admission as gate
 import editor
+import contributors
 import report
 from ghapi import GitHub, APIError
 from policy import git
@@ -46,7 +47,10 @@ def advance(s, packet, sha, now):
         for d in packet["decisions"]:
             key = task["sources"][str(d["number"])]["key"]
             item = s["items"][key]
-            item.update(status=d["outcome"], decision=d, commit=sha, screen=gate.digest(packet))
+            if d.get("claims"):
+                path=f"coordination/proofs/{d['number']}-{key}.json"
+                item["obligation"]=gate.hashlib.sha256(packet["files"][path].encode()).hexdigest()
+            item.update(status=d["outcome"], decision=d, base=task["base"], commit=sha, screen=gate.digest(packet))
     else:
         s["maintenance"].append(dict(role=role, at=now, commit=sha, base=task["base"],
                                      screen=gate.digest(packet), paths=list(packet["files"])))
@@ -122,14 +126,16 @@ class Store:
             return self.call("POST","git/refs",dict(ref="refs/heads/"+name,sha=sha))
         return self.call("PATCH","git/refs/heads/"+name,dict(sha=sha,force=False))
 
-    def commit(self, parent, files, message):
+    def commit(self, parent, files, message, author=None):
         entries = [dict(path=p,mode="100644",type="blob",content=v) for p,v in sorted(files.items())]
         body = dict(tree=entries)
         if parent:
             body["base_tree"] = self.call("GET","git/commits/"+parent)["tree"]["sha"]
         tree = self.call("POST","git/trees",body)["sha"]
-        return self.call("POST","git/commits",dict(message=message,tree=tree,
-                                                 parents=[parent] if parent else []))["sha"]
+        data=dict(message=message,tree=tree,parents=[parent] if parent else [])
+        if author:
+            data.update(author=author,committer=contributors.AUTOMATION)
+        return self.call("POST","git/commits",data)["sha"]
 
     def load(self, main, now):
         try:
@@ -199,7 +205,8 @@ def publish(store,s,packet,now):
         advance(s,packet,None,now)
         return
     msg = "Collaboration: "+task["role"]+" "+" ".join("#"+n for n in task["sources"])
-    sha = store.commit(base,packet["files"],msg.strip()+"\n\nScreened: "+fingerprint)
+    author,msg = contributors.byline(packet,msg.strip()+"\n\nScreened: "+fingerprint)
+    sha = store.commit(base,packet["files"],msg,author)
     s["intent"] = dict(sha=sha,screen=fingerprint)
     store.save(s)
     store.call("POST","statuses/"+sha,dict(context="collaboration/publication",state="success",
@@ -216,7 +223,7 @@ def close_done(store,s,prs,version):
     for pr in prs:
         key = identity(pr,version)
         item = s["items"].get(key,{})
-        if item.get("status") not in DONE or pr["state"]!="open":
+        if item.get("status") not in DONE or not item.get("notified") or item.get("notification_retry") or pr["state"]!="open":
             continue
         n = pr["number"]
         if identity(store.pr(n),version) == key:
@@ -227,6 +234,7 @@ def close_done(store,s,prs,version):
 
 
 def discover(store,s,version,now,full):
+    contributors.notify(store,s)
     prs = {}
     page=1
     while True:
@@ -316,6 +324,13 @@ def check_revision(store,s,main,now,full,latest):
                 if (cert.get("sha")!=main or cert.get("run")!=str(run["id"]) or
                         cert.get("attempt")!=str(run["run_attempt"]) or cert.get("mechanical") is not True or not report.certifiable(cert)):
                     raise ValueError("mechanical summary mismatch")
+                minimum=sum(len(v.get("decision",{}).get("claims",[])) for v in s["items"].values()
+                            if v["status"] in editor.ACCEPT)
+                obligations=sorted(v["obligation"] for v in s["items"].values() if "obligation" in v)
+                if latest and (cert["summary"]["preserved"] < minimum or
+                               (obligations and cert["summary"].get("obligations")!=gate.digest(obligations))):
+                    s["repair"]=dict(sha=main,run=run["id"],status="missing preservation",workflow=flow)
+                    return
                 record["report"]=path
             passed[flow]=run["id"]
             continue
@@ -418,6 +433,14 @@ def schedule(s,repo,main,version,now,prs):
                 continue
             v.update(input=fingerprint,fork=payload["fork"])
             task["sources"][str(v["number"])]=dict(key=key,head=v["head"],author=v["author"],input=fingerprint)
+            if role=="integrate":
+                src=task["sources"][str(v["number"])]
+                src.update(fork=v["fork"], lean=[p for p,f in payload["files"].items()
+                           if p.endswith(".lean") and f["content"] is not None],
+                           commits=[gate.hashlib.sha1(b"commit "+str(len(b)).encode()+b"\0"+b).hexdigest()
+                                    for c in payload["commits"] for b in [c.encode()]
+                                    if c.split("\n\n",1)[0].count("\nparent ")==1])
+            v.pop("fetch_error",None)
             data.append(payload)
         if not data:
             return None
@@ -465,6 +488,8 @@ def finish(store,s,repo,outputs,now):
         if store.ref(MAIN)!=task["base"]:
             s["job"]=None
             return
+        for src in task["sources"].values():
+            src["credit"]=contributors.authors(store,src,s["items"][src["key"]])
         packet = editor.propose(repo,task,outputs["opus"])
         if not packet["files"] and not packet["decisions"] and not packet["early"]:
             advance(s,packet,None,now)
@@ -497,6 +522,7 @@ def run():
             outputs[model]=json.loads(path.read_text())
         finish(store,state,repo,outputs,now)
         store.save(state)
+        contributors.notify(store,state)
         if state["job"] is None:
             close_done(store,state,[store.pr(n) for n in job["task"]["sources"]],version)
         tip = store.ref(MAIN)
@@ -506,6 +532,9 @@ def run():
         return
 
     recover(store,state,now)
+    if state["job"]:
+        for src in state["job"]["task"]["sources"].values():
+            state["items"][src["key"]]["delayed"]=True
     action = os.environ.get("TASK","")
     full = now>=state["reconcile"] or action=="reconcile"
     try:
@@ -554,6 +583,7 @@ def run():
                 sources=[v["key"] for v in task["sources"].values()])
             state["draft"]=None
     store.save(state)
+    contributors.notify(store,state)
 
 
 if __name__=="__main__":

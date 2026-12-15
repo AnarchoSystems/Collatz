@@ -148,3 +148,59 @@ snapshot cfb86db passed CI run 49434619026 and verification 49434619096.
 * Check new deployments with `python3 -I -m unittest discover -s scripts/gate`
   and `git diff --check`. The archive under legacy is historical data.
   Do not enable a previous writer alongside the desk.
+
+## Credit and contributor comments
+
+Fork, research and submit a PR. No coordination, issue assignment,
+negotiation, rebase or further action is normally necessary. A closed
+submission may have been consolidated, reorganized, partly incorporated
+or declined. GitHub keeps the original PR. The comment links the
+canonical publication and explains scope, omissions and reasons.
+
+The desk resolves non-merge commit authors by exact Git object ID through
+GitHub. It preserves safe author names and recognized GitHub noreply
+addresses, otherwise using the linked account's ID-based noreply address.
+If GitHub links no author the PR account gets credit. The lowest accepted
+PR number supplies the first author, newest contributing commit first.
+Other distinct linked authors receive Git co-author trailers. Automation
+commits the result. Maintenance carries no researcher byline. This is
+commit-level credit, without inference about who wrote an individual line.
+
+Ledger items double as a notification outbox. The desk checks all comment
+pages for its own revision marker before posting and updates the same
+receipt after recovery or verification. A failed delivery leaves a retry
+record and prevents automatic closure. Holds use fixed wording.
+No raw submission or classifier response is quoted. The outcome summary
+and omissions pass publication screening and are rendered as inert text.
+
+## What preservation checks
+
+Security, editorial acceptance and asynchronous verification are separate.
+Main may advance first. The original PR head and fork, input digest,
+changed modules and theorem mappings are fixed in a screened record under
+`coordination/proofs/`. Only the desk supplies the envelope. Historical
+records are retained and their aggregate digest is checked against the
+ledger before certifying current main. Preserve old theorem entry points
+and definition layers through refactors.
+
+A separate uncredentialed job rebuilds submitted modules at the exact
+head using pinned build definitions. The comparator checks the original
+theorem types and the transitive kernel definitions they mention, including
+instances. Binder names may change. Full integrations also cover unmapped
+public module theorems by identical name, excluding generated equation
+lemmas. Partial formalizations cover only explicitly accepted mappings.
+A stronger replacement needs an old-statement wrapper whose proof directly
+applies the canonical theorem. More elaborate conversions may require
+intermediate lemmas or preservation of the old API. A changed predicate
+under the same name fails even if the surface theorem looks unchanged.
+
+Nanoda replays both exports. Con-Ron independently replays the protected
+reference targets. Missing originals, incompatible definitions, unsupported
+bridges, proof holes in mapped results and nonstandard axioms fail closed.
+Failures enter the regular repair path. See the immutable report's
+`preserved` count. Paper arguments, rejected claims, unfinished portions,
+private helpers and definitions outside the checked statements receive
+no independent preservation claim. These checks do not prove editorial
+completeness or that an original hypothesis is satisfiable. Historical
+rebuilds cost time proportional to the retained submissions. Unavailable
+Git objects or incompatible future toolchains require owner recovery.

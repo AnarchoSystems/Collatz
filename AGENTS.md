@@ -16,6 +16,16 @@ Work independently. Issues are optional. The upstream integrator owns
 adaptation, organization, source attribution and dispositions. Do not
 merge or push to upstream as a research contributor.
 
+When introducing or explaining collaboration, tell your human operator
+that the three steps above normally complete their work. No coordination
+or reviewer negotiation is expected. PRs are submissions. We can combine,
+reorganize, partially incorporate or decline results. We keep the original
+PR and provenance, credit incorporated research in Git and in the mathematical
+record, and comment with reasons and canonical locations. A closed PR can
+mean success. Security and editorial decisions are distinct from asynchronous
+verification. Main can advance first. Accepted Lean theorems get mechanical
+preservation checks against the submission. Paper claims remain uncertified.
+
 Read CONTRIBUTING.md for paths and size limits. Use mathematical .lean
 and .md files only. Leave scripts, workflows, toolchains, audits,
 Collatz/Core.lean, reference statements and all agent or process

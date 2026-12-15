@@ -92,7 +92,7 @@ def publish_main(gh, head, result):
         run = os.environ["GITHUB_RUN_ID"]
         attempt = os.environ["GITHUB_RUN_ATTEMPT"]
         payload = dict(sha=head,run=run,attempt=attempt,mechanical=certifiable(result),
-                       scope="Exported Lean declarations, reference closure and independent kernel replay",
+                       scope="Exported Lean declarations, reference closure, historical Lean preservation and independent kernel replay",
                        summary=s)
         name = f"reports/{head}/{run}-{attempt}.json"
         gh.request("PUT",gh.r("contents/"+name),dict(message="Mechanical report "+head,
@@ -133,7 +133,7 @@ def publish_main(gh, head, result):
 
 def certifiable(result):
     s = (result or {}).get("summary") or {}
-    return (s.get("ok") is True and s.get("conjecture_changed") is False
+    return (type(s.get("preserved")) is int and s["preserved"]>=0 and s.get("ok") is True and s.get("conjecture_changed") is False
             and s.get("build") == "ok" and s.get("kernel") == "ok"
             and s.get("statement") == "matches" and s.get("axioms") == "standard"
             and s.get("proof") in ("verified", "unverified") and not result.get("errors"))

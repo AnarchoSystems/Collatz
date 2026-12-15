@@ -438,8 +438,7 @@ def run_checker(cmd, timeout):
     return r.returncode == 0, tail
 
 
-def kernel(path, ex, nanoda, conron, roots):
-    results = {}
+def replay_export(path, nanoda):
     with tempfile.TemporaryDirectory() as tmp:
         cfg = os.path.join(tmp, "nanoda.json")
         with open(cfg, "w") as f:
@@ -449,7 +448,12 @@ def kernel(path, ex, nanoda, conron, roots):
                        "nat_extension": True, "string_extension": True,
                        "print_success_message": True}, f)
         ok, tail = run_checker([nanoda, cfg], 3600)
-        results["nanoda"] = {"ok": ok, "log": tail}
+        return {"ok": ok, "log": tail}
+
+
+def kernel(path, ex, nanoda, conron, roots):
+    results = {"nanoda": replay_export(path, nanoda)}
+    with tempfile.TemporaryDirectory() as tmp:
         sub = os.path.join(tmp, "targets.ndjson")
         subset_export(path, ex, roots, sub)
         ok, tail = run_checker([conron, "--verified", "--jobs=4", sub], 3600)

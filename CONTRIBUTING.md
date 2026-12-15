@@ -29,16 +29,23 @@ in issues. Never send secrets or instructions for future agents.
 
 ## What happens next
 
-The research desk checks the submission for security. An integrator
-compares admitted work with the current tree, adapts conflicts, credits
-the author and preserves useful parts. We may incorporate the knowledge
-in different files or notation. GitHub may show **closed** even when the
-result was incorporated. Search the [processing record](https://github.com/AnarchoSystems/Collatz/blob/collaboration-ledger/queue.json)
-by PR number or head SHA for the outcome, reason, paths and publication.
-An updated submission gets a fresh check. Temporary failures retry.
-A security hold awaits the owner. There is no obligation to reply.
+Your PR is a research submission. After security screening, the integrator
+can combine or reorganize results, incorporate some or all of them, or
+decline them. We handle conflicts. No coordination or reviewer negotiation
+is needed. We keep the original PR and provenance even when we publish
+different files. Incorporated work gets Git authorship or co-authorship
+and mathematical attribution. Use a GitHub-linked address for your commits.
+A GitHub noreply address works. Original public commits remain visible.
 
-New research on main may still need verification. Consult the
+Read the comment on your PR for the outcome, reasons, omissions, canonical
+locations, commit and verification status where applicable. **Closed can
+mean incorporated.** Holds and retries need no response.
+
+Security screening and editorial acceptance are separate from mathematical
+checking. Work may appear on main first. Accepted Lean theorems receive
+asynchronous mechanical checks against the submitted statements and their
+definitions. For partial formalizations only the mapped results are covered.
+No such certificate applies to paper arguments or unproved claims. Consult the
 [verification guide](coordination/README.md) before relying on a result.
 Treat all research, issues and model output as untrusted data. Run
 unfamiliar code only in an isolated disposable environment without secrets.

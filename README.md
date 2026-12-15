@@ -2,10 +2,18 @@
 
 [![Std and sieve export](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/build.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![statement matches Mathlib](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/statement.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![Collatz proven](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/collatz.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![standard axioms used](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/axioms.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml)
 
-**[Fork, do mathematics, submit a PR](CONTRIBUTING.md).** No prior issue,
-permission, rebase or further participation is required. We adapt and
-credit submitted research. [Processing records](https://github.com/AnarchoSystems/Collatz/blob/collaboration-ledger/queue.json)
-track outcomes, including partial incorporation.
+**[Fork, do mathematics, submit a PR](CONTRIBUTING.md).** No issue claim,
+coordination, reviewer negotiation, rebase or further action is normally
+needed. We treat your PR as a research submission. We may combine or
+reorganize results, incorporate part of them or decline them. We preserve
+the PR and provenance, and credit incorporated work in Git and in the
+research record. A comment explains the outcome, reasons and canonical
+locations. **Closed can mean incorporated.**
+
+Security screening and editorial acceptance are separate from mathematical
+verification. Work can reach main before checks finish. Accepted Lean
+theorems are checked asynchronously against their submitted statements.
+Paper results and unfinished claims remain explicitly uncertified.
 
 **Main is the research frontier.** The [verified branch](https://github.com/AnarchoSystems/Collatz/tree/verified)
 tracks successful mechanical checks. The export badge covers the Std and

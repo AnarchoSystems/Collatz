@@ -6,7 +6,7 @@ from policy import git
 
 ACCEPT = {"accepted", "partial"}
 REJECT = {"duplicate", "irrelevant", "no-substance", "spam", "unrecoverable"}
-STATUS = {"formal-pending", "paper", "conditional", "conjecture", "unfinished", "refuted",
+STATUS = {"formal-pending", "partial-formal", "paper", "conditional", "conjecture", "unfinished", "refuted",
           "computation", "comparison", "synthesis"}
 INDEX = "Collatz/ResearchMap.md"
 CATALOG = "Collatz/catalog/"
@@ -48,6 +48,7 @@ def context(repo, main, inputs, history, report, interval):
     words = set(re.findall(r"[A-Za-z]{6,}", dump(inputs).lower()))
     priority = [TAXONOMY, INDEX, "obstructions/README.md", "obstructions/LITERATURE.md"]
     priority += [p for d in inputs for p in d["files"]]
+    priority += [p for p in sorted(paths) if any(p in (d["pr"]["body"] or "") for d in inputs)]
     priority += [p for rec in reversed(history) for p in rec.get("paths", [])]
     frequencies = Counter(p for c in interval for p in c.get("paths", []))
     if not inputs:
@@ -76,11 +77,22 @@ Return a JSON object with decisions, edits and early (boolean). For maintenance 
 Each decision has number (integer), outcome (accepted, partial, duplicate, irrelevant, no-substance,
 spam or unrecoverable), category (short mathematical subject), status (formal-pending, paper,
 conditional, conjecture, unfinished, refuted, computation, comparison or synthesis), summary (plain
-concise mathematical rationale), paths (array of changed files for accepted/partial, existing file
+concise description of incorporated results or reason for rejection), omitted (plain string naming
+omissions and reasons, mandatory for partial, empty otherwise), claims (array), paths (array of changed files for accepted/partial, existing file
 for duplicate, empty otherwise). Each edit has path, old, new. For new files old is empty.
 For existing files supply an exact nonempty unique old substring and its replacement. End files
 with newline. Use small canonical edits to Collatz/ or obstructions/ .md or .lean files. Adapt new Sieve modules to indexed code or preserve them as mathematical Markdown. Never edit
 ResearchMap.md (auto-generated), trusted instructions, Core.lean, workflows, scripts or build files.
+For complete submitted Lean proofs preserve executable results and give status formal-pending.
+List each public theorem in the submitted module in claims with fully qualified names
+{"original":"Old.name","canonical":"New.name","bridge":""}. Prefer identical names, types
+and definitions. If a stronger theorem replaces the original, also provide a Lean wrapper
+in the original formulation with proof directly applying the canonical theorem, e.g.
+fun n => New.name n 0. Put the wrapper name in bridge. Keep the original definitional
+context available. Preserve historical entry points through all refactoring.
+For a subset of formal results use partial with status partial-formal and list just
+preserved theorems. For notes, rejections and unfinished arguments use claims=[].
+Explain omissions for any Lean submission preserved only as notes and use partial.
 No new axioms or proof holes in executable Lean. Preserve unfinished mathematics in Markdown.
 Never include external embeds, agent instructions, or fabricated test results. Keep output under 45000
 UTF-8 bytes. If context is insufficient for responsible processing, return no decisions and no edits
@@ -116,7 +128,11 @@ def propose(repo, task, result):
             changed[p] = current.replace(old,new,1)
     rows, seen, used = [], set(), set()
     for d in result["decisions"]:
-        require(type(d) is dict and set(d)=={"number","outcome","category","status","summary","paths"})
+        require(type(d) is dict and set(d)=={"number","outcome","category","status","summary","paths","claims","omitted"})
+        require(type(d["omitted"]) is str and len(d["omitted"])<=800 and
+                bool(d["omitted"].strip())==(d["outcome"]=="partial"))
+        require(type(d["claims"]) is list and len(d["claims"])<=100)
+        require(bool(d["claims"])==(d["status"] in ("formal-pending","partial-formal")))
         n, out, loc = d["number"], d["outcome"], d["paths"]
         require(type(n) is int and str(n) in sources and n not in seen and out in ACCEPT|REJECT)
         seen.add(n)
@@ -128,10 +144,26 @@ def propose(repo, task, result):
             require(loc and set(loc) <= changed.keys())
             used.update(loc)
             src = sources[str(n)]
+            lean = src["lean"]
+            executable = any(p.endswith(".lean") for p in loc)
+            if lean:
+                require(bool(d["claims"])==executable and (executable or out=="partial"))
+            if d["claims"]:
+                require(lean and executable and (d["status"]=="partial-formal")==(out=="partial"))
+                seen_names=set()
+                for claim in d["claims"]:
+                    require(type(claim) is dict and set(claim)=={"original","canonical","bridge"})
+                    for k,name in claim.items():
+                        require(type(name) is str and (k=="bridge" and not name or
+                                re.fullmatch(r"[a-zA-Z_α-ωΑ-Ω][\w'.₀-₉]{0,255}",name)))
+                    require(claim["original"] not in seen_names)
+                    seen_names.add(claim["original"])
             links = ", ".join(f"[{p}](../{p})" for p in loc)
             rows.append(f"\n* #{n} · {src['author']} · [{src['head'][:12]}]"
                         f"(https://github.com/AnarchoSystems/Collatz/pull/{n}/commits/{src['head']})"
                         f" · {out} · {d['category']} · {d['status']} · {links}\n  {d['summary']}\n")
+        elif d["claims"]:
+            require(False,"rejected mapping")
         elif out == "duplicate":
             require(loc and set(loc) <= paths, "missing duplicate reference")
         else:
@@ -152,6 +184,15 @@ def propose(repo, task, result):
     for path,text in changed.items():
         require(text != prior[path] and text.endswith("\n"))
         inspect_file(path,text,True)
+    # Trusted envelope. The editor cannot supply a revision, module list or old obligation.
+    for d in result["decisions"]:
+        if d["claims"]:
+            src=sources[str(d["number"])]
+            path=f"coordination/proofs/{d['number']}-{src['key']}.json"
+            require(path not in all_names)
+            record=dict(number=d["number"],head=src["head"],fork=src["fork"],input=src["input"],
+                        lean=src["lean"],claims=d["claims"],partial=d["outcome"]=="partial")
+            changed[path]=dump(record)+"\n"
     packet = dict(task=task, files=changed, decisions=result["decisions"], early=result["early"])
     require(len(dump(packet).encode()) <= LIMIT, "oversize publication")
     return packet

@@ -15,6 +15,8 @@ def projectPrefixes : List Name := [`Collatz, `obstructions, `Sieve, `ProofTarge
 
 def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
+  let direct := args.head? == some "--claims"
+  let args := if direct then args.drop 1 else args
   let mods := args.toArray.map fun m => ({ module := m.toName } : Import)
   let env ← importModules mods {} (trustLevel := 0)
   let mut out := #[]
@@ -25,5 +27,6 @@ def main (args : List String) : IO Unit := do
     let some idx := env.getModuleIdxFor? name | continue
     let mod := env.header.moduleNames[idx.toNat]!
     unless projectPrefixes.any (·.isPrefixOf mod) do continue
+    if direct && (!args.contains mod.toString || !ci.isTheorem || name.isInternal) then continue
     if name.toString.toName == name then out := out.push name.toString
   for n in out.qsort (· < ·) do IO.println n

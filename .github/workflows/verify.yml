@@ -140,8 +140,32 @@ jobs:
           retention-days: 7
           compression-level: 0
 
+  originals:
+    needs: policy
+    if: needs.policy.outputs.verdict == 'pass'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions: {}
+    steps:
+      - name: Rebuild original statements from pinned PR commits without credentials
+        run: |
+          set -euo pipefail
+          git init -q trusted
+          git -C trusted fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git -C trusted checkout -q FETCH_HEAD
+          if test -d trusted/coordination/proofs; then
+            bin=$(bash trusted/scripts/gate/install-lean.sh "$HOME/lean")
+            export PATH="$bin:$PATH"
+          fi
+          python3 -I trusted/scripts/gate/originals.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: originals
+          path: originals
+          retention-days: 7
+
   check:
-    needs: [policy, build, inventory]
+    needs: [policy, build, inventory, originals]
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions: {}
@@ -161,6 +185,10 @@ jobs:
         with:
           name: export
           path: untrusted
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: originals
+          path: originals
       - id: c
         env:
           EXPECTED: ${{ needs.inventory.outputs.expected }}

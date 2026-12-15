@@ -74,3 +74,18 @@ reads fixed summary fields, never loads contributor code or artifacts,
 and cannot make a failed comparison pass by accepting a build alone.
 Never conflate security eligibility, editorial acceptance, compilation
 and proof. Keep untrusted Lean out of credentialed local environments.
+
+## Contributor records and preservation
+
+Only trusted code constructs commit metadata and comment links. GitHub's
+commit-account association establishes routing for credit, not a proof of
+authorship. Notification recovery trusts only the Actions bot and exact
+receipt marker. Text from a screened decision is sanitized and fenced.
+Security dispositions use fixed public messages.
+
+The editor cannot write historical obligations or choose a source revision.
+Original Lean runs separately from the canonical build and the comparator.
+Each export remains untrusted. Kernel replay and structural comparisons
+do not establish source fidelity against a compromised compiler or malicious
+exporter. Keep the source filters, isolated jobs and publication checks.
+A successful preservation check covers the named Lean results only.
