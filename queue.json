@@ -1124,14 +1124,26 @@
       "turn": 1797307665
     },
     "65d99e5c9d0363cb30a848fc8c38500738d8095250eb74da08fbb37a266f5ada": {
+      "after": 1797314790,
       "at": 1797312942,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
       "head": "fb94b925682ae93dd0e8dca50715587040e798e1",
+      "input": "a37dcefa5e72ac5e2a0654505b140225755eb6304c4d0f7b72b976e85dd1c086",
       "metadata": "117297965bb1331217e5fd9b43810645a2c8137fa7b21590003258cfaa69468d",
       "number": 173,
+      "package": {
+        "results": [],
+        "units": [
+          "f5707dc4c027c5fc6f65cb66a01543329bd679e03529228dbbf3218452f2733b",
+          "ac663a75122bf7bbcee9cb7109a5fdc8cb1c7c0ba78b491be2cb84d58bdae0a4"
+        ],
+        "votes": []
+      },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new"
+      "status": "new",
+      "turn": 1797314490
     },
     "6b00ece4d1254bdfec1981563565f710195f7c28cf0839dc1af42efaf319730e": {
       "after": 0,
@@ -2827,7 +2839,30 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "0f7ea1f9400f374806a7657e7af74a63b6e4c36e2567eaedcc043afef7f75088",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "a7e939771e5948963453fa43c396d21c1325e2ae2a64ecd6ba3b9b6d9b30d73e",
+    "run": "49475716600",
+    "task": {
+      "base": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
+      "end": 7,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "admit",
+      "sources": {
+        "173": {
+          "author": "GigaChadMK",
+          "head": "fb94b925682ae93dd0e8dca50715587040e798e1",
+          "input": "a37dcefa5e72ac5e2a0654505b140225755eb6304c4d0f7b72b976e85dd1c086",
+          "key": "65d99e5c9d0363cb30a848fc8c38500738d8095250eb74da08fbb37a266f5ada",
+          "part": 0
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -2857,6 +2892,10 @@
   "reconcile": 1797323981,
   "repair": null,
   "retries": {
+    "0f7ea1f9400f374806a7657e7af74a63b6e4c36e2567eaedcc043afef7f75088": {
+      "after": 1797314790,
+      "n": 1
+    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
@@ -3360,6 +3399,12 @@
     ],
     [
       1797314406,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797314490,
       [
         368770366
       ]
