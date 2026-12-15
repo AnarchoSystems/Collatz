@@ -3357,7 +3357,7 @@
       "turn": 1797313160
     },
     "b4a205be318ce159c855d4b35b9b42d9b7c5d1c83a4b01205b6265121e6632b0": {
-      "after": 1797324863,
+      "after": 1797324952,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3520,7 +3520,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797324563
+      "turn": 1797324652
     },
     "bb5d60a6872b77f3c377dc187008b747cdd5c4fba2cd1df194d7db20cac88e48": {
       "after": 0,
@@ -4888,7 +4888,70 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "c2bd4ea65d5d137b65da2840be599180546e136d2ce46358eb3f018c0e7e3f72",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "b993c23e15fca52a164402086b8286661088b1bb72f474200c76ec28423a6b9d",
+    "run": "49501417165",
+    "task": {
+      "base": "2f9d234b8baef6decc5e776250eaa22291097696",
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "publish",
+      "screen": "e40d16d62032ae2910c208a8b9593167f051e97d35649b5869876be385206700",
+      "sources": {
+        "162": {
+          "author": "GigaChadMK",
+          "commits": [
+            "b9070470196d26e6a6c444e224b9827741707f93",
+            "e521da4352609f7916cf2638417e07eb280d9a0d"
+          ],
+          "complete": true,
+          "credit": [
+            {
+              "email": "368770366+GigaChadMK@users.noreply.github.com",
+              "name": "GigaChadMK"
+            }
+          ],
+          "final": false,
+          "focus": {
+            "category": "Collatz dynamics / combinatorics on parity words (Lean helpers)",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.shift_before",
+                "original": "Collatz.Factors.shift_before"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.low_dates",
+                "original": "Collatz.Factors.low_dates"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/LocalFactors.lean"
+            ],
+            "summary": "Lemma group. shift_before: a ManyBefore count for run x s inside window W carries over to x when s+W ≤ N. low_dates: if every date s with s+W ≤ N and run x s < 2^(2h) returns below 2^h within W steps, then j rounds give j*h increasing dates before some endTime ≤ j(W+h), all with states < 2^(2h). Depends on block, run, run_add and ahead from Collatz.Factors, which are not in this diff."
+          },
+          "fork": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
+          "head": "b9070470196d26e6a6c444e224b9827741707f93",
+          "input": "01f7f6c1ccb6303e249736e95740ed3c465edf1162ae5e32d4912119c394cd67",
+          "key": "b4a205be318ce159c855d4b35b9b42d9b7c5d1c83a4b01205b6265121e6632b0",
+          "lean": [
+            "Collatz/LocalFactors.lean"
+          ],
+          "manifest": "5d0074717c90dff4c0e36dffda518e88470447cea70dc49af7d9d82cbbf19e49",
+          "number": 162,
+          "previous_manifests": [],
+          "stage": 1
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4929,6 +4992,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "c2bd4ea65d5d137b65da2840be599180546e136d2ce46358eb3f018c0e7e3f72": {
+      "after": 1797324952,
+      "n": 1
     },
     "dd8580d3038369a022c7211a8926dd846ad75545d8d1207f68e73ae552791a64": {
       "after": 1797324165,
@@ -5905,6 +5972,12 @@
     ],
     [
       1797324563,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797324652,
       [
         368770366
       ]
