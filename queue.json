@@ -2409,7 +2409,7 @@
       "turn": 1797318514
     },
     "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419": {
-      "after": 1797319082,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2421,6 +2421,17 @@
       "notified": "c92ed8aeab0b2de475c8ea67fefab533d22448f4c5dbb5b9e64dd12f73bdbf3a",
       "number": 167,
       "package": {
+        "clearance": {
+          "run": "49485967003",
+          "votes": {
+            "haiku": {
+              "verdict": "SAFE"
+            },
+            "sonnet": {
+              "verdict": "SAFE"
+            }
+          }
+        },
         "plan": [
           {
             "category": "Collatz dynamics / finite coding of orbits",
@@ -2547,7 +2558,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797318782
+      "turn": 1797318829
     },
     "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03": {
       "after": 1797317664,
@@ -3684,40 +3695,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "03d5ad85a7be90fe876043f1760aa0d557e414943fcb8de9fcd68b1372ff3aa6",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "5f40e9c8f931f592f339a4dfb2282db2a4a728de5deb90e84d05c3e7f5c4cbf6",
-    "run": "49485967003",
-    "task": {
-      "base": "ce6846a42bf3f63c4da05d36546cbe9721fe69f9",
-      "end": 10,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "plancheck",
-      "sources": {
-        "167": {
-          "author": "GigaChadMK",
-          "commits": [
-            "54fd02929a876774131136bb456163db34cef342",
-            "9f215556fd7dbcec5bbc4f15d0c30a7d5b6b9088",
-            "35b9882d79849f5474f835617a077f95ed515f00"
-          ],
-          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
-          "head": "54fd02929a876774131136bb456163db34cef342",
-          "input": "4134f6ea27571405235d2792e338c42e6b92342e13852a379493369a090a76f9",
-          "key": "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419",
-          "lean": [
-            "Collatz/LateTargets.lean"
-          ],
-          "number": 167,
-          "plan": "707d7296d51f08da83a909bc9f6dad18a292c45d53e9a2cbc8ad18df95206c37"
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -3747,10 +3725,6 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
-    "03d5ad85a7be90fe876043f1760aa0d557e414943fcb8de9fcd68b1372ff3aa6": {
-      "after": 1797319082,
-      "n": 1
-    },
     "04bc90380bdbb8d2882b52aeb4443c54408e3fe78d86602efe9811a5dc2a2db0": {
       "after": 1797317664,
       "n": 1
