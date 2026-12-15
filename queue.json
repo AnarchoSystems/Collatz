@@ -3393,7 +3393,7 @@
       "status": "accepted"
     },
     "ce819fb144fefe8972fe940e5a7b70cf1cbd4d0bf5714f3a9f50a01949743c0f": {
-      "after": 1797321707,
+      "after": 0,
       "at": 1797314406,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3405,6 +3405,142 @@
       "notified": "1f281892241fe955ebf6b1b4c664d958a11ef6ce66715addd7694ba9ada8276b",
       "number": 176,
       "package": {
+        "plan": [
+          {
+            "category": "Collatz dynamics: finite multiplier bounds (Lean)",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.SparseCube.lower",
+                "original": "Collatz.SparseCube.lower"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.SparseCube.envelope",
+                "original": "Collatz.SparseCube.envelope"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/SparseCube.lean"
+            ],
+            "summary": "Foundation: for the shortcut map, 3^odds(x,s)·x ≤ 2^s·run(x,s) (lower), and under the prefix condition ∀ j<s, 2^j ≤ 3^odds(x,j)·2^r, 2^s·run(x,s) ≤ 3^odds(x,s)·(x+s·2^r) (envelope, via the private one-step bound). Depends on Collatz.Core definitions run, odds, step, run_add, odds_add, cycle_eq; whether those definitions match the paper's T still needs checking."
+          },
+          {
+            "category": "Collatz dynamics: companion separation and endpoint width (Lean)",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.SparseCube.separation",
+                "original": "Collatz.SparseCube.separation"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.SparseCube.width",
+                "original": "Collatz.SparseCube.width"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/SparseCube.lean",
+              "Collatz/updates/merger-scale.md"
+            ],
+            "summary": "Separation: if x satisfies the prefix bound and y has the same time-s state and odd count, then y ≤ x+s·2^r. Width: if y satisfies the prefix bound, 3^odds(y,s)·2^r ≤ 2^s, odds agree and y ≤ x+d·2^r, then run y s ≤ run x s + d + s. These are the paper's finiteness of R and its endpoint diameter bound D+s."
+          },
+          {
+            "category": "Collatz dynamics: crossing-label counting",
+            "claims": [],
+            "depends": [
+              2
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/merger-scale.md"
+            ],
+            "summary": "At the first crossing s of an integer level r≥1 by d_j, the multiplier is ≤2^{-r}. So in an interval of diameter D·2^r, crossers by time m carry at most P=(m+1)^2(D+m+1) labels (s,A_s,T^s x), and each label determines Y. Still to check: first-crossing multiplier bound, the prefix hypothesis at first crossing, and that the label determines Y=(T^m x,A_m)."
+          },
+          {
+            "category": "Probability: parity-vector equidistribution and drift concentration",
+            "claims": [],
+            "depends": [],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/merger-scale.md"
+            ],
+            "summary": "For X uniform on 2^m consecutive integers, the first m parity bits are i.i.d. fair bits (residue bijection via 2-adic valuation), so A_m is binomial. With failure O_B(m^{-B}): d_m ≥ γm/2 and max_{j≤m} d_j ≤ d_m + C_B·log m. Still to check: the valuation argument, and the exponential-moment suffix union bound with q=E 2^{-t d_1}<1."
+          },
+          {
+            "category": "Probability: uniform-interval merger scale and joint Gaussian limit",
+            "claims": [],
+            "depends": [
+              2,
+              3,
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/merger-scale.md"
+            ],
+            "summary": "For uniform X on 2^m consecutive integers: log F = d_m + O_B(log m) and log(1+R) = d_m + O_B(log m) outside probability O_B(m^{-B}). Normalized at γm with scale λ√m/2, both converge jointly to (Z,Z). Still to check: the discard scheme over levels (K_r, cost 2mP/m^{B+6}), the fibre-tail discard giving 1+R ≥ F/m^{B+1}, and the CLT step."
+          },
+          {
+            "category": "Probability: sparse irregular inputs, concentration and sharp reach",
+            "claims": [],
+            "depends": [
+              2,
+              3,
+              4
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/merger-scale.md"
+            ],
+            "summary": "For X=c+Σ_{i∈I} b_i u_i 2^i (I meets every g-run, odd |u_i|≤D, biases in [δ,1-δ]): with failure e^{-Ω(m)}, d_m ≥ (γ-ε)m and max_j d_j ≤ (γ+ε)m, so log(1+R)/m concentrates at γ. Depends on the unverified external rStation 301 v2 Theorem 8. Still to check: the coin-extension invisibility argument, the slice-freezing cost 2KP(1-δ)^{⌊(r-l)/g⌋}, and companion distance ≥2^l."
+          },
+          {
+            "category": "Information theory: endpoint entropy of T^m X",
+            "claims": [],
+            "depends": [
+              2,
+              3,
+              6
+            ],
+            "id": 7,
+            "paths": [
+              "Collatz/updates/merger-scale.md"
+            ],
+            "summary": "For the sparse schemes, uniformly: H(T^m X) = Σ_{i∈I, i≥γm} h(p_i) + o(m). Upper bound comes from label counting with a crossing flag. Lower bound needs H(high bits | Y) = O(log m) via separation (≤ m+2D+1 high patterns), plus cutoff-shift costs ≤ εm+2. Still to check: the encoding overhead and the uniformity in the scheme."
+          },
+          {
+            "category": "Collatz dynamics: orbit incidence bound",
+            "claims": [],
+            "depends": [
+              3,
+              6
+            ],
+            "id": 8,
+            "paths": [
+              "Collatz/updates/merger-scale.md"
+            ],
+            "summary": "Any forward orbit, as a set, has at most m+1 preimages per endpoint under T^m within it (injective case, and eventually periodic case with transient analysis). Combined with frozen-slice counting, P(X lies in a given orbit) ≤ e^{-Ω(m)}, uniformly in the orbit. This concerns membership as a state, not eventual entry. Still to check: the eventually periodic preimage count."
+          },
+          {
+            "category": "Collatz variants: 3x-1 and 3x+5 controls, exceptional-seed gap",
+            "claims": [],
+            "depends": [
+              5
+            ],
+            "id": 9,
+            "paths": [
+              "Collatz/updates/merger-scale.md"
+            ],
+            "summary": "Claims the interval estimates carry over to 3x-1 (left reach, reflected proof) and 3x+5 (errors ×5) and coexist with their known cycles, so they exclude neither cycles nor divergence. A least nonconvergent seed has no smaller positive companion. 2^m-1 has no positive-level crossing by time m. Open problem: forcing a merger or descent for an individual seed. No resolution of Collatz is claimed."
+          }
+        ],
         "results": [],
         "units": [
           "9732d77cbdb171cf8a2e54720b84443466dda4b38e57e54cb98b65b37926bfcb",
@@ -3446,7 +3582,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797321407
+      "turn": 1797321524
     },
     "cff91d31f375ac522d61014f85defb481ad21259d8781e9d507a7e1c5d7f0e6e": {
       "at": 1797306352,
@@ -4314,41 +4450,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "41e67bca6c2c093f552cf2a67375afac331d28fde4282d943fba73d7457858d2",
-    "models": [
-      "opus"
-    ],
-    "prompt": "fa6a9aed3f1e3b72826944968126a663d2440c52ff0e331cca0a8f68ea21f7eb",
-    "run": "49492571178",
-    "task": {
-      "base": "188cd82cf1fec236bd1367d96446e8c3e1a46b2e",
-      "end": 14,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "inventory",
-      "sources": {
-        "176": {
-          "author": "GigaChadMK",
-          "commits": [
-            "f4199ebeee954a944510a2ae268a9e9c58fe4c2d",
-            "ad597b858d37d3b0252714ca101a384935062b3c"
-          ],
-          "fork": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
-          "head": "f4199ebeee954a944510a2ae268a9e9c58fe4c2d",
-          "input": "e887349b768dfebe48739654b8367461c21fec63b7b085ba30cbcd2fb30c7ea0",
-          "key": "ce819fb144fefe8972fe940e5a7b70cf1cbd4d0bf5714f3a9f50a01949743c0f",
-          "lean": [
-            "Collatz/SparseCube.lean"
-          ],
-          "number": 176,
-          "sizes": {
-            "Collatz/SparseCube.lean": 2930,
-            "Collatz/updates/merger-scale.md": 8317
-          }
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -4380,10 +4482,6 @@
   "retries": {
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
-      "n": 1
-    },
-    "41e67bca6c2c093f552cf2a67375afac331d28fde4282d943fba73d7457858d2": {
-      "after": 1797321707,
       "n": 1
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
