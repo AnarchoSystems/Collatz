@@ -2477,7 +2477,7 @@
       "status": "new"
     },
     "8b351f9c1735cec48ac87b35229ed5c758c2533ab8aa310aeff16148baf90734": {
-      "after": 1797327280,
+      "after": 0,
       "at": 1797323989,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2497,7 +2497,16 @@
         "votes": []
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new",
+      "run": "49508013221",
+      "security": {
+        "haiku": {
+          "verdict": "UNCERTAIN"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "held",
       "turn": 1797326980
     },
     "8ca7f5d534ee7fa660505f0a917c76d6c923dcdc1bff9a3eb7eda7ae94840bd5": {
@@ -5424,30 +5433,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "b59d38832180f25bb68ceeca9699098be0b3c383d816c10c5f1f97547f180be1",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "aa26e862b94b5bf9b56afa33daf588b11922eb24196ef5ee5e716d1d2dac7983",
-    "run": "49508013221",
-    "task": {
-      "base": "ed8f8989f3ed93653f53216947e10794dc4aa54c",
-      "end": 25,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "admit",
-      "sources": {
-        "191": {
-          "author": "GigaChadMK",
-          "head": "5b8a2a0c981ca839976557618d8c2cd4e3582380",
-          "input": "2525b03ee4eb72abd5a564ac2549b188044115deb70559e1c70b496e9b9c058d",
-          "key": "8b351f9c1735cec48ac87b35229ed5c758c2533ab8aa310aeff16148baf90734",
-          "part": 0
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -5483,10 +5469,6 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
-      "n": 1
-    },
-    "b59d38832180f25bb68ceeca9699098be0b3c383d816c10c5f1f97547f180be1": {
-      "after": 1797327280,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
