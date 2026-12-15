@@ -126,6 +126,9 @@ failures at unbounded ranks.
 * **Cycles and escape.** Neither is excluded. The parameter of the
   least failed arrow may itself be exceptional. Strong connectivity with
   extra arrows is not ordinary coalescence of orbits.
+* **Ordinary joins.** [fast-join](fast-join.md) (#201) shows that, for
+  arrows after a separated climb to multiplier C, early ordinary joins
+  have relative frequency exp(−Θ((log C)²/log X)).
 * **Compare.** rStation 345 gets logarithmic path length with a power
   saving at fixed rank exponent. Here the trade is longer paths for an
   error depending only on the band.
