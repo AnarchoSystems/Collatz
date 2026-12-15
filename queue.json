@@ -203,7 +203,8 @@
         ]
       },
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "status": "new",
+      "status": "superseded",
+      "successor": "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419",
       "turn": 1797311214
     },
     "10904ee5296a93a882390be070359f72eaa19a011576d6a1825173cebc4d07f0": {
@@ -308,7 +309,8 @@
         ]
       },
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "status": "new",
+      "status": "superseded",
+      "successor": "a5b880d1e792b166c037cff0c5b65e1a45b6dac2276110654d40dfcb1a8ff817",
       "turn": 1797311075
     },
     "1f8066cbf35f0be0f6fd1d0b23cac519bdf4bb412ad125bb4af957c1035bb076": {
@@ -482,6 +484,16 @@
       "status": "accepted",
       "turn": 1797307665
     },
+    "4065e998139afd80c5bc86a06f95d8b54a37dc65a8df57923822fa099baff2c7": {
+      "at": 1797311840,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "88ccf1eef3a7b9b3138909a4a68d608fcd1ee0b3",
+      "metadata": "e1faa2cc8638137e9fc532cc7b1bccac887fffbb3515c31634e9603e7355bcf5",
+      "number": 169,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "new"
+    },
     "49202d895a31162f89b39578a7dc6c785120e249faad1b5314815159d8917f4a": {
       "at": 1797311440,
       "author": "GigaChadMK",
@@ -490,7 +502,8 @@
       "metadata": "9a7c94b6df592f9584f1ecdba9572af73cae29fe4763bcaf27418d3f4cdcaec1",
       "number": 170,
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "status": "new"
+      "status": "superseded",
+      "successor": "f5143246010b362482b67e80315004d6bbd51afe0e3735620cd28244d4079933"
     },
     "4e11effb64cbf1b8b621277ac95911cac856e0dc5c8c71275bca8c99c087f563": {
       "at": 1797306352,
@@ -526,8 +539,19 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "b216410778e81e690c225ec9eaa01e136189d43013680025ab5c9bb9120112f5",
       "turn": 1797311594
+    },
+    "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82": {
+      "at": 1797311840,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "b4683ebd0540a592419dd0a149bacb4f61acb016",
+      "metadata": "3d60bb4e66c1ff5b31bc3d4b73ed07932bf2b19b1db770bf3ad12bfb17717324",
+      "number": 158,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "new"
     },
     "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1": {
       "after": 0,
@@ -917,7 +941,8 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82",
       "turn": 1797311137
     },
     "5cd8c9ff4ae65bfaa0d2caf31800a3322f4db276a241b71d72e96e6e3d937dea": {
@@ -993,7 +1018,8 @@
         ]
       },
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "status": "new",
+      "status": "superseded",
+      "successor": "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b",
       "turn": 1797311489
     },
     "70c33028d4625077b01a526c3a2e33e227c9e4d0158fd8950a49812e575befe1": {
@@ -1027,7 +1053,8 @@
       "metadata": "e1faa2cc8638137e9fc532cc7b1bccac887fffbb3515c31634e9603e7355bcf5",
       "number": 169,
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "status": "new"
+      "status": "superseded",
+      "successor": "4065e998139afd80c5bc86a06f95d8b54a37dc65a8df57923822fa099baff2c7"
     },
     "74b6baf23a15f855a9bd7d7ed572b19ed77abf1fa54369834231becf3bbc2200": {
       "after": 1797309105,
@@ -1146,6 +1173,16 @@
       },
       "status": "accepted",
       "turn": 1797308053
+    },
+    "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab": {
+      "at": 1797311840,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
+      "metadata": "c62ad4393cd4eb534dbf423aed3cc0dfab182ae58d10779a667948dff8df28d1",
+      "number": 156,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "new"
     },
     "92f1e53f66a12cfa583402282c883a3f2a758c4e2f8acfad48d9b08e79f41fbd": {
       "after": 0,
@@ -1431,8 +1468,29 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "b4a205be318ce159c855d4b35b9b42d9b7c5d1c83a4b01205b6265121e6632b0",
       "turn": 1797311008
+    },
+    "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b": {
+      "at": 1797311840,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+      "metadata": "2054f7352b6118a0e9775c6661cc303cff9667f2eb7cb6e7e2be89a21bf9d560",
+      "number": 168,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "new"
+    },
+    "971fc6f89a79c9ca60e643712248ae9407aa0389c6f89157825845e5e1d98757": {
+      "at": 1797311840,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "60c636860c15280b29cb911d3c399af4d7921916",
+      "metadata": "714250921122a2a93de84776c19b3f8ad684f58efa431c8ef83a0fc5dffcf192",
+      "number": 171,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "new"
     },
     "9f25de90442b4abc6d8121e7c5be3ee48688364096587bd6420496d93f6511f9": {
       "after": 1797306087,
@@ -1459,6 +1517,56 @@
       },
       "status": "superseded",
       "successor": "1994806c54fb05f2d02425498c5f590ad0c0bd1de138ba8780d321d2354e2438"
+    },
+    "a5b880d1e792b166c037cff0c5b65e1a45b6dac2276110654d40dfcb1a8ff817": {
+      "at": 1797311840,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "f74d9db00124b490c27f62084400a299c2083ec5",
+      "metadata": "1e7a7da06a9823c67715ae15929b4e2ab36aed738b9c8611fff0d4710383afdd",
+      "number": 166,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "new"
+    },
+    "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419": {
+      "at": 1797311840,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "54fd02929a876774131136bb456163db34cef342",
+      "metadata": "2134350a6bc7d4ee8e7ce60408fd5f6d97a04f63310d195342204bf870ba05d1",
+      "number": 167,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "new"
+    },
+    "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03": {
+      "at": 1797311840,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
+      "metadata": "952c315e53cba8e9b938f3833617a06bfe00f2cb55eb849c3ea36f824ff467be",
+      "number": 161,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "new"
+    },
+    "b216410778e81e690c225ec9eaa01e136189d43013680025ab5c9bb9120112f5": {
+      "at": 1797311840,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "290e4d435cc6ae143c8b1e92d15dd8895dbd84df",
+      "metadata": "cdfc0dbb60275087e2587922f547934a3ce735c89cf5ecdb26ca16c5910fbf6e",
+      "number": 165,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "new"
+    },
+    "b4a205be318ce159c855d4b35b9b42d9b7c5d1c83a4b01205b6265121e6632b0": {
+      "at": 1797311840,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "b9070470196d26e6a6c444e224b9827741707f93",
+      "metadata": "89288373555f887f6fbd71a9b93e70d8fc7ed5d76f2a392ff692d25dd8728071",
+      "number": 162,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "new"
     },
     "c130e5507431c144a30ba76671e0e0080f3095579d550022c4b70f1775fed365": {
       "at": 1797306352,
@@ -2039,7 +2147,8 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03",
       "turn": 1797311239
     },
     "f399aaaa97b1a5a4dc7156ed68db5aa86ee0b0e7eebca3546e5f7e310f227581": {
@@ -2173,8 +2282,19 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab",
       "turn": 1797311573
+    },
+    "f5143246010b362482b67e80315004d6bbd51afe0e3735620cd28244d4079933": {
+      "at": 1797311840,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "7eddbb67bccdbac5a8071a0c8a917d68e990f197",
+      "metadata": "9a7c94b6df592f9584f1ecdba9572af73cae29fe4763bcaf27418d3f4cdcaec1",
+      "number": 170,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "new"
     },
     "f62de18db7119b185cebefcab1b919da36b526a60d381b205b79bdebf2e121fb": {
       "at": 1797305908,
