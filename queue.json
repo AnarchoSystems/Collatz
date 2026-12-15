@@ -616,10 +616,12 @@
       "at": 1797316647,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "comment": 7726502545,
       "fork": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
       "head": "bdc6b36c237a6ad00f8afbd193efaf2b7549e1ba",
       "input": "299629182fb077f0ca4e24e984bd3ad4aff18af398a0c6a79f4330c3a0a56eda",
       "metadata": "6d9f911efd375335bdad65c6f609f86c200978ecaf443539fbd098400562cef7",
+      "notified": "58c3e806f9385833720a8692d5b29dcad5a6a12d402328a21d86f5fc8c3578b2",
       "number": 179,
       "package": {
         "results": [],
