@@ -156,9 +156,17 @@
         "Collatz/updates/turn-reuse.md"
       ],
       "sha": "52807edeb4aef467db8305262579ea0e80701070"
+    },
+    "bf9c6ef51146f21d10db4ce56b29f84b326cd31d0c4f4a799224c26199a6de7e": {
+      "ordinal": 5,
+      "paths": [
+        "Collatz/updates/ternary-history.md",
+        "obstructions/README.md"
+      ],
+      "sha": "433a9d354df7493740f571c388fcf37c550c34fe"
     }
   },
-  "cursor": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+  "cursor": "433a9d354df7493740f571c388fcf37c550c34fe",
   "daily": 1797384935,
   "draft": null,
   "early": false,
