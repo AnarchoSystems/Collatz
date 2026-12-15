@@ -484,6 +484,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "2502ffcc0505ee982f98bb33e3f5d8d08f773cab",
+      "comment": 7723197570,
       "commit": "5e9acff74c7daad1e345641d2177316a09783d81",
       "decision": {
         "category": "predecessor density along odd climbs",
@@ -502,6 +503,7 @@
       "head": "6b440342d78080ea8fa4848898526b52f6ba6f0e",
       "input": "1e57828e5fbc69b17cb05ca5a5ee30064b61b5c15bb7277db6d86c10bcd84401",
       "metadata": "6614e32876e8bf4fb0003cf8c6f02e477846cdbce7e53cb91f70141a985a1e60",
+      "notified": "24fa0acc1caf560037c356fdc3cacda2780081aae899e97ab184b6341fc2804b",
       "number": 159,
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
       "run": "49459539713",
@@ -741,6 +743,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "2502ffcc0505ee982f98bb33e3f5d8d08f773cab",
+      "comment": 7723197952,
       "commit": "5e9acff74c7daad1e345641d2177316a09783d81",
       "decision": {
         "category": "prime support of laps and escape prefixes",
@@ -762,6 +765,7 @@
       "head": "6dc470277923ffc85c1ed19b350c108cfc05c280",
       "input": "1ee6b658bf0c02110e19a0d0ef4327ac6295f0667f22079a5e19784b4391b558",
       "metadata": "6dff24f2f01991b663eb194f032ecc8ca795d467c95703f88c0365c67d7475a3",
+      "notified": "dc5c8ec4a236b4e029b545b743b51e3524df0dbeb0653fc1f38af174c09d0fd8",
       "number": 155,
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
       "run": "49459828966",
