@@ -1,5 +1,5 @@
 {
-  "building": "ce8129e3a77b6b0c7afc8c7701d139f7eb1e4208",
+  "building": "3ce9973e408913620ef47758bbacf08400d8fea9",
   "capacity": {
     "opus": {
       "failures": 0,
@@ -694,6 +694,17 @@
       ],
       "sha": "021d24a705f4e740d3175e1248689c4c7553118e"
     },
+    "b2c94ac66e3048076dd7f8a9c82892779529a142b5e93481e5629caeecd32faf": {
+      "ordinal": 33,
+      "paths": [
+        "Collatz/updates/distinct-multipliers.md",
+        "Collatz/updates/late-first-exits.md",
+        "Collatz/updates/odd-progression-clocks.md",
+        "Collatz/updates/simultaneous-descents.md",
+        "obstructions/README.md"
+      ],
+      "sha": "3ce9973e408913620ef47758bbacf08400d8fea9"
+    },
     "bf9c6ef51146f21d10db4ce56b29f84b326cd31d0c4f4a799224c26199a6de7e": {
       "ordinal": 5,
       "paths": [
@@ -767,7 +778,7 @@
       "sha": "4bf92b6bbe7b2201d51623f865cdfcc16c803442"
     }
   },
-  "cursor": "532767c6f8ead8c3032dd2dbf76d0b29b6f6c148",
+  "cursor": "3ce9973e408913620ef47758bbacf08400d8fea9",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -10972,7 +10983,6 @@
     }
   ],
   "maintenance_after": 1797298792,
-  "next_build": "532767c6f8ead8c3032dd2dbf76d0b29b6f6c148",
   "parked": {},
   "probe": {
     "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
@@ -13659,6 +13669,20 @@
       "report": "reports/3a2dd33bdb6c60f8b9a451ea32a27800d06d80e3/49505774804-1.json",
       "verify": 1797326134
     },
+    "3ce9973e408913620ef47758bbacf08400d8fea9": {
+      "ci": 1797334331,
+      "covers": [
+        "021d24a705f4e740d3175e1248689c4c7553118e",
+        "532767c6f8ead8c3032dd2dbf76d0b29b6f6c148"
+      ],
+      "expected": [
+        15,
+        "42ec22a8785a16cb73ff72e22050b5a9fecf96dd538c23847135183461b84316"
+      ],
+      "poll": 1797334631,
+      "started": 1797334331,
+      "verify": 1797334331
+    },
     "433a9d354df7493740f571c388fcf37c550c34fe": {
       "ci": 1797310735,
       "passed": {
@@ -13892,7 +13916,12 @@
         11,
         "3e8d3cf989039bcb6b64537d3db34d46238addbc7f64de4c516c5022c5e1d8e2"
       ],
-      "poll": 1797334289,
+      "passed": {
+        "ci": 49527235108,
+        "verify": 49527240836
+      },
+      "poll": 1797334631,
+      "report": "reports/ce8129e3a77b6b0c7afc8c7701d139f7eb1e4208/49527240836-1.json",
       "started": 1797333303,
       "verify": 1797333303
     },
