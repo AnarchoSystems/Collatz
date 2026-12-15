@@ -900,7 +900,7 @@
       "successor": "edab32b5fc1f1177fc0bff8b82b5178e053c587eaa8690394303577a5786d8d3"
     },
     "1e2c29958b8ed7c3a672726b62901704dfdf505a7538bfa27391dd5246304c9c": {
-      "after": 1797328016,
+      "after": 0,
       "amended": true,
       "at": 1797327716,
       "author": "GigaChadMK",
@@ -1087,12 +1087,24 @@
           "3d64bab247c90b50974c2d663b76b850a56855079beb7ba5e38c375aeff5dad5",
           "9c33d99349cfb62edabc550d678ac84433d4d749feb13c71648e66830e3d5fce"
         ],
-        "votes": []
+        "votes": [
+          {
+            "run": "49510423349",
+            "votes": {
+              "haiku": {
+                "verdict": "SAFE"
+              },
+              "sonnet": {
+                "verdict": "SAFE"
+              }
+            }
+          }
+        ]
       },
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
       "resume_input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
       "status": "new",
-      "turn": 1797327716
+      "turn": 1797327791
     },
     "1f6634f9dcc7b4217777a432962acd009024e1d5616aca1925d591f3578307fe": {
       "after": 0,
@@ -6692,10 +6704,6 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
-    "07fc718fbc7a9ecd10e184c48be21b1bf01148c2f3ca5c74013451b222dc6800": {
-      "after": 1797328016,
-      "n": 1
-    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
@@ -8165,31 +8173,5 @@
       "verify": 1797323758
     }
   },
-  "wave": [
-    {
-      "key": "07fc718fbc7a9ecd10e184c48be21b1bf01148c2f3ca5c74013451b222dc6800",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "77c3f8e7f5b3d4e97891242f85fd8a162bc76b3579b2a2b56c1c145f5703616b",
-      "run": "49510423349",
-      "slot": 3,
-      "task": {
-        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
-        "end": 25,
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "admit",
-        "sources": {
-          "168": {
-            "author": "GigaChadMK",
-            "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
-            "input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
-            "key": "1e2c29958b8ed7c3a672726b62901704dfdf505a7538bfa27391dd5246304c9c",
-            "part": 0
-          }
-        }
-      }
-    }
-  ]
+  "wave": []
 }
