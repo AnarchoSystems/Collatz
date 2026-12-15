@@ -64,6 +64,17 @@
     1797307715
   ],
   "counted": {
+    "2725f6ba4e912c9439711adb509f1f4aeb0bd1aac0e33ae958d3ae3f1109639b": {
+      "ordinal": 2,
+      "paths": [
+        "Collatz/updates/prime-cover.md",
+        "Collatz/updates/rank-sparsifier.md",
+        "Collatz/updates/rotation-strip.md",
+        "Collatz/updates/wide-visits.md",
+        "obstructions/README.md"
+      ],
+      "sha": "2502ffcc0505ee982f98bb33e3f5d8d08f773cab"
+    },
     "3d0e3fee51fbe004fb1dd33d11bd6b85fe120082390099c4d462cccc4ce9eda3": {
       "ordinal": 1,
       "paths": [
@@ -80,7 +91,7 @@
       "sha": "52807edeb4aef467db8305262579ea0e80701070"
     }
   },
-  "cursor": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
+  "cursor": "2502ffcc0505ee982f98bb33e3f5d8d08f773cab",
   "daily": 1797384935,
   "draft": null,
   "early": false,
