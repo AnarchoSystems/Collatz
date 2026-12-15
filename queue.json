@@ -1958,7 +1958,7 @@
       "status": "new"
     },
     "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab": {
-      "after": 0,
+      "after": 1797322667,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2074,7 +2074,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797320097
+      "turn": 1797322367
     },
     "92f1e53f66a12cfa583402282c883a3f2a758c4e2f8acfad48d9b08e79f41fbd": {
       "after": 0,
@@ -4590,7 +4590,39 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "7e44f0ada50972f7a94c30b24b5355b814e4c25b613941161c9205279ec34f1f",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "46e9fbdd5f4cd28dcbcda789b6b9aece49b32c1cd516bb6d1cca65e8269d5a3c",
+    "run": "49495114090",
+    "task": {
+      "base": "07930746e11407ab9d712ef32bc4575a9a4402a0",
+      "end": 15,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "plancheck",
+      "sources": {
+        "156": {
+          "author": "GigaChadMK",
+          "commits": [
+            "1802d9d45350ba725a50d20e7a0f45c4b167b47b"
+          ],
+          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
+          "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
+          "input": "5f6425c5418df17da6d31a93b33979a44e93bf06ba25d300b2359905cb1d5314",
+          "key": "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab",
+          "lean": [
+            "Collatz/CofinalReturns.lean",
+            "Collatz/Shared/CofinalCover.lean"
+          ],
+          "number": 156,
+          "plan": "9b12d1e84ef1f23b7b8361b47be21ab5283dc7e2efe8e04d2e82f95ddedafa80"
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4626,6 +4658,10 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
+      "n": 1
+    },
+    "7e44f0ada50972f7a94c30b24b5355b814e4c25b613941161c9205279ec34f1f": {
+      "after": 1797322667,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
@@ -5501,6 +5537,12 @@
     ],
     [
       1797322306,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797322367,
       [
         368770366
       ]
