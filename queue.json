@@ -303,6 +303,13 @@
       ],
       "sha": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b"
     },
+    "a26dcee66037fce1a6ce675ca559ea47f4c810e75202a8b5f3556fe673c42565": {
+      "ordinal": 14,
+      "paths": [
+        "Collatz/updates/odd-octave-pressure.md"
+      ],
+      "sha": "07930746e11407ab9d712ef32bc4575a9a4402a0"
+    },
     "a8f590b6e838baea7816d8f14fbfd7e25fb1834f6721d5fb82c9ffe059846ab0": {
       "ordinal": 0,
       "paths": [
@@ -343,7 +350,7 @@
       "sha": "f51c3c62154e29eebbf43b3f245b849f8174dc5d"
     }
   },
-  "cursor": "188cd82cf1fec236bd1367d96446e8c3e1a46b2e",
+  "cursor": "07930746e11407ab9d712ef32bc4575a9a4402a0",
   "daily": 1797384935,
   "draft": null,
   "early": false,
