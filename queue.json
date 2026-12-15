@@ -3393,7 +3393,7 @@
       "status": "accepted"
     },
     "ce819fb144fefe8972fe940e5a7b70cf1cbd4d0bf5714f3a9f50a01949743c0f": {
-      "after": 0,
+      "after": 1797321707,
       "at": 1797314406,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3446,7 +3446,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797318931
+      "turn": 1797321407
     },
     "cff91d31f375ac522d61014f85defb481ad21259d8781e9d507a7e1c5d7f0e6e": {
       "at": 1797306352,
@@ -4314,7 +4314,41 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "41e67bca6c2c093f552cf2a67375afac331d28fde4282d943fba73d7457858d2",
+    "models": [
+      "opus"
+    ],
+    "prompt": "fa6a9aed3f1e3b72826944968126a663d2440c52ff0e331cca0a8f68ea21f7eb",
+    "run": "49492571178",
+    "task": {
+      "base": "188cd82cf1fec236bd1367d96446e8c3e1a46b2e",
+      "end": 14,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "inventory",
+      "sources": {
+        "176": {
+          "author": "GigaChadMK",
+          "commits": [
+            "f4199ebeee954a944510a2ae268a9e9c58fe4c2d",
+            "ad597b858d37d3b0252714ca101a384935062b3c"
+          ],
+          "fork": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
+          "head": "f4199ebeee954a944510a2ae268a9e9c58fe4c2d",
+          "input": "e887349b768dfebe48739654b8367461c21fec63b7b085ba30cbcd2fb30c7ea0",
+          "key": "ce819fb144fefe8972fe940e5a7b70cf1cbd4d0bf5714f3a9f50a01949743c0f",
+          "lean": [
+            "Collatz/SparseCube.lean"
+          ],
+          "number": 176,
+          "sizes": {
+            "Collatz/SparseCube.lean": 2930,
+            "Collatz/updates/merger-scale.md": 8317
+          }
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4346,6 +4380,10 @@
   "retries": {
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
+      "n": 1
+    },
+    "41e67bca6c2c093f552cf2a67375afac331d28fde4282d943fba73d7457858d2": {
+      "after": 1797321707,
       "n": 1
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
@@ -5177,6 +5215,12 @@
     ],
     [
       1797321330,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797321407,
       [
         368770366
       ]
