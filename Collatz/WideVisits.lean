@@ -12,8 +12,8 @@ def high (m x : Nat) := if 78*m < 25*x then 1 else 0
 def spike (m x i : Nat) :=
   decide (run x i%2 = 1 ∧ 78*m < 25*step (run x i))
 
-theorem recover (large : 65536 ≤ m)
-    (h : ∀ i, m ≤ run x i) (g : ∀ i, m ≤ run y i) (r : Near x y)
+theorem local_recover (large : 65536 ≤ m)
+    (h : ∀ i ≤ 19*q, m ≤ run x i) (g : ∀ i ≤ 19*q, m ≤ run y i) (r : Near x y)
     (e : bits m x q = bits m y q) (a : ∀ i < 19*q, spike m x i = spike m y i) :
     Factors.block x (19*q) = Factors.block y (19*q) := by
   induction q generalizing x y with
@@ -23,7 +23,7 @@ theorem recover (large : 65536 ≤ m)
     have := mark_lt m x
     have := mark_lt m y
     have same : mark m x = mark m y := by omega
-    rw [Nat.mul_succ,Nat.add_comm] at a ⊢
+    rw [Nat.mul_succ,Nat.add_comm] at a h g ⊢
     have d : Factors.block x 19 = Factors.block y 19 := by
       apply Classical.byContradiction
       intro diff
@@ -31,8 +31,8 @@ theorem recover (large : 65536 ≤ m)
       have v := r.follow b
       have f := a i (by omega)
       simp only [spike,decide_eq_decide] at f
-      have u : m ≤ step (run x i) := by have u := h (i+1); rw [run_add] at u; exact u
-      have w : m ≤ step (run y i) := by have w := g (i+1); rw [run_add] at w; exact w
+      have u : m ≤ step (run x i) := by have u := h (i+1) (by omega); rw [run_add] at u; exact u
+      have w : m ≤ step (run y i) := by have w := g (i+1) (by omega); rw [run_add] at w; exact w
       have both : Hot m (run x i) ∧ Hot m (run y i) := by
         unfold Near at v
         unfold Hot
@@ -43,13 +43,19 @@ theorem recover (large : 65536 ≤ m)
         have := odd k
         have := even (show run y i%2=0 by omega)
         omega
-      rw [floor_read large h l both.1,floor_read large g l both.2] at same
+      rw [local_floor_read large (fun k a => h k (by omega)) l both.1,local_floor_read large (fun k a => g k (by omega)) l both.2] at same
       exact z same
     apply join d
-    apply ih (fun i => by rw [← run_add]; exact h _) (fun i => by rw [← run_add]; exact g _)
+    apply ih (fun i l => by rw [← run_add]; exact h _ (by omega)) (fun i l => by rw [← run_add]; exact g _ (by omega))
       (r.follow d) (by omega)
     intro i hi
     simpa only [spike,run_add] using a (19+i) (by omega)
+
+theorem recover (large : 65536 ≤ m)
+    (h : ∀ i, m ≤ run x i) (g : ∀ i, m ≤ run y i) (r : Near x y)
+    (e : bits m x q = bits m y q) (a : ∀ i < 19*q, spike m x i = spike m y i) :
+    Factors.block x (19*q) = Factors.block y (19*q) :=
+  local_recover large (fun i _ => h i) (fun i _ => g i) r e a
 
 def cost (m x q : Nat) := SparseBits.cost (spike m x) (19*q)
 

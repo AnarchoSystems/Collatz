@@ -19,13 +19,13 @@ theorem gaps : ∀ s a : Fin 19, 0<s.val →
     20916*2^s.val < 19889*3^a.val ∨ 20916000*3^a.val < 19869111*2^s.val := by
   decide +kernel
 
-theorem floor_once (large : 65536≤m) (floor : ∀ i, m≤run x i) (v : Hot m x)
+theorem local_floor_once (large : 65536≤m) (floor : ∀ i < t, m≤run x i) (v : Hot m x)
     (p : 0<t) (l : t<19) : ¬Hot m (run x t) := by
   intro u
   obtain ⟨w,tr,len,wt⟩ := NearBudget.actual x t
   have a := Family.affine_trace (b:=1) rfl w tr
   have z := Capacity.charge (m:=m) rfl w tr (by
-    intro i _; rw [NearBudget.one]; exact floor i)
+    intro i h; rw [NearBudget.one]; exact floor i (len ▸ h))
   rw [len,wt,Nat.one_mul] at a
   rw [len,wt] at z
   have o := odds_le x t
@@ -50,6 +50,10 @@ theorem floor_once (large : 65536≤m) (floor : ∀ i, m≤run x i) (v : Hot m x
   omega
 
 
+theorem floor_once (large : 65536≤m) (floor : ∀ i, m≤run x i) (v : Hot m x)
+    (p : 0<t) (l : t<19) : ¬Hot m (run x t) :=
+  local_floor_once large (fun i _ => floor i) v p l
+
 theorem Strip.once (c : Strip n m M) (h : On n x) (v : Hot m x)
     (p : 0<t) (l : t<19) : ¬Hot m (run x t) :=
   floor_once c.large (fun i => (c.bounds (later h i)).1) v p l
@@ -73,13 +77,14 @@ open Classical in
 noncomputable def mark (m x : Nat) : Nat :=
   if ∃ i<19, Hot m (run x i) ∧ run x i%2=1 then 1 else 0
 
-theorem floor_read (large : 65536≤m) (floor : ∀ i, m≤run x i)
+theorem local_floor_read (large : 65536≤m) (floor : ∀ i < 19, m≤run x i)
     {i : Nat} (l : i<19) (u : Hot m (run x i)) : mark m x=run x i%2 := by
   have unique {a b : Nat} (lb : b<19) (v : Hot m (run x a)) (w : Hot m (run x b))
       (ab : a<b) : False := by
     obtain ⟨s,rfl⟩ := Nat.exists_eq_add_of_le (Nat.le_of_lt ab)
     rw [run_add] at w
-    exact floor_once large (fun i => by rw [← run_add]; exact floor _) v (by omega) (by omega) w
+    exact local_floor_once (t:=s) large (fun i h => by rw [← run_add]; exact floor _ (by omega))
+      v (by omega) (by omega) w
   unfold mark
   split
   · rename_i e
@@ -91,6 +96,10 @@ theorem floor_read (large : 65536≤m) (floor : ∀ i, m≤run x i)
   rename_i e
   exact Nat.eq_zero_of_le_zero (Nat.le_of_not_gt (fun b =>
     e ⟨i,l,u,by omega⟩)) |>.symm
+
+theorem floor_read (large : 65536≤m) (floor : ∀ i, m≤run x i)
+    {i : Nat} (l : i<19) (u : Hot m (run x i)) : mark m x=run x i%2 :=
+  local_floor_read large (fun i _ => floor i) l u
 
 theorem Strip.read (c : Strip n m M) (h : On n x)
     {i : Nat} (l : i<19) (u : Hot m (run x i)) : mark m x=run x i%2 :=
