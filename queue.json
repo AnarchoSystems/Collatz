@@ -7,8 +7,8 @@
       "until": 1797333685
     },
     "publication": {
-      "failures": 3,
-      "size": 1,
+      "failures": 0,
+      "size": 2,
       "until": 1797333029
     },
     "security": {
@@ -10618,10 +10618,6 @@
     "ea921faf71359b411c13ec9b7ab0f910ec006c1e1b2cdc35f3b1d92060b7d395": {
       "after": 1797331060,
       "n": 1
-    },
-    "f76614a9a0c846d62cf05fbbd9248d86d01450c9cd8700c29747ed67c58870b5": {
-      "after": 1797334405,
-      "n": 3
     },
     "f79e3124af35a91e00a03621ade01e2563181820bc4c4437a4cacc2d5574efd8": {
       "after": 1797332367,
