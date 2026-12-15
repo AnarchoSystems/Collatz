@@ -1,4 +1,5 @@
 {
+  "building": "5cb1ddef6650da60265a34d0b44833f0f146487a",
   "capacity": {
     "opus": {
       "size": 4,
@@ -610,7 +611,7 @@
       "sha": "37e871b000a46427b216f3f6f0378385343dc5e4"
     }
   },
-  "cursor": "beacf9a8566f56f368bd9fe63514f97f358d93e2",
+  "cursor": "5cb1ddef6650da60265a34d0b44833f0f146487a",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -9323,6 +9324,15 @@
       "poll": 1797323747,
       "report": "reports/5588ac7a272f3cc8c8071314a6ddedad9289f68a/49495857929-1.json",
       "verify": 1797322610
+    },
+    "5cb1ddef6650da60265a34d0b44833f0f146487a": {
+      "covers": [],
+      "expected": [
+        10,
+        "987a5263b59b702beca39ece185f098951fca65b6601478472cd63937e1ff65c"
+      ],
+      "poll": 1797329931,
+      "started": 1797329631
     },
     "5e9acff74c7daad1e345641d2177316a09783d81": {
       "ci": 1797308091,
