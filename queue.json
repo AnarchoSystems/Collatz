@@ -8,30 +8,23 @@
   "early": false,
   "intent": null,
   "items": {},
-  "job": {
-    "key": "87b7347efe986af6d00bf48662d7a7d2bc28a5bef35ce1d7836578b4663c1bcd",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "7dee48fa7a3863974db3f70e42b23f5deb1a327809001e00816c69be9f9489fe",
+  "job": null,
+  "maintenance": [],
+  "probe": {
+    "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
     "run": "49436935316",
-    "task": {
-      "base": "b947b84786f50d3e44b0cfa8726c3c5fb2786f64",
-      "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
-      "role": "probe",
-      "sources": {}
+    "votes": {
+      "haiku": {
+        "verdict": "SAFE"
+      },
+      "sonnet": {
+        "verdict": "SAFE"
+      }
     }
   },
-  "maintenance": [],
   "reconcile": 1797319033,
   "repair": null,
-  "retries": {
-    "87b7347efe986af6d00bf48662d7a7d2bc28a5bef35ce1d7836578b4663c1bcd": {
-      "after": 1797297771,
-      "n": 1
-    }
-  },
+  "retries": {},
   "schema": 2,
   "start": "b947b84786f50d3e44b0cfa8726c3c5fb2786f64",
   "threshold": 1000,
