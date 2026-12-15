@@ -87,6 +87,8 @@ recorded here but has not been checked, so the input remains open.
   descent argument for the locally unique dates. Compare
   [periodic-mass](periodic-mass.md), which handles fixed periodic patterns,
   and [mechanical-arcs](mechanical-arcs.md), which handles low factor
-  complexity.
+  complexity. [Two-place echoes](two-place-echoes.md) (#174) shows that
+  on an escape with density above 1/log₂3 and algebraic normalized height,
+  the unique fraction becomes eventual uniqueness (conditional).
 * No effective threshold is known. The submission reports 6144 exhaustive
   and 500 perturbed checks of copy tracing. These were not reproduced here.
