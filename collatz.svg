@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="230" height="20" role="img" aria-label="Collatz proven: sorry 72e7d90ba4">
-  <title>Collatz proven: sorry 72e7d90ba4; checked commit 72e7d90ba4223e12ee500b382d9bd171d76b75e7</title>
-  <rect width="230" height="20" rx="3" fill="#555"/>
-  <path d="M108 0h119q3 0 3 3v14q0 3-3 3h-119z" fill="#e05d44"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="153" height="20" role="img" aria-label="Collatz proven: sorry">
+  <title>Collatz proven: sorry; checked commit 72e7d90ba4223e12ee500b382d9bd171d76b75e7</title>
+  <rect width="153" height="20" rx="3" fill="#555"/>
+  <path d="M108 0h42q3 0 3 3v14q0 3-3 3h-42z" fill="#e05d44"/>
   <g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
     <text x="54.0" y="14">Collatz proven</text>
-    <text x="169.0" y="14">sorry 72e7d90ba4</text>
+    <text x="130.5" y="14">sorry</text>
   </g>
 </svg>
