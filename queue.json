@@ -35,7 +35,7 @@
       "sha": "52807edeb4aef467db8305262579ea0e80701070"
     }
   },
-  "cursor": "86a9f37965b9d43c483e8b66db6b0baac1c1c8bd",
+  "cursor": "b50c17fb9718854f1812e30a405fe3664f4ccfa8",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -46,6 +46,7 @@
       "at": 1797297590,
       "author": "AnarchoSystems",
       "author_id": 60389666,
+      "comment": 7721024786,
       "commit": "52807edeb4aef467db8305262579ea0e80701070",
       "decision": {
         "category": "small-prime turn hits on escape",
@@ -61,6 +62,7 @@
       "head": "adc555deeba89b4bd0a860b70b7661d909457ab9",
       "input": "bb3b80f63410c8bc4dd3b21d09177c825c196e9cb107f1eaa0194acaa7250ede",
       "metadata": "91c5998d7fc9158f7e4ccd274889653805852a765644cf4ad511ae4917cf1ac0",
+      "notified": "3b130faa3ea47622e6300b021b7ab56d055fe5e7f8b8b85f053e3ec4a5823d9b",
       "number": 152,
       "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
       "run": "49437212918",
@@ -173,6 +175,9 @@
       },
       "poll": 1797299734,
       "report": "reports/86a9f37965b9d43c483e8b66db6b0baac1c1c8bd/49439983364-1.json"
+    },
+    "b50c17fb9718854f1812e30a405fe3664f4ccfa8": {
+      "poll": 1797301623
     },
     "b947b84786f50d3e44b0cfa8726c3c5fb2786f64": {
       "legacy": true,
