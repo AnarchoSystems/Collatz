@@ -1,7 +1,7 @@
 """verify.yml report job: publish the outcome of trusted jobs. Runs no Lean.
 
-PR mode posts the `gate` commit status on the head, the only status the
-merge authorizer and the ruleset accept as verification. Main mode publishes
+Legacy manual PR diagnostics can post a diagnostic `gate` status.
+This status never authorizes V2 publication. Main mode publishes
 the computed badges. Inputs come only from trusted job outputs (env):
 PR, HEAD_SHA, BASE_SHA, POLICY, RESULT, BUILD, CHECK, RUN_URL.
 """
@@ -86,10 +86,21 @@ def publish_main(gh, head, result):
     complete = s.get("build") == "ok" and s.get("kernel") == "ok"
     if not complete:
         s = {}
+    # Store immutable per-run evidence independently of mutable front-page badges.
+    if os.environ.get("GITHUB_RUN_ID"):
+        import base64
+        run = os.environ["GITHUB_RUN_ID"]
+        attempt = os.environ["GITHUB_RUN_ATTEMPT"]
+        payload = dict(sha=head,run=run,attempt=attempt,mechanical=certifiable(result),
+                       scope="Exported Lean declarations, reference closure and independent kernel replay",
+                       summary=s)
+        name = f"reports/{head}/{run}-{attempt}.json"
+        gh.request("PUT",gh.r("contents/"+name),dict(message="Mechanical report "+head,
+                   branch="badges",content=base64.b64encode((json.dumps(payload,indent=2)+"\n").encode()).decode()))
     if gh.get(gh.r("branches/main"))["commit"]["sha"] != head:
-        print("superseded by a newer main; not publishing")
-        return 0
-    statement = ("yes", "green") if s.get("statement") == "matches" else ("no", "red")
+        print("superseded by a newer main; retaining exact report only")
+        return 0 if certifiable(result) else 1
+    statement = ("yes", "green") if s.get("statement") == "matches" and s.get("conjecture_changed") is False else ("no", "red")
     proof = ("yes", "green") if s.get("proof") == "verified" and s.get("ok") is True and s.get("conjecture_changed") is False else ("sorry", "red")
     axioms = {"standard": ("yes", "green"), "sorry": ("sorry", "orange")}.get(s.get("axioms"), ("no", "red"))
     if not complete:

@@ -1,6 +1,6 @@
 name: lean compiles
 
-# Post-merge reporting only. PRs use verify.yml dispatched from main.
+# Exact main build. The desk dispatches this explicitly after automated publications.
 on:
   push:
     branches: [main]

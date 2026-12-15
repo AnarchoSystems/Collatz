@@ -339,3 +339,70 @@ class DeskTest(unittest.TestCase):
                       ("conjecture_changed",True),("ok",False)]:
             self.assertFalse(report.certifiable(dict(summary=dict(v,**{k:bad}))))
         self.assertFalse(report.certifiable(None))
+
+    def test_exact_verified_reference(self):
+        run=dict(id=19,head_sha=self.main,head_branch="main",event="push",run_attempt=1,
+            display_title=f"verify pr=main head={self.main} base={self.main}",status="completed",conclusion="success")
+        self.h.runs={"ci.yml":[run],"verify.yml":[run]}
+        self.h.refs["verified"]="old"
+        cert=dict(sha=self.main,run="19",attempt="1",mechanical=True,
+            summary=dict(ok=True,conjecture_changed=False,build="ok",kernel="ok",statement="matches",
+                         axioms="standard",proof="unverified"))
+        call=self.h.call
+        def replies(op,path,body=None):
+            if path.startswith("contents/"):
+                return dict(content=desk.encode(cert))
+            return call(op,path,body)
+        self.h.call=replies
+        self.h.contains=lambda old,main: main==self.main
+        cert["summary"]["axioms"]="sorry"
+        with self.assertRaises(ValueError):
+            desk.verification(self.h,self.s,self.main,NOW,True)
+        self.assertEqual(self.h.refs["verified"],"old")
+        cert["summary"]["axioms"]="standard"
+        desk.verification(self.h,self.s,self.main,NOW,True)
+        self.assertEqual(self.h.refs["verified"],self.main)
+
+    def test_parked_candidate_allows_other_work(self):
+        self.draft()
+        key=next(iter(self.s["items"]))
+        self.s["parked"]={"k":dict(draft=self.s["draft"],base=self.main,policy=self.v,
+                                   after=NOW+600,sources=[key])}
+        self.s["draft"]=None
+        self.add(153)
+        self.h.prs[153]["user"]["id"]=7
+        self.assertEqual(self.plan(),"admit")
+        self.assertEqual(list(self.s["job"]["task"]["sources"]),["153"])
+        self.assertEqual(self.plan(NOW+601),"publish")
+
+    def test_policy_change_invalidates_admission(self):
+        self.ready()
+        self.v="policy revision"
+        self.assertEqual(self.plan(),"admit")
+
+    def test_security_hold_on_publication(self):
+        self.draft()
+        self.finish(dict(SAFE,sonnet={"verdict":"MALICIOUS"}))
+        self.assertFalse(self.h.writes)
+        self.assertEqual(next(iter(self.s["items"].values()))["status"],"held")
+        self.assertEqual(self.h.prs[152]["state"],"open")
+
+    def test_closed_disposition_survives_upgrade(self):
+        self.draft()
+        self.finish(SAFE)
+        self.v="policy revision"
+        self.discover()
+        self.assertEqual(self.h.prs[152]["state"],"closed")
+        self.assertEqual(len(self.h.writes),1)
+
+    def test_non_fast_forward_during_publication(self):
+        self.draft()
+        orig=self.h.call
+        def racing(op,path,body=None):
+            if path.startswith("statuses/"):
+                self.h.refs["main"]="advanced"
+            return orig(op,path,body)
+        self.h.call=racing
+        self.finish(SAFE)
+        self.assertFalse(self.h.writes)
+        self.assertEqual(self.h.prs[152]["state"],"open")

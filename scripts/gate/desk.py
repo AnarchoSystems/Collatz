@@ -1,6 +1,5 @@
 """Serialized research desk. Public Git objects in, conditional ref updates out."""
 import base64
-import datetime
 import json
 import os
 from pathlib import Path
@@ -9,10 +8,12 @@ import sys
 import subprocess
 import tempfile
 import time
+import urllib.error
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import admission as gate
 import editor
+import report
 from ghapi import GitHub, APIError
 from policy import git
 
@@ -77,7 +78,7 @@ def count_history(s, repo, main):
         if re.match(r"(?i)(ci|docs|admin|chore|retry|revert|collaboration: (daily|chronist))\b",subject):
             continue
         paths = git(repo,"diff","--name-only","--no-renames","-z",sha+"^",sha).decode().split("\0")
-        selected = sorted(p for p in paths if gate.path_ok(p) and p not in
+        selected = sorted(p for p in paths if gate.path_ok(p) and not p.startswith(editor.CATALOG) and p not in
                           (editor.INDEX,editor.TAXONOMY,"Collatz/BACKLOG.md","Collatz/HANDOFF.md"))
         if not selected:
             continue
@@ -227,7 +228,8 @@ def close_done(store,s,prs,version):
 
 def discover(store,s,version,now,full):
     prs = {}
-    for page in range(1,1001):
+    page=1
+    while True:
         batch = store.call("GET",f"pulls?state={'all' if full else 'open'}&sort=created&direction=desc&per_page=100&page={page}")
         for pr in batch:
             if pr["base"]["ref"] != MAIN or pr["merged_at"]:
@@ -239,12 +241,17 @@ def discover(store,s,version,now,full):
             prs[n] = pr
         if len(batch)<100:
             break
+        page+=1
     for n,pr in prs.items():
         key = identity(pr,version)
         info = gate.meta(pr)
         previous = [v for k,v in s["items"].items() if v["number"]==int(n) and k!=key]
-        if pr["state"]=="closed" and any(v["head"]==info["head"] and
-                v.get("metadata")==gate.digest(info) and v["status"] in DONE for v in previous):
+        completed=next((v for v in previous if v["head"]==info["head"] and
+                        v.get("metadata")==gate.digest(info) and v["status"] in DONE),None)
+        if completed:
+            if pr["state"]=="open" and identity(store.pr(n),version)==key:
+                # A completed disposition survives administrative upgrades.
+                close_done(store,s,[pr],completed["policy"])
             continue
         for v in previous:
             if v["status"] in ("new","ready","held"):
@@ -277,7 +284,7 @@ def evidence(repo,pr,main,item):
         return gate.snapshot(bare,item.get("fork",main),gate.meta(pr))
 
 
-def verification(store,s,main,now,full):
+def check_revision(store,s,main,now,full,latest):
     # GITHUB_TOKEN pushes do not wake push workflows. Dispatch explicitly.
     record = s["verify"].setdefault(main,{})
     if not full and (record.get("passed") or record.get("poll",0)>now):
@@ -291,10 +298,32 @@ def verification(store,s,main,now,full):
                     and r["event"] in ("push","workflow_dispatch")
                     and (flow=="ci" or r["display_title"]==title)),None)
         if run and run["conclusion"]=="success":
+            if flow=="verify":
+                if type(run.get("run_attempt")) is not int:
+                    raise ValueError("missing verification attempt")
+                path=f"reports/{main}/{run['id']}-{run['run_attempt']}.json"
+                try:
+                    file=store.call("GET",f"contents/{path}?ref=badges")
+                    cert=decode(file["content"].replace("\n",""))
+                except APIError as err:
+                    if err.status!=404:
+                        raise
+                    # Legacy runs did not write an immutable summary.
+                    if not latest and main in ("b947b84786f50d3e44b0cfa8726c3c5fb2786f64",
+                                              "52807edeb4aef467db8305262579ea0e80701070"):
+                        record["legacy"]=True
+                    return
+                if (cert.get("sha")!=main or cert.get("run")!=str(run["id"]) or
+                        cert.get("attempt")!=str(run["run_attempt"]) or cert.get("mechanical") is not True or not report.certifiable(cert)):
+                    raise ValueError("mechanical summary mismatch")
+                record["report"]=path
             passed[flow]=run["id"]
             continue
         if run and run["status"]!="completed":
             continue
+        if not latest:
+            record["superseded"]=True
+            return
         if run:
             s["repair"]=dict(sha=main,run=run["id"],status="unverified",workflow=flow)
         if now-record.get(flow,0)>=21600:
@@ -303,7 +332,7 @@ def verification(store,s,main,now,full):
                 body["inputs"]=dict(head=main,base=main)
             store.call("POST",f"actions/workflows/{flow}.yml/dispatches",body)
             record[flow]=now
-    if len(passed)==2 and store.ref(MAIN)==main:
+    if len(passed)==2 and store.contains(main,store.ref(MAIN)):
         try:
             old=store.ref("verified")
         except APIError as err:
@@ -312,16 +341,35 @@ def verification(store,s,main,now,full):
             store.put("verified",main,create=True)
         else:
             if old!=main:
+                if not latest and store.contains(main,old):
+                    record["passed"]=passed
+                    return
                 if not store.contains(old,main):
                     raise ValueError("verified must advance by fast-forward")
                 store.put("verified",main)
         record["passed"]=passed
-        s["repair"]=None
+        if latest:
+            s["repair"]=None
+
+
+def verification(store,s,main,now,full):
+    check_revision(store,s,main,now,full,True)
+    prior=[sha for sha,r in s["verify"].items() if sha!=main and not
+           (r.get("passed") or r.get("legacy") or r.get("superseded")) and r.get("poll",0)<=now]
+    for sha in prior[:4]:
+        check_revision(store,s,sha,now,False,False)
 
 
 def schedule(s,repo,main,version,now,prs):
     """One bounded phase per wake. Never require event delivery to resume work."""
     s["job"] = None
+    parked=s.setdefault("parked",{})
+    for k in list(parked):
+        entry=parked[k]
+        if entry["base"]!=main or entry["policy"]!=version:
+            del parked[k]
+        elif not s["draft"] and entry["after"]<=now:
+            s["draft"]=parked.pop(k)["draft"]
     if s["draft"]:
         packet = decode(s["draft"])
         task = packet["task"]
@@ -336,13 +384,13 @@ def schedule(s,repo,main,version,now,prs):
         n = str(v["number"])
         if v["status"] not in ("new","ready") or n not in prs or identity(prs[n],version)!=key:
             continue
-        if v.get("after",0)>now:
+        if v.get("after",0)>now or any(key in entry["sources"] for entry in parked.values()):
             continue
         if sum(v["author_id"] in u[1] and u[0]>now-DAY for u in s["usage"])>=30:
             continue
         (ready if v["status"]=="ready" else waiting).append((key,v,prs[n]))
     role = due(s,now)
-    if role and s.get("maintenance_after",0)>now:
+    if role and (s.get("maintenance_after",0)>now or any(not v["sources"] for v in parked.values())):
         role = None
     if not role and waiting and len(ready)<3 and (not ready or now-ready[0][1]["at"]<900):
         ready = waiting[:1]
@@ -356,6 +404,9 @@ def schedule(s,repo,main,version,now,prs):
         for key,v,pr in ready[:3]:
             try:
                 payload = evidence(repo,pr,main,v)
+            except (RuntimeError,subprocess.TimeoutExpired) as err:
+                v.update(after=now+1800, fetch_error=type(err).__name__)
+                continue
             except (gate.Hold,UnicodeError) as err:
                 v.update(status="held",reason=str(err) if isinstance(err,gate.Hold) else "encoding")
                 continue
@@ -457,7 +508,12 @@ def run():
     recover(store,state,now)
     action = os.environ.get("TASK","")
     full = now>=state["reconcile"] or action=="reconcile"
-    verification(store,state,main,now,full)
+    try:
+        verification(store,state,main,now,full)
+        state.pop("verification_retry",None)
+    except (APIError,urllib.error.URLError,TimeoutError,ValueError) as exc:
+        # A verification service outage cannot authorize a certificate or stop intake.
+        state["verification_retry"]=dict(sha=main,at=now,error=type(exc).__name__)
     count_history(state,repo,main)
     prs = discover(store,state,version,now,full)
     if action=="initialize":
@@ -491,6 +547,12 @@ def run():
                 print("models="+gate.dump(models),file=f)
                 print("sha="+gate.hashlib.sha256(prompt.encode()).hexdigest(),file=f)
             print("Scheduled",task["role"],list(task["sources"]))
+        elif task["role"]=="publish":
+            # A quarantined or over-quota batch must not monopolize the desk.
+            state["parked"][key]=dict(draft=state["draft"],base=main,policy=version,
+                after=max(now+300,state["retries"].get(key,{}).get("after",0)),
+                sources=[v["key"] for v in task["sources"].values()])
+            state["draft"]=None
     store.save(state)
 
 

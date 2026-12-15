@@ -25,7 +25,7 @@ def version():
     return digest([p.read_text() for p in [
         ROOT / ".github/workflows/collaboration.yml",
         *[Path(__file__).with_name(f + ".py") for f in
-          ("desk", "admission", "editor", "policy", "injection", "leansrc", "ghapi")]]])
+          ("desk", "admission", "editor", "policy", "injection", "leansrc", "ghapi", "report")]]])
 
 
 class Hold(ValueError):
