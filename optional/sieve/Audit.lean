@@ -235,3 +235,6 @@ import Sieve
 #print axioms Collatz.Polymaps.ShiftedGap.mirror
 #print axioms Collatz.Polymaps.ShiftedGap.plus
 #print axioms Collatz.Polymaps.ShiftedGap.controls
+#print axioms Collatz.FiniteWindow.exclude
+#print axioms Collatz.FiniteWindow.witness
+#print axioms Collatz.FiniteWindow.large_start
