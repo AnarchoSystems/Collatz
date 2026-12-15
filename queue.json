@@ -12,8 +12,8 @@
       "until": 1797333029
     },
     "security": {
-      "failures": 4,
-      "size": 1,
+      "failures": 0,
+      "size": 2,
       "until": 1797333269
     }
   },
@@ -2704,7 +2704,7 @@
       "turn": 1797328918
     },
     "336fe233b42330d623d74dd80c34bbee5f3f73761e820e55e5f2f9dc8d3dd0b6": {
-      "after": 1797333903,
+      "after": 0,
       "at": 1797331278,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2725,7 +2725,16 @@
         "votes": []
       },
       "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-      "status": "new",
+      "run": "49527190696",
+      "security": {
+        "haiku": {
+          "verdict": "UNCERTAIN"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "held",
       "turn": 1797333303
     },
     "35722aac0a9c508c4cbb91f803bcebd9196d7ddf1eaa0c7603963231ced70ace": {
@@ -10558,10 +10567,6 @@
       "after": 1797329818,
       "n": 1
     },
-    "7403a6e6d6fa2e02e91899930c1cb4b857646c02ca7fa37a827cb6da74a44e6d": {
-      "after": 1797333903,
-      "n": 2
-    },
     "7a84c4533910c9c4a44c588d0c6e9043ae6aa00b372e1d8a522873299cc747ee": {
       "after": 1797333397,
       "n": 3
@@ -13257,32 +13262,5 @@
       "verify": 1797323758
     }
   },
-  "workers": [
-    {
-      "key": "7403a6e6d6fa2e02e91899930c1cb4b857646c02ca7fa37a827cb6da74a44e6d",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "95c6ea22c41ebc4cbb5a4b32e8fc5b668380550af35187db95087bccce50d9b9",
-      "run": "49527190696",
-      "slot": 0,
-      "started": 1797333303,
-      "task": {
-        "base": "ce8129e3a77b6b0c7afc8c7701d139f7eb1e4208",
-        "end": 31,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "role": "admit",
-        "sources": {
-          "206": {
-            "author": "GigaChadMK",
-            "head": "df1124d51f8a8df3a5179543388522ea6000c4c6",
-            "input": "9ecab6d799ec0155f063b41a2f8b4a92bfa2b7582bdc0f2bc097e3a23cd60f39",
-            "key": "336fe233b42330d623d74dd80c34bbee5f3f73761e820e55e5f2f9dc8d3dd0b6",
-            "part": 0
-          }
-        }
-      }
-    }
-  ]
+  "workers": []
 }
