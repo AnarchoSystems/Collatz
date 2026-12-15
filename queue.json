@@ -13,7 +13,7 @@
     },
     "security": {
       "failures": 0,
-      "size": 4,
+      "size": 6,
       "until": 1797333269
     }
   },
@@ -1327,7 +1327,7 @@
       "turn": 1797330344
     },
     "1398f7b385efc8570cabbb23aea4e2069ea25614d69a426a558d42ac828db9d1": {
-      "after": 1797333749,
+      "after": 0,
       "at": 1797333205,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1337,7 +1337,16 @@
       "metadata": "765f3359d510641828839e330e11b0a0d9e9d3941f9bf4bfbab993316d8ac6fb",
       "number": 209,
       "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-      "status": "new",
+      "run": "49527630778",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready",
       "turn": 1797333449
     },
     "14443f4e0176fa21a70442d74c84c0f0287a2d72b163d82fe1592520d4abaed8": {
@@ -6633,7 +6642,7 @@
       "turn": 1797324287
     },
     "9c0463409864f286ee54e69d4c706000d45fe0a557078be82fe4e0b9e609f5f4": {
-      "after": 1797335849,
+      "after": 0,
       "at": 1797330714,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -6646,7 +6655,16 @@
       "notified": "ea6328c6b48a16c8954ad52fb6b6faf2bcf1886aa9f468e8bcaa1eab4076d1e3",
       "number": 205,
       "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-      "status": "new",
+      "run": "49527630778",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready",
       "turn": 1797333449
     },
     "9c8a63f262e3f39c6953ef7ac136043ccc4ce8344c31b6069a5bc286e9475bd2": {
@@ -10607,10 +10625,6 @@
       "after": 1797329818,
       "n": 1
     },
-    "5c26b888802732a3d73b56934dd725034280fc1e689f6c5a45186e42c3db6a31": {
-      "after": 1797333749,
-      "n": 1
-    },
     "7a84c4533910c9c4a44c588d0c6e9043ae6aa00b372e1d8a522873299cc747ee": {
       "after": 1797333397,
       "n": 3
@@ -10618,10 +10632,6 @@
     "892e8fad561288d9bdf681344f5ec211de5595246df5215bdb57803471e2dca2": {
       "after": 1797330837,
       "n": 1
-    },
-    "8dd85f4456d13ca004c7bc8745ea03d737d9cb85438b38f6a44482dddf8b0277": {
-      "after": 1797335849,
-      "n": 4
     },
     "983ac8f315a16c880377c1950eeb7ee10a855ef255349ed4ac374a0be0b46da5": {
       "after": 1797330882,
@@ -13330,56 +13340,5 @@
       "verify": 1797323758
     }
   },
-  "workers": [
-    {
-      "key": "8dd85f4456d13ca004c7bc8745ea03d737d9cb85438b38f6a44482dddf8b0277",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "54fa3d688f95f0d0485fe3e8b2d0482524d587ee4eecf5190df82ad560b9cac9",
-      "run": "49527630778",
-      "slot": 0,
-      "started": 1797333449,
-      "task": {
-        "base": "ce8129e3a77b6b0c7afc8c7701d139f7eb1e4208",
-        "end": 31,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "role": "admit",
-        "sources": {
-          "205": {
-            "author": "GigaChadMK",
-            "head": "79b39eab9d4c11e040f742a2cbbc7070ed39f1f6",
-            "input": "a15376154d9967764ea4ff0ca7a6440747a9f3dac56a890c00d6935052e2f6c4",
-            "key": "9c0463409864f286ee54e69d4c706000d45fe0a557078be82fe4e0b9e609f5f4"
-          }
-        }
-      }
-    },
-    {
-      "key": "5c26b888802732a3d73b56934dd725034280fc1e689f6c5a45186e42c3db6a31",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "18bb890899617c3b25870767e23c06bcee04a75815682ceb2a554995596aa657",
-      "run": "49527630778",
-      "slot": 1,
-      "started": 1797333449,
-      "task": {
-        "base": "ce8129e3a77b6b0c7afc8c7701d139f7eb1e4208",
-        "end": 31,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "role": "admit",
-        "sources": {
-          "209": {
-            "author": "GigaChadMK",
-            "head": "06c3665850e2affc4bef99328a3e9c6dc1aaac8b",
-            "input": "c4efd0c32e429444a541d967616c7a3d605eee33089d82f639b2327fe7d3a185",
-            "key": "1398f7b385efc8570cabbb23aea4e2069ea25614d69a426a558d42ac828db9d1"
-          }
-        }
-      }
-    }
-  ]
+  "workers": []
 }
