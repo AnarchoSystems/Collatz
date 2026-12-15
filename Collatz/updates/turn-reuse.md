@@ -28,6 +28,9 @@ followed by its disappearance from the next state and from that state
 plus one. The case k = 1 is the repetition above. Even inputs are
 observed as y+1, so this does not force recurrent divisibility of
 unshifted orbit values. It has no cycle content and excludes no escape.
+Formalization obligation (open): derive this corollary in Lean from the
+TurnDeadline inequality, via the integer comparison 1331^k < 7^k·216^k
+and a pigeonhole over the three primes. No such Lean has been checked.
 
 ## Accounting for long odd runs
 
