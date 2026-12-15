@@ -625,7 +625,7 @@
       "turn": 1797311214
     },
     "0ff378a2acb71eeef97460d82b682896006801be65b4d4501b1c685930dd4e82": {
-      "after": 1797328123,
+      "after": 0,
       "at": 1797327716,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -642,11 +642,23 @@
           "47a55d98da65c68d1fe58b92c49a4b20b702af9fadd13b1aac2d46670f633a0c",
           "a4919e98f59d0e65c40b1adf241ce160b2e5c5b1680eea0faa0b408aff78a4f6"
         ],
-        "votes": []
+        "votes": [
+          {
+            "run": "49510739706",
+            "votes": {
+              "haiku": {
+                "verdict": "SAFE"
+              },
+              "sonnet": {
+                "verdict": "SAFE"
+              }
+            }
+          }
+        ]
       },
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
       "status": "new",
-      "turn": 1797327823
+      "turn": 1797327870
     },
     "10904ee5296a93a882390be070359f72eaa19a011576d6a1825173cebc4d07f0": {
       "after": 0,
@@ -6774,10 +6786,6 @@
       "after": 1797303671,
       "n": 1
     },
-    "912db82feebeebd02bf7ce82d43853a92ab5a16cbc2220dc728f7d1a0621fc6c": {
-      "after": 1797328123,
-      "n": 1
-    },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
@@ -8263,31 +8271,5 @@
       "verify": 1797323758
     }
   },
-  "wave": [
-    {
-      "key": "912db82feebeebd02bf7ce82d43853a92ab5a16cbc2220dc728f7d1a0621fc6c",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "ad5f5a771c250eccb2bd8ca3a64f6e6afceda0ffb5c1f7fda770d4ea29426796",
-      "run": "49510739706",
-      "slot": 3,
-      "task": {
-        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
-        "end": 25,
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "admit",
-        "sources": {
-          "184": {
-            "author": "GigaChadMK",
-            "head": "6bb8b5815ccad7e6e574c43434f6e35748c2cb51",
-            "input": "085f35f9026f285917739e4934215de26380533e98299791f81c97fd0102f34c",
-            "key": "0ff378a2acb71eeef97460d82b682896006801be65b4d4501b1c685930dd4e82",
-            "part": 0
-          }
-        }
-      }
-    }
-  ]
+  "wave": []
 }
