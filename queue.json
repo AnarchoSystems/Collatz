@@ -361,14 +361,18 @@
       "status": "accepted"
     },
     "83ba9e1547625e8ceb84e7d15a87749a99f1a5b0e6113a4324bdeb7abf01dffc": {
+      "after": 1797307538,
       "at": 1797306933,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
       "head": "6b440342d78080ea8fa4848898526b52f6ba6f0e",
+      "input": "1e57828e5fbc69b17cb05ca5a5ee30064b61b5c15bb7277db6d86c10bcd84401",
       "metadata": "6614e32876e8bf4fb0003cf8c6f02e477846cdbce7e53cb91f70141a985a1e60",
       "number": 159,
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "status": "new"
+      "status": "new",
+      "turn": 1797307238
     },
     "92f1e53f66a12cfa583402282c883a3f2a758c4e2f8acfad48d9b08e79f41fbd": {
       "at": 1797307108,
@@ -657,7 +661,29 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "cd16874c8f5a495e1f4789642b5fa18aaab437a66d5b5f6b89246a1c3a3ae074",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "9094907fe8143d3c0cabeaab174cdd49eaa0bc6589e6d2300e91f77e49f72f04",
+    "run": "49459539713",
+    "task": {
+      "base": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
+      "end": 2,
+      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
+      "role": "admit",
+      "sources": {
+        "159": {
+          "author": "GigaChadMK",
+          "head": "6b440342d78080ea8fa4848898526b52f6ba6f0e",
+          "input": "1e57828e5fbc69b17cb05ca5a5ee30064b61b5c15bb7277db6d86c10bcd84401",
+          "key": "83ba9e1547625e8ceb84e7d15a87749a99f1a5b0e6113a4324bdeb7abf01dffc"
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -694,6 +720,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "cd16874c8f5a495e1f4789642b5fa18aaab437a66d5b5f6b89246a1c3a3ae074": {
+      "after": 1797307538,
+      "n": 1
     }
   },
   "schema": 2,
@@ -846,6 +876,12 @@
     ],
     [
       1797307179,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797307238,
       [
         368770366
       ]
