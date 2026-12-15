@@ -2797,7 +2797,7 @@
       "turn": 1797311008
     },
     "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b": {
-      "after": 0,
+      "after": 1797326295,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3030,7 +3030,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797322917
+      "turn": 1797325995
     },
     "971fc6f89a79c9ca60e643712248ae9407aa0389c6f89157825845e5e1d98757": {
       "after": 0,
@@ -5334,7 +5334,63 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "984237a8c05649d90a1c6c45403fa40cc1f552f46eeada05da1547c95f0d1c2c",
+    "models": [
+      "opus"
+    ],
+    "prompt": "be30da517c4dae60e05955713f2b0f96371600633d2aacd8ff673ae74d2e7360",
+    "run": "49505278720",
+    "task": {
+      "base": "a11c472ed6c97c15a7c71cfb266aee581b91ba4d",
+      "end": 22,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "integrate",
+      "sources": {
+        "168": {
+          "author": "GigaChadMK",
+          "commits": [
+            "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+            "f93de758be2c1eb6a2f41a6a137ab83fff3fd96d"
+          ],
+          "complete": true,
+          "final": false,
+          "focus": {
+            "category": "Collatz / concrete verified instance",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.TerminalPower.example82",
+                "original": "Collatz.TerminalPower.example82"
+              }
+            ],
+            "depends": [
+              2
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/TerminalPower.lean"
+            ],
+            "summary": "Concrete instance attributed to Wren's paper 105 §3.4 at E=82: run 188681609401825983066471 8 = 1611901092819505566274901, with no power of two along the first 8 steps. Proved by applying first_power to the word [f,f,f,f,t,f,f] with decide. Obligations: decide must terminate on these large numerals, and the attribution to paper 105 is unverified."
+          },
+          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+          "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+          "input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
+          "key": "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b",
+          "lean": [
+            "Collatz/TerminalPower.lean"
+          ],
+          "manifest": "6d05a4f07c91ed849683858de386e2588faced2f8161227ff976c611a6220aa3",
+          "number": 168,
+          "previous_manifests": [
+            "b4ed5713d36c2cb6a149ecd79a1e37fa69328d0def31bc70a4330031a6c72bf3",
+            "991d4e90533c677ae9babaeade7fd5ce9625c724172af638389cfb48e7d932af"
+          ],
+          "stage": 3
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -5370,6 +5426,10 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
+      "n": 1
+    },
+    "984237a8c05649d90a1c6c45403fa40cc1f552f46eeada05da1547c95f0d1c2c": {
+      "after": 1797326295,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
@@ -6411,6 +6471,12 @@
     ],
     [
       1797325605,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797325995,
       [
         368770366
       ]
