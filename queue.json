@@ -3167,7 +3167,7 @@
       "turn": 1797313160
     },
     "b4a205be318ce159c855d4b35b9b42d9b7c5d1c83a4b01205b6265121e6632b0": {
-      "after": 1797321993,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3180,6 +3180,17 @@
       "notified": "eaf3f993bcfdc64bd06b28634827139971affd866811c18a1b021af49fe64fac",
       "number": 162,
       "package": {
+        "clearance": {
+          "run": "49493301190",
+          "votes": {
+            "haiku": {
+              "verdict": "SAFE"
+            },
+            "sonnet": {
+              "verdict": "SAFE"
+            }
+          }
+        },
         "plan": [
           {
             "category": "Collatz dynamics / combinatorics on parity words (Lean helpers)",
@@ -3319,7 +3330,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797321693
+      "turn": 1797321738
     },
     "bb5d60a6872b77f3c377dc187008b747cdd5c4fba2cd1df194d7db20cac88e48": {
       "at": 1797319976,
@@ -4489,39 +4500,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "e133a85b73acc38ca0e22b31e0044c0e00dd3ba3d8cefa06a311364d7db3bbf1",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "bef380ca7537531ca336c35e8e794c2cdd981b2af816caf29e40fe66e6e3ae9b",
-    "run": "49493301190",
-    "task": {
-      "base": "188cd82cf1fec236bd1367d96446e8c3e1a46b2e",
-      "end": 14,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "plancheck",
-      "sources": {
-        "162": {
-          "author": "GigaChadMK",
-          "commits": [
-            "b9070470196d26e6a6c444e224b9827741707f93",
-            "e521da4352609f7916cf2638417e07eb280d9a0d"
-          ],
-          "fork": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
-          "head": "b9070470196d26e6a6c444e224b9827741707f93",
-          "input": "01f7f6c1ccb6303e249736e95740ed3c465edf1162ae5e32d4912119c394cd67",
-          "key": "b4a205be318ce159c855d4b35b9b42d9b7c5d1c83a4b01205b6265121e6632b0",
-          "lean": [
-            "Collatz/LocalFactors.lean"
-          ],
-          "number": 162,
-          "plan": "d5fb8ca4b841ed9bb857348f0d8e4a933060ebb8f122437d20352004033b7a49"
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -4562,10 +4541,6 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
-    },
-    "e133a85b73acc38ca0e22b31e0044c0e00dd3ba3d8cefa06a311364d7db3bbf1": {
-      "after": 1797321993,
-      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
