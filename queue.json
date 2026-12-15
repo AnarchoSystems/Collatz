@@ -1009,7 +1009,7 @@
       "successor": "edab32b5fc1f1177fc0bff8b82b5178e053c587eaa8690394303577a5786d8d3"
     },
     "1e2c29958b8ed7c3a672726b62901704dfdf505a7538bfa27391dd5246304c9c": {
-      "after": 1797328684,
+      "after": 0,
       "amended": true,
       "at": 1797327716,
       "author": "GigaChadMK",
@@ -1207,13 +1207,24 @@
                 "verdict": "SAFE"
               }
             }
+          },
+          {
+            "run": "49512421083",
+            "votes": {
+              "haiku": {
+                "verdict": "SAFE"
+              },
+              "sonnet": {
+                "verdict": "SAFE"
+              }
+            }
           }
         ]
       },
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
       "resume_input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
       "status": "new",
-      "turn": 1797328384
+      "turn": 1797328436
     },
     "1f6634f9dcc7b4217777a432962acd009024e1d5616aca1925d591f3578307fe": {
       "after": 0,
@@ -7260,10 +7271,6 @@
       "after": 1797328684,
       "n": 1
     },
-    "abb08283b444cb88ea2a12a44cf1fb45c238cd43a43b3c10c1c09648c23796de": {
-      "after": 1797328684,
-      "n": 1
-    },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
@@ -8894,31 +8901,6 @@
     }
   },
   "wave": [
-    {
-      "key": "abb08283b444cb88ea2a12a44cf1fb45c238cd43a43b3c10c1c09648c23796de",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "37dcf79e491a79623765e75b194d17b304905256aec1c6942af958737ba3d942",
-      "run": "49512421083",
-      "slot": 2,
-      "task": {
-        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
-        "end": 25,
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "admit",
-        "sources": {
-          "168": {
-            "author": "GigaChadMK",
-            "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
-            "input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
-            "key": "1e2c29958b8ed7c3a672726b62901704dfdf505a7538bfa27391dd5246304c9c",
-            "part": 1
-          }
-        }
-      }
-    },
     {
       "key": "657eaf583ce19a523708bdde05523ed729ff8f9c6034b7f8aa6c9b6b37200d72",
       "models": [
