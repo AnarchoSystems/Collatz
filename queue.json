@@ -95,14 +95,18 @@
       "status": "new"
     },
     "1994806c54fb05f2d02425498c5f590ad0c0bd1de138ba8780d321d2354e2438": {
+      "after": 1797306740,
       "at": 1797306352,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "bdee0746ab40cbfc39101b52cffabde618717288",
       "head": "6dc470277923ffc85c1ed19b350c108cfc05c280",
+      "input": "1ee6b658bf0c02110e19a0d0ef4327ac6295f0667f22079a5e19784b4391b558",
       "metadata": "6dff24f2f01991b663eb194f032ecc8ca795d467c95703f88c0365c67d7475a3",
       "number": 155,
       "policy": "e7744c6db18f38b800411e69d40c5ccbbe5ac998fde1845de5b27c9bd460251a",
-      "status": "new"
+      "status": "new",
+      "turn": 1797306440
     },
     "1ae5fe5f0edc1ef474d01f91a48aed25587d375f1845a3db93e54169e0a00d61": {
       "at": 1797306352,
@@ -448,7 +452,29 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "617e8416fbd3a1542dcd2ef2a67dffe13ce67fb52442154cead42c3a2579510d",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "d9c0668d545ba34919ee2ca3ba82bdec2363c6e9391028624ac76c65b6020020",
+    "run": "49457793236",
+    "task": {
+      "base": "1ae98ba2c03a1242546f3451827d6a44e340c465",
+      "end": 2,
+      "policy": "e7744c6db18f38b800411e69d40c5ccbbe5ac998fde1845de5b27c9bd460251a",
+      "role": "admit",
+      "sources": {
+        "155": {
+          "author": "GigaChadMK",
+          "head": "6dc470277923ffc85c1ed19b350c108cfc05c280",
+          "input": "1ee6b658bf0c02110e19a0d0ef4327ac6295f0667f22079a5e19784b4391b558",
+          "key": "1994806c54fb05f2d02425498c5f590ad0c0bd1de138ba8780d321d2354e2438"
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -480,6 +506,10 @@
   "retries": {
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
+      "n": 1
+    },
+    "617e8416fbd3a1542dcd2ef2a67dffe13ce67fb52442154cead42c3a2579510d": {
+      "after": 1797306740,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
@@ -601,6 +631,12 @@
     ],
     [
       1797306352,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797306440,
       [
         368770366
       ]
