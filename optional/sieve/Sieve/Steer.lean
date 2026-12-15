@@ -454,3 +454,385 @@ theorem thirteen : ∀ x m : ℕ, m % 3 ≠ 0 → ∃ j t, t ≤ bound 13 1 x �
   uniform_time_level (by norm_num) 1 ⟨1, gen13⟩ four13
 
 end Collatz.Steer
+
+/-! Comparing nominal gains of paths steered to common endpoints. -/
+
+namespace Collatz.Gain
+
+open Finset
+
+private theorem sumTotal (f : ℕ → ℕ) (a m : ℕ) :
+    ∑ i ∈ range m, f (a+i) = total f a m := by
+  induction m with
+  | zero => simp [total]
+  | succ m ih => rw [sum_range_succ, ih, total]
+
+private noncomputable def q : ℝ := 199 / 200
+
+private theorem qp : 0 < q := by norm_num [q]
+
+private theorem shell (x k : ℕ) (S : Finset ℕ)
+    (inj : Function.Injective (run x))
+    (floor8 : ∀ i, 8 ≤ run x i)
+    (band : ∀ i ∈ S, 2^k ≤ run x i ∧ run x i < 2^(k+1)) :
+    (S.card : ℝ) ≤ 3 * 2^k * q^k := by
+  have pq := qp
+  let L := S.filter fun i => (run x (i+k) : ℝ) ≤ (2:ℝ)^k * q^(2*k)
+  have low : (L.card : ℝ) ≤ 2^k * q^(2*k) := by
+    have hc : L.card ≤ (Icc 1 ⌊(2:ℝ)^k * q^(2*k)⌋₊).card := by
+      apply card_le_card_of_injOn (fun i => run x (i+k))
+      · intro i hi
+        have h := (mem_filter.mp hi).2
+        exact mem_Icc.mpr ⟨Nat.le_trans (by decide : 1 ≤ 8) (floor8 _), Nat.le_floor h⟩
+      · intro i _ j _ e
+        exact Nat.add_right_cancel (inj e)
+    rw [Nat.card_Icc] at hc
+    exact le_trans (Nat.cast_le.mpr (by omega)) (Nat.floor_le (by positivity))
+  let H := S \ L
+  have heavy (i : ℕ) (hi : i ∈ H) :
+      28^k * q^k ≤ 2 * (weight (run x i) k : ℝ) := by
+    obtain ⟨hS, hn⟩ := mem_sdiff.mp hi
+    have ha : (2:ℝ)^k * q^(2*k) < run x (i+k) :=
+      lt_of_not_ge (fun h => hn (mem_filter.mpr ⟨hS,h⟩))
+    have hb : (run x i : ℝ) < 2^(k+1) := by exact_mod_cast (band i hS).2
+    have hc : ((28:ℝ)^k)^2 * run x (i+k) ≤ (weight (run x i) k : ℝ)^2 * run x i := by
+      rw [run_add]
+      exact_mod_cast weight_bound (run x i) k (fun j _ => by rw [← run_add]; exact floor8 _)
+    have hd := (mul_le_mul_of_nonneg_left ha.le (sq_nonneg ((28:ℝ)^k))).trans
+      (hc.trans (mul_le_mul_of_nonneg_left hb.le (sq_nonneg _)))
+    rw [mul_comm 2 k, pow_mul, pow_succ (2:ℝ) k] at hd
+    apply le_of_sq_le_sq _ (by positivity)
+    apply le_of_mul_le_mul_right _ (show (0:ℝ) < 2^k by positivity)
+    nlinarith [mul_nonneg (sq_nonneg (weight (run x i) k : ℝ))
+      (show (0:ℝ) ≤ 2^k by positivity)]
+  have budget : (∑ i ∈ H, weight (run x i) k) ≤ 55^k := by
+    rw [← sum_image (f := fun z => weight z k) inj.injOn]
+    have sub : H.image (run x) ⊆ Ico (2^k) (2^k + 2^k) := by
+      intro z hz
+      obtain ⟨i,hi,rfl⟩ := mem_image.mp hz
+      obtain ⟨a,b⟩ := band i (mem_sdiff.mp hi).1
+      rw [pow_succ] at b
+      exact mem_Ico.mpr ⟨a,by omega⟩
+    refine le_trans (sum_le_sum_of_subset sub) ?_
+    rw [sum_Ico_eq_sum_range, Nat.add_sub_cancel_left, sumTotal (fun z => weight z k), mass]
+  have high : (H.card : ℝ) ≤ 2 * 2^k * q^k := by
+    have hh := sum_le_sum heavy
+    rw [sum_const, nsmul_eq_mul, ← mul_sum] at hh
+    have hB : (∑ i ∈ H, (weight (run x i) k : ℝ)) ≤ 55^k := by exact_mod_cast budget
+    apply le_of_mul_le_mul_right _ (show (0:ℝ) < 28^k * q^k by positivity)
+    refine hh.trans ((mul_le_mul_of_nonneg_left hB (by norm_num)).trans ?_)
+    have hq := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 55)
+      (show (55:ℝ) ≤ 2*q*28*q by norm_num [q]) k
+    simp only [mul_pow] at hq
+    linarith
+  have hs : S.card = H.card + L.card :=
+    (card_sdiff_add_card_eq_card (filter_subset _ _)).symm
+  have less := pow_le_pow_of_le_one pq.le (show q ≤ 1 by norm_num [q]) (show k ≤ 2*k by omega)
+  rw [hs, Nat.cast_add]
+  linarith [mul_le_mul_of_nonneg_left less (by positivity : (0:ℝ) ≤ 2^k)]
+
+theorem reciprocal {x : ℕ} (inj : Function.Injective (run x))
+    (floor8 : ∀ i, 8 ≤ run x i) (N : ℕ) :
+    ∑ i ∈ range N, (1:ℝ) / run x i ≤ 600 := by
+  let f := fun i => Nat.log 2 (run x i)
+  let M := (range N).sup f + 1
+  have hh : ∀ i ∈ range N, f i ∈ range M :=
+    fun i hi => mem_range.mpr (Nat.lt_succ_of_le (le_sup hi))
+  rw [← sum_fiberwise_of_maps_to hh]
+  have pq := qp
+  calc
+    _ ≤ ∑ j ∈ range M, 3 * q^j := by
+      apply sum_le_sum
+      intro j _
+      let S := (range N).filter (fun i => f i = j)
+      have band (i : ℕ) (hi : i ∈ S) : 2^j ≤ run x i ∧ run x i < 2^(j+1) := by
+        rw [← (mem_filter.mp hi).2]
+        exact ⟨Nat.pow_log_le_self _ (by have := floor8 i; omega),
+          Nat.lt_pow_succ_log_self (by decide) _⟩
+      calc
+        _ ≤ ∑ _i ∈ S, (1:ℝ) / 2^j := by
+          apply sum_le_sum
+          intro i hi
+          exact one_div_le_one_div_of_le (by positivity) (by exact_mod_cast (band i hi).1)
+        _ ≤ 3*q^j := by
+          rw [sum_const,nsmul_eq_mul,← mul_div_assoc,mul_one]
+          apply (div_le_iff₀ (by positivity)).mpr
+          linarith [shell x j S inj floor8 band]
+    _ ≤ 600 := by
+      rw [← mul_sum,geom_sum_eq (show q ≠ 1 by norm_num [q])]
+      unfold q
+      have hn : (0:ℝ) ≤ (199/200:ℝ)^M := by positivity
+      generalize ((199/200:ℝ)^M) = w at hn ⊢
+      norm_num
+      linarith
+
+noncomputable def gain (x t : ℕ) : ℝ := 3^(odds x t) / 2^t
+
+theorem gain_pos (x t : ℕ) : 0 < gain x t := by unfold gain; positivity
+
+theorem gain_add (x t s : ℕ) : gain x (t+s) = gain x t * gain (run x t) s := by
+  unfold gain
+  rw [odds_add, pow_add, pow_add]
+  ring
+
+theorem stretch (x t : ℕ) : gain x t * x ≤ run x t := by
+  obtain ⟨c,h,_⟩ := cycle_eq x t
+  unfold gain
+  rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity), mul_comm (run x t : ℝ)]
+  exact_mod_cast (show 3^odds x t * x ≤ 2^t * run x t by omega)
+
+private theorem local_bound (x : ℕ) (hx : 0 < x) :
+    (run x 1 : ℝ) ≤ gain x 1 * x * Real.exp (1 / (x : ℝ)) := by
+  have h : (0:ℝ) < x := by exact_mod_cast hx
+  have h1 := mul_le_mul_of_nonneg_left (Real.add_one_le_exp (1 / (x : ℝ)))
+    (mul_pos (gain_pos x 1) h).le
+  apply le_trans _ h1
+  have h2 : (2:ℝ) * step x ≤ 3^(x%2) * (x+1:ℝ) := by
+    exact_mod_cast (show 2 * step x ≤ 3^(x%2) * (x+1) by
+      unfold step
+      split
+      · rename_i e; rw [e,pow_zero]; omega
+      · rw [show x%2=1 by omega,pow_one]; omega)
+  simp only [run,odds,gain,add_zero,pow_one]
+  field_simp
+  nlinarith
+
+theorem bounded {x : ℕ} (inj : Function.Injective (run x))
+    (floor8 : ∀ i, 8 ≤ run x i) (N : ℕ) :
+    (run x N : ℝ) ≤ gain x N * (x * Real.exp 600) := by
+  suffices (run x N : ℝ) ≤ gain x N * x *
+      Real.exp (∑ i ∈ range N, (1:ℝ) / run x i) by
+    rw [← mul_assoc]
+    exact this.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
+      (reciprocal inj floor8 N)) (mul_nonneg (gain_pos _ _).le (by positivity)))
+  induction N with
+  | zero => simp [gain,run,odds]
+  | succ N ih =>
+    rw [gain_add, run_add, sum_range_succ,Real.exp_add]
+    refine (local_bound _ (Nat.lt_of_lt_of_le (by decide : 0 < 8) (floor8 N))).trans ?_
+    have h := mul_le_mul_of_nonneg_left ih (gain_pos (run x N) 1).le
+    exact (mul_le_mul_of_nonneg_right h (Real.exp_pos _).le).trans (le_of_eq (by ring))
+
+theorem high {x : ℕ} (h : Function.Injective (run x)) (i : ℕ) : 8 ≤ run x i := by
+  by_contra! hsmall
+  have ne : run x i ≠ 0 := by
+    intro e
+    have e' : run x (i+1) = run x i := by rw [run_add,e]; rfl
+    have := h e'
+    omega
+  obtain ⟨t,ht⟩ := hits _ (small _ (by omega) hsmall)
+  have e : run x (i+t+2) = run x (i+t) := by
+    rw [run_add x (i+t),run_add x i,ht]
+    rfl
+  have := h e
+  omega
+
+theorem suffix {x : ℕ} (h : Function.Injective (run x)) (i : ℕ) :
+    Function.Injective (run (run x i)) := by
+  intro j k e
+  rw [← run_add, ← run_add] at e
+  exact Nat.add_left_cancel (h e)
+
+theorem injective_of_suffix {x i : ℕ} (h : Function.Injective (run (run x i))) :
+    Function.Injective (run x) := by
+  intro j k e
+  apply h
+  rw [← run_add, ← run_add, add_comm i j, add_comm i k, run_add, run_add, e]
+
+noncomputable def height (x : ℕ) := ⨆ t, (run x t : ℝ) / gain x t
+
+theorem ratio_le_height {x : ℕ} (h : Function.Injective (run x)) (t : ℕ) :
+    (run x t : ℝ) / gain x t ≤ height x := by
+  apply le_ciSup _ t
+  refine ⟨x * Real.exp 600, ?_⟩
+  rintro _ ⟨i,rfl⟩
+  rw [div_le_iff₀ (gain_pos _ _),mul_comm]
+  exact bounded h (high h) i
+
+theorem lower {x : ℕ} (h : Function.Injective (run x)) : (x : ℝ) ≤ height x := by
+  simpa [gain,run,odds] using ratio_le_height h 0
+
+theorem linear {x : ℕ} (h : Function.Injective (run x)) (t : ℕ) :
+    height (run x t) = gain x t * height x := by
+  apply le_antisymm
+  · apply ciSup_le
+    intro i
+    have a := ratio_le_height h (t+i)
+    rw [run_add,gain_add,div_le_iff₀ (mul_pos (gain_pos _ _) (gain_pos _ _))] at a
+    rw [div_le_iff₀ (gain_pos _ _)]
+    exact a.trans (le_of_eq (by ring))
+  · rw [mul_comm,← le_div_iff₀ (gain_pos _ _)]
+    apply ciSup_le
+    intro i
+    have a := ratio_le_height (suffix h t) i
+    rw [div_le_iff₀ (gain_pos _ _),← run_add,add_comm t i,run_add] at a
+    have b := (stretch (run x i) t).trans a
+    rw [div_le_iff₀ (gain_pos _ _)]
+    apply le_of_mul_le_mul_left _ (gain_pos (run x i) t)
+    refine b.trans (le_of_eq ?_)
+    have e := gain_add x (t) i
+    rw [add_comm t i,gain_add] at e
+    have hne := (gain_pos x t).ne'
+    field_simp
+    linear_combination -(height (run x t)) * e
+
+def Locked (x : ℕ) : Prop :=
+  ∃ q : ℝ, 0 < q ∧ q < 1 ∧ ∀ t y s, run y s = run x t →
+    gain y s = gain x t ∨ gain y s ≤ q * gain x t
+
+private theorem next_height {x : ℕ} (hx : Function.Injective (run x)) :
+    ∃ z, Function.Injective (run z) ∧ height x < height z ∧
+      ∀ w, Function.Injective (run w) → height x < height w → height z ≤ height w := by
+  classical
+  have h2 : Function.Injective (run (2*x)) := by
+    apply injective_of_suffix (i := 1)
+    have h : run (2*x) 1 = x := by simp [run,step]
+    rw [h]; exact hx
+  have gt : height x < height (2*x) := by
+    have e := linear h2 1
+    have h : run (2*x) 1 = x := by simp [run,step]
+    rw [h] at e
+    norm_num [gain,odds] at e
+    have px := high hx 0
+    simp [run] at px
+    have : (0:ℝ) < x := by positivity
+    linarith [lower hx]
+  obtain ⟨M,hM⟩ := exists_nat_gt (height (2*x))
+  let S := (range M).filter fun z => Function.Injective (run z) ∧ height x < height z
+  have mem : 2*x ∈ S := mem_filter.mpr
+    ⟨mem_range.mpr (by exact_mod_cast lt_of_le_of_lt (lower h2) hM), h2, gt⟩
+  obtain ⟨z,hz,hmin⟩ := exists_min_image S height ⟨_,mem⟩
+  obtain ⟨_,i,l⟩ := mem_filter.mp hz
+  refine ⟨z,i,l,fun w iw hw => ?_⟩
+  by_cases e : w < M
+  · exact hmin _ (mem_filter.mpr ⟨mem_range.mpr e,iw,hw⟩)
+  · exact (hmin _ mem).trans (hM.le.trans ((Nat.cast_le.mpr (le_of_not_gt e)).trans (lower iw)))
+
+def Meets (x y : ℕ) := ∃ i j, run x i = run y j
+
+theorem Meets.trans {x y z : ℕ} (a : Meets x y) (b : Meets y z) : Meets x z := by
+  obtain ⟨i,j,e⟩ := a
+  obtain ⟨s,t,f⟩ := b
+  refine ⟨i+s,t+j,?_⟩
+  rw [run_add,run_add z,e,← f,← run_add,← run_add,add_comm j s]
+
+theorem component {n : ℕ} (hn : Function.Injective (run n)) :
+    ∃ x, 0 < x ∧ Meets n x ∧ Locked x := by
+  classical
+  obtain ⟨M,hM⟩ := exists_nat_gt (height n)
+  let S := (range M).filter (Meets n)
+  have mem : n ∈ S := mem_filter.mpr
+    ⟨mem_range.mpr (by exact_mod_cast lt_of_le_of_lt (lower hn) hM),0,0,rfl⟩
+  obtain ⟨x,hx,hmin⟩ := exists_min_image S height ⟨_,mem⟩
+  have meet := (mem_filter.mp hx).2
+  have inj : Function.Injective (run x) := by
+    obtain ⟨i,j,e⟩ := meet
+    apply injective_of_suffix (i := j)
+    rw [← e]
+    exact suffix hn i
+  have px : 0 < x := by have a := high inj 0; simp [run] at a; omega
+  have ph := lt_of_lt_of_le (Nat.cast_pos.mpr px) (lower inj)
+  obtain ⟨z,_,gt,gap⟩ := next_height inj
+  have pz := ph.trans gt
+  refine ⟨x,px,meet,height x / height z,div_pos ph pz,(div_lt_one pz).mpr gt,?_⟩
+  intro t y s e
+  have iy : Function.Injective (run y) := by
+    apply injective_of_suffix (i := s)
+    rw [e]
+    exact suffix inj t
+  have l : height x ≤ height y := by
+    by_cases h : y < M
+    · exact hmin y (mem_filter.mpr ⟨mem_range.mpr h,meet.trans ⟨t,s,e.symm⟩⟩)
+    · exact (hmin _ mem).trans (hM.le.trans ((Nat.cast_le.mpr (le_of_not_gt h)).trans (lower iy)))
+  have a : gain y s * height y = gain x t * height x := by
+    rw [← linear iy,← linear inj,e]
+  rcases l.eq_or_lt with h | h
+  · left
+    rw [← h] at a
+    exact mul_right_cancel₀ ph.ne' a
+  · right
+    rw [div_mul_eq_mul_div, le_div_iff₀ pz, mul_comm (height x), ← a]
+    exact mul_le_mul_of_nonneg_left (gap y iy h) (gain_pos _ _).le
+
+theorem no_repeat {x : ℕ} (px : 0 < x) (h : Locked x) :
+    Function.Injective (run x) := by
+  obtain ⟨q,hq,lq,b⟩ := h
+  suffices ∀ i j, i < j → run x i ≠ run x j by
+    intro i j e
+    exact le_antisymm (le_of_not_gt (fun h => this j i h e.symm))
+      (le_of_not_gt (fun h => this i j h e))
+  intro i j lt e
+  have hcyc : run (run x i) (j-i) = run x i := by
+    rw [← run_add,Nat.add_sub_of_le lt.le,e]
+  have g : gain (run x i) (j-i) < 1 := by
+    unfold gain
+    rw [div_lt_one (by positivity)]
+    exact_mod_cast cycle_ratio _ _ (run_pos x i px) (by omega) hcyc
+  have gj : gain x j < gain x i := by
+    have := mul_lt_mul_of_pos_left g (gain_pos x i)
+    rwa [mul_one,← gain_add,Nat.add_sub_of_le lt.le] at this
+  have := mul_lt_mul_of_pos_right lq (gain_pos x j)
+  rcases b j x i e with h | h <;> linarith
+
+theorem criterion : NoDivergence ↔ ∀ x : ℕ, 0 < x → ¬ Locked x := by
+  constructor
+  · intro nd x px h
+    obtain ⟨B,hB⟩ := nd x
+    obtain ⟨i,j,l,_,e⟩ := pigeon B (run x) (fun i _ => hB i)
+    exact l.ne (no_repeat px h e)
+  intro no n
+  by_cases inj : Function.Injective (run n)
+  · obtain ⟨x,p,_,h⟩ := component inj
+    exact (no x p h).elim
+  unfold Function.Injective at inj
+  push Not at inj
+  obtain ⟨i,j,e,h⟩ := inj
+  suffices ∀ a b, a < b → run n a = run n b → ∃ B, ∀ t, run n t ≤ B by
+    rcases lt_or_gt_of_ne h with h | h
+    · exact this i j h e
+    · exact this j i h e.symm
+  intro a b l eq
+  refine ⟨pmax n b,?_⟩
+  intro t
+  induction t using Nat.strong_induction_on with
+  | ind t ih =>
+    by_cases ht : t ≤ b
+    · exact pmax_ge _ _ _ ht
+    · have h := ih (a+(t-b)) (by omega)
+      rwa [run_add,eq,← run_add,Nat.add_sub_of_le (by omega : b ≤ t)] at h
+
+/-- A common endpoint with strictly larger gain from the alternative source.
+There is no comparison of the sizes of x and y. -/
+def Beaten (x : ℕ) : Prop :=
+  ∃ t y s, run y s = run x t ∧ 3^odds x t * 2^s < 3^odds y s * 2^t
+
+private theorem beats_iff (x t y s : ℕ) :
+    3^odds x t * 2^s < 3^odds y s * 2^t ↔ gain x t < gain y s := by
+  unfold gain
+  rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+  norm_cast
+
+theorem finite_test : NoDivergence ↔ ∀ x : ℕ, 0 < x → Beaten x := by
+  constructor
+  · intro nd x hx
+    obtain ⟨B,hB⟩ := nd x
+    obtain ⟨i,j,l,_,e⟩ := pigeon B (run x) (fun i _ => hB i)
+    have hcyc : run (run x i) (j-i) = run x i := by
+      rw [← run_add,Nat.add_sub_of_le l.le,e]
+    refine ⟨j,x,i,e,(beats_iff x j x i).mpr ?_⟩
+    have g : gain (run x i) (j-i) < 1 := by
+      unfold gain
+      rw [div_lt_one (by positivity)]
+      exact_mod_cast cycle_ratio _ _ (run_pos x i hx) (by omega) hcyc
+    have := mul_lt_mul_of_pos_left g (gain_pos x i)
+    rwa [mul_one,← gain_add,Nat.add_sub_of_le l.le] at this
+  intro h
+  apply criterion.mpr
+  intro x hx l
+  obtain ⟨q,_,lt,b⟩ := l
+  obtain ⟨t,y,s,e,g⟩ := h x hx
+  have a := (beats_iff x t y s).mp g
+  have := mul_lt_mul_of_pos_right lt (gain_pos x t)
+  rcases b t y s e with c | c <;> linarith
+
+end Collatz.Gain
