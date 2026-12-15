@@ -1210,7 +1210,7 @@
       "turn": 1797307665
     },
     "65d99e5c9d0363cb30a848fc8c38500738d8095250eb74da08fbb37a266f5ada": {
-      "after": 1797316694,
+      "after": 0,
       "at": 1797312942,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1242,7 +1242,16 @@
         ]
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new",
+      "run": "49480207452",
+      "security": {
+        "haiku": {
+          "verdict": "UNCERTAIN"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "held",
       "turn": 1797316394
     },
     "6b00ece4d1254bdfec1981563565f710195f7c28cf0839dc1af42efaf319730e": {
@@ -3039,30 +3048,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "e1648e14deae501acb0d80081e320bad440b39b605a9b0902ce38ee315d1b821",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "8f551e319bc7af197043c64b31660ccdfba4ee2a48a7eefadef222b3e540ec60",
-    "run": "49480207452",
-    "task": {
-      "base": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
-      "end": 8,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "admit",
-      "sources": {
-        "173": {
-          "author": "GigaChadMK",
-          "head": "fb94b925682ae93dd0e8dca50715587040e798e1",
-          "input": "a37dcefa5e72ac5e2a0654505b140225755eb6304c4d0f7b72b976e85dd1c086",
-          "key": "65d99e5c9d0363cb30a848fc8c38500738d8095250eb74da08fbb37a266f5ada",
-          "part": 1
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -3103,10 +3089,6 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
-    },
-    "e1648e14deae501acb0d80081e320bad440b39b605a9b0902ce38ee315d1b821": {
-      "after": 1797316694,
-      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
