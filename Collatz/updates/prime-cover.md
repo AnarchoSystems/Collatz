@@ -85,8 +85,11 @@ For a fixed short gap word, dividing by C_ij gives a two-variable unit
 equation. The Beukers–Schlickewei bound on a group of rank ≤ 2(r+2)
 yields only log t = O_q(r). The gain here comes from controlling all
 corrections of one long word at once. The
-[rank version](rank-sparsifier.md) strengthens the exponent, but it
-depends on an external sparsification theorem.
+[larger sieve](prime-sieve.md) (#155) improves the exponent to
+(log t)²/log log t without external input, by counting collisions of
+starts sharing a word. The [rank version](rank-sparsifier.md) extends
+this to ranks and cosets, but depends on an external sparsification
+theorem.
 
 Controls: for actual values the mirror negates every correction and +5
 multiplies them by 5. The proof survives with absolute corrections and
