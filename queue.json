@@ -1105,7 +1105,7 @@
       "turn": 1797311594
     },
     "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82": {
-      "after": 1797325111,
+      "after": 1797325230,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1277,7 +1277,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797324811
+      "turn": 1797324930
     },
     "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1": {
       "after": 0,
@@ -4952,7 +4952,58 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "0568132728e8faa84363b6120996e76ee416d59808990c541e62c0e2697b4c94",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "bb3e48b854ff5a755ddb4db2b789f7720de1a7f824f6295d6b36826cb774f0a9",
+    "run": "49502196900",
+    "task": {
+      "base": "37e871b000a46427b216f3f6f0378385343dc5e4",
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "publish",
+      "screen": "9dbf72b27cb16bc18b6b8fab1d96c5d0e981de690bd5f6404e7435550d221ab1",
+      "sources": {
+        "158": {
+          "author": "GigaChadMK",
+          "commits": [
+            "b4683ebd0540a592419dd0a149bacb4f61acb016"
+          ],
+          "complete": true,
+          "credit": [
+            {
+              "email": "368770366+GigaChadMK@users.noreply.github.com",
+              "name": "GigaChadMK"
+            }
+          ],
+          "final": false,
+          "focus": {
+            "category": "Collatz dynamics / counting via geometric height sums",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Identity ∑_{d=0}^{h+b} q^[d>0]A^d=A^(h+b), A=1/(1−q), q∈(0,1/3). Iterating with telescoped phases bounds windows with ≤pw high dates by exp(w[−β ln(1−q)−p ln q]+o(w)); below ln3/D this is o(n). With q=1/10,p=0.0664 (bracket<0.21453, D=5.116201) and q=1/5,p=0.1464 (bracket<0.36616, D=3): liminf H/n ≥ these p, assuming m≤n^(D+o(1)). Obligations: numeric bracket checks, sliding-window averaging."
+          },
+          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
+          "head": "b4683ebd0540a592419dd0a149bacb4f61acb016",
+          "input": "ccdd1ebd5fab3387c6ca42747f40393ded96fc72d3773eb094eb65b8b24befbb",
+          "key": "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82",
+          "lean": [],
+          "manifest": "c446bf45a512d6213d573ee632612bc47ff56839fb846e3d54861b9e40408a8e",
+          "number": 158,
+          "previous_manifests": [],
+          "stage": 3
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4982,6 +5033,10 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
+    "0568132728e8faa84363b6120996e76ee416d59808990c541e62c0e2697b4c94": {
+      "after": 1797325230,
+      "n": 1
+    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
@@ -5987,6 +6042,12 @@
     ],
     [
       1797324811,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797324930,
       [
         368770366
       ]
