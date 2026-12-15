@@ -160,6 +160,9 @@ escape (not replayed). It does not give prediction of a unique history.
   map is separated.
 * Cycles and escape: both are constrained only through stationary limits,
   and neither is excluded.
+* **Mixed bases.** [Mixed numerals](mixed-numerals.md) (#181) applies the
+  fixed-total recovery of §1 to prove digit laws in bases 2^a3^b for
+  polynomially small values.
 * **Open.** Show that the arithmetic of positive integer inputs (the +1)
   forces a violation of the prediction or the digit law. Control
   nonergodic limits and precision that grows with orbit length.
