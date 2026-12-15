@@ -722,7 +722,7 @@
       "turn": 1797311594
     },
     "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82": {
-      "after": 1797316756,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -734,6 +734,79 @@
       "notified": "d0e3a1490fe4a668afb703b702dd6d4da80c94b7908bba073294ecc68c52547b",
       "number": 158,
       "package": {
+        "plan": [
+          {
+            "category": "Collatz dynamics / symbolic coding of odd-state heights",
+            "claims": [],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Coding foundations: heights e_i=floor(log2(y_i/m)), phases θ_i with θ_{i+1}=θ_i+β+δ_i−b_i, e_{i+1}=e_i+1+b_i−v_i, so next height ranges over 0..h+b_i. Windows of w=1+ceil(log3 m) states, trimmed to retained steps between zeros. Fixed retained valuation word gives ≤1+3^s starts via 2^V y_end=3^L y_start+B and oddness. Rotation discrepancy for β=log2(3/2) gives exp(o(w)) bins/wrap records and o(w) cost error. Obligations: uniform discrepancy over arbitrary phases, m→∞ reduction."
+          },
+          {
+            "category": "Collatz cycles / linear forms in logarithms",
+            "claims": [],
+            "depends": [],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "For a shortcut segment with T halvings, n odd steps, distinct odd departures, endpoint ≥ start and Δ=T ln2−n ln3>0: 0<Δ≤∑ln(1+1/(3y_i))<nW/(3m), hence T=O(n). An irrationality exponent bound D for log2 3 applied to T/n (with reduction) yields m≤n^(D+o(1)). D=5.116201 from Bondareva–Luchin–Salikhov via paper 210; D=3 relies on unreplayed external Chudnovsky preprint Thm 11.1. Obligation: verify the reduction step and external inputs."
+          },
+          {
+            "category": "Collatz dynamics / counting via geometric height sums",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Identity ∑_{d=0}^{h+b} q^[d>0]A^d=A^(h+b), A=1/(1−q), q∈(0,1/3). Iterating with telescoped phases bounds windows with ≤pw high dates by exp(w[−β ln(1−q)−p ln q]+o(w)); below ln3/D this is o(n). With q=1/10,p=0.0664 (bracket<0.21453, D=5.116201) and q=1/5,p=0.1464 (bracket<0.36616, D=3): liminf H/n ≥ these p, assuming m≤n^(D+o(1)). Obligations: numeric bracket checks, sliding-window averaging."
+          },
+          {
+            "category": "Collatz dynamics / weighted transfer bounds on reciprocal mass",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "For D=3, limsup W ≤ 1/(2 ln2)−0.05715. Uses c_i=(1−2^(−e_i))2^(−θ_i), mean folded weight →1/(2 ln2); pairing by incoming wrap; run-loss ≥(5/16−o(1))s−O(1); group weights F_s=1+A e^(−2u), F_p=1+e^(−2u)(1+A e^(−4u/3)), A=5/4, with row induction for all heights (R_k≤2A^(k−2)). P<0.0922+0.0451=0.1373 via convexity (variance argument) and trapezoids with Taylor bounds; 0.3659<ln3/3. Obligations: row check, convexity, rigorous quadrature."
+          },
+          {
+            "category": "Collatz cycles / conditional defect budget",
+            "claims": [],
+            "depends": [
+              2,
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Combining the defect inequality with the D=3 reciprocal bound: limsup 6(ln2) mΔ/n ≤ 1−0.1143 ln2 < 0.921 for primitive cycles/segments. Conditional on Chudnovsky's unreplayed preprint result giving D=3. Gives no n-independent lower bound on defect; excludes neither cycles nor escape. Open-path/sliding-window interpretation for escaping orbits is remarked but nontrivial only for moving segments with growing floor."
+          },
+          {
+            "category": "Collatz variants / robustness controls",
+            "claims": [],
+            "depends": [
+              1,
+              3,
+              4
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Scope remarks: height sum needs only the one-sided transition constraint; for translations −1, +5, +7 the large-floor rotation and counting estimates survive (affine correction 1+O(w/m)); mirror reverses defect sign, +5 scales first-order correction by five. Controls admit small cycles, consistent with asymptotics. Open question: can residue restrictions per word reduce the budget beyond spacing? Unverified: the claimed local numerical checks."
+          }
+        ],
         "results": [],
         "units": [
           "df42795f46ef4203ba5a19130232cc7601f47523e520f61a8e9da6b925702679",
@@ -775,7 +848,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797316456
+      "turn": 1797316523
     },
     "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1": {
       "after": 0,
@@ -3048,37 +3121,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "df8d75761ba89f737b4afb393715691a3f994fc1a37139a3dfc6c781f2928d18",
-    "models": [
-      "opus"
-    ],
-    "prompt": "a15426eed9eb10688ad296959604e247d0ecd409c07c81f8ca7d86a908e7d9c0",
-    "run": "49480358128",
-    "task": {
-      "base": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
-      "end": 8,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "inventory",
-      "sources": {
-        "158": {
-          "author": "GigaChadMK",
-          "commits": [
-            "b4683ebd0540a592419dd0a149bacb4f61acb016"
-          ],
-          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
-          "head": "b4683ebd0540a592419dd0a149bacb4f61acb016",
-          "input": "ccdd1ebd5fab3387c6ca42747f40393ded96fc72d3773eb094eb65b8b24befbb",
-          "key": "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82",
-          "lean": [],
-          "number": 158,
-          "sizes": {
-            "Collatz/updates/odd-octave-pressure.md": 10049
-          }
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -3119,10 +3162,6 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
-    },
-    "df8d75761ba89f737b4afb393715691a3f994fc1a37139a3dfc6c781f2928d18": {
-      "after": 1797316756,
-      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
