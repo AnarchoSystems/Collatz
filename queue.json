@@ -190,6 +190,14 @@
       ],
       "sha": "72e7d90ba4223e12ee500b382d9bd171d76b75e7"
     },
+    "5a2c310bdd426f42cd3b479c5bb5273c339b33dd42c125c8fa43083ccf4f6f6e": {
+      "ordinal": 9,
+      "paths": [
+        "Collatz/updates/meeting-atoms.md",
+        "obstructions/README.md"
+      ],
+      "sha": "ce6846a42bf3f63c4da05d36546cbe9721fe69f9"
+    },
     "88167538799931948d61436b6509cfbbf314641db256ac2dca517da544536b62": {
       "ordinal": 4,
       "paths": [
@@ -244,7 +252,7 @@
       "sha": "73bd3a196c7e3017fffce2f0932a151dc35918d3"
     }
   },
-  "cursor": "73bd3a196c7e3017fffce2f0932a151dc35918d3",
+  "cursor": "ce6846a42bf3f63c4da05d36546cbe9721fe69f9",
   "daily": 1797384935,
   "draft": null,
   "early": false,
