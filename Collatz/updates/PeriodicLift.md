@@ -11,17 +11,4 @@ determinism, or establish the claimed period bounds for multiplicative maps.
 The linear sequence gives a counterexample when periodicity of the
 heights is omitted.
 
-## Standalone axiom check
-
-Lean imports must precede commands. The shared audit already contains
-commands, so its append-only suffix cannot import this module. After
-building the library, run the following from the repository root.
-
-```sh
-lake env lean --stdin <<'LEAN'
-import Collatz.polymaps.PeriodicLift
-#print axioms Collatz.Polymaps.PeriodicLift.lift
-#print axioms Collatz.Polymaps.PeriodicLift.linear_increment_period
-#print axioms Collatz.Polymaps.PeriodicLift.linear_not_periodic
-LEAN
-```
+The [shared axiom audit](../../scripts/Audit.lean) covers this module.

@@ -162,7 +162,7 @@ two noncode odd slopes 1/2 and 3/2 agree in value at most once per
 accepted class. An entry lower bound alone would not prove this
 for arbitrary modifications. Taking L = h−1 yields O(h) odd capture
 time with O(1/h) odd changes. This improves the quadratic worst delay
-of the specific longest-run test in the pending proposal by changing
+of the specific longest-run test in [SparseCapture](SparseCapture.md) by changing
 the test itself.
 
 After the initial halvings every outside step is affine and adds

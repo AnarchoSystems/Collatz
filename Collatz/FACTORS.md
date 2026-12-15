@@ -1,7 +1,8 @@
 # How many different parity blocks must occur?
 
 [Five aligned blocks](FiveBlocks.md) force a state repetition under a height bound when only two equal-weight words occur.
-[Coded primitive substitutions](TileRank.md) gives a paper bound on parity matches at arbitrary shifts by cancelling affine corrections over several tiles.
+
+[Coded primitive substitutions](TileRank.md) give a paper bound on parity matches at arbitrary shifts by cancelling affine corrections over several tiles.
 
 See also [prime support before a high point](PeakSupport.md) for an unconditional tradeoff between repeated blocks and prime supply.
 
@@ -27,8 +28,9 @@ For a finite bound on matching a shifted fixed word, see [binary uniform substit
 
 ## Escape
 
-[Equal-weight blocks](EqualTiles.md) proves an existential collision
+[Equal-weight blocks](EqualTiles.md) give an existential collision
 bound for any fixed number of aligned words of the same weight.
+
 [Coded primitive uniform substitutions](DriftFreeTiles.md) give an effective logarithmic bound on parity matches on paper, even for unequal tile weights. The hypothesis concerns every factor of the target word.
 
 An escaping orbit has no repetitions. Starting from n < 2^h, if T>a+b

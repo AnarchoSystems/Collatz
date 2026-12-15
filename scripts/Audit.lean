@@ -1,3 +1,7 @@
+import Collatz.polymaps.OddConjugacy
+import Collatz.polymaps.RunEntry
+import Collatz.polymaps.UniformParity
+import Collatz.polymaps.PeriodicLift
 import Collatz.DiagonalProduct
 import Collatz.CylinderIncidence
 import Collatz.polymaps.TwoPrimeTarget
@@ -703,3 +707,34 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.DiagonalProduct.cylinder_bound
 #print axioms Collatz.DiagonalProduct.alternating
 #print axioms Collatz.DiagonalProduct.separated
+#print axioms Collatz.Polymaps.OddConjugacy.lookup_encode
+#print axioms Collatz.Polymaps.OddConjugacy.translation_odd
+#print axioms Collatz.Polymaps.OddConjugacy.numerator_encode
+#print axioms Collatz.Polymaps.OddConjugacy.numerator_mod_four
+#print axioms Collatz.Polymaps.OddConjugacy.g_even
+#print axioms Collatz.Polymaps.OddConjugacy.g_encode
+#print axioms Collatz.Polymaps.OddConjugacy.iterates
+#print axioms Collatz.Polymaps.OddConjugacy.returns_iff
+#print axioms Collatz.Polymaps.OddConjugacy.least_period_iff
+#print axioms Collatz.Polymaps.OddConjugacy.ordinary_cycle
+#print axioms Collatz.Polymaps.OddConjugacy.mirror_five_cycle
+#print axioms Collatz.Polymaps.OddConjugacy.mirror_seventeen_cycle
+#print axioms Collatz.Polymaps.OddConjugacy.plus_five_cycle
+#print axioms Collatz.Polymaps.OddConjugacy.shortcut_zero_fixed
+#print axioms Collatz.Polymaps.RunEntry.run_pos
+#print axioms Collatz.Polymaps.RunEntry.progress
+#print axioms Collatz.Polymaps.RunEntry.cost_formula
+#print axioms Collatz.Polymaps.RunEntry.entry
+#print axioms Collatz.Polymaps.RunEntry.from_zero
+#print axioms Collatz.Polymaps.RunEntry.first_four
+#print axioms Collatz.Polymaps.RunEntry.first_sixteen
+#print axioms Collatz.Polymaps.UniformParity.step_bits
+#print axioms Collatz.Polymaps.UniformParity.shortcut_prefix
+#print axioms Collatz.Polymaps.UniformParity.extend_at
+#print axioms Collatz.Polymaps.UniformParity.uniform_iff
+#print axioms Collatz.Polymaps.UniformParity.next_failure
+#print axioms Collatz.Polymaps.UniformParity.all_depths
+#print axioms Collatz.Polymaps.UniformParity.single_start
+#print axioms Collatz.Polymaps.PeriodicLift.lift
+#print axioms Collatz.Polymaps.PeriodicLift.linear_increment_period
+#print axioms Collatz.Polymaps.PeriodicLift.linear_not_periodic

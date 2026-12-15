@@ -20,20 +20,4 @@ The proof works for every natural c, including the mirror (1), ordinary
 shortcut (2) and +5 (4). It gives no separator for cycles or escape
 and makes no computational hardness claim.
 
-## Standalone axiom audit
-
-The shared audit is append-only and its import header is closed.
-After building, run the following from the repository root.
-
-```sh
-lake env lean --stdin <<'LEAN'
-import Collatz.polymaps.UniformParity
-#print axioms Collatz.Polymaps.UniformParity.step_bits
-#print axioms Collatz.Polymaps.UniformParity.shortcut_prefix
-#print axioms Collatz.Polymaps.UniformParity.extend_at
-#print axioms Collatz.Polymaps.UniformParity.uniform_iff
-#print axioms Collatz.Polymaps.UniformParity.next_failure
-#print axioms Collatz.Polymaps.UniformParity.all_depths
-#print axioms Collatz.Polymaps.UniformParity.single_start
-LEAN
-```
+The [shared axiom audit](../../scripts/Audit.lean) covers this module.

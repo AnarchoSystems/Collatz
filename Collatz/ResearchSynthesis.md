@@ -27,7 +27,7 @@ This is a way to isolate the hard part of the proof. Construct a valid finite re
 
     3 binom(t,a) ≤ 2^loss (5gt) ((9L+4) b a t).
 
-Collatz.SieveProof.tradeoff is a finite inequality. The entropy-rate conversion in [Assessment](ASSESSMENT.md) is a separate task, including positivity, scale limits and the order of quantifiers in g,R,t. This can rule out a proposed construction at fixed translation without excluding a single exceptional orbit. Compare the closed proposal [#86](https://github.com/AnarchoSystems/Collatz/pull/86).
+Collatz.SieveProof.tradeoff is a finite inequality. The entropy-rate conversion in [Assessment](ASSESSMENT.md) is a separate task, including positivity, scale limits and the order of quantifiers in g,R,t. This can rule out a proposed construction at fixed translation without excluding a single exceptional orbit. Compare the [finite-witness comparison](../obstructions/CONSOLIDATION.md) and [steering cost](../obstructions/SteeringCost.md).
 
 [BinarySubstitution](BinarySubstitution.md) also charges long observations to a resource, here initial bit length and shift. Separate C(1+s+log x) for a binary fixed word from the shift-uniform coded claim in unmerged [#92](https://github.com/AnarchoSystems/Collatz/pull/92). A qualitative nonautomaticity theorem supplies neither rate. Test the additive shift explicitly. Repeated finite windows cannot by themselves identify a single infinite witness.
 
