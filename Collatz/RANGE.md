@@ -62,6 +62,7 @@ Since N≤2(y−x)≤R, comparing 3A with 2N gives m≤NR. In the case
 argument to x=T(m), y=T(M). Their doubled difference is R−1.
 This argument uses `wide` to put the two distinct images in the band.
 It needs no Diophantine conjecture and has no implication for escape.
+A [finite extension](LocalSurplus.md) applies to escapes on segments with no repeats and gives a growth estimate under a restriction on drops.
 
 ## One bit per 65 steps
 

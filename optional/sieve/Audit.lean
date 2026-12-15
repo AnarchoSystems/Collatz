@@ -238,3 +238,8 @@ import Sieve
 #print axioms Collatz.FiniteWindow.exclude
 #print axioms Collatz.FiniteWindow.witness
 #print axioms Collatz.FiniteWindow.large_start
+#print axioms Collatz.LocalSurplus.square
+#print axioms Collatz.LocalSurplus.advance
+#print axioms Collatz.LocalSurplus.growth
+#print axioms Collatz.LocalSurplus.dichotomy
+#print axioms Collatz.LocalSurplus.witness
