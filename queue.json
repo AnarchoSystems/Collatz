@@ -55,7 +55,7 @@
       "sha": "52807edeb4aef467db8305262579ea0e80701070"
     }
   },
-  "cursor": "1ae98ba2c03a1242546f3451827d6a44e340c465",
+  "cursor": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -635,7 +635,12 @@
       "report": "reports/0adc9025238bcb954cc1b373269df9136c41457a/49452088613-1.json"
     },
     "1ae98ba2c03a1242546f3451827d6a44e340c465": {
-      "poll": 1797306652
+      "passed": {
+        "ci": 49456841485,
+        "verify": 49456841555
+      },
+      "poll": 1797307233,
+      "report": "reports/1ae98ba2c03a1242546f3451827d6a44e340c465/49456841555-1.json"
     },
     "4a044afff3e4cd835f5337a5721dfc75d5508a6c": {
       "ci": 1797298535,
@@ -702,6 +707,9 @@
       },
       "poll": 1797304289,
       "report": "reports/bdee0746ab40cbfc39101b52cffabde618717288/49450011052-1.json"
+    },
+    "e544a154aab04c24be5ffd6972e44b7fef2edc4e": {
+      "poll": 1797307233
     }
   }
 }
