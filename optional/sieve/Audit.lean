@@ -263,3 +263,10 @@ import Sieve
 #print axioms Collatz.Polymaps.ExactBudget.count
 #print axioms Collatz.Polymaps.ExactBudget.controls
 #print axioms Collatz.Polymaps.ExactBudget.no_return
+#print axioms Collatz.FiveBlocks.repeat_of_two
+#print axioms Collatz.FiveBlocks.collision
+#print axioms Collatz.FiveBlocks.obstruction
+#print axioms Collatz.FiveBlocks.escape
+#print axioms Collatz.FiveBlocks.cycle
+#print axioms Collatz.FiveBlocks.scale
+#print axioms Collatz.FiveBlocks.unbounded
