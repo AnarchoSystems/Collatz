@@ -4705,6 +4705,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "comment": 7731358245,
+      "delayed": true,
       "fork": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
       "head": "a6c6386b3aea895a695091b4e2d40ff720132b4a",
       "input": "b11908e95cb98761fbc4ee111d1853f0207dea4be63ac330041ff684d93164db",
@@ -6790,6 +6791,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "comment": 7731317228,
+      "delayed": true,
       "fork": "fd1379461d63f3e784ee11d8b03df4958f83a64c",
       "head": "5b8a2a0c981ca839976557618d8c2cd4e3582380",
       "input": "2525b03ee4eb72abd5a564ac2549b188044115deb70559e1c70b496e9b9c058d",
@@ -13023,160 +13025,5 @@
       "verify": 1797323758
     }
   },
-  "workers": [
-    {
-      "key": "3bae4a4c77da2e6887655907f30b44f0535e3fc258ac963d3761a8a61a87688e",
-      "models": [
-        "opus"
-      ],
-      "prompt": "0538ca3d90bdbd9ffdc04b4723917f643f3a252d14698552134cba1f2b1f1329",
-      "run": "49519033879",
-      "slot": 0,
-      "started": 1797330582,
-      "task": {
-        "base": "485985ad64731c48edc9f912c23940b2a119c31a",
-        "end": 30,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "reads": [
-          "Collatz/Taxonomy.md",
-          "Collatz/updates/CeilingTransfer.md",
-          "Collatz/updates/linear-directed-cover.md",
-          "Collatz/updates/one-band.md",
-          "Collatz/updates/one-comparison.md",
-          "Collatz/updates/resonant-landings.md",
-          "Collatz/updates/simultaneous-descents.md",
-          "obstructions/LITERATURE.md",
-          "obstructions/README.md"
-        ],
-        "role": "integrate",
-        "sources": {
-          "177": {
-            "author": "GigaChadMK",
-            "commits": [
-              "a6c6386b3aea895a695091b4e2d40ff720132b4a",
-              "42a420bb1ef009795b7352d4dba944ebe425bea4"
-            ],
-            "complete": true,
-            "final": false,
-            "focus": {
-              "category": "Collatz odd map: paired-path ancestor comparison",
-              "claims": [
-                {
-                  "bridge": "",
-                  "canonical": "Collatz.Seven.compare",
-                  "original": "Collatz.Seven.compare"
-                },
-                {
-                  "bridge": "",
-                  "canonical": "Collatz.Seven.minimum",
-                  "original": "Collatz.Seven.minimum"
-                }
-              ],
-              "depends": [],
-              "id": 1,
-              "paths": [
-                "Collatz/Seven.lean",
-                "Collatz/updates/suffix-seven.md"
-              ],
-              "summary": "Objective: for Pair v L K x z u (two odd paths to a common endpoint, original divisors 2 or 4, alternative divisors powers of two, suffix potential numerator u < 7v with 3u = v + A·U), show K = p·L, z = p·x + c with p a power of two, parity constraints, p=1→c=0, (p,c)≠(2,3), (c+1)v ≤ p·u; hence L ≤ K, x ≤ z and z = x or z ≥ 2x+1. Private helpers splitPow, scale. Obligation: check that Pair faithfully encodes the U-map paths and the R_i<7 cap with v=3^r."
-            },
-            "fork": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
-            "head": "a6c6386b3aea895a695091b4e2d40ff720132b4a",
-            "input": "b11908e95cb98761fbc4ee111d1853f0207dea4be63ac330041ff684d93164db",
-            "key": "72c62c43177963350d8a6e86c0f2cbad6ecddd1a806a38ee85ae03cd72d00a9c",
-            "lean": [
-              "Collatz/Seven.lean"
-            ],
-            "manifest": "10d4952941862b18eb2d699c89b7df585e0afdfb785a7bc213cd37572f772e15",
-            "number": 177,
-            "previous_manifests": [],
-            "stage": 1
-          }
-        }
-      }
-    },
-    {
-      "key": "983ac8f315a16c880377c1950eeb7ee10a855ef255349ed4ac374a0be0b46da5",
-      "models": [
-        "opus"
-      ],
-      "prompt": "77819d350ba5f9fa7610360413312a03e23e20d37961d14920604000a67e5b6b",
-      "run": "49519033879",
-      "slot": 1,
-      "started": 1797330582,
-      "task": {
-        "base": "485985ad64731c48edc9f912c23940b2a119c31a",
-        "end": 30,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "reads": [
-          "Collatz/Taxonomy.md",
-          "Collatz/updates/CeilingTransfer.md",
-          "Collatz/updates/linear-directed-cover.md",
-          "Collatz/updates/one-band.md",
-          "Collatz/updates/one-comparison.md",
-          "Collatz/updates/resonant-landings.md",
-          "Collatz/updates/simultaneous-descents.md",
-          "obstructions/LITERATURE.md",
-          "obstructions/README.md"
-        ],
-        "role": "integrate",
-        "sources": {
-          "191": {
-            "author": "GigaChadMK",
-            "commits": [
-              "5b8a2a0c981ca839976557618d8c2cd4e3582380",
-              "6b32b7037fb11fdb2eac9b4f9eceae94f3dbbe4f",
-              "ca21b020f730f5301e2f12bc900c9a7b639a8d18",
-              "5e8e35764d4cec2c91badd2b70247998f2135617"
-            ],
-            "complete": true,
-            "final": false,
-            "focus": {
-              "category": "Collatz parity records: integer score maximization (Lean)",
-              "claims": [
-                {
-                  "bridge": "",
-                  "canonical": "Collatz.LastTilt.suffix",
-                  "original": "Collatz.LastTilt.suffix"
-                },
-                {
-                  "bridge": "",
-                  "canonical": "Collatz.LastTilt.maximum",
-                  "original": "Collatz.LastTilt.maximum"
-                },
-                {
-                  "bridge": "",
-                  "canonical": "Collatz.LastTilt.contracts",
-                  "original": "Collatz.LastTilt.contracts"
-                },
-                {
-                  "bridge": "",
-                  "canonical": "Collatz.LastTilt.dropOrDense",
-                  "original": "Collatz.LastTilt.dropOrDense"
-                }
-              ],
-              "depends": [],
-              "id": 1,
-              "paths": [
-                "Collatz/LastTilt.lean",
-                "Collatz/updates/last-tilt.md"
-              ],
-              "summary": "Defines score x t = 6309t − 10000·odds x t and Record x t (score maximal through t, ties allowed). Proves: suffix additivity of score along run (using Collatz.Core odds_add); existence of a maximizing record in [v,v+h] from a record v; contraction at records with 158497/100000 as upper proxy for log₂3; and dropOrDense: either a later record has multiplier drop ≥ k bits, or a length-h high-odd-count suffix (≥ 6309j/10000 ones) exists. Check axioms (propext, Quot.sound) and Core dependency."
-            },
-            "fork": "fd1379461d63f3e784ee11d8b03df4958f83a64c",
-            "head": "5b8a2a0c981ca839976557618d8c2cd4e3582380",
-            "input": "2525b03ee4eb72abd5a564ac2549b188044115deb70559e1c70b496e9b9c058d",
-            "key": "9ec7529ae4fe1a75f00a4aa7ca1a151c1f9ad3013346d4be31c7a7286d42adb9",
-            "lean": [
-              "Collatz/LastTilt.lean"
-            ],
-            "manifest": "af2992e3bf09e1215647acc06a669705dcde19034535bb153cc98bb372b1d94b",
-            "number": 191,
-            "previous_manifests": [],
-            "stage": 1
-          }
-        }
-      }
-    }
-  ]
+  "workers": []
 }
