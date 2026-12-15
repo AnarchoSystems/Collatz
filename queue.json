@@ -326,7 +326,7 @@
       "successor": "2f7ae49cb02ad5084d6a8187acfccc51eb0dc5fee42b0eecb43975e19f8e4fd5"
     },
     "1f6634f9dcc7b4217777a432962acd009024e1d5616aca1925d591f3578307fe": {
-      "after": 1797316068,
+      "after": 0,
       "at": 1797313977,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -343,11 +343,23 @@
           "bfb140dacb4e7c5d7a85e8cc484ba1e7c30160a1cd373ffd1c3453a19398be07",
           "29f920f74d909be3293c679b55402f9f448554b5fb6cddb7bb996f7f5bdfac7e"
         ],
-        "votes": []
+        "votes": [
+          {
+            "run": "49478728563",
+            "votes": {
+              "haiku": {
+                "verdict": "SAFE"
+              },
+              "sonnet": {
+                "verdict": "SAFE"
+              }
+            }
+          }
+        ]
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "status": "new",
-      "turn": 1797315768
+      "turn": 1797315820
     },
     "1f7da11180da65e81af1d6977f1d08bd0a55ac90e5ec78b322d875efe2722c5b": {
       "after": 0,
@@ -2977,30 +2989,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "fa7eccce7c36157a66eaef2ab59a167cc681c3eb02408f7273f021d759dfef63",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "7c8c8b1131c6552b6faf406818b647f81f0afb40af7c97a00aaa6018dfef1ebf",
-    "run": "49478728563",
-    "task": {
-      "base": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
-      "end": 8,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "admit",
-      "sources": {
-        "175": {
-          "author": "GigaChadMK",
-          "head": "db0c9a3a66ebaf8b385df0c45a728a00733956ab",
-          "input": "a5af14427d95b861ce4e2da1ec0b727f166e0140c474a64190dd42022f8b843f",
-          "key": "1f6634f9dcc7b4217777a432962acd009024e1d5616aca1925d591f3578307fe",
-          "part": 0
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -3044,10 +3033,6 @@
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
-      "n": 1
-    },
-    "fa7eccce7c36157a66eaef2ab59a167cc681c3eb02408f7273f021d759dfef63": {
-      "after": 1797316068,
       "n": 1
     }
   },
