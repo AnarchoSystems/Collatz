@@ -1106,7 +1106,7 @@
       "turn": 1797311594
     },
     "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82": {
-      "after": 0,
+      "after": 1797325111,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1278,7 +1278,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797322191
+      "turn": 1797324811
     },
     "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1": {
       "after": 0,
@@ -4953,7 +4953,51 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "915964bbcee9714bef0dcd110f001e285c8c7a2aa75579d00d9739e1eaae1c85",
+    "models": [
+      "opus"
+    ],
+    "prompt": "bfce139d04a934c895f1b0d44f4481248bef18f07f354b5af260ec1bdbf9c6e9",
+    "run": "49501863740",
+    "task": {
+      "base": "37e871b000a46427b216f3f6f0378385343dc5e4",
+      "end": 20,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "integrate",
+      "sources": {
+        "158": {
+          "author": "GigaChadMK",
+          "commits": [
+            "b4683ebd0540a592419dd0a149bacb4f61acb016"
+          ],
+          "complete": true,
+          "final": false,
+          "focus": {
+            "category": "Collatz dynamics / counting via geometric height sums",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Identity ∑_{d=0}^{h+b} q^[d>0]A^d=A^(h+b), A=1/(1−q), q∈(0,1/3). Iterating with telescoped phases bounds windows with ≤pw high dates by exp(w[−β ln(1−q)−p ln q]+o(w)); below ln3/D this is o(n). With q=1/10,p=0.0664 (bracket<0.21453, D=5.116201) and q=1/5,p=0.1464 (bracket<0.36616, D=3): liminf H/n ≥ these p, assuming m≤n^(D+o(1)). Obligations: numeric bracket checks, sliding-window averaging."
+          },
+          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
+          "head": "b4683ebd0540a592419dd0a149bacb4f61acb016",
+          "input": "ccdd1ebd5fab3387c6ca42747f40393ded96fc72d3773eb094eb65b8b24befbb",
+          "key": "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82",
+          "lean": [],
+          "manifest": "c446bf45a512d6213d573ee632612bc47ff56839fb846e3d54861b9e40408a8e",
+          "number": 158,
+          "previous_manifests": [],
+          "stage": 3
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4989,6 +5033,10 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
+      "n": 1
+    },
+    "915964bbcee9714bef0dcd110f001e285c8c7a2aa75579d00d9739e1eaae1c85": {
+      "after": 1797325111,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
@@ -5982,6 +6030,12 @@
     ],
     [
       1797324747,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797324811,
       [
         368770366
       ]
