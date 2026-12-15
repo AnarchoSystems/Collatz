@@ -2,6 +2,7 @@ import Collatz.polymaps.OddConjugacy
 import Collatz.polymaps.RunEntry
 import Collatz.polymaps.UniformParity
 import Collatz.polymaps.PeriodicLift
+import Collatz.RangeTenth
 import Collatz.PrimitiveProbes
 import Collatz.PrimeAssignment
 import Collatz.TurnHits
@@ -775,3 +776,11 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.PrimitiveProbes.distinct
 #print axioms Collatz.PrimitiveProbes.extract
 #print axioms Collatz.PrimitiveProbes.loss
+#print axioms Collatz.PowerBracket.certificate
+#print axioms Collatz.PowerBracket.ceiling
+#print axioms Collatz.PowerBracket.large_test
+#print axioms Collatz.Range.Nineteen.Strip.period
+#print axioms Collatz.Range.Nineteen.Strip.long
+#print axioms Collatz.Range.Nineteen.Strip.sparse
+#print axioms Collatz.Range.Nineteen.finite_ratio
+#print axioms Collatz.Range.Nineteen.ratio
