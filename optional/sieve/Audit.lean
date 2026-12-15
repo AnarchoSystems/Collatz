@@ -249,3 +249,10 @@ import Sieve
 #print axioms Collatz.Polymaps.BinaryReader.difference
 #print axioms Collatz.Polymaps.BinaryReader.split
 #print axioms Collatz.Polymaps.BinaryReader.example_read
+#print axioms Collatz.PowerSpacing.gain
+#print axioms Collatz.PowerSpacing.surplus
+#print axioms Collatz.PowerSpacing.doubling
+#print axioms Collatz.PowerSpacing.growth
+#print axioms Collatz.PowerSpacing.drop_or_height
+#print axioms Collatz.PowerSpacing.finite
+#print axioms Collatz.PowerSpacing.concrete
