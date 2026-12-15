@@ -1912,7 +1912,7 @@
       "turn": 1797311008
     },
     "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b": {
-      "after": 1797317206,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1924,6 +1924,124 @@
       "notified": "7294a10c26832e96db59e270aeccff5e187e096687b6f17ff8ef70e4fc71685b",
       "number": 168,
       "package": {
+        "plan": [
+          {
+            "category": "Collatz inverse dynamics / Lean path realization",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.TerminalPower.realize",
+                "original": "Collatz.TerminalPower.realize"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/TerminalPower.lean",
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "Defines clock and offset for inverse words in gaps one (false) and two (true). Claims that if y is odd and 2^(clock w)*y = offset w + 3^|w|*q, then q is odd and run q (clock w) = y. Uses private helpers cancel (2-adic cancellation) and edge (single odd step). Depends on run, step and run_add from Collatz.Core, which is not in this diff. Obligation: confirm the file builds and the imported Core definitions match."
+          },
+          {
+            "category": "Collatz trajectories / first power of two",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.TerminalPower.first_power",
+                "original": "Collatz.TerminalPower.first_power"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/TerminalPower.lean",
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "Assumes 1<y, 3y+1=2^E and the cleared inverse identity. Claims q is odd, run q (clock w)=y, and no run q i with i ≤ clock w is a power of two. Uses the private lemma preserve (powers of two map to powers of two under run). Obligation: build check, plus checking that the statement matches the paper's 'first power' notion, i.e. ordinary map including the unhalved odd outputs."
+          },
+          {
+            "category": "Collatz / concrete verified instance",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.TerminalPower.example82",
+                "original": "Collatz.TerminalPower.example82"
+              }
+            ],
+            "depends": [
+              2
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/TerminalPower.lean"
+            ],
+            "summary": "Concrete instance attributed to Wren's paper 105 §3.4 at E=82: run 188681609401825983066471 8 = 1611901092819505566274901, with no power of two along the first 8 steps. Proved by applying first_power to the word [f,f,f,f,t,f,f] with decide. Obligations: decide must terminate on these large numerals, and the attribution to paper 105 is unverified."
+          },
+          {
+            "category": "Collatz inverse words / integrality criterion",
+            "claims": [],
+            "depends": [],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "Sets y=(2^E−1)/3 with E=1+3^b and undoes b gaps one, then a+1 positions with gap two at j0=0 and j_i=a+1−r_i. In the coordinate X=z+1, final integrality is claimed to be equivalent to 2X_b ≡ 1+D mod 3^(a+1), with D=Σ3^(j_i)/2^(j_i+i). Also claims that final integrality suffices and that predecessors stay odd and ≥3. Obligation: verify the unrolled closed form 2^(a+k+2)/3^(a+1)·(X_b−(1+D)/2)."
+          },
+          {
+            "category": "3-adic linearization / discrete logarithm base 4",
+            "claims": [],
+            "depends": [
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "Defines l_h=((−2)^(3^h)−1)/3^(h+1), gives the cubing recursion and stabilization, and claims X_b=−2^(b+1)l_b. Claims B exists uniquely because 4 has order 3^a mod 3^(a+1), and that 4^(3^(a−R)s) ≡ 1+2·3^(a−R+1)ls needs a ≥ 2R. Choosing b as in (3) is claimed to solve (2). Reported checks: 18414 exact tests and 31 inverse-iteration cases. Obligations: verify the exponent bookkeeping and the factor 2 in b."
+          },
+          {
+            "category": "Equidistribution / Fourier discrepancy on Z/3^R",
+            "claims": [],
+            "depends": [
+              5
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "For the M=binom(R,k) distinct values V, claims some unit A mod 3^R makes the points AV/Q have arc discrepancy O(R/√M). The argument uses averaging |S_h|² with ternary multiplicity bounds of 2^t, interval Fourier coefficients, and Cauchy–Schwarz. Also claims that a between Q and 2Q realizes every unit A because 2 is a primitive root mod 3^R. Obligations: the distinctness and multiplicity claims, the factor 3/2 for restricting to units, and the log-sum bound."
+          },
+          {
+            "category": "Collatz / excess at first power of two",
+            "claims": [],
+            "depends": [
+              2,
+              4,
+              5,
+              6
+            ],
+            "id": 7,
+            "paths": [
+              "Collatz/updates/terminal-excess.md",
+              "Collatz/TerminalPower.lean"
+            ],
+            "summary": "Main claim (1): for infinitely many q, E − log₂(3q) ≥ βL₁ + βL₂ + 0.006L₃. Uses k=⌊R/44⌋ and d=⌊0.0493R⌋, with the entropy inequality H₂(1/44)/(2log₂3) > 0.04936 and 0.0493β − 1/44 > 0.0061. Obligations: Stirling margin, translation by B independent of its distribution, b≥a, the inverse-step size bounds, L₁=b+o(1), L₂=a−d+O(1), L₃=R+O(1), and the first-power argument (Lean row 2 covers part of it)."
+          },
+          {
+            "category": "Collatz / J₁ and inverse-law consequences",
+            "claims": [],
+            "depends": [
+              7
+            ],
+            "id": 8,
+            "paths": [
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "Corollary claims: (a) the same bound holds for J₁(M) of paper 105 along M=q, by monotonicity; (b) a conditional consequence assuming paper 105's F1 density floor, canonical-law comparison and per-parent formulas from papers 102 and 12: yP_h(1,y) ≫ 2^(βL₁+βL₂+0.006L₃). Also covers the controls (mirror and +5 fail integrality) and the remark that these orbits terminate. Obligations: the external hypotheses are unverified, and the unit ≤5q basin argument needs checking."
+          }
+        ],
         "results": [],
         "units": [
           "3d64bab247c90b50974c2d663b76b850a56855079beb7ba5e38c375aeff5dad5",
@@ -1965,7 +2083,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797316906
+      "turn": 1797316977
     },
     "971fc6f89a79c9ca60e643712248ae9407aa0389c6f89157825845e5e1d98757": {
       "after": 0,
@@ -3172,41 +3290,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "2e111efa1c2afcfd6acb9fa051513968a3223e43c25c50e4d37cb4101d9347ff",
-    "models": [
-      "opus"
-    ],
-    "prompt": "f0bd54ec157b38a8328ed8356220193a5b7930b6ea9f01adb6da7ccfe7b1fe31",
-    "run": "49481408603",
-    "task": {
-      "base": "73bd3a196c7e3017fffce2f0932a151dc35918d3",
-      "end": 9,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "inventory",
-      "sources": {
-        "168": {
-          "author": "GigaChadMK",
-          "commits": [
-            "7117568d9225266a1d681b8dd1dd0a178a647cc2",
-            "f93de758be2c1eb6a2f41a6a137ab83fff3fd96d"
-          ],
-          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
-          "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
-          "input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
-          "key": "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b",
-          "lean": [
-            "Collatz/TerminalPower.lean"
-          ],
-          "number": 168,
-          "sizes": {
-            "Collatz/TerminalPower.lean": 3738,
-            "Collatz/updates/terminal-excess.md": 8747
-          }
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -3236,10 +3320,6 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
-    "2e111efa1c2afcfd6acb9fa051513968a3223e43c25c50e4d37cb4101d9347ff": {
-      "after": 1797317206,
-      "n": 1
-    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
