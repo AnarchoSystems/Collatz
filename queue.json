@@ -532,14 +532,26 @@
       "successor": "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1"
     },
     "d63d2d7e822433378bd3c21d82ce538814e1bfbbdfd8011ca564eef3ad29bab2": {
+      "after": 1797307598,
       "at": 1797306933,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
       "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
+      "input": "760764a0131a3b3fc7f66796d46db1a1363046fa1dbb2afe4886d9aaba5b61eb",
       "metadata": "3ca89ca642271c8c36b714c6224be2f866418c74f0ad64426a2f4c77265dfac0",
       "number": 156,
+      "package": {
+        "results": [],
+        "units": [
+          "dc3292325336cd56a28fe87f64c11f963a095f4a4a739e63a663b43dc8e10ca9",
+          "dd019a50ae9a673a1246845f4cb1ac0aaf0fc60e00eb9b339c975e998a33f678"
+        ],
+        "votes": []
+      },
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "status": "new"
+      "status": "new",
+      "turn": 1797307298
     },
     "d77140fd0547803c4e2028dcd4f80a9e0658b368df3e75ba7e8a674fa005ce89": {
       "at": 1797305000,
@@ -671,7 +683,30 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "358fa76867d5b38b4f6675c369f15ff4ea003feb741143d0439e756bc7bf2c20",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "8ca33cba65f6583996326f484884584f5328374fcf20c3e8577660016f94ea4d",
+    "run": "49459686218",
+    "task": {
+      "base": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
+      "end": 2,
+      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
+      "role": "admit",
+      "sources": {
+        "156": {
+          "author": "GigaChadMK",
+          "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
+          "input": "760764a0131a3b3fc7f66796d46db1a1363046fa1dbb2afe4886d9aaba5b61eb",
+          "key": "d63d2d7e822433378bd3c21d82ce538814e1bfbbdfd8011ca564eef3ad29bab2",
+          "part": 0
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -701,6 +736,10 @@
   "reconcile": 1797323981,
   "repair": null,
   "retries": {
+    "358fa76867d5b38b4f6675c369f15ff4ea003feb741143d0439e756bc7bf2c20": {
+      "after": 1797307598,
+      "n": 1
+    },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
       "n": 1
@@ -866,6 +905,12 @@
     ],
     [
       1797307238,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797307298,
       [
         368770366
       ]
