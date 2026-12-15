@@ -482,6 +482,14 @@
       ],
       "sha": "433a9d354df7493740f571c388fcf37c550c34fe"
     },
+    "dcb5241e49306aa81e3e29f3654759f52554d3b254ef36a7b4e7bba097ffc58f": {
+      "ordinal": 23,
+      "paths": [
+        "Collatz/updates/excursion-repeats.md",
+        "obstructions/README.md"
+      ],
+      "sha": "d707d9c5c0b718e4d43df842d1183fdf5fa42b9c"
+    },
     "df5e9582780baed2df1f325fe11213445e349a62f667c23bcd2c361d8113cf27": {
       "ordinal": 8,
       "paths": [
@@ -523,7 +531,7 @@
       "sha": "37e871b000a46427b216f3f6f0378385343dc5e4"
     }
   },
-  "cursor": "3a2dd33bdb6c60f8b9a451ea32a27800d06d80e3",
+  "cursor": "d707d9c5c0b718e4d43df842d1183fdf5fa42b9c",
   "daily": 1797384935,
   "draft": null,
   "early": false,
