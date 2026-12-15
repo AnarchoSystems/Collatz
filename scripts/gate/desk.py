@@ -413,7 +413,8 @@ def schedule(s,repo,main,version,now,prs):
     role = due(s,now)
     if role and (s.get("maintenance_after",0)>now or any(not v["sources"] for v in parked.values())):
         role = None
-    if not role and waiting and len(ready)<3 and (not ready or now-ready[0][1]["at"]<900):
+    if not role and waiting and (not ready or (len(ready)<3 and now-ready[0][1]["at"]<900) or
+            waiting[0][1].get("turn",waiting[0][1]["at"]) < ready[0][1].get("turn",ready[0][1]["at"])):
         ready = waiting[:1]
         role = "admit"
     if not role and not ready:
@@ -620,6 +621,7 @@ def run():
             state["job"]=dict(run=run_id,key=key,task=task,models=models,prompt=gate.digest(prompt))
             after=state["retries"][key]["after"]
             for v in sources:
+                v["turn"]=now
                 v["after"]=after
             if not sources and task["role"]!="probe":
                 state["maintenance_after"]=after
