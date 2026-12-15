@@ -3238,7 +3238,7 @@
       "turn": 1797326454
     },
     "a5b880d1e792b166c037cff0c5b65e1a45b6dac2276110654d40dfcb1a8ff817": {
-      "after": 0,
+      "after": 1797326850,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3433,7 +3433,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797323758
+      "turn": 1797326550
     },
     "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419": {
       "after": 1797324165,
@@ -5313,7 +5313,52 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "d2e7ae7b2aa71b78d8a0605e1d87d6c319b10d43e43deb0af7d7093a8f521c27",
+    "models": [
+      "opus"
+    ],
+    "prompt": "21010771e03212d1a389065f74c93e21b3b7f7660d651bbf5dd3e35971ed324c",
+    "run": "49506914653",
+    "task": {
+      "base": "d707d9c5c0b718e4d43df842d1183fdf5fa42b9c",
+      "end": 24,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "integrate",
+      "sources": {
+        "166": {
+          "author": "GigaChadMK",
+          "commits": [
+            "f74d9db00124b490c27f62084400a299c2083ec5",
+            "bc562334317ad3742d18c04cb415426c390513f3"
+          ],
+          "complete": true,
+          "final": false,
+          "focus": {
+            "category": "Collatz dynamics / digit weights (runs, NAF, balanced ternary)",
+            "claims": [],
+            "depends": [
+              2
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/logarithmic-digits.md"
+            ],
+            "summary": "From the Benford window: for all but o(N) odd states r_i/log₂N ≥ c/2, binary NAF weight/log₂N ≥ c/3, balanced ternary weight/log₃N ≥ 2c/3 (ternary needs O(N) shortcuts first to last). Obligations: prefix mass O(r^−l), signed truncation gives prefix or prefix+1, NAF count 2^j·C(m−j+1,j) tail below (1/3−ε)m, ternary binomial tail, clock transfer via telescoping heights or cycle closure."
+          },
+          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+          "head": "f74d9db00124b490c27f62084400a299c2083ec5",
+          "input": "46ce3bac0f81a9e7e10e2f48a236592740be1508f70adf80025aa32d32fd568e",
+          "key": "a5b880d1e792b166c037cff0c5b65e1a45b6dac2276110654d40dfcb1a8ff817",
+          "lean": [],
+          "manifest": "12551f8471317072befb33a4b981284b7fbd780214d9f9f275308d56c46356b1",
+          "number": 166,
+          "previous_manifests": [],
+          "stage": 3
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -5354,6 +5399,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "d2e7ae7b2aa71b78d8a0605e1d87d6c319b10d43e43deb0af7d7093a8f521c27": {
+      "after": 1797326850,
+      "n": 1
     },
     "dd8580d3038369a022c7211a8926dd846ad75545d8d1207f68e73ae552791a64": {
       "after": 1797324165,
@@ -6426,6 +6475,12 @@
     ],
     [
       1797326454,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797326550,
       [
         368770366
       ]
