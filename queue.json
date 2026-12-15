@@ -7491,10 +7491,6 @@
       "after": 1797327488,
       "n": 2
     },
-    "e6e37f645e1bf6912e8cdf3150829de3f2cddaadee9ecdb03f7ffe98384d8806": {
-      "after": 1797329263,
-      "n": 1
-    },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
       "n": 1
@@ -9193,75 +9189,5 @@
       "verify": 1797323758
     }
   },
-  "wave": [
-    {
-      "key": "e6e37f645e1bf6912e8cdf3150829de3f2cddaadee9ecdb03f7ffe98384d8806",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "13d222f4afee0c7fde53c3f52a003f373d829283c2da006a8f8543aa03baa48a",
-      "run": "49514162995",
-      "slot": 0,
-      "task": {
-        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "publish",
-        "screen": "a13923e396c6586f47c8ca80e3a84f2600a91a7e7ac91834a409ed8936ebecc5",
-        "sources": {
-          "187": {
-            "author": "GigaChadMK",
-            "commits": [
-              "fd5b82cad73335023de423fbf3c90c7b0ddc5a17"
-            ],
-            "credit": [
-              {
-                "email": "368770366+GigaChadMK@users.noreply.github.com",
-                "name": "GigaChadMK"
-              }
-            ],
-            "fork": "188cd82cf1fec236bd1367d96446e8c3e1a46b2e",
-            "head": "fd5b82cad73335023de423fbf3c90c7b0ddc5a17",
-            "input": "6e931730c9b03f317df3f510155f7a5a9fbcc32868612f3304db2b5e60b3c377",
-            "key": "45bac61b3bc4ec9465400e676468f0b01141a7c3bf0d24d75ca048d4cfa2672c",
-            "lean": []
-          },
-          "188": {
-            "author": "GigaChadMK",
-            "commits": [
-              "dba4360ae90e0abf56165811da5930622d5c1f9a"
-            ],
-            "credit": [
-              {
-                "email": "368770366+GigaChadMK@users.noreply.github.com",
-                "name": "GigaChadMK"
-              }
-            ],
-            "fork": "07930746e11407ab9d712ef32bc4575a9a4402a0",
-            "head": "dba4360ae90e0abf56165811da5930622d5c1f9a",
-            "input": "4ca87e3ee1ab7c616b26428d9ef57b19ffe6345a650371266b1e39b454823524",
-            "key": "18d3c57088d41f3dd29668439e213db72fa3e91cc9540dc0a447730125fe6155",
-            "lean": []
-          },
-          "189": {
-            "author": "GigaChadMK",
-            "commits": [
-              "43a6a22741f0e40f8c369097a5dbae2c8a0e220b"
-            ],
-            "credit": [
-              {
-                "email": "368770366+GigaChadMK@users.noreply.github.com",
-                "name": "GigaChadMK"
-              }
-            ],
-            "fork": "5588ac7a272f3cc8c8071314a6ddedad9289f68a",
-            "head": "43a6a22741f0e40f8c369097a5dbae2c8a0e220b",
-            "input": "5369e38213744f7c06307aba3b27956702419b28de56461804623bb33d747895",
-            "key": "3b5d8cd68eedf11eeeae1ecd44fa00ec69a113643d92e82faa5c600dd06a7502",
-            "lean": []
-          }
-        }
-      }
-    }
-  ]
+  "wave": []
 }
