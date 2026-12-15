@@ -1578,7 +1578,7 @@
       "turn": 1797307665
     },
     "30ad7ab75031508720c5bdcc6e5c48f3ecf333e263ce384d8b51511579487767": {
-      "after": 1797328208,
+      "after": 0,
       "at": 1797327716,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1595,11 +1595,23 @@
           "b5921afd4b8cf53abf7509f08ec23aff0f116424e5c30d93fdc5d062814a7cf4",
           "272939df459403a87f55ecc2ccca284b82701358c23379c31bd8073b5a40548e"
         ],
-        "votes": []
+        "votes": [
+          {
+            "run": "49510981564",
+            "votes": {
+              "haiku": {
+                "verdict": "SAFE"
+              },
+              "sonnet": {
+                "verdict": "SAFE"
+              }
+            }
+          }
+        ]
       },
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
       "status": "new",
-      "turn": 1797327908
+      "turn": 1797327970
     },
     "35722aac0a9c508c4cbb91f803bcebd9196d7ddf1eaa0c7603963231ced70ace": {
       "after": 1797328208,
@@ -6845,10 +6857,6 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
-    "2d34bbc7b47bed9f0255bd46d23a1495908a9c0cc933d07776119f1095a4ef71": {
-      "after": 1797328208,
-      "n": 1
-    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
@@ -8371,31 +8379,6 @@
     }
   },
   "wave": [
-    {
-      "key": "2d34bbc7b47bed9f0255bd46d23a1495908a9c0cc933d07776119f1095a4ef71",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "d0baebf4d59c8b0ae24e72da81612f60ddf7d25d7af619a864498b07953a1f2b",
-      "run": "49510981564",
-      "slot": 2,
-      "task": {
-        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
-        "end": 25,
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "admit",
-        "sources": {
-          "171": {
-            "author": "GigaChadMK",
-            "head": "60c636860c15280b29cb911d3c399af4d7921916",
-            "input": "4a989a8c49f97637b9c5012942192c1c290958c3202a920637b22243486941d8",
-            "key": "30ad7ab75031508720c5bdcc6e5c48f3ecf333e263ce384d8b51511579487767",
-            "part": 0
-          }
-        }
-      }
-    },
     {
       "key": "770dbf3906502b39f5de138641fe408db13228022c14e55107c534c5d294c82a",
       "models": [
