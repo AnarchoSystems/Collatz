@@ -637,6 +637,14 @@
       ],
       "sha": "52807edeb4aef467db8305262579ea0e80701070"
     },
+    "aabf7f2daeb272f8118d1669aa53ba72ac86d761ce96766ec484fff352f59a73": {
+      "ordinal": 31,
+      "paths": [
+        "Collatz/AdaptiveDigits.lean",
+        "Collatz/updates/adaptive-digits.md"
+      ],
+      "sha": "021d24a705f4e740d3175e1248689c4c7553118e"
+    },
     "bf9c6ef51146f21d10db4ce56b29f84b326cd31d0c4f4a799224c26199a6de7e": {
       "ordinal": 5,
       "paths": [
@@ -710,7 +718,7 @@
       "sha": "4bf92b6bbe7b2201d51623f865cdfcc16c803442"
     }
   },
-  "cursor": "ce8129e3a77b6b0c7afc8c7701d139f7eb1e4208",
+  "cursor": "021d24a705f4e740d3175e1248689c4c7553118e",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -10745,6 +10753,7 @@
     }
   ],
   "maintenance_after": 1797298792,
+  "next_build": "021d24a705f4e740d3175e1248689c4c7553118e",
   "parked": {},
   "probe": {
     "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
@@ -13486,7 +13495,7 @@
         11,
         "3e8d3cf989039bcb6b64537d3db34d46238addbc7f64de4c516c5022c5e1d8e2"
       ],
-      "poll": 1797333927,
+      "poll": 1797334289,
       "started": 1797333303,
       "verify": 1797333303
     },
