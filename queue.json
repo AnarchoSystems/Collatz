@@ -1037,7 +1037,7 @@
       "turn": 1797308053
     },
     "92f1e53f66a12cfa583402282c883a3f2a758c4e2f8acfad48d9b08e79f41fbd": {
-      "after": 1797311236,
+      "after": 0,
       "at": 1797307108,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1049,6 +1049,237 @@
       "notified": "13a83edd93aa1b684d854ab9105f2bcf33245a0072372a4ff0f5b6f09ac2267b",
       "number": 162,
       "package": {
+        "plan": [
+          {
+            "category": "Collatz parity words / combinatorics on words",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.ManyBefore",
+                "original": "Collatz.Factors.ManyBefore"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.shift_before",
+                "original": "Collatz.Factors.shift_before"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/LocalFactors.lean"
+            ],
+            "summary": "Define ManyBefore x k m N: m pairwise distinct length-k parity blocks of run x starting at dates < N. Prove shift_before: if s+W ≤ N and ManyBefore (run x s) k m W, then ManyBefore x k m N. Depends on run_add and block from Collatz.Factors, which is outside this PR. Std only."
+          },
+          {
+            "category": "Collatz trajectories / low-visit interval selection",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.low_dates",
+                "original": "Collatz.Factors.low_dates"
+              }
+            ],
+            "depends": [],
+            "id": 2,
+            "paths": [
+              "Collatz/LocalFactors.lean"
+            ],
+            "summary": "low_dates: suppose every s with s+W ≤ N and run x s < 2^(2h) has a return below 2^h within W steps, and x < 2^(2h). Then for j with j(W+h) ≤ N there are j·h strictly increasing dates, all before an end time ≤ j(W+h), whose states are all < 2^(2h). Uses ahead (growth ≤ factor 2 per step) from Factors."
+          },
+          {
+            "category": "Collatz parity complexity / conditional finite transfer",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.local_of_high",
+                "original": "Collatz.Factors.local_of_high"
+              }
+            ],
+            "depends": [
+              1,
+              2
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/LocalFactors.lean"
+            ],
+            "summary": "local_of_high: given 2h ≤ B and x < 2^B, plus the explicit hypothesis 'high' (starts in [2^h,2^B) that stay ≥ 2^h through W yield J·h distinct 2h-blocks before W), and distinct states before W+J(W+h), conclude ManyBefore x (2h) (Jh) (W+J(W+h)). Uses distinct (parity congruence) from Factors. Need to confirm it compiles and uses standard axioms only."
+          },
+          {
+            "category": "Collatz parity complexity / external arithmetic input",
+            "claims": [
+              {
+                "bridge": "external axiom-like hypothesis matching 'high' in local_of_high with B = 2h",
+                "canonical": "Collatz.Factors.high_input_two",
+                "original": "high-interval input, B1 = 2"
+              }
+            ],
+            "depends": [],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "High-interval input when B1=2: for fixed J there is C such that with W=Ch, a positive y in [2^h,2^(2h)) that stays ≥ 2^h through W has ≥ Jh distinct 2h-factors starting before W. Obtained from Weaver paper 173 with η=1/2 and scale l=floor(log2 y) in [h,2h], extending l-words to 2h bits. Open: check that paper 173's finite theorem has exactly these hypotheses."
+          },
+          {
+            "category": "Diophantine approximation / Subspace Theorem adaptation",
+            "claims": [
+              {
+                "bridge": "supplies hypothesis 'high' of local_of_high with B = B1·h, W = C·h",
+                "canonical": "Collatz.Factors.high_input",
+                "original": "high-interval input, general B1"
+              }
+            ],
+            "depends": [
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Decoupled-scale high-interval input for general integer B1 ≥ 2: adapt paper 173 §§3–8 with graph scale 2h and θ in [1/2,B1]. Slope exponent bound θ−1/2+o(1) and a strict gap of 1/2 preserve the greatest monomial, which gives the Subspace contradiction. Open: anchors of height 2^o(k), the matched-length bound (4)–(5), and the height uniformity in (8). Ineffective constants. Not formally verified."
+          },
+          {
+            "category": "Collatz parity complexity / finite-window superlinearity",
+            "claims": [
+              {
+                "bridge": "instantiate local_of_high with h=n/2 and the factor extension from 2h to n",
+                "canonical": "Collatz.Factors.local_complexity",
+                "original": "Statement (many factors before a collision)"
+              }
+            ],
+            "depends": [
+              3,
+              5
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/local-factors.md",
+              "Collatz/LocalFactors.lean"
+            ],
+            "summary": "Main statement: fix A,B > 0. For large n there is K(A,B) such that each positive x < 2^(Bn) has either a repeated state among the first Kn states or more than An distinct length-n factors in the first Kn parity bits. Proof: h=floor(n/2), J>3A, B1>3B+2, then local_of_high plus the high input, and the factors are extended to length n. Open: check the constant bookkeeping (Jh ≥ An after extension, and size)."
+          },
+          {
+            "category": "Collatz / finite dictionaries of comparable tiles",
+            "claims": [
+              {
+                "bridge": "factor-count bound plus local_complexity",
+                "canonical": "Collatz.Factors.dictionary_collision",
+                "original": "Arbitrary finite dictionaries corollary"
+              }
+            ],
+            "depends": [
+              6
+            ],
+            "id": 7,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Fix r and C ≥ 1. For integer starts x < 2^(Bn), a concatenation of at most r tiles with lengths in [n,Cn] can be continued only boundedly many times before a state repeats. A length-n factor meets at most two tiles, giving ≤ (r+r²)·ceil(Cn) factors, and the main statement applies. Claims to remove the restrictions of EqualTiles/WeightRelations, which are not in this PR. Open: check the factor count, including the final partial tile."
+          },
+          {
+            "category": "Collatz / inverse affine tile maps, S-unit structure",
+            "claims": [
+              {
+                "bridge": "telescoping is formalizable; S-unit theorem external",
+                "canonical": "Collatz.Tiles.inverse_telescope",
+                "original": "equation (1) and monomial independence"
+              }
+            ],
+            "depends": [],
+            "id": 8,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Boundary-collision setup for signed rational starts with odd denominator and height ≤ 2^(Bn): inverse maps X_j = d_i + λ_i X_(j+1), telescoping identity (1), and v2(M_N) ≥ Nn. Extraction gives a domain of sequences, a free abelian slope group Γ with additive degrees w, and rational independence of distinct monomials via the nondegenerate S-unit theorem, with F-basis Y_b and denominator D. Open: rigor of the extraction and of the domain claim."
+          },
+          {
+            "category": "Diophantine approximation / Subspace Theorem",
+            "claims": [
+              {
+                "bridge": "depends on external Subspace Theorem",
+                "canonical": "Collatz.Tiles.row_vanishes",
+                "original": "Every coefficient in (2) vanishes"
+              }
+            ],
+            "depends": [
+              8
+            ],
+            "id": 9,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Every coefficient of the locally finite Laurent row (2), P_(0,b) − Σ M_j P_(i_j,b), vanishes. Proof: take the minimal surviving pivot, then shifted-row forms at 2 over a box E. Each replacement saves (N−C1−C2)n bits, and the S-integer Subspace Theorem (paper 173 §2 eq. (1)) gives a persistent rational relation, contradicting independence. Open: independence of the forms, uniformity of the height bounds, and choosing N before E."
+          },
+          {
+            "category": "Collatz / boundary state reconstruction and pigeonhole",
+            "claims": [
+              {
+                "bridge": "conclusion: two equal states at tile boundaries",
+                "canonical": "Collatz.Tiles.boundary_collision",
+                "original": "boundary collision theorem"
+              }
+            ],
+            "depends": [
+              9
+            ],
+            "id": 10,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "From (2), dividing at boundary j gives a row with no terms below degree −U, determined by the last ceil(2U+1) labels, and by (1) it gives D·X_j. Equal finite pasts therefore force equal boundary states, so pigeonhole gives a boundary collision for bounded dictionaries with comparable lengths and any odd translation. Open: check the degree-window argument and the U bound."
+          },
+          {
+            "category": "Collatz parity complexity / divergent orbits",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.escape_local_complexity",
+                "original": "Scope: fixed escape localization"
+              }
+            ],
+            "depends": [
+              6
+            ],
+            "id": 11,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "For a fixed escaping (divergent) orbit, if N/n → ∞ and n → ∞, then #(n-factors in the first N bits)/n → ∞. This localizes the whole-orbit result of paper 173. It does not exclude high-complexity escapes. Open: the reduction to the main statement uses state distinctness on an escape."
+          },
+          {
+            "category": "Collatz / hypothetical cycles",
+            "claims": [
+              {
+                "bridge": "uses external minimum bound from paper 210",
+                "canonical": "Collatz.Factors.cycle_local_complexity",
+                "original": "Scope: cycle laps"
+              }
+            ],
+            "depends": [
+              6
+            ],
+            "id": 12,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "For hypothetical primitive cycles of growing period t, cut at the minimum. The polynomial minimum bound (paper 210 eq. (2), external) gives the starting ceiling for n ≥ c·log2 t, so the factor ratio is superlinear within one lap for n=o(t), and cyclic rotations are covered. Does not exclude cycles. Open: check the cited bound."
+          },
+          {
+            "category": "Generalized Collatz maps (mirror, 3x+5)",
+            "claims": [],
+            "depends": [
+              3,
+              10
+            ],
+            "id": 13,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "The parity congruence and low-date selection carry over to the mirror map and the +5 map with adjusted constants. Their small cycles (mirror cycle at 5, +5 cycle at 19) fall into the collision alternative. The arithmetic input is invoked only for the ordinary map, and the dictionary argument has no sign distinction. Unverified, with no Lean support."
+          }
+        ],
         "results": [],
         "units": [
           "6b2a65849369fc40b9b140284026ac948156510bcfb74ffa2246638fa6132804",
@@ -1090,7 +1321,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797310936
+      "turn": 1797311008
     },
     "9f25de90442b4abc6d8121e7c5be3ee48688364096587bd6420496d93f6511f9": {
       "after": 1797306087,
@@ -1817,41 +2048,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "f20cf6c9863881f7cf2bf3155e3515b4bf1ee523ca5dc87776327eb40d9816d9",
-    "models": [
-      "opus"
-    ],
-    "prompt": "6852d733596bd87c3d8a840a3b0c476ba44efbc42858db54d4a1fe8736851147",
-    "run": "49467719514",
-    "task": {
-      "base": "433a9d354df7493740f571c388fcf37c550c34fe",
-      "end": 6,
-      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "role": "inventory",
-      "sources": {
-        "162": {
-          "author": "GigaChadMK",
-          "commits": [
-            "b9070470196d26e6a6c444e224b9827741707f93",
-            "e521da4352609f7916cf2638417e07eb280d9a0d"
-          ],
-          "fork": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
-          "head": "b9070470196d26e6a6c444e224b9827741707f93",
-          "input": "01f7f6c1ccb6303e249736e95740ed3c465edf1162ae5e32d4912119c394cd67",
-          "key": "92f1e53f66a12cfa583402282c883a3f2a758c4e2f8acfad48d9b08e79f41fbd",
-          "lean": [
-            "Collatz/LocalFactors.lean"
-          ],
-          "number": 162,
-          "sizes": {
-            "Collatz/LocalFactors.lean": 4247,
-            "Collatz/updates/local-factors.md": 13203
-          }
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -1888,10 +2085,6 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
-    },
-    "f20cf6c9863881f7cf2bf3155e3515b4bf1ee523ca5dc87776327eb40d9816d9": {
-      "after": 1797311236,
-      "n": 1
     }
   },
   "schema": 2,
