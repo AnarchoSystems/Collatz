@@ -2891,7 +2891,7 @@
       "turn": 1797323758
     },
     "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419": {
-      "after": 0,
+      "after": 1797324165,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3071,7 +3071,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797321294
+      "turn": 1797323865
     },
     "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03": {
       "after": 0,
@@ -4773,7 +4773,58 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "dd8580d3038369a022c7211a8926dd846ad75545d8d1207f68e73ae552791a64",
+    "models": [
+      "opus"
+    ],
+    "prompt": "064d610fb5198e55301a3ea20618a33b896de0111e6998666276dfdb565b836c",
+    "run": "49499196255",
+    "task": {
+      "base": "fd1379461d63f3e784ee11d8b03df4958f83a64c",
+      "end": 18,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "integrate",
+      "sources": {
+        "167": {
+          "author": "GigaChadMK",
+          "commits": [
+            "54fd02929a876774131136bb456163db34cef342",
+            "9f215556fd7dbcec5bbc4f15d0c30a7d5b6b9088",
+            "35b9882d79849f5474f835617a077f95ed515f00"
+          ],
+          "complete": true,
+          "final": false,
+          "focus": {
+            "category": "Collatz dynamics / counting late targets",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/typical-last-jumps.md",
+              "Collatz/LateTargets.lean"
+            ],
+            "summary": "With L=floor(log2 N), Y=ceil(4N^(1.012·1.001)), the number of targets in [N,2N] reachable after ≥L shortcut steps from [1,Y] is O(N^0.985); includes all periodic targets. Needs: cardinality consequence of the code ((L+1)|I|), parity-word residue lifting, entropy bound H2(0.6)<0.971, affine endpoint bound giving |I|≪N^0.9841. Cardinality step and entropy bound are paper-only."
+          },
+          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+          "head": "54fd02929a876774131136bb456163db34cef342",
+          "input": "4134f6ea27571405235d2792e338c42e6b92342e13852a379493369a090a76f9",
+          "key": "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419",
+          "lean": [
+            "Collatz/LateTargets.lean"
+          ],
+          "manifest": "8cf906c4d31efe19eb5d963075e82e08e3f48fe9763cef42488e49cae54ae206",
+          "number": 167,
+          "previous_manifests": [
+            "57e545dae498be6f85039d90c9b1bf4a705edaa2ba5a946f7d58a2937c161e16"
+          ],
+          "stage": 2
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4814,6 +4865,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "dd8580d3038369a022c7211a8926dd846ad75545d8d1207f68e73ae552791a64": {
+      "after": 1797324165,
+      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
@@ -5744,6 +5799,12 @@
     ],
     [
       1797323790,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797323865,
       [
         368770366
       ]
