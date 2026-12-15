@@ -5073,7 +5073,7 @@
       "turn": 1797325605
     },
     "7fe391b82719287ee83b0a377116a28b16243f2bc96b8a925f5de3229643a1d1": {
-      "after": 1797331137,
+      "after": 1797334893,
       "at": 1797329631,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -5127,7 +5127,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797330537
+      "turn": 1797333693
     },
     "81188994b34407dc4062e84a2ea6384046d8db6ec5c3e32c8070e19acf788f7d": {
       "after": 1797329587,
@@ -10651,8 +10651,8 @@
       "n": 1
     },
     "4de6083b0de91dc25d92f7ed2dc82eee49af7b35238a1ad92a8a9e05a87b3eb0": {
-      "after": 1797331137,
-      "n": 2
+      "after": 1797334893,
+      "n": 3
     },
     "57701cf35b6646c1b4451d007a263cf9ae22fbb0766fedb61edf191c78aa0525": {
       "after": 1797329818,
@@ -12976,6 +12976,12 @@
       [
         368770366
       ]
+    ],
+    [
+      1797333693,
+      [
+        368770366
+      ]
     ]
   ],
   "verify": {
@@ -13379,5 +13385,43 @@
       "verify": 1797323758
     }
   },
-  "workers": []
+  "workers": [
+    {
+      "key": "4de6083b0de91dc25d92f7ed2dc82eee49af7b35238a1ad92a8a9e05a87b3eb0",
+      "models": [
+        "opus"
+      ],
+      "prompt": "8c9615ca0ee714f70dcfbeeb451af52494504d5b25d564bb48109f4f66ca312b",
+      "run": "49528343316",
+      "slot": 0,
+      "started": 1797333693,
+      "task": {
+        "base": "ce8129e3a77b6b0c7afc8c7701d139f7eb1e4208",
+        "end": 31,
+        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
+        "role": "inventory",
+        "sources": {
+          "190": {
+            "author": "GigaChadMK",
+            "commits": [
+              "64eb9cb8761cb5af74e1fa3f2c6c554f84a40dc2",
+              "e1a64c8ae5121b51f610e0daee16bc606859d590"
+            ],
+            "fork": "c41896c2c460d8be89ffad877334a032bc2f3b42",
+            "head": "64eb9cb8761cb5af74e1fa3f2c6c554f84a40dc2",
+            "input": "b9852f2622abc948cd4996916bd4c586fafddc41fc7f3268573dc6defd9a9166",
+            "key": "7fe391b82719287ee83b0a377116a28b16243f2bc96b8a925f5de3229643a1d1",
+            "lean": [
+              "Collatz/ReturnProjection.lean"
+            ],
+            "number": 190,
+            "sizes": {
+              "Collatz/ReturnProjection.lean": 2858,
+              "Collatz/updates/projected-returns.md": 9802
+            }
+          }
+        }
+      }
+    }
+  ]
 }
