@@ -2,8 +2,8 @@
   "building": "ce8129e3a77b6b0c7afc8c7701d139f7eb1e4208",
   "capacity": {
     "opus": {
-      "failures": 4,
-      "size": 1,
+      "failures": 0,
+      "size": 2,
       "until": 1797333685
     },
     "publication": {
@@ -5073,7 +5073,7 @@
       "turn": 1797325605
     },
     "7fe391b82719287ee83b0a377116a28b16243f2bc96b8a925f5de3229643a1d1": {
-      "after": 1797334893,
+      "after": 0,
       "at": 1797329631,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -5086,6 +5086,83 @@
       "notified": "f0cc044f15880cd13a2bfc3abc5f68a4b8fdabe34a5ac5b67021e6afbc68ea50",
       "number": 190,
       "package": {
+        "plan": [
+          {
+            "category": "Integer arithmetic / 2-adic divisibility for projected Collatz returns",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.ReturnProjection.cancelAnchor",
+                "original": "Collatz.ReturnProjection.cancelAnchor"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.ReturnProjection.chainDiv",
+                "original": "Collatz.ReturnProjection.chainDiv"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.ReturnProjection.sameResidue",
+                "original": "Collatz.ReturnProjection.sameResidue"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/ReturnProjection.lean",
+              "Collatz/updates/projected-returns.md"
+            ],
+            "summary": "Lean lemmas in Collatz.ReturnProjection. cancelAnchor: given delta≠0, delta*E=D*alpha and delta*(d*y-a*x)=(d-a)*alpha, it derives d*(D*y-E)=a*(D*x-E). Chain is an inductive with edges (2b)(Dy-E)=(2k+1)(Dx-E). chainDiv gives 2^n ∣ D*x-E. sameResidue: for an odd anchor 2j+1, two length-n chains give 2^n ∣ x-y. Uses private stripOdd, which removes an odd factor. Still to do: confirm the build and the axiom audit, and check that the hypotheses match how §§1,3 use them."
+          },
+          {
+            "category": "Collatz dynamics / distinct segment states in short intervals",
+            "claims": [],
+            "depends": [],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/projected-returns.md"
+            ],
+            "summary": "§2 auxiliary bound: an interval of length H holds O(H^0.98) states of any distinct shortcut-Collatz segment. Method: push visits forward k=ceil(log2 H) steps, count parity words with more than 0.6k ones, and bound affine-iteration endpoint intervals using H2(0.6)<0.971 and 0.6 log2 3<0.951. Still to check: the final k dates, the constants, and the claim that this is weaker than the PR #189 interval bound."
+          },
+          {
+            "category": "Additive combinatorics / Collatz segments in generalized progressions",
+            "claims": [],
+            "depends": [
+              1,
+              2
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/projected-returns.md",
+              "Collatz/ReturnProjection.lean"
+            ],
+            "summary": "Bound (2): if |B∩P|≥δn for a symmetric GAP P of rank r and volume ≤Cn, then log n ≤ (K(r+1)^K/δ)^r log(2C/δ); for fixed r,C, |B∩P| ≪ n(loglog n/log n)^{1/r}. Pieces still to check: §1 short-return chains with the q-proper lift, the rank-one Δ argument, §3 single modular line with odd pivot and constant coordinates, and §4 properness removal via Tao–Vu Thm 1.9 with C'=2^r r^{6r²} q^r C."
+          },
+          {
+            "category": "Additive combinatorics / additive energy of Collatz segments",
+            "claims": [],
+            "depends": [
+              3
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/projected-returns.md"
+            ],
+            "summary": "Main result (1): for fixed 0<γ<1/6 and large n, E(B) ≤ n³ exp(-(loglog n)^γ), uniform over the start. Corollaries: |B+B| ≥ n exp((loglog n)^γ), plus a bound on the probability that a+b-c∈B. Uses Tao Thm 5.4, Sanders Thm 1.4 and discrete John (Tao–Vu Thm 1.6/1.9) to obtain a proper GAP container, then (2). Still to check: the volume and covering bookkeeping for non-injective images, and the exponent arithmetic γ(6+2η)<1."
+          },
+          {
+            "category": "Collatz variants / extension remarks",
+            "claims": [],
+            "depends": [
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/projected-returns.md"
+            ],
+            "summary": "'Limits' remark: the same estimates are said to hold for the mirror map and for 3x+5 along positive paths, because the correction changes by a fixed factor that is absorbed into q and the constants. It also states that the bounds give no descent and no sign test. Still to do: check that the absorption argument covers the oddness of D_w and the affine bounds for these variants. The claim is unproven beyond a sketch."
+          }
+        ],
         "results": [],
         "units": [
           "0ee50799a21ce2a9ed4383ba8a9eae4d7591f0b98e4564d81a9e0f34b3611b93",
@@ -5127,7 +5204,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797333693
+      "turn": 1797333777
     },
     "81188994b34407dc4062e84a2ea6384046d8db6ec5c3e32c8070e19acf788f7d": {
       "after": 1797329587,
@@ -10650,10 +10727,6 @@
       "after": 1797303671,
       "n": 1
     },
-    "4de6083b0de91dc25d92f7ed2dc82eee49af7b35238a1ad92a8a9e05a87b3eb0": {
-      "after": 1797334893,
-      "n": 3
-    },
     "57701cf35b6646c1b4451d007a263cf9ae22fbb0766fedb61edf191c78aa0525": {
       "after": 1797329818,
       "n": 1
@@ -13385,43 +13458,5 @@
       "verify": 1797323758
     }
   },
-  "workers": [
-    {
-      "key": "4de6083b0de91dc25d92f7ed2dc82eee49af7b35238a1ad92a8a9e05a87b3eb0",
-      "models": [
-        "opus"
-      ],
-      "prompt": "8c9615ca0ee714f70dcfbeeb451af52494504d5b25d564bb48109f4f66ca312b",
-      "run": "49528343316",
-      "slot": 0,
-      "started": 1797333693,
-      "task": {
-        "base": "ce8129e3a77b6b0c7afc8c7701d139f7eb1e4208",
-        "end": 31,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "role": "inventory",
-        "sources": {
-          "190": {
-            "author": "GigaChadMK",
-            "commits": [
-              "64eb9cb8761cb5af74e1fa3f2c6c554f84a40dc2",
-              "e1a64c8ae5121b51f610e0daee16bc606859d590"
-            ],
-            "fork": "c41896c2c460d8be89ffad877334a032bc2f3b42",
-            "head": "64eb9cb8761cb5af74e1fa3f2c6c554f84a40dc2",
-            "input": "b9852f2622abc948cd4996916bd4c586fafddc41fc7f3268573dc6defd9a9166",
-            "key": "7fe391b82719287ee83b0a377116a28b16243f2bc96b8a925f5de3229643a1d1",
-            "lean": [
-              "Collatz/ReturnProjection.lean"
-            ],
-            "number": 190,
-            "sizes": {
-              "Collatz/ReturnProjection.lean": 2858,
-              "Collatz/updates/projected-returns.md": 9802
-            }
-          }
-        }
-      }
-    }
-  ]
+  "workers": []
 }
