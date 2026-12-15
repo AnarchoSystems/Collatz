@@ -78,7 +78,7 @@
       "status": "accepted"
     },
     "c7860553911fced17d7431c8524cf154f6bbdc9cd5293e1ce6d0423ffaf4506d": {
-      "after": 1797301700,
+      "after": 1797301817,
       "at": 1797301323,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -100,7 +100,42 @@
       "status": "ready"
     }
   },
-  "job": null,
+  "job": {
+    "key": "9d95a4c3c2f3a8e40cc77b5ed3f091489e5dcdbb3ea5df6e26ebf5a3e4803637",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "0e8acdd72fa777169c18e1858869fece8ff4694af9f86bf106b27fc1a755df77",
+    "run": "49446563341",
+    "task": {
+      "base": "b50c17fb9718854f1812e30a405fe3664f4ccfa8",
+      "policy": "4bfed8f9179cfb9cd8d3b2468cc4c8adab34c893366170a995ba1dabe99285e4",
+      "role": "publish",
+      "screen": "dec23627cd89831cc356a077b82fb88df7dd860a8f79033193bc8fad178d7e90",
+      "sources": {
+        "153": {
+          "author": "GigaChadMK",
+          "commits": [
+            "ce1c267c69e2bca0ef183f74b26fb1a5b59fad96"
+          ],
+          "credit": [
+            {
+              "email": "368770366+GigaChadMK@users.noreply.github.com",
+              "name": "GigaChadMK"
+            }
+          ],
+          "fork": "86a9f37965b9d43c483e8b66db6b0baac1c1c8bd",
+          "head": "ce1c267c69e2bca0ef183f74b26fb1a5b59fad96",
+          "input": "c230cf09647ad614a98ef06f86fff2a9d848bae60c6f4032d0f8fedf42fbf712",
+          "key": "c7860553911fced17d7431c8524cf154f6bbdc9cd5293e1ce6d0423ffaf4506d",
+          "lean": [
+            "Collatz/PrimeReturns.lean"
+          ]
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -129,7 +164,12 @@
   },
   "reconcile": 1797321034,
   "repair": null,
-  "retries": {},
+  "retries": {
+    "9d95a4c3c2f3a8e40cc77b5ed3f091489e5dcdbb3ea5df6e26ebf5a3e4803637": {
+      "after": 1797301817,
+      "n": 1
+    }
+  },
   "schema": 2,
   "start": "b947b84786f50d3e44b0cfa8726c3c5fb2786f64",
   "threshold": 1000,
@@ -172,6 +212,12 @@
     ],
     [
       1797301400,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797301517,
       [
         368770366
       ]
