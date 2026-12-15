@@ -1411,7 +1411,7 @@
       "turn": 1797308053
     },
     "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab": {
-      "after": 1797315170,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1454,7 +1454,16 @@
         ]
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new",
+      "run": "49476611096",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready",
       "turn": 1797314870
     },
     "92f1e53f66a12cfa583402282c883a3f2a758c4e2f8acfad48d9b08e79f41fbd": {
@@ -2915,30 +2924,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "c6456d1f8a41bb6fbec03c476d3a10b0a2e390eb32ffc4d280b1d3258322d51c",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "3ea065c7d4d99273440cc7a220360c5a42a3988068f626a808eb406b5fe8b743",
-    "run": "49476611096",
-    "task": {
-      "base": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
-      "end": 8,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "admit",
-      "sources": {
-        "156": {
-          "author": "GigaChadMK",
-          "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
-          "input": "5f6425c5418df17da6d31a93b33979a44e93bf06ba25d300b2359905cb1d5314",
-          "key": "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab",
-          "part": 2
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -2979,10 +2965,6 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
-    },
-    "c6456d1f8a41bb6fbec03c476d3a10b0a2e390eb32ffc4d280b1d3258322d51c": {
-      "after": 1797315170,
-      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
