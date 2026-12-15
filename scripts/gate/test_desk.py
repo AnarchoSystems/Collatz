@@ -561,6 +561,7 @@ class PackageTest(unittest.TestCase):
         self.s["usage"]=[[NOW,[3]]]*desk.AUTHOR_LIMIT
         for n in range(3):
             self.s["items"][str(n)]=dict(author_id=3,number=n,status="accepted",commit="sha")
+        self.s["items"]["2"].update(commit=None,package={"results":[{"commit":"sha"}]})
         self.assertTrue(desk.reserve(self.s,"established",NOW,[3]))
         self.s["usage"]=[[NOW,[3]]]*desk.GLOBAL_LIMIT
         self.assertFalse(desk.reserve(self.s,"mixed",NOW,[3,60389666]))
@@ -575,6 +576,16 @@ class PackageTest(unittest.TestCase):
         for _ in range(10):
             desk.feedback(self.s,"security",NOW,True)
         self.assertEqual(desk.limits(self.s,NOW,20)["security"],8)
+
+    def test_cover_only_certified_ancestors(self):
+        self.s["verify"]["tip"]=dict(covers=["early","other"],passed={"verify":12})
+        desk.cover(self.h,self.s,"tip")
+        self.assertNotIn("early",self.s["verify"])
+        self.s["verify"]["tip"]["report"]="certificate"
+        with patch.object(self.h,"contains",lambda sha,main: sha=="early"):
+            desk.cover(self.h,self.s,"tip")
+        self.assertEqual(self.s["verify"]["early"]["covered_by"],"tip")
+        self.assertNotIn("other",self.s["verify"])
 
     def test_build_coalescing(self):
         self.s.update(building="a",verify={"a":dict(started=NOW,poll=NOW+300)})

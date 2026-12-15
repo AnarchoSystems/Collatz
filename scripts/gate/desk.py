@@ -32,7 +32,8 @@ def allowed(s, author, now):
     if author in TRUSTED:
         return True
     wins={v["number"] for v in s["items"].values()
-          if v.get("author_id")==author and v["status"] in editor.ACCEPT and v.get("commit")}
+          if v.get("author_id")==author and v["status"] in editor.ACCEPT and
+          (v.get("commit") or any(r.get("commit") for r in v.get("package",{}).get("results",[])))}
     limit=1200 if len(wins)>=3 else AUTHOR_LIMIT
     return sum(author in ids and t>now-DAY for t,ids in s["usage"])<limit
 
@@ -365,10 +366,15 @@ def check_revision(store,s,main,now,full,latest):
                 records=list(packages.records(s))
                 minimum=sum(len(v["decision"]["claims"]) for v in records if "obligation" in v)
                 obligations=sorted(v["obligation"] for v in records if "obligation" in v)
-                if latest and (cert["summary"]["preserved"] < minimum or
-                               (obligations and cert["summary"].get("obligations")!=gate.digest(obligations))):
-                    s["repair"]=dict(sha=main,run=run["id"],status="missing preservation",workflow=flow)
-                    return
+                expected=record.get("expected")
+                if latest or expected:
+                    count,digest=(minimum,gate.digest(obligations) if obligations else None) if latest else expected
+                    if cert["summary"]["preserved"] < count or (digest and cert["summary"].get("obligations")!=digest):
+                        if latest:
+                            s["repair"]=dict(sha=main,run=run["id"],status="missing preservation",workflow=flow)
+                        else:
+                            record["superseded"]=True
+                        return
                 record["report"]=path
             passed[flow]=run["id"]
             continue
@@ -405,25 +411,36 @@ def check_revision(store,s,main,now,full,latest):
             s["repair"]=None
 
 
+def cover(store,s,main):
+    cert=s["verify"][main]
+    if cert.get("passed") and cert.get("report"):
+        for sha in cert.get("covers",[]):
+            if sha!=main and not s["verify"].get(sha,{}).get("passed") and store.contains(sha,main):
+                s["verify"].setdefault(sha,{}).update(covered_by=main,passed=cert["passed"])
+
+
 def verification(store,s,main,now,full):
     active=s.get("building")
     if active and active!=main:
         rec=s["verify"][active]
         if not (rec.get("passed") or rec.get("superseded")):
             check_revision(store,s,active,now,False,False)
+        cover(store,s,active)
         if not (rec.get("passed") or rec.get("superseded") or rec.get("legacy")) and now-rec["started"]<7200:
             s["next_build"]=main
             return
     s.pop("next_build",None)
     s["building"]=main
-    s["verify"].setdefault(main,{}).setdefault("started",now)
+    record=s["verify"].setdefault(main,{})
+    record.setdefault("started",now)
+    if "expected" not in record:
+        items=[v for v in packages.records(s) if "obligation" in v]
+        digest=gate.digest(sorted(v["obligation"] for v in items)) if items else None
+        record["expected"]=[sum(len(v["decision"]["claims"]) for v in items),digest]
+        record["covers"]=sorted({v["commit"] for v in items if v.get("commit")
+                                 and not s["verify"].get(v["commit"],{}).get("passed")})
     check_revision(store,s,main,now,full,True)
-    cert=s["verify"][main]
-    if cert.get("passed") and cert.get("report"):
-        for v in packages.records(s):
-            sha=v.get("commit")
-            if sha and "obligation" in v and not s["verify"].get(sha,{}).get("passed") and store.contains(sha,main):
-                s["verify"].setdefault(sha,{}).update(covered_by=main,passed=cert["passed"])
+    cover(store,s,main)
     prior=[sha for sha,r in s["verify"].items() if sha!=main and not
            (r.get("passed") or r.get("legacy") or r.get("superseded")) and r.get("poll",0)<=now]
     for sha in prior[:4]:

@@ -1,5 +1,8 @@
 name: Research desk
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/collaboration.yml', '.github/workflows/research-panel.yml', 'scripts/gate/**']
   pull_request_target:
     branches: [main]
     types: [opened, synchronize, edited, reopened, ready_for_review, closed]
