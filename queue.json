@@ -903,7 +903,7 @@
       "successor": "2f7ae49cb02ad5084d6a8187acfccc51eb0dc5fee42b0eecb43975e19f8e4fd5"
     },
     "1c832c070bafbb58ab334a65db5c1575f0c9f93e37e8b9af1cedbf2d3efd84fb": {
-      "after": 1797329712,
+      "after": 0,
       "amended": true,
       "at": 1797327716,
       "author": "GigaChadMK",
@@ -1073,7 +1073,16 @@
       },
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
       "resume_input": "ccdd1ebd5fab3387c6ca42747f40393ded96fc72d3773eb094eb65b8b24befbb",
-      "status": "new",
+      "run": "49515535677",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready",
       "turn": 1797329412
     },
     "1ce01befaa88fdf455b6cd8630424fc057b466f68ba0d41411b90ef22cf0e166": {
@@ -7670,10 +7679,6 @@
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
       "n": 1
-    },
-    "f60d592827b2f7743ef86627bfabd26e9e0cbe0c611ff51b3b9419c629d859a4": {
-      "after": 1797329712,
-      "n": 1
     }
   },
   "schema": 2,
@@ -9452,31 +9457,6 @@
     }
   },
   "wave": [
-    {
-      "key": "f60d592827b2f7743ef86627bfabd26e9e0cbe0c611ff51b3b9419c629d859a4",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "98fb902374f3bc30f87fdd8a87b7184cfade6a8d16d5bd5e3c3ef8cda2f90227",
-      "run": "49515535677",
-      "slot": 1,
-      "task": {
-        "base": "beacf9a8566f56f368bd9fe63514f97f358d93e2",
-        "end": 27,
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "admit",
-        "sources": {
-          "158": {
-            "author": "GigaChadMK",
-            "head": "b4683ebd0540a592419dd0a149bacb4f61acb016",
-            "input": "ccdd1ebd5fab3387c6ca42747f40393ded96fc72d3773eb094eb65b8b24befbb",
-            "key": "1c832c070bafbb58ab334a65db5c1575f0c9f93e37e8b9af1cedbf2d3efd84fb",
-            "part": 2
-          }
-        }
-      }
-    },
     {
       "key": "30fae9a9188c10e2e0d28fd6ab3b32a5ee2e89ddf05797ecc4d0ed4f6ba6336e",
       "models": [
