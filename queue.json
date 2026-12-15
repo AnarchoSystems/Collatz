@@ -6022,7 +6022,7 @@
       "status": "accepted"
     },
     "c83c00f364c8e17a188e50e2d6782ef97e742e9b0d1374ad871135f0414a4727": {
-      "after": 1797329587,
+      "after": 0,
       "at": 1797327716,
       "author": "AnarchoSystems",
       "author_id": 60389666,
@@ -6050,12 +6050,23 @@
                 "verdict": "SAFE"
               }
             }
+          },
+          {
+            "run": "49515174792",
+            "votes": {
+              "haiku": {
+                "verdict": "SAFE"
+              },
+              "sonnet": {
+                "verdict": "SAFE"
+              }
+            }
           }
         ]
       },
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
       "status": "new",
-      "turn": 1797329287
+      "turn": 1797329338
     },
     "ce819fb144fefe8972fe940e5a7b70cf1cbd4d0bf5714f3a9f50a01949743c0f": {
       "after": 0,
@@ -7533,10 +7544,6 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
-    "03cbad4293c9f67767790109e36144e18bb61ad6d096a00510baeee0c5a6e53c": {
-      "after": 1797329587,
-      "n": 1
-    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
@@ -9378,31 +9385,6 @@
             "input": "637a9fa4fe5f11a69e6f731d74c2d8f50c99700113babaca66f932614efd5c80",
             "key": "a0eb984a1860ce189a31988f49dd2f5d8547b95f282368e2016a8b129287bd69",
             "lean": []
-          }
-        }
-      }
-    },
-    {
-      "key": "03cbad4293c9f67767790109e36144e18bb61ad6d096a00510baeee0c5a6e53c",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "ee03b35576ed2773b7572d31b374d0aceed0d565618e428443378f713a63bc46",
-      "run": "49515174792",
-      "slot": 2,
-      "task": {
-        "base": "e97124b0ea78c3245cd3d4265dcdbb8be4fee11f",
-        "end": 26,
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "admit",
-        "sources": {
-          "200": {
-            "author": "AnarchoSystems",
-            "head": "58aa9357f21b0d6430c8de0238f07041d3276067",
-            "input": "e5f5902a4fe239b87c92eb3385ba51ff8575ec89d20c6c0f1a63800f512c35b9",
-            "key": "c83c00f364c8e17a188e50e2d6782ef97e742e9b0d1374ad871135f0414a4727",
-            "part": 1
           }
         }
       }
