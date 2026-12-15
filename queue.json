@@ -612,7 +612,7 @@
       "successor": "83ba9e1547625e8ceb84e7d15a87749a99f1a5b0e6113a4324bdeb7abf01dffc"
     },
     "e6b84e7280242027079966b2e5d2f5eaa7620977838b07923bea30910fcb767f": {
-      "after": 0,
+      "after": 1797307716,
       "at": 1797306933,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -645,7 +645,7 @@
       },
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
       "status": "new",
-      "turn": 1797306989
+      "turn": 1797307416
     },
     "f62de18db7119b185cebefcab1b919da36b526a60d381b205b79bdebf2e121fb": {
       "at": 1797305908,
@@ -709,7 +709,30 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "3bdffb96adb731b71d6cd1d5c090721eff742d868e6f6ab964b0b3ad60442112",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "1a2a9782809126bbac85ba001caf5ce3d0129ae3083c51874e6bfd87c044f33a",
+    "run": "49459936610",
+    "task": {
+      "base": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
+      "end": 2,
+      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
+      "role": "admit",
+      "sources": {
+        "161": {
+          "author": "GigaChadMK",
+          "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
+          "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
+          "key": "e6b84e7280242027079966b2e5d2f5eaa7620977838b07923bea30910fcb767f",
+          "part": 1
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -739,6 +762,10 @@
   "reconcile": 1797323981,
   "repair": null,
   "retries": {
+    "3bdffb96adb731b71d6cd1d5c090721eff742d868e6f6ab964b0b3ad60442112": {
+      "after": 1797307716,
+      "n": 1
+    },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
       "n": 1
@@ -916,6 +943,12 @@
     ],
     [
       1797307360,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797307416,
       [
         368770366
       ]
