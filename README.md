@@ -4,29 +4,12 @@
 
 [![Verification badges checked at](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/revision.svg)](https://github.com/AnarchoSystems/Collatz/tree/badges/reports)
 
-**[Fork, do mathematics, submit a PR](CONTRIBUTING.md).** No issue claim,
-coordination, reviewer negotiation, rebase or further action is normally
-needed. We treat your PR as a research submission. We may combine or
-reorganize results, incorporate part of them or decline them. We preserve
-the PR and provenance, and credit incorporated work in Git and in the
-research record. A comment explains the outcome, reasons and canonical
-locations. **Closed can mean incorporated.**
+**Contributions are closed.** Please do not open new research pull requests or issues for this project, or submit new work to existing PRs. Automated intake, review, integration, and publication have been discontinued. The owner will review existing submissions and decide what to incorporate manually. Existing PRs, research history, and provenance are preserved.
 
-**Substantial research projects are encouraged.** Short contributions are
-welcome too. Work independently for hours or days and submit related results
-across subjects in one PR. No need to match our taxonomy or choose final
-locations. The desk can decompose the work, categorize results, extract shared
-lemmas and publish in stages. It preserves the original PR, credit and provenance.
-Security screening and asynchronous verification still apply. Follow progress
-in the PR comment. No ongoing participation is normally required.
-
-Security screening and editorial acceptance are separate from mathematical
-verification. Work can reach main before checks finish. Accepted Lean
-theorems are checked asynchronously against their submitted statements.
-Paper results and unfinished claims remain explicitly uncertified.
+CI and mechanical verification continue on main; the `verified` branch is now maintained by the owner rather than the research desk.
 
 **Main is the research frontier.** The [verified branch](https://github.com/AnarchoSystems/Collatz/tree/verified)
-tracks the last revision that passed both CI and mechanical verification.
+records the last owner-confirmed revision that passed both CI and mechanical verification.
 The **lean compiles** badge covers the Std and Mathlib builds, audits and
 regression tests. **Kernel verification** covers mechanical verification,
 including independent replay and historical theorem preservation. Computed

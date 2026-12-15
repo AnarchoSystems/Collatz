@@ -1,17 +1,15 @@
-# Collaboration 2.0
+# Collaboration 2.0 (historical)
+
+**Contributions are closed.** Please do not open new research pull requests or issues for this project, or submit new work to existing PRs. Automated intake, review, integration, and publication have been discontinued. The owner will review existing submissions and decide what to incorporate manually. Existing PRs, research history, and provenance are preserved.
+
+CI and mechanical verification continue on main; the `verified` branch is now maintained by the owner rather than the research desk.
+
+The following describes the retired protocol for provenance and recovery reference only. Do not execute it or expect its queues, retries, or model panels to run. The owner may inspect the existing ledger and PRs without restarting it.
 
 [Contribute](../CONTRIBUTING.md) · [Research map](../Collatz/ResearchMap.md) ·
 [Taxonomy](../Collatz/Taxonomy.md) · [Security boundaries](SECURITY.md) ·
 [Queue and decisions](https://github.com/AnarchoSystems/Collatz/blob/collaboration-ledger/queue.json) ·
 [Desk runs](https://github.com/AnarchoSystems/Collatz/actions/workflows/collaboration.yml)
-
-**Substantial research projects are encouraged.** Short contributions are
-welcome too. Work independently for hours or days and submit related results
-across subjects in one PR. No need to match our taxonomy or choose final
-locations. The desk can decompose the work, categorize results, extract shared
-lemmas and publish in stages. It preserves the original PR, credit and provenance.
-Security screening and asynchronous verification still apply. Follow progress
-in the PR comment. No ongoing participation is normally required.
 
 ## Operation
 
