@@ -3382,10 +3382,12 @@
       "at": 1797319976,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "comment": 7728163221,
       "fork": "23e23ecbf2ff504a96b90bfdf502198cc7943a5a",
       "head": "6bb8b5815ccad7e6e574c43434f6e35748c2cb51",
       "input": "085f35f9026f285917739e4934215de26380533e98299791f81c97fd0102f34c",
       "metadata": "1467ecee0ce39820d12e80be008ff6857aaa2bc0aded16aed4cbd8ea4b0f5ed9",
+      "notified": "9b18d7c9d842a571d690f21d82ef64f3feea4bbb9ba202fb67e3bb7718134dfc",
       "number": 184,
       "package": {
         "results": [],
