@@ -36,6 +36,33 @@ exponent with parity bookkeeping) gives z with 2^g y = 3z + 1 and
 reaches y in g shortcut steps. Induction on w' gives an odd q with
 run q (clock w') = z, and `run_add` composes the two runs.
 
+## First power of two on the realized path
+
+**first_power (PR #168, result 2), formal-pending.** Assume y > 1,
+3y + 1 = 2^E and the identity (1). Then q is odd, run q (clock w) = y,
+and run q i is not a power of two for any i ≤ clock w.
+
+Proof. From 3y + 1 = 2^E with y > 1 we get E ≥ 1, so y is odd, and
+`realize` applies. The private lemma `preserve` shows that run maps a
+power of two to a power of two: 2^(n+1) halves to 2^n, and 1 steps to 2.
+If run q i = 2^k with i ≤ clock w, then `run_add` gives
+y = run (2^k) (clock w − i) = 2^j. Here j = 0 contradicts y > 1, and
+j ≥ 1 contradicts y odd.
+
+**Matching the ordinary-map notion.** The paper counts powers on the
+ordinary 3x+1 trajectory, including the unhalved odd outputs 3x+1.
+In the shortcut map each such output is twice the next shortcut value,
+so it is a power of two exactly when that value is. Even steps agree
+in both maps. So the first power of two on the ordinary trajectory
+from q is 3y + 1 = 2^E, which comes right after y. This last step is a
+one-line paper remark, and the Lean statement covers only the states up
+to and including y.
+
+**Open obligations.** Build check, including the definitional unfolding
+`run 1 (t+1) = run 2 t` used in `preserve`. The asymptotic excess
+construction of PR #168 is a separate scheduled result and is not
+recorded here.
+
 ## Scope
 
 * This is the converse direction of the affine trace identity
@@ -48,4 +75,9 @@ run q (clock w') = z, and `run_add` composes the two runs.
   offset is multiplied by −1 or 5, and the same argument applies to the
   translated identity. The lemma does not separate the maps.
 * **Open obligation.** Build check against the current `Collatz.Core`
-  definitions of `step`, `run` and `run_add`.
+  definitions of `step`, `run` and `run_add`, for both `realize` and
+  `first_power`.
+* **Controls for first_power.** For the mirror, E would be even, so
+  (2^E + 1)/3 is not an integer. For +5, (2^E − 5)/3 is not an integer.
+  So the hypothesis 3y + 1 = 2^E is specific to the ordinary map, but
+  the lemma separates nothing. Its paths reach 1.
