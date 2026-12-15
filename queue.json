@@ -244,7 +244,7 @@
       "status": "new"
     },
     "1f8066cbf35f0be0f6fd1d0b23cac519bdf4bb412ad125bb4af957c1035bb076": {
-      "after": 0,
+      "after": 1797310630,
       "at": 1797308191,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -264,7 +264,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797308556
+      "turn": 1797310330
     },
     "2f7ae49cb02ad5084d6a8187acfccc51eb0dc5fee42b0eecb43975e19f8e4fd5": {
       "after": 1797307965,
@@ -1750,7 +1750,33 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "2deb818c7428f48097d9c54f758a7ba713087ea321dfd6474cc0522654e33088",
+    "models": [
+      "opus"
+    ],
+    "prompt": "50b5bc952d6563ad3532612c3e40ae149d92f5e0b80eb3abc2785ce585b6642b",
+    "run": "49466402985",
+    "task": {
+      "base": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+      "end": 5,
+      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
+      "role": "integrate",
+      "sources": {
+        "164": {
+          "author": "GigaChadMK",
+          "commits": [
+            "29ead7d9696b69baa48c723d4a35fcc526c67c98"
+          ],
+          "fork": "2502ffcc0505ee982f98bb33e3f5d8d08f773cab",
+          "head": "29ead7d9696b69baa48c723d4a35fcc526c67c98",
+          "input": "c6b19ce53af4c33fbad33117cf345eb48ed5ddc55f21bdc00ddeb2ea7f684928",
+          "key": "1f8066cbf35f0be0f6fd1d0b23cac519bdf4bb412ad125bb4af957c1035bb076",
+          "lean": []
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -1780,6 +1806,10 @@
   "reconcile": 1797323981,
   "repair": null,
   "retries": {
+    "2deb818c7428f48097d9c54f758a7ba713087ea321dfd6474cc0522654e33088": {
+      "after": 1797310630,
+      "n": 1
+    },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
       "n": 1
@@ -2077,6 +2107,12 @@
     ],
     [
       1797310169,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797310330,
       [
         368770366
       ]
