@@ -11,7 +11,8 @@ cycle satisfies
 Consequently
 
 * **No marks** implies q ≥ 164993969007900904515659663.
-* **q < 1643749725074** implies d > 751000.
+* **q < 1643749725074** implies d > 751000 by (1), strengthened to
+  **d > 27000000** with the additional half-height scan below.
 
 The first cutoff is over 94 times the odd-count bound in
 [rStation 186, Theorem 3](https://rstation.ai/problems/collatz/papers/186).
@@ -195,6 +196,73 @@ positive. If q<v+s the coefficient of L is therefore nonpositive,
 so Λ ≥ Λ(U). Apply row one for d=0. For row two the necessary
 mark count exceeds (7.796 × 10^(−13) − 1.44 × 10^(−26))2^71/2450,
 which is above 751000.
+
+## Stronger marked bound from a separate half-height scan
+
+Put M=2^71 and D=2^82. For every M ≤ x < D, within 126 steps
+there is a mark or a value ≤ x/2. This finite claim uses the following
+exhaustive calculation. At a node of depth k, x is the least
+nonnegative representative, y=T^k(x), p=3^(odd count) and r counts
+trailing ones. Start with (k,x,y,p,r)=(0,0,0,1,0).
+
+    if r=3 or 2p ≤ 2^k: return
+    if k<82:
+        for b in {0,1}:
+            z = y + b p
+            u = x + b 2^k
+            if z even: visit(k+1,u,z/2,p,0)
+            else: visit(k+1,u,(3z+1)/2,3p,r+1)
+        return
+    if x<M: return
+    count this leaf
+    if r=2 and y odd: return
+    if r=1 and y mod 4=3: return
+    while y mod 8 differs from 7 and 2y>x:
+        y=T(y)
+        k=k+1
+    record k
+
+The child formula follows from the affine slope on each residue.
+Three ones give a mark, including the two boundary tests at depth 82.
+The slope cutoff implies actual halving for these starts. Equality
+is possible only at the first even step from an even start (k=1).
+For strict inequality use the same integer comparison through 185
+at length k−1 and correction estimate as above.
+
+Two traversals, one splitting by source bit as shown and one by next
+parity and continuing the trailing run counter through replay (dating
+a completed triple three steps back), gave 172876808 counted leaves
+and maximum 126. A witness is x=4263210880444433100147193 with
+T^126(x)=2469087522760774709572015, a mark. Unsigned 128-bit
+arithmetic suffices. Through depth 82 at most 55 ones occur before
+pruning a child, or at most 56 including that child. During replay
+each odd triple-free stretch of three steps has slope at most 9/8
+and additive term below 3, with at most two final extra odd steps.
+Equivalently the calculation can use arbitrary precision.
+
+Repartition each removed portion. While the block starts at x ≥ D
+use the previous first-descent procedure. All descent endpoints in
+this phase are ≥ D/2, by the last even step. Thus these descent
+blocks together cost ≤ 9680·2/D < 10/M. A final mark block here
+costs ≤ 113/D + 1/M.
+
+Once x<D use successive blocks ending at a mark or halving, giving
+priority to a mark. At any preterminal prefix i the odd count is
+at least b_i, the least nonnegative b with 2·3^b > 2^i, by the
+slope cutoff. Hence each halving block excluding endpoint y costs
+
+    (Σ_{i=0}^{125} 2^i/3^(b_i))/x < 154/x ≤ 154(1/y − 1/x).
+
+The finite sum is between 153 and 154. Telescoping costs ≤ 154/M.
+The final block including its mark has at most 127 states. Each
+consecutive pair costs at most 5/(3M), since an odd step increases
+by at least a factor 3/2 and an even step halves. This gives ≤ 106/M.
+Thus either way each removed portion costs < 270/M. Including the
+grid and tail exit error gives
+
+    Λ < 1.44 × 10^(−26) + (68/M) d.
+
+Row two now forces d > 27000000 if q < 1643749725074.
 
 ## Escape and controls
 
