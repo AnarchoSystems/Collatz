@@ -111,6 +111,9 @@ bounds match.
   maps pass and no map is separated.
 * **Cycles and escape.** Both enter only through least laps or prefixes,
   under a small-value population hypothesis. Neither is excluded.
+* **Related.** [Signed density](signed-density.md) (#182) gives density-one
+  NAF and balanced-ternary weights ≥ L^(1−δ) at all heights, conditional on
+  an external reciprocal estimate.
 * **Open.** Combine the high-digit constraints with low-digit parity drift
   to rule out the critical population. Escape at super-polynomial heights
   is untouched.
