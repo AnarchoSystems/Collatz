@@ -3668,7 +3668,7 @@
       "turn": 1797326980
     },
     "8c0e41683de89caf0a5000a038d98bb2a007a5833b923338cc77264e13e8ecba": {
-      "after": 1797328403,
+      "after": 0,
       "at": 1797327716,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3678,7 +3678,16 @@
       "metadata": "827c6874c67f1d358e2cce16d2f34d5afca69de854c94772d36b1645d727bbc1",
       "number": 193,
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-      "status": "new",
+      "run": "49511563359",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready",
       "turn": 1797328103
     },
     "8ca7f5d534ee7fa660505f0a917c76d6c923dcdc1bff9a3eb7eda7ae94840bd5": {
@@ -7033,10 +7042,6 @@
       "after": 1797303671,
       "n": 1
     },
-    "85b7517ba6c19dfbd2717ce105538ff440ec4b793542f13b416f37e380d5f0ce": {
-      "after": 1797328403,
-      "n": 1
-    },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
@@ -8594,30 +8599,5 @@
       "verify": 1797323758
     }
   },
-  "wave": [
-    {
-      "key": "85b7517ba6c19dfbd2717ce105538ff440ec4b793542f13b416f37e380d5f0ce",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "04b5a699d7b5de1dbba4e089c2ec613b5ece1007933eac98d9051cfa7855c179",
-      "run": "49511563359",
-      "slot": 3,
-      "task": {
-        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
-        "end": 25,
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "admit",
-        "sources": {
-          "193": {
-            "author": "GigaChadMK",
-            "head": "96dddc47c7f09b16c1bf1d8ba7f6e2c07838d53c",
-            "input": "3559678b815b733dee0ed1c186ffeaba4181e01934bd55ebdfcc71cc41170545",
-            "key": "8c0e41683de89caf0a5000a038d98bb2a007a5833b923338cc77264e13e8ecba"
-          }
-        }
-      }
-    }
-  ]
+  "wave": []
 }
