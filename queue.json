@@ -12,9 +12,9 @@
       "until": 1797336263
     },
     "security": {
-      "failures": 3,
+      "failures": 4,
       "size": 1,
-      "until": 1797335824
+      "until": 1797336608
     }
   },
   "checked": {
@@ -14442,32 +14442,5 @@
       "verify": 1797323758
     }
   },
-  "workers": [
-    {
-      "key": "32cb1bd6591fefaa3714befd6a1b7f27126f4d4a6fc7acbe6f92cea65df7c9f6",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "3485401ad5c16d6e0ca268eec848b7c00cafb3f4761b5e71bc39c58df8b9c681",
-      "run": "49535002338",
-      "slot": 0,
-      "started": 1797336023,
-      "task": {
-        "base": "68ebf968ad176ad96a44e27b08e8e1d9c5d213eb",
-        "end": 35,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "role": "admit",
-        "sources": {
-          "212": {
-            "author": "GigaChadMK",
-            "head": "ec9189bd870206e251bd4faa083921743b87bd14",
-            "input": "c99d7dea9515a2257f0a5219e1074683adbddaa44b37372519f303e7904c4772",
-            "key": "93758b69656abf5a170b3631d3a18cfa06243e03df2767d1dd440ee00fcb85ea",
-            "part": 0
-          }
-        }
-      }
-    }
-  ]
+  "workers": []
 }
