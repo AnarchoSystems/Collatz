@@ -283,9 +283,17 @@
         "obstructions/README.md"
       ],
       "sha": "73bd3a196c7e3017fffce2f0932a151dc35918d3"
+    },
+    "e14126310294a9eff4535372a444a5b2601a17a3d61b5b2cacd3bd39d4910869": {
+      "ordinal": 11,
+      "paths": [
+        "Collatz/TerminalPower.lean",
+        "Collatz/updates/terminal-excess.md"
+      ],
+      "sha": "f51c3c62154e29eebbf43b3f245b849f8174dc5d"
     }
   },
-  "cursor": "23e23ecbf2ff504a96b90bfdf502198cc7943a5a",
+  "cursor": "f51c3c62154e29eebbf43b3f245b849f8174dc5d",
   "daily": 1797384935,
   "draft": null,
   "early": false,
