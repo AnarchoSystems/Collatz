@@ -2780,7 +2780,7 @@
       "turn": 1797323552
     },
     "a5b880d1e792b166c037cff0c5b65e1a45b6dac2276110654d40dfcb1a8ff817": {
-      "after": 0,
+      "after": 1797323912,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2958,7 +2958,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797321018
+      "turn": 1797323612
     },
     "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419": {
       "after": 0,
@@ -4843,7 +4843,52 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "dd3071087e6e91365f3ce6e6693bd1ad0bdbddbf8154dcd99ba6e99d9af3698d",
+    "models": [
+      "opus"
+    ],
+    "prompt": "04359beefbe12ed8de769300094bee8fe611d8ec40e6b2226c91d2421a07e91f",
+    "run": "49498502756",
+    "task": {
+      "base": "c41896c2c460d8be89ffad877334a032bc2f3b42",
+      "end": 17,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "integrate",
+      "sources": {
+        "166": {
+          "author": "GigaChadMK",
+          "commits": [
+            "f74d9db00124b490c27f62084400a299c2083ec5",
+            "bc562334317ad3742d18c04cb415426c390513f3"
+          ],
+          "complete": true,
+          "final": false,
+          "focus": {
+            "category": "Collatz dynamics / Diophantine approximation, Benford law",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/logarithmic-digits.md"
+            ],
+            "summary": "For D ≥ irrationality exponent of λ=log₂3, c=1/(D−1+θ), any 0<s<c: first floor(s log₂N) binary digits of N distinct successive odd states are o(1)-close in TV to Benford; ternary analogue with floor(s log₃N) digits on shortcut inputs. Proof compares phases with Q-point convergent grid, Q≤N^(a(D−1)+o(1)), using small-state tail. Obligations: phase error O_b(1/y), block dropping cost, boundary-crossing count; numeric D values depend on cited external exponents."
+          },
+          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+          "head": "f74d9db00124b490c27f62084400a299c2083ec5",
+          "input": "46ce3bac0f81a9e7e10e2f48a236592740be1508f70adf80025aa32d32fd568e",
+          "key": "a5b880d1e792b166c037cff0c5b65e1a45b6dac2276110654d40dfcb1a8ff817",
+          "lean": [],
+          "manifest": "f916400026bc125ccab8a7a4762f40fe5223a1a8d8fb46beafb00aea17fe2ab1",
+          "number": 166,
+          "previous_manifests": [],
+          "stage": 2
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4884,6 +4929,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "dd3071087e6e91365f3ce6e6693bd1ad0bdbddbf8154dcd99ba6e99d9af3698d": {
+      "after": 1797323912,
+      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
@@ -5796,6 +5845,12 @@
     ],
     [
       1797323552,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797323612,
       [
         368770366
       ]
