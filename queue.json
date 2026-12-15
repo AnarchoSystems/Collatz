@@ -1651,7 +1651,7 @@
       "turn": 1797327970
     },
     "358350c8f5bfac62e0fa5c9c9243cd628f11a2dba8fa2b6ac5676de3a4e7945b": {
-      "after": 1797328306,
+      "after": 0,
       "at": 1797327716,
       "author": "AnarchoSystems",
       "author_id": 60389666,
@@ -1668,11 +1668,23 @@
           "6b9e3fc878daf1673db1741c378c1ce5d432adb279517540e92c287c6b736e40",
           "a98a88965745d461a41ec9ad19956ee26ff71ed20d0d79b76f1b6aaed75304b4"
         ],
-        "votes": []
+        "votes": [
+          {
+            "run": "49511290274",
+            "votes": {
+              "haiku": {
+                "verdict": "SAFE"
+              },
+              "sonnet": {
+                "verdict": "SAFE"
+              }
+            }
+          }
+        ]
       },
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
       "status": "new",
-      "turn": 1797328006
+      "turn": 1797328064
     },
     "38c1c550f66ccec7eca95bdd0699b0eb5e1b57938aca87550a7cd61f45e1ed6f": {
       "after": 0,
@@ -6922,10 +6934,6 @@
       "after": 1797303671,
       "n": 1
     },
-    "a721388e9a3b50ce0366917fc277d2f6b885bcdeeeb664af47fdaa684865b262": {
-      "after": 1797328306,
-      "n": 1
-    },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
@@ -8464,31 +8472,6 @@
     }
   },
   "wave": [
-    {
-      "key": "a721388e9a3b50ce0366917fc277d2f6b885bcdeeeb664af47fdaa684865b262",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "f881623ba44e7ef9ea077a7c3f1e7019d2c81e62e4f88be5e2eb7f9219a34cd8",
-      "run": "49511290274",
-      "slot": 0,
-      "task": {
-        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
-        "end": 25,
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "admit",
-        "sources": {
-          "197": {
-            "author": "AnarchoSystems",
-            "head": "825b108c7eaddbb52730946caf0247cf347bb2d3",
-            "input": "4b65d74c5b6881dd5c2a83ed3ecc1792fe8c3f35acf29ae548ff0a4f70a383ce",
-            "key": "358350c8f5bfac62e0fa5c9c9243cd628f11a2dba8fa2b6ac5676de3a4e7945b",
-            "part": 0
-          }
-        }
-      }
-    },
     {
       "key": "3c26f4bb9d8ac33fb52719b3f7d0864811f42568810889cee3fb2ba83e1a3920",
       "models": [
