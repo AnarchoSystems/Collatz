@@ -1,9 +1,10 @@
 # Octave coding of odd states above a floor
 
-**Paper foundations (PR #158), no Lean.** This note records only the
-coding layer of the submission. The height-sum frequency bounds, the
-reciprocal-loss estimate and the cycle defect inequality built on it are
-separate scheduled results and are not stated here. The setup develops
+**Paper foundations (PR #158), no Lean.** This note records the coding
+layer of the submission and the defect inequality with its floor bound
+(see [Defect and floor](#defect-and-floor)). The height-sum frequency
+bounds, the reciprocal-loss estimate and their combination with the
+defect are separate scheduled results and are not stated here. The setup develops
 the folded levels and trimmed windows of rStation paper 210, §§2–5
 (manuscript, not replayed). Compare the rotation coding in
 [rotation-strip](rotation-strip.md) (#157).
@@ -72,6 +73,56 @@ rotation orbit with total error o(w), even when the heights are
 arbitrary. The same holds on retained subintervals, by differencing
 prefix counts, since short prefixes cost at most their length.
 
+## Defect and floor
+
+Take a shortcut segment with T divisions by two and n odd departures
+y_i ≥ m. Assume its endpoint is at least its start (for example, a
+primitive cycle lap). Put W = (1/n) Σ m/y_i ≤ 1 and Δ = T ln 2 − n ln 3.
+Each odd step multiplies the value by (3 + 1/y_i)/2^(v_i), so
+
+    ln(y_end/y_start) = Σ ln(1 + 1/(3y_i)) − Δ ≥ 0.
+
+If Δ > 0 (automatic on a cycle), then
+
+    0 < Δ ≤ Σ ln(1 + 1/(3y_i)) < nW/(3m) ≤ n/(3m).              (4)
+
+Hence T ln 2 < n(ln 3 + 1/3), so T = O(n).
+
+**Floor bound.** Since Δ = n ln 2 (T/n − log₂3), the factor n cancels:
+
+    0 < T/n − log₂3 < 1/(3m ln 2).
+
+Reduce T/n to p/q with q ≤ n. Finitely many bounded q give
+|p/q − log₂3| ≥ c > 0, hence m < 1/(3c ln 2). If D is an irrationality
+exponent for log₂3, so that |log₂3 − p/q| ≥ q^(−D−o(1)), then
+
+    m ≤ q^(D+o(1)) ≤ n^(D+o(1)).                                  (5)
+
+These steps are elementary and were checked here.
+
+**External inputs (open).**
+
+* D = 5.116201 comes from the linear-form bound of Bondareva, Luchin and
+  Salikhov, as applied in rStation paper 210, §1 (manuscript). This was
+  not checked here.
+* D = 3 relies on Chudnovsky's Theorem 11.1 (preprint, arXiv 2610.28079).
+  Its formalization has not been replayed, so results using D = 3 are
+  conditional.
+
+**Comparison.** (4) is Crandall's inequality, and (5) is the
+Crandall–Eliahou method already in `Frequency.tall_min`
+([Frequency.lean](../Frequency.lean), m ≤ t^16 using Rhin's bound through
+`Range.LogBound`); see [LITERATURE](../../obstructions/LITERATURE.md).
+Only the input exponent and the segment form (endpoint ≥ start, Δ > 0)
+are different. No novelty is claimed.
+
+**Controls.** For the mirror, Δ = Σ ln(1 − 1/(3y_i)) < 0 on a cycle.
+The same argument with |Δ| gives (5) with the same exponent. For +5,
+Δ < 5n/(3m), which changes only constants. Thus (5) separates no map and
+is consistent with the mirror cycles through 5 and 17. It bounds the
+minimum by a power of the odd count. It excludes no cycle and says
+nothing about escape.
+
 ## Controls and scope
 
 * For a fixed odd translation (mirror −1, +5, +7) at large floor, (1)
@@ -91,6 +142,7 @@ prefix counts, since short prefixes cost at most their length.
 * Reduction to m → ∞. The submission calls bounded m immediate by
   distinctness. Make the argument explicit for the sliding-window
   statements.
-* The downstream steps (exact height sum, reciprocal-loss weights, defect
-  bound with external irrationality-exponent inputs) are not recorded
-  here.
+* Verify the irrationality-exponent inputs behind (5): D = 5.116201 via
+  rStation 210 §1, and D = 3 via Chudnovsky's preprint.
+* The downstream steps (exact height sum, reciprocal-loss weights, and
+  their combination with (4)) are not recorded here.
