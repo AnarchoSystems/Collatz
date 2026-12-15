@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="300" height="20" role="img" aria-label="verification badges checked at: 73bd3a196c">
-  <title>verification badges checked at: 73bd3a196c; checked commit 73bd3a196c7e3017fffce2f0932a151dc35918d3</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="20" role="img" aria-label="verification badges checked at: ce6846a42b">
+  <title>verification badges checked at: ce6846a42b; checked commit ce6846a42bf3f63c4da05d36546cbe9721fe69f9</title>
   <rect width="300" height="20" rx="3" fill="#555"/>
   <path d="M220 0h77q3 0 3 3v14q0 3-3 3h-77z" fill="#9f9f9f"/>
   <g fill="#fff" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
     <text x="110.0" y="14">verification badges checked at</text>
-    <text x="260.0" y="14">73bd3a196c</text>
+    <text x="260.0" y="14">ce6846a42b</text>
   </g>
 </svg>
