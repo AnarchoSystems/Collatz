@@ -10,12 +10,16 @@
   "items": {},
   "job": null,
   "maintenance": [],
-  "reconcile": 0,
+  "reconcile": 1797319033,
   "repair": null,
   "retries": {},
   "schema": 2,
   "start": "b947b84786f50d3e44b0cfa8726c3c5fb2786f64",
   "threshold": 1000,
   "usage": [],
-  "verify": {}
+  "verify": {
+    "b947b84786f50d3e44b0cfa8726c3c5fb2786f64": {
+      "poll": 1797297733
+    }
+  }
 }
