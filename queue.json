@@ -2320,7 +2320,7 @@
       "status": "new"
     },
     "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab": {
-      "after": 0,
+      "after": 1797325520,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2447,7 +2447,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797322407
+      "turn": 1797325220
     },
     "92f1e53f66a12cfa583402282c883a3f2a758c4e2f8acfad48d9b08e79f41fbd": {
       "after": 0,
@@ -5265,7 +5265,58 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "fa7f029bc9e42f4d0dbb3564a1f052a91233b33c47b2bd2fcd7f12c6a3a3699d",
+    "models": [
+      "opus"
+    ],
+    "prompt": "cd3ee93fa720b28b79b498986fac14286237313429b1e0910947a51e69bf780f",
+    "run": "49503003052",
+    "task": {
+      "base": "1777cfc39d8d4824839b79c1cbe15873d9c0082b",
+      "end": 21,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "integrate",
+      "sources": {
+        "156": {
+          "author": "GigaChadMK",
+          "commits": [
+            "1802d9d45350ba725a50d20e7a0f45c4b167b47b"
+          ],
+          "complete": true,
+          "final": false,
+          "focus": {
+            "category": "Combinatorics / order theory: pigeonhole for cofinal sets",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Shared.cofinal_three",
+                "original": "Collatz.Shared.cofinal_three"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/Shared/CofinalCover.lean"
+            ],
+            "summary": "Objective: if predicates A,B,C on Nat cover every n, at least one holds cofinally (for every m some n ≥ m satisfies it). No assumptions beyond the cover; no monotonicity. Proof: classical case split, then witness m+i+j past both failure cutoffs. Unresolved: the Lean source has not been compiled; need to check the omega goals and the Classical.not_forall destructuring (form of hi/hj after push)."
+          },
+          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
+          "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
+          "input": "5f6425c5418df17da6d31a93b33979a44e93bf06ba25d300b2359905cb1d5314",
+          "key": "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab",
+          "lean": [
+            "Collatz/CofinalReturns.lean",
+            "Collatz/Shared/CofinalCover.lean"
+          ],
+          "manifest": "04051d180055b6bb072cc612501f1439e9405441103a43b82f03cb52808f8d44",
+          "number": 156,
+          "previous_manifests": [],
+          "stage": 1
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -5313,6 +5364,10 @@
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
+      "n": 1
+    },
+    "fa7f029bc9e42f4d0dbb3564a1f052a91233b33c47b2bd2fcd7f12c6a3a3699d": {
+      "after": 1797325520,
       "n": 1
     }
   },
@@ -6324,6 +6379,12 @@
     ],
     [
       1797325158,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797325220,
       [
         368770366
       ]
