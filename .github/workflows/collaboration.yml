@@ -32,7 +32,6 @@ jobs:
     permissions: {contents: write, pull-requests: write, actions: write}
     outputs:
       models: ${{ steps.plan.outputs.models }}
-      sha: ${{ steps.plan.outputs.sha }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -45,11 +44,32 @@ jobs:
           TASK: ${{ inputs.task || (github.event.schedule == '17 */6 * * *' && 'reconcile') || 'tick' }}
           NUMBER: ${{ inputs.number }}
         run: python3 -I scripts/gate/desk.py plan
-      - if: steps.plan.outputs.models != ''
+      - if: steps.plan.outputs.slot0 == 'yes'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: request
-          path: ${{ runner.temp }}/request.txt
+          name: request-0
+          path: ${{ runner.temp }}/request-0.txt
+          if-no-files-found: error
+          retention-days: 1
+      - if: steps.plan.outputs.slot1 == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: request-1
+          path: ${{ runner.temp }}/request-1.txt
+          if-no-files-found: error
+          retention-days: 1
+      - if: steps.plan.outputs.slot2 == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: request-2
+          path: ${{ runner.temp }}/request-2.txt
+          if-no-files-found: error
+          retention-days: 1
+      - if: steps.plan.outputs.slot3 == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: request-3
+          path: ${{ runner.temp }}/request-3.txt
           if-no-files-found: error
           retention-days: 1
 
@@ -59,7 +79,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: ${{ fromJSON(needs.plan.outputs.models) }}
+        include: ${{ fromJSON(needs.plan.outputs.models) }}
     permissions: {}
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -67,21 +87,21 @@ jobs:
       # No checkout, GitHub integration, MCP, shell tools, repository settings or sessions.
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: request
+          name: request-${{ matrix.slot }}
           path: ${{ runner.temp }}/input
       - name: Verify the complete prompt
         env:
-          EXPECT: ${{ needs.plan.outputs.sha }}
+          EXPECT: ${{ matrix.sha }}
         run: |
           cd "$RUNNER_TEMP/input"
-          echo "$EXPECT  request.txt" | sha256sum --check
+          echo "$EXPECT  request-${{ matrix.slot }}.txt" | sha256sum --check
       - id: claude
         uses: anthropics/claude-code-action/base-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23
         env:
           CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
           CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1"
         with:
-          prompt_file: ${{ runner.temp }}/input/request.txt
+          prompt_file: ${{ runner.temp }}/input/request-${{ matrix.slot }}.txt
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           use_node_cache: "false"
           claude_args: |
@@ -113,7 +133,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: ${{ matrix.model }}
+          name: answer-${{ matrix.slot }}-${{ matrix.model }}
           path: answer.json
           if-no-files-found: error
           retention-days: 1
@@ -132,10 +152,9 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - if: needs.model.result == 'success'
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          pattern: '{opus,haiku,sonnet}'
+          pattern: 'answer-*'
           path: ${{ runner.temp }}/responses
       - env:
           GH_TOKEN: ${{ github.token }}

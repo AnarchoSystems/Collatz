@@ -23,7 +23,10 @@ inactivity timer, rebase or contributor action is needed after submission.
 automated publication to main in one non-cancelling concurrency group.
 Upstream PR events, a five-minute schedule and owner dispatch wake
 [desk.py](../scripts/gate/desk.py). GitHub may delay or drop events.
-A tick rereads open PRs and runs at most one inference phase. A six-hour
+A tick rereads open PRs and allocates up to four independent work slots.
+Each slot runs a single editor or a two-model panel. The ledger records
+reservations before launch. The workflow waits for the current matrix before
+starting the next group. A missing answer delays only its own slot. A six-hour
 sweep also checks closed submissions since cutover and certification
 consistency. Missed sweeps run at the next opportunity. Model jobs are
 skipped if there is no due work. CI runs separately.
@@ -39,8 +42,10 @@ skipped if there is no due work. CI runs separately.
 3. The next phase screens the actual resulting files and dispositions.
    A security finding here holds the proposal. It does not impute the
    integrator's text to the contributor. Only an exact screened candidate can
-   receive the Actions publication status. When main advances, fresh editing
-   and screening replace stale candidates. Admission survives unrelated pushes.
+   receive the Actions publication status. Compatible proposals can share one commit.
+   If main advances, the desk checks the files used for context, destinations
+   and Lean changes, regenerates indexes and proof manifests, and screens the
+   rebuilt candidate again. Conflicts return to the editor. Admission survives unrelated pushes.
 4. A durable intent precedes the non-forced main update. The desk checks
    ancestry on restart, records the publication and outcome, then closes
    the exact PR revision. Rejection-only proposals also receive screening
@@ -235,8 +240,27 @@ in a formal stage additionally checks the combined inventory. Paper results
 are never certified. Inspect holds and model retries in the ledger. Resource
 limits apply across all stages and daily budgets can defer work.
 
-While a package is active, a completed phase can request one ordinary
+While work is pending, a completed phase can request one ordinary
 follow-up tick (up to 24 such requests per rolling hour). The same
 serialized planner, per-author limits, total limits and retry delays
 apply. Idle ticks do not dispatch more ticks. Scheduled reconciliation
 remains the fallback.
+
+
+## Parallel processing and recovery
+
+The serialized workflow launches up to four isolated phases concurrently.
+This can use eight classifier runners. Per-author and total reservations
+count each phase separately. A single PR occupies at most one slot.
+Independent input snapshots use separate bare stores. Each matrix job gets
+its own slot's request and expected hash. The recorder accepts only the
+answers for its run and slot, checkpointing successful siblings first.
+A lost wave rolls forward from saved proposals and screened intents. On a
+policy change, completed results for the same input retain their existing
+obligations exactly once. The remaining work requires renewed clearance.
+
+Compatible edits share one publication panel. Overlapping edits, changed
+context or changed Lean dependencies require fresh editing. The index is
+regenerated from the current tree. A new parent always requires fresh
+screening. Use the ledger's wave, proposals, draft, retries and intent fields
+to inspect progress. The slowest job in a wave can delay the next tick.

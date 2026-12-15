@@ -17,7 +17,10 @@ category for subject (80 chars), status for mathematical kind, claims for antici
 Lean theorem mappings (original, canonical, bridge, empty bridge for identical claims).
 Use claims=[] for all informal results. For submitted Lean, use only fully qualified
 declaration names in claims. No signatures, prose, applications or imported theorems.
-Group tightly related lemmas, aiming for 2 to 6 coherent stages for a typical package.
+Batch closely related lemmas sharing context and dependencies into one publishable
+group when they share category and status. Retain every theorem name and obligation.
+Prefer 2 to 4 coherent groups over a separate stage for every minor lemma.
+Keep independent categories and potentially different dispositions separate.
 Use outcome="pending". Encode dependency indices as a JSON array in the omitted
 STRING, e.g. "[]" or "[1,2]" using earlier 1-based rows. No decisions on merit yet.
 Keep the plan below 30000 bytes. JSON evidence follows.
@@ -41,7 +44,7 @@ def units(data):
     return groups
 
 def prepare(item,data):
-    if not (item.get("amended") or len(data["files"])>1 or len(data["commits"])>200 or
+    if not (item.get("package") or item.get("amended") or len(data["files"])>1 or len(data["commits"])>200 or
             len(dump(data).encode())>LIMIT or "research package" in data["pr"]["title"].lower()):
         return
     groups=units(data)
@@ -123,6 +126,8 @@ def advance(item,now):
 
 def records(state):
     for item in state["items"].values():
+        if item.get("transferred"):
+            continue
         yield from item.get("package",{}).get("results",[])
         if "obligation" in item:
             yield item
