@@ -1,0 +1,18 @@
+{
+  "sha": "a11c472ed6c97c15a7c71cfb266aee581b91ba4d",
+  "run": "49503477072",
+  "attempt": "1",
+  "mechanical": true,
+  "scope": "Exported Lean declarations, reference closure, historical Lean preservation and independent kernel replay",
+  "summary": {
+    "build": "ok",
+    "statement": "matches",
+    "proof": "unverified",
+    "axioms": "standard",
+    "conjecture_changed": false,
+    "kernel": "ok",
+    "ok": true,
+    "preserved": 9,
+    "obligations": "d8d6c76722b0b1a33675a468a47a3c9d253f9083bc8c8f19e6e80ea066a8d09f"
+  }
+}
