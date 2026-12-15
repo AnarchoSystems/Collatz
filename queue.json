@@ -4303,7 +4303,7 @@
       "turn": 1797311008
     },
     "930a3de3921e08b690ef6acf1db29fdbad1283e5d87449db270250cdba03cfee": {
-      "after": 1797328498,
+      "after": 0,
       "at": 1797327716,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -4320,11 +4320,23 @@
           "a0c7b1d43284e45743936a6870e5e0a9a8d9b378b34d58f7fe48a1eecc854ed2",
           "3c1732b3d1c3f1f60225c5892f4912b79b7b4f765493d7b09a02c41e52cf6fbc"
         ],
-        "votes": []
+        "votes": [
+          {
+            "run": "49511859724",
+            "votes": {
+              "haiku": {
+                "verdict": "SAFE"
+              },
+              "sonnet": {
+                "verdict": "SAFE"
+              }
+            }
+          }
+        ]
       },
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
       "status": "new",
-      "turn": 1797328198
+      "turn": 1797328254
     },
     "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b": {
       "after": 1797326390,
@@ -7071,10 +7083,6 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
-    "0a664c575719aa81fb72cc61a3e96659edfb0e318d1900d864c09933f44b112e": {
-      "after": 1797328498,
-      "n": 1
-    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
@@ -8677,31 +8685,6 @@
     }
   },
   "wave": [
-    {
-      "key": "0a664c575719aa81fb72cc61a3e96659edfb0e318d1900d864c09933f44b112e",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "82250974d973afc6386b6ff2202c111c0701206b99b7d29f9fc7acbcc486b92f",
-      "run": "49511859724",
-      "slot": 0,
-      "task": {
-        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
-        "end": 25,
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "admit",
-        "sources": {
-          "179": {
-            "author": "GigaChadMK",
-            "head": "bdc6b36c237a6ad00f8afbd193efaf2b7549e1ba",
-            "input": "299629182fb077f0ca4e24e984bd3ad4aff18af398a0c6a79f4330c3a0a56eda",
-            "key": "930a3de3921e08b690ef6acf1db29fdbad1283e5d87449db270250cdba03cfee",
-            "part": 0
-          }
-        }
-      }
-    },
     {
       "key": "e2e3a7766ba9fbedc4285b4c68a526dfcf8322267a3f8f22d924e34a3841a674",
       "models": [
