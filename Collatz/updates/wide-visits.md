@@ -33,3 +33,6 @@ apply. The mirror can expand ratios, and +5 changes the correction
 and has small cycles outside the verified floor argument. On escape
 the population estimate survives, but cyclic shift accounting fails.
 Can bounded drops turn the population estimate into a growth rate?
+[Rotation coding](rotation-strip.md) gives a paper answer for drops
+bounded by a factor 4, and raises the cycle threshold to 5m for
+periods up to 2^257 (reported computation).
