@@ -160,6 +160,18 @@
       ],
       "sha": "9ce9c766b081696406e2cae5e5964f99bc738cba"
     },
+    "98b02c287672724d8bc458b0ce13b60f366a0732d9b8236cbb7ccf2add60812f": {
+      "ordinal": 6,
+      "paths": [
+        "Collatz/Shared/DistinctCorrections.md",
+        "Collatz/updates/local-repeats.md",
+        "Collatz/updates/mechanical-arcs.md",
+        "Collatz/updates/periodic-mass.md",
+        "Collatz/updates/translates-and-defects.md",
+        "obstructions/README.md"
+      ],
+      "sha": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a"
+    },
     "a8f590b6e838baea7816d8f14fbfd7e25fb1834f6721d5fb82c9ffe059846ab0": {
       "ordinal": 0,
       "paths": [
@@ -176,7 +188,7 @@
       "sha": "433a9d354df7493740f571c388fcf37c550c34fe"
     }
   },
-  "cursor": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
+  "cursor": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
   "daily": 1797384935,
   "draft": null,
   "early": false,
