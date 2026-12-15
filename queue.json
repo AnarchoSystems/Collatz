@@ -3175,7 +3175,7 @@
       "successor": "1994806c54fb05f2d02425498c5f590ad0c0bd1de138ba8780d321d2354e2438"
     },
     "a2d14206a3919bcd76b84423898402ed602dfa133ee57b213abfb6766a5b35cb": {
-      "after": 0,
+      "after": 1797326629,
       "at": 1797320973,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3195,7 +3195,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797323552
+      "turn": 1797326329
     },
     "a5b880d1e792b166c037cff0c5b65e1a45b6dac2276110654d40dfcb1a8ff817": {
       "after": 0,
@@ -5273,7 +5273,33 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "4c65922398b086849c62c839ed900d1148201822db6fff6a60b8d3b87d5002ee",
+    "models": [
+      "opus"
+    ],
+    "prompt": "76bc5e465dd768416564ee97eac41358784ae57772091269838ec44b967459b4",
+    "run": "49506268425",
+    "task": {
+      "base": "3a2dd33bdb6c60f8b9a451ea32a27800d06d80e3",
+      "end": 23,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "integrate",
+      "sources": {
+        "185": {
+          "author": "GigaChadMK",
+          "commits": [
+            "828015d8401909e0150327367c92e2cad333686b"
+          ],
+          "fork": "f51c3c62154e29eebbf43b3f245b849f8174dc5d",
+          "head": "828015d8401909e0150327367c92e2cad333686b",
+          "input": "747ab64de82bfcbc81ffa71c3b0742147c922331f586f4361d9220495c0cf2b5",
+          "key": "a2d14206a3919bcd76b84423898402ed602dfa133ee57b213abfb6766a5b35cb",
+          "lean": []
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -5305,6 +5331,10 @@
   "retries": {
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
+      "n": 1
+    },
+    "4c65922398b086849c62c839ed900d1148201822db6fff6a60b8d3b87d5002ee": {
+      "after": 1797326629,
       "n": 1
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
@@ -6374,6 +6404,12 @@
     ],
     [
       1797326255,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797326329,
       [
         368770366
       ]
