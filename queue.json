@@ -2399,7 +2399,7 @@
       "turn": 1797311008
     },
     "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b": {
-      "after": 0,
+      "after": 1797322952,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2607,7 +2607,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797320398
+      "turn": 1797322652
     },
     "971fc6f89a79c9ca60e643712248ae9407aa0389c6f89157825845e5e1d98757": {
       "after": 0,
@@ -4661,7 +4661,63 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "256e5016be608ab5fa328e348aa6805cf9397d620bd77e1dd6e26af783f54fe9",
+    "models": [
+      "opus"
+    ],
+    "prompt": "2e9cc358d05445be934531a38629bb01273c072df1edee0f2df2cf6e183694be",
+    "run": "49495872890",
+    "task": {
+      "base": "5588ac7a272f3cc8c8071314a6ddedad9289f68a",
+      "end": 16,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "integrate",
+      "sources": {
+        "168": {
+          "author": "GigaChadMK",
+          "commits": [
+            "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+            "f93de758be2c1eb6a2f41a6a137ab83fff3fd96d"
+          ],
+          "complete": true,
+          "final": false,
+          "focus": {
+            "category": "Collatz trajectories / first power of two",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.TerminalPower.first_power",
+                "original": "Collatz.TerminalPower.first_power"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/TerminalPower.lean",
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "Assumes 1<y, 3y+1=2^E and the cleared inverse identity. Claims q is odd, run q (clock w)=y, and no run q i with i ≤ clock w is a power of two. Uses the private lemma preserve (powers of two map to powers of two under run). Obligation: build check, plus checking that the statement matches the paper's 'first power' notion, i.e. ordinary map including the unhalved odd outputs."
+          },
+          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+          "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+          "input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
+          "key": "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b",
+          "lean": [
+            "Collatz/TerminalPower.lean"
+          ],
+          "manifest": "5fa3f14216ffe734dfa4f678c8a2cb28cddcd1fc5e0709e8edef98304e4513ab",
+          "number": 168,
+          "previous_manifests": [
+            "b4ed5713d36c2cb6a149ecd79a1e37fa69328d0def31bc70a4330031a6c72bf3"
+          ],
+          "stage": 2
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4691,6 +4747,10 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
+    "256e5016be608ab5fa328e348aa6805cf9397d620bd77e1dd6e26af783f54fe9": {
+      "after": 1797322952,
+      "n": 1
+    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
@@ -5590,6 +5650,12 @@
     ],
     [
       1797322555,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797322652,
       [
         368770366
       ]
