@@ -55,7 +55,7 @@
       "sha": "52807edeb4aef467db8305262579ea0e80701070"
     }
   },
-  "cursor": "a580472f4a373fd39f5e6b42bf9c4f570bc9b15e",
+  "cursor": "bdee0746ab40cbfc39101b52cffabde618717288",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -277,7 +277,8 @@
       "report": "reports/86a9f37965b9d43c483e8b66db6b0baac1c1c8bd/49439983364-1.json"
     },
     "a580472f4a373fd39f5e6b42bf9c4f570bc9b15e": {
-      "poll": 1797303121
+      "poll": 1797303557,
+      "superseded": true
     },
     "b50c17fb9718854f1812e30a405fe3664f4ccfa8": {
       "passed": {
@@ -290,6 +291,9 @@
     "b947b84786f50d3e44b0cfa8726c3c5fb2786f64": {
       "legacy": true,
       "poll": 1797298581
+    },
+    "bdee0746ab40cbfc39101b52cffabde618717288": {
+      "poll": 1797303557
     }
   }
 }
