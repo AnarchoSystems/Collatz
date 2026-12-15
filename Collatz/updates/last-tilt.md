@@ -125,7 +125,7 @@ U_v=L−Dv+λ f_v we get
 
 ## 4. One last maximization
 
-The Lean theorem LastTilt.alternative, applied with k=K₀ and
+The Lean theorem LastTilt.dropOrDense, applied with k=K₀ and
 h=2K₀+12, supplies a record t between v and v+25000k+h.
 Either the drop in log multiplier from v to t is at least k,
 or every length-j prefix after t for j≤h has at least pj ones.
