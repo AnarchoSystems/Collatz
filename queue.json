@@ -176,10 +176,12 @@
       "at": 1797310169,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "comment": 7724217394,
       "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
       "head": "54fd02929a876774131136bb456163db34cef342",
       "input": "4134f6ea27571405235d2792e338c42e6b92342e13852a379493369a090a76f9",
       "metadata": "2134350a6bc7d4ee8e7ce60408fd5f6d97a04f63310d195342204bf870ba05d1",
+      "notified": "8ee8cd47c08d762a44a5176a83b88a549bfc5e656b716994fa54ebb36257e2d4",
       "number": 167,
       "package": {
         "results": [],
