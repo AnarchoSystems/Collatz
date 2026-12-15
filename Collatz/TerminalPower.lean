@@ -95,4 +95,15 @@ theorem first_power (w : List Bool) (q y E : Nat) (hy : 1 < y)
   | zero => simp at hj; omega
   | succ j => rw [Nat.pow_succ] at hj; omega
 
+/-- Gap-two instance at exponent 82: y = (2^82 − 1)/3, word
+[f,f,f,f,t,f,f] with clock 8 and offset 2579, so that
+2^8·y = 2579 + 3^7·q. The submission reports this example as
+rStation paper 105, Section 3.4; that attribution is unverified. -/
+theorem example82 :
+    run 188681609401825983066471 8 = 1611901092819505566274901 ∧
+    ∀ i, i ≤ 8 → ∀ k, run 188681609401825983066471 i ≠ 2^k :=
+  (first_power [false,false,false,false,true,false,false]
+    188681609401825983066471 1611901092819505566274901 82
+    (by decide) (by decide) (by decide)).2
+
 end Collatz.TerminalPower
