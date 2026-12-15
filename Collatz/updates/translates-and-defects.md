@@ -164,7 +164,11 @@ floor holds with η = δ/2. Now (5) contradicts the choice of W.
   an escape: nothing forces orbit parities to stay near a small template
   collection.
 * **Open inputs.** Verification of the small-sum estimate (3) as stated in
-  the manuscript rStation 173, §5. Any numerical onset for (1). The
+  the manuscript rStation 173, §5. [Local repeats](local-repeats.md)
+  (#170) sketches a derivation from S-unit finiteness and the Subspace
+  Theorem, which has not been checked. Any numerical onset for (1). The
+  weakened form of (1) used downstream is in
+  [DistinctCorrections](../Shared/DistinctCorrections.md). The
   thresholds are ineffective because of the Subspace Theorem.
 * The submission reports modular checks of the partition inequalities and
   the common-basis searches, and exact checks of partial affine sums for
