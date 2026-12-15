@@ -536,7 +536,7 @@
       "successor": "edab32b5fc1f1177fc0bff8b82b5178e053c587eaa8690394303577a5786d8d3"
     },
     "1f6634f9dcc7b4217777a432962acd009024e1d5616aca1925d591f3578307fe": {
-      "after": 0,
+      "after": 1797324090,
       "at": 1797313977,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -695,7 +695,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797321121
+      "turn": 1797323790
     },
     "1f7da11180da65e81af1d6977f1d08bd0a55ac90e5ec78b322d875efe2722c5b": {
       "after": 0,
@@ -4879,7 +4879,39 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "c8f7649fdb165e7b9786ca1b32e24dd38d00af7c11b5697d905381e69c936f48",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "60723814dc74e0da8caf26ef6308ad537da8a3c2b577fc31ef2093f7ac8db264",
+    "run": "49499008019",
+    "task": {
+      "base": "fd1379461d63f3e784ee11d8b03df4958f83a64c",
+      "end": 18,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "plancheck",
+      "sources": {
+        "175": {
+          "author": "GigaChadMK",
+          "commits": [
+            "db0c9a3a66ebaf8b385df0c45a728a00733956ab",
+            "3fdf17d13f38f625006ede17a218de9203aa7558"
+          ],
+          "fork": "cd6fb461320a906e080e9cfcb9b9d6dda2026f5a",
+          "head": "db0c9a3a66ebaf8b385df0c45a728a00733956ab",
+          "input": "a5af14427d95b861ce4e2da1ec0b727f166e0140c474a64190dd42022f8b843f",
+          "key": "1f6634f9dcc7b4217777a432962acd009024e1d5616aca1925d591f3578307fe",
+          "lean": [
+            "Collatz/FirstRepeat.lean"
+          ],
+          "number": 175,
+          "plan": "097d68fb29b76dea7f904c89fee2de4daf78bfb4574664f83db0ab04ea533030"
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4920,6 +4952,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "c8f7649fdb165e7b9786ca1b32e24dd38d00af7c11b5697d905381e69c936f48": {
+      "after": 1797324090,
+      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
@@ -5844,6 +5880,12 @@
     ],
     [
       1797323707,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797323790,
       [
         368770366
       ]
