@@ -2,6 +2,7 @@ import Collatz.polymaps.OddConjugacy
 import Collatz.polymaps.RunEntry
 import Collatz.polymaps.UniformParity
 import Collatz.polymaps.PeriodicLift
+import Collatz.WideVisits
 import Collatz.RangeTenth
 import Collatz.PrimitiveProbes
 import Collatz.PrimeAssignment
@@ -784,3 +785,11 @@ import Collatz.polymaps.OnePrime
 #print axioms Collatz.Range.Nineteen.Strip.sparse
 #print axioms Collatz.Range.Nineteen.finite_ratio
 #print axioms Collatz.Range.Nineteen.ratio
+#print axioms Collatz.SparseBits.unpack
+#print axioms Collatz.SparseBits.size
+#print axioms Collatz.Range.Nineteen.recover
+#print axioms Collatz.Range.Nineteen.population
+#print axioms Collatz.Range.Nineteen.excursions
+#print axioms Collatz.Range.Nineteen.wide_test
+#print axioms Collatz.Range.Nineteen.finite_frequency
+#print axioms Collatz.Range.Nineteen.frequency
