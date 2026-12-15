@@ -863,7 +863,7 @@
       "turn": 1797305675
     },
     "39a0bd577746923c39c75e8cd84708e38f36f9ec8c00b49ab3cbd83bcf4db58e": {
-      "after": 1797325374,
+      "after": 0,
       "at": 1797316647,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -875,6 +875,248 @@
       "notified": "07853e4985b7e45402f9d0abd08840c70a8a55723fb5ff24088cbcf87908bbcd",
       "number": 179,
       "package": {
+        "plan": [
+          {
+            "category": "Collatz inverse steering / additive combinatorics mod q",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Steer.run_four_pow",
+                "original": "Collatz.Steer.run_four_pow"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Steer.back_step",
+                "original": "Collatz.Steer.back_step"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Steer.lift",
+                "original": "Collatz.Steer.lift"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Steer.lift_all",
+                "original": "Collatz.Steer.lift_all"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Steer.level",
+                "original": "Collatz.Steer.level"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Steer.every_class",
+                "original": "Collatz.Steer.every_class"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Steer.uniform_time_level",
+                "original": "Collatz.Steer.uniform_time_level"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Steer.uniform_time_explicit",
+                "original": "Collatz.Steer.uniform_time_explicit"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Steer.uniform_time_prime",
+                "original": "Collatz.Steer.uniform_time_prime"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Steer.five",
+                "original": "Collatz.Steer.five"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Steer.thirteen",
+                "original": "Collatz.Steer.thirteen"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "optional/sieve/Sieve/Steer.lean"
+            ],
+            "summary": "Existing Collatz.Steer section, included for completeness. It does not depend on the new Gain section. Content: 3-adic lifts of steered inverse steps z=(2·4^e·y−1)/3, plus Cauchy–Davenport growth of the residues reached mod a prime q. Result: explicit uniform_time bounds for q≥5 with 4^(3^i)∈⟨4^(3^(i+1))⟩ and 4^(3^i)≠1, with instances q=5 and q=13. Obligation: check that the PR did not change it."
+          },
+          {
+            "category": "Collatz orbit reciprocal sums",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.high",
+                "original": "Collatz.Gain.high"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.reciprocal",
+                "original": "Collatz.Gain.reciprocal"
+              }
+            ],
+            "depends": [],
+            "id": 2,
+            "paths": [
+              "optional/sieve/Sieve/Steer.lean",
+              "Collatz/updates/gain-lock.md"
+            ],
+            "summary": "Setting: an injective shortcut orbit of x. Step 1: such an orbit stays ≥8 (high), since smaller starts reach a repeat. Step 2: every partial sum of 1/T^i x is ≤600 (reciprocal). The proof is a dyadic-shell count with q₀=199/200. The low k-step images are bounded by injectivity. The heavy states are bounded using Core weight_bound and mass (55^k ≤ 56q₀²·…). Obligations: verify that these Core lemmas exist with the stated forms, and audit the private shell lemma."
+          },
+          {
+            "category": "Collatz nominal gain and transported height",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.gain_pos",
+                "original": "Collatz.Gain.gain_pos"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.gain_add",
+                "original": "Collatz.Gain.gain_add"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.stretch",
+                "original": "Collatz.Gain.stretch"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.bounded",
+                "original": "Collatz.Gain.bounded"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.suffix",
+                "original": "Collatz.Gain.suffix"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.injective_of_suffix",
+                "original": "Collatz.Gain.injective_of_suffix"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.ratio_le_height",
+                "original": "Collatz.Gain.ratio_le_height"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.lower",
+                "original": "Collatz.Gain.lower"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.linear",
+                "original": "Collatz.Gain.linear"
+              }
+            ],
+            "depends": [
+              2
+            ],
+            "id": 3,
+            "paths": [
+              "optional/sieve/Sieve/Steer.lean",
+              "Collatz/updates/gain-lock.md"
+            ],
+            "summary": "Defines gain g(x,t)=3^odds/2^t, with multiplicativity (gain_add) and g·x ≤ T^t x (stretch). On injective orbits, T^N x ≤ g·x·e^600 (bounded). Defines the height L(x)=sup T^t x/g(x,t), with x ≤ L(x) and the transport law L(T^t x)=g(x,t)L(x) (linear). Also shows that injectivity is shared by suffixes and prefixes. Obligation: check that the ciSup boundedness is supplied correctly by bounded."
+          },
+          {
+            "category": "Collatz escaping components: uniform inverse-gain gap",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.Meets.trans",
+                "original": "Collatz.Gain.Meets.trans"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.component",
+                "original": "Collatz.Gain.component"
+              }
+            ],
+            "depends": [
+              3
+            ],
+            "id": 4,
+            "paths": [
+              "optional/sieve/Sieve/Steer.lean",
+              "Collatz/updates/gain-lock.md"
+            ],
+            "summary": "Defines Meets, which is transitive. Main claim (component): every injective orbit meets some positive x that minimizes height over its component and satisfies Locked x. Locked means there is one q<1 such that every competitor gain at every target equals g(x,t) or is ≤q·g(x,t). Here q=L(x)/L(z), where z comes from the private next_height lemma. Obligations: minimization over finite sublevel sets, and audit of next_height."
+          },
+          {
+            "category": "Collatz NoDivergence reformulations",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.no_repeat",
+                "original": "Collatz.Gain.no_repeat"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.criterion",
+                "original": "Collatz.Gain.criterion"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Gain.finite_test",
+                "original": "Collatz.Gain.finite_test"
+              }
+            ],
+            "depends": [
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "optional/sieve/Sieve/Steer.lean",
+              "Collatz/updates/gain-lock.md"
+            ],
+            "summary": "no_repeat: a Locked positive x has an injective orbit, by the Core cycle_ratio comparison. criterion: NoDivergence ↔ no positive x is Locked. finite_test: NoDivergence ↔ every positive x is Beaten, i.e. has a strictly higher-gain competitor checked by integer arithmetic. Unresolved: cycles count as witnesses, so NoNontrivialCycle stays separate. The open step is to force such competitors; there is no bound on the search time."
+          },
+          {
+            "category": "Collatz escaping components: stabilization and late contacts",
+            "claims": [],
+            "depends": [
+              3,
+              4
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/gain-lock.md"
+            ],
+            "summary": "Claims on paper, for an escaping x. (1) The sets of sources with relative gain ≥c at T^t x increase and are bounded by L(x)/c, so they stabilize. Eventually the maximizers are the L-minimizers, with constant clock and odd offsets; no effective bound is given. (2) Over first contacts, the sum of relative gain^s is ≤L(x)^s ζ(s) for s>1, so gains at new contacts tend to 0. Obligations: justify the uniqueness of the factorization step and the ζ bound."
+          },
+          {
+            "category": "Collatz inverse words: ternary legality test",
+            "claims": [],
+            "depends": [
+              4,
+              5
+            ],
+            "id": 7,
+            "paths": [
+              "Collatz/updates/gain-lock.md"
+            ],
+            "summary": "Claims at a height-minimizing x: (a) every nonempty prefix has gain >1; (b) no legal inverse path uses fewer steps for the same odd count; (c) an inverse word with d extra odds and e extra steps has 3^d/2^e equal to 1 or ≤q; (d) legality with b odd inverses is a residue test mod 3^b, and legality implies positive lifting. Obligations: prove (a)–(d) formally from Locked and unique factorization."
+          },
+          {
+            "category": "Collatz variants: mirror (3x−1) and 3x+5 controls",
+            "claims": [],
+            "depends": [
+              2,
+              3,
+              5
+            ],
+            "id": 8,
+            "paths": [
+              "Collatz/updates/gain-lock.md"
+            ],
+            "summary": "Mirror map: the cycle 5→7→10→5 has gain 9/8, so iterating it gives unbounded competing gains and the positive cycle inequality fails. 3x+5: on an injective orbit, the tail above 40 has odd multiplier ≤(35/28)², so the height argument should transfer with an adjusted correction. The +5 cycle through 1 still passes the finite test. Obligations: state the transferred constants precisely and verify them."
+          }
+        ],
         "results": [],
         "units": [
           "a0c7b1d43284e45743936a6870e5e0a9a8d9b378b34d58f7fe48a1eecc854ed2",
@@ -916,7 +1158,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797325074
+      "turn": 1797325141
     },
     "3e28a2edd8ac47230c1225bc69d2b0c22f47fb9849f57963ec57f5321cb8933d": {
       "after": 1797307965,
@@ -5010,41 +5252,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "78308619a2d20dab7156889b73ab5d4de4b94c98c27ec00c3e79ed23635d053b",
-    "models": [
-      "opus"
-    ],
-    "prompt": "9fd5e7d06aa8da732454906aae5de860d6a5d84888ed9c40e64382d9be5af870",
-    "run": "49502599161",
-    "task": {
-      "base": "1777cfc39d8d4824839b79c1cbe15873d9c0082b",
-      "end": 21,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "inventory",
-      "sources": {
-        "179": {
-          "author": "GigaChadMK",
-          "commits": [
-            "bdc6b36c237a6ad00f8afbd193efaf2b7549e1ba",
-            "b4e9652fee1ab78006cccfeccf04c920b7c77917"
-          ],
-          "fork": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
-          "head": "bdc6b36c237a6ad00f8afbd193efaf2b7549e1ba",
-          "input": "299629182fb077f0ca4e24e984bd3ad4aff18af398a0c6a79f4330c3a0a56eda",
-          "key": "39a0bd577746923c39c75e8cd84708e38f36f9ec8c00b49ab3cbd83bcf4db58e",
-          "lean": [
-            "optional/sieve/Sieve/Steer.lean"
-          ],
-          "number": 179,
-          "sizes": {
-            "Collatz/updates/gain-lock.md": 6100,
-            "optional/sieve/Sieve/Steer.lean": 37472
-          }
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -5080,10 +5288,6 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
-      "n": 1
-    },
-    "78308619a2d20dab7156889b73ab5d4de4b94c98c27ec00c3e79ed23635d053b": {
-      "after": 1797325374,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
