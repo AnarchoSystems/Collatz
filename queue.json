@@ -485,6 +485,17 @@
       ],
       "sha": "beacf9a8566f56f368bd9fe63514f97f358d93e2"
     },
+    "490847c9787e48fa90825849cfa64d7a59c803640f96cdd908739a6a8af27329": {
+      "ordinal": 28,
+      "paths": [
+        "Collatz/updates/linear-directed-cover.md",
+        "Collatz/updates/one-band.md",
+        "Collatz/updates/one-comparison.md",
+        "Collatz/updates/simultaneous-descents.md",
+        "obstructions/README.md"
+      ],
+      "sha": "f04e958ead14ffff86b98de9a666941f4fe50920"
+    },
     "4a318b34c14bb6bf2e041b8c7631dd9858c9af6bb375857655cd28b96ca2aef0": {
       "ordinal": 13,
       "paths": [
@@ -647,7 +658,7 @@
       "sha": "4bf92b6bbe7b2201d51623f865cdfcc16c803442"
     }
   },
-  "cursor": "4bf92b6bbe7b2201d51623f865cdfcc16c803442",
+  "cursor": "f04e958ead14ffff86b98de9a666941f4fe50920",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -1226,7 +1237,7 @@
       "head": "7ed181ce4433223383cd8b33f5844bddd051f587",
       "input": "7bcbf06aba59704eda3bcbd86fc57563fcecfa38568b66837169d0b9a82d2190",
       "metadata": "5a2d4590a2c249f8408f14e3f4d02d918853264ddf9ee79f25cd4a1796d449c1",
-      "notified": "eac9e457c55ef11aa12f62b41efd6d1dc1d49ad4f9cb23c26d93a714a92c290b",
+      "notified": "a08b7296116dd24e97136fb59469c9a73a81e95bbd856e718a830c3da1e4f389",
       "number": 198,
       "package": {
         "results": [],
@@ -2736,7 +2747,7 @@
       "head": "f1ca3ecd55707083fac4c9c4ecfc9a90786f5bd5",
       "input": "3579b5020fffe81e04b60ac2c160f003a28ed8c64c09392eb5e06d1011d6c508",
       "metadata": "b36695fa008506b81b06db9062fa5e592d05b67adfb9137f052ab7df3c305bc3",
-      "notified": "1fe8ffb3e87922f728cee75c9e16ead5d5ac33b5e7c581cd31557e801876bcc4",
+      "notified": "ac0dc2e08a1103c3d86ec1122840c11a110995b68d863aee10a207ea1a07b5e5",
       "number": 192,
       "package": {
         "results": [],
@@ -10127,7 +10138,7 @@
     }
   ],
   "maintenance_after": 1797298792,
-  "next_build": "4bf92b6bbe7b2201d51623f865cdfcc16c803442",
+  "next_build": "f04e958ead14ffff86b98de9a666941f4fe50920",
   "parked": {},
   "probe": {
     "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
