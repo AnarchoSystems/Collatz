@@ -852,7 +852,7 @@
       "turn": 1797311594
     },
     "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82": {
-      "after": 0,
+      "after": 1797319787,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -989,7 +989,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797317705
+      "turn": 1797319487
     },
     "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1": {
       "after": 0,
@@ -3823,7 +3823,49 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "af197e0d5d9f659f9db426e5bf83b43f00806af5b7128023af09871de41bd6f4",
+    "models": [
+      "opus"
+    ],
+    "prompt": "8c77cfe8c6955089c73d600262fc9ba3ada36ecb976f86959f434c33560a88ab",
+    "run": "49487708362",
+    "task": {
+      "base": "ce6846a42bf3f63c4da05d36546cbe9721fe69f9",
+      "end": 10,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "integrate",
+      "sources": {
+        "158": {
+          "author": "GigaChadMK",
+          "commits": [
+            "b4683ebd0540a592419dd0a149bacb4f61acb016"
+          ],
+          "complete": true,
+          "final": false,
+          "focus": {
+            "category": "Collatz dynamics / symbolic coding of odd-state heights",
+            "claims": [],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Coding foundations: heights e_i=floor(log2(y_i/m)), phases θ_i with θ_{i+1}=θ_i+β+δ_i−b_i, e_{i+1}=e_i+1+b_i−v_i, so next height ranges over 0..h+b_i. Windows of w=1+ceil(log3 m) states, trimmed to retained steps between zeros. Fixed retained valuation word gives ≤1+3^s starts via 2^V y_end=3^L y_start+B and oddness. Rotation discrepancy for β=log2(3/2) gives exp(o(w)) bins/wrap records and o(w) cost error. Obligations: uniform discrepancy over arbitrary phases, m→∞ reduction."
+          },
+          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
+          "head": "b4683ebd0540a592419dd0a149bacb4f61acb016",
+          "input": "ccdd1ebd5fab3387c6ca42747f40393ded96fc72d3773eb094eb65b8b24befbb",
+          "key": "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82",
+          "lean": [],
+          "manifest": "7b76ba1000f23593f358fa69df5b5fcae2a455570763fb5e0793621025e4aa20",
+          "number": 158,
+          "previous_manifests": [],
+          "stage": 1
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -3863,6 +3905,10 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
+      "n": 1
+    },
+    "af197e0d5d9f659f9db426e5bf83b43f00806af5b7128023af09871de41bd6f4": {
+      "after": 1797319787,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
@@ -4604,6 +4650,12 @@
     ],
     [
       1797319396,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797319487,
       [
         368770366
       ]
