@@ -447,6 +447,19 @@
       ],
       "sha": "fd1379461d63f3e784ee11d8b03df4958f83a64c"
     },
+    "84f93a584ae1a2ddd935220c1966e67bd216ddef8dacd70e1950edd279e8a8c5": {
+      "ordinal": 25,
+      "paths": [
+        "Collatz/Shared/SUnitSeparation.md",
+        "Collatz/updates/entropy-gap.md",
+        "Collatz/updates/excursion-repeats.md",
+        "Collatz/updates/interval-compression.md",
+        "Collatz/updates/mixed-numerals.md",
+        "Collatz/updates/unequal-islands.md",
+        "obstructions/README.md"
+      ],
+      "sha": "e97124b0ea78c3245cd3d4265dcdbb8be4fee11f"
+    },
     "88167538799931948d61436b6509cfbbf314641db256ac2dca517da544536b62": {
       "ordinal": 4,
       "paths": [
@@ -557,7 +570,7 @@
       "sha": "37e871b000a46427b216f3f6f0378385343dc5e4"
     }
   },
-  "cursor": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
+  "cursor": "e97124b0ea78c3245cd3d4265dcdbb8be4fee11f",
   "daily": 1797384935,
   "draft": null,
   "early": false,
