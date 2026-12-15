@@ -167,10 +167,13 @@
       "status": "accepted"
     },
     "9f25de90442b4abc6d8121e7c5be3ee48688364096587bd6420496d93f6511f9": {
+      "after": 1797304702,
       "at": 1797303989,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "bdee0746ab40cbfc39101b52cffabde618717288",
       "head": "6dc470277923ffc85c1ed19b350c108cfc05c280",
+      "input": "1ee6b658bf0c02110e19a0d0ef4327ac6295f0667f22079a5e19784b4391b558",
       "metadata": "6dff24f2f01991b663eb194f032ecc8ca795d467c95703f88c0365c67d7475a3",
       "number": 155,
       "policy": "11c836df74ecacdf2cd91279ca1a3297d42c9cc6d6dff4a19e71c3923b1f9cc8",
@@ -265,7 +268,29 @@
       "status": "new"
     }
   },
-  "job": null,
+  "job": {
+    "key": "197daed399c5c59599c4fa54dc9eef604c2093692842b3e5217bc32bcd684613",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "d9c0668d545ba34919ee2ca3ba82bdec2363c6e9391028624ac76c65b6020020",
+    "run": "49453210423",
+    "task": {
+      "base": "0adc9025238bcb954cc1b373269df9136c41457a",
+      "end": 2,
+      "policy": "11c836df74ecacdf2cd91279ca1a3297d42c9cc6d6dff4a19e71c3923b1f9cc8",
+      "role": "admit",
+      "sources": {
+        "155": {
+          "author": "GigaChadMK",
+          "head": "6dc470277923ffc85c1ed19b350c108cfc05c280",
+          "input": "1ee6b658bf0c02110e19a0d0ef4327ac6295f0667f22079a5e19784b4391b558",
+          "key": "9f25de90442b4abc6d8121e7c5be3ee48688364096587bd6420496d93f6511f9"
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -295,6 +320,10 @@
   "reconcile": 1797323981,
   "repair": null,
   "retries": {
+    "197daed399c5c59599c4fa54dc9eef604c2093692842b3e5217bc32bcd684613": {
+      "after": 1797304702,
+      "n": 1
+    },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
       "n": 1
@@ -372,6 +401,12 @@
     ],
     [
       1797303989,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797304402,
       [
         368770366
       ]
