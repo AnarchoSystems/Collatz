@@ -129,6 +129,7 @@ maximum eventually exceeding every computable function.
 reverse a transfer between two prime exponents. Starts 9^n give
 least period 2n+2, transient n²+3n, stretched exponential escape or
 exponential escape with a full interval of limiting rates.
+See [one doubling loop](DOUBLING.md) for exact periods, transients and escape rates.
 
 1. **Eventually expanding.** Suppose T(x) > x for all x > N, for
    instance when every branch has degree ≥ 2 with positive leading
