@@ -106,26 +106,32 @@ def publish_main(gh, head, result):
     if not complete:
         statement = proof = axioms = ("unknown", "red")
     build = ("ok", "green") if certifiable(result) else (("failed", "red") if complete else ("unknown", "red"))
+    entries = []
     for fname, label, (msg, color) in (("build.svg", "kernel verification", build),
                                        ("statement.svg", "statement matches Mathlib", statement),
                                        ("collatz.svg", "Collatz proven", proof),
-                                       ("axioms.svg", "standard axioms used", axioms)):
-        import base64
-        svg = badge.render(label, msg, color, head)
+                                       ("axioms.svg", "standard axioms used", axioms),
+                                       ("revision.svg", "verification badges checked at", (head[:10], "grey"))):
+        entries.append(dict(path=fname, mode="100644", type="blob",
+                            content=badge.render(label, msg, color, head)))
+    # Publish the entire badge snapshot together, preserving immutable reports.
+    for attempt in range(3):
+        parent = gh.get(gh.r("git/ref/heads/badges"))["object"]["sha"]
+        base_tree = gh.get(gh.r("git/commits/"+parent))["tree"]["sha"]
+        tree = gh.request("POST", gh.r("git/trees"), dict(base_tree=base_tree, tree=entries))["sha"]
+        if tree == base_tree:
+            break
+        commit = gh.request("POST", gh.r("git/commits"),
+                            dict(message="Computed badges for "+head, tree=tree, parents=[parent]))["sha"]
+        if gh.get(gh.r("branches/main"))["commit"]["sha"] != head:
+            print("superseded by a newer main; retaining exact report only")
+            return 0 if certifiable(result) else 1
         try:
-            old = gh.get(gh.r(f"contents/{fname}?ref=badges"))
-            if base64.b64decode(old["content"]).decode() == svg:
-                continue
-            sha = old["sha"]
+            gh.request("PATCH", gh.r("git/refs/heads/badges"), dict(sha=commit, force=False))
+            break
         except ghapi.APIError as e:
-            if e.status != 404:
+            if e.status not in (409, 422) or attempt == 2:
                 raise
-            sha = None
-        body = {"message": f"Computed badges for {head}", "branch": "badges",
-                "content": base64.b64encode(svg.encode()).decode()}
-        if sha:
-            body["sha"] = sha
-        gh.request("PUT", gh.r(f"contents/{fname}"), body)
     print(f"badges: statement={statement[0]} proof={proof[0]} axioms={axioms[0]}")
     # A build with holes is useful evidence but cannot advance verified.
     return 0 if certifiable(result) else 1

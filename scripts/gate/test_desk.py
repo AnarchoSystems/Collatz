@@ -428,10 +428,29 @@ class DeskTest(unittest.TestCase):
             def get(self,p):
                 if p=="branches/main":
                     return {"commit":{"sha":self_main}}
+                if p=="git/ref/heads/badges":
+                    return {"object":{"sha":"parent"}}
+                if p=="git/commits/parent":
+                    return {"tree":{"sha":"base-tree"}}
                 raise desk.APIError(404,"absent")
             def request(self,method,path,body):
-                self_method(method,"PUT")
-                posted[path]=base64.b64decode(body["content"]).decode()
+                if method=="PUT":
+                    posted[path]=base64.b64decode(body["content"]).decode()
+                elif path=="git/trees":
+                    self_method(method,"POST")
+                    self_method(body["base_tree"],"base-tree")
+                    for entry in body["tree"]:
+                        posted["contents/"+entry["path"]]=entry["content"]
+                    return {"sha":"new-tree"}
+                elif path=="git/commits":
+                    self_method(method,"POST")
+                    self_method(body["parents"],["parent"])
+                    return {"sha":"new-commit"}
+                elif path=="git/refs/heads/badges":
+                    self_method(method,"PATCH")
+                    self_method(body,{"sha":"new-commit","force":False})
+                else:
+                    raise AssertionError(path)
         self_main=self.main
         self_method=self.assertEqual
         v=dict(preserved=0,ok=True,conjecture_changed=False,build="ok",kernel="ok",statement="matches",
@@ -441,8 +460,10 @@ class DeskTest(unittest.TestCase):
         data=json.loads(posted[f"contents/reports/{self.main}/42-1.json"])
         self.assertTrue(data["mechanical"])
         self.assertEqual(data["summary"]["proof"],"unverified")
-        for name in ("build","statement","collatz","axioms"):
-            svg=posted[f"contents/{name}.svg"]
-            self.assertIn(self.main,svg)
-            self.assertIn(self.main[:10]+"<",svg)
-        self.assertNotIn(">yes ",posted["contents/collatz.svg"])
+        import xml.etree.ElementTree as ET
+        for name in ("build","statement","collatz","axioms","revision"):
+            root=ET.fromstring(posted[f"contents/{name}.svg"])
+            self.assertIn(self.main,root.find("{*}title").text)
+            visible=[n.text for n in root.findall(".//{*}text")]
+            self.assertEqual(self.main[:10] in visible,name=="revision")
+        self.assertNotIn(">yes<",posted["contents/collatz.svg"])

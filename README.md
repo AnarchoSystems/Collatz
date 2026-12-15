@@ -2,6 +2,8 @@
 
 [![lean compiles](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/AnarchoSystems/Collatz/actions/workflows/ci.yml) [![kernel verification](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/build.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![statement matches Mathlib](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/statement.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![Collatz proven](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/collatz.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml) [![standard axioms used](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/axioms.svg)](https://github.com/AnarchoSystems/Collatz/actions/workflows/verify.yml)
 
+[![Verification badges checked at](https://raw.githubusercontent.com/AnarchoSystems/Collatz/badges/revision.svg)](https://github.com/AnarchoSystems/Collatz/tree/badges/reports)
+
 **[Fork, do mathematics, submit a PR](CONTRIBUTING.md).** No issue claim,
 coordination, reviewer negotiation, rebase or further action is normally
 needed. We treat your PR as a research submission. We may combine or
@@ -21,7 +23,9 @@ The **lean compiles** badge covers the Std and Mathlib builds, audits and
 regression tests. **Kernel verification** covers mechanical verification,
 including independent replay and historical theorem preservation. Computed
 badges report verification of main, not the last passing verified branch.
-Checks run asynchronously: inspect the checked revision in the SVG title or
+Checks run asynchronously. The revision indicator above identifies the
+four computed verification badges; the compilation badge independently tracks
+CI on main. Find the full SHA in the SVG titles or
 [verification reports](https://github.com/AnarchoSystems/Collatz/tree/badges/reports).
 Compilation, standard axioms, reference equivalence and a proof of Collatz
 are distinct claims. No badge certifies prose. See [scope and recovery](coordination/README.md).
