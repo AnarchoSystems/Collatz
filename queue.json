@@ -2,9 +2,9 @@
   "building": "485985ad64731c48edc9f912c23940b2a119c31a",
   "capacity": {
     "opus": {
-      "failures": 1,
-      "size": 4,
-      "until": 1797330715
+      "failures": 2,
+      "size": 2,
+      "until": 1797331371
     },
     "publication": {
       "failures": 1,
@@ -4461,6 +4461,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "comment": 7731319595,
+      "delayed": true,
       "fork": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
       "head": "b9070470196d26e6a6c444e224b9827741707f93",
       "input": "01f7f6c1ccb6303e249736e95740ed3c465edf1162ae5e32d4912119c394cd67",
@@ -8061,6 +8062,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "comment": 7731361082,
+      "delayed": true,
       "fork": "23e23ecbf2ff504a96b90bfdf502198cc7943a5a",
       "head": "6bb8b5815ccad7e6e574c43434f6e35748c2cb51",
       "input": "085f35f9026f285917739e4934215de26380533e98299791f81c97fd0102f34c",
@@ -10254,6 +10256,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "comment": 7731402162,
+      "delayed": true,
       "fork": "1ae98ba2c03a1242546f3451827d6a44e340c465",
       "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
       "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
@@ -13098,203 +13101,5 @@
       "verify": 1797323758
     }
   },
-  "workers": [
-    {
-      "key": "aa4e134ad7bc0460c05ebc0bd592681769c6b8659cb2b09f7601d92375c5e3f3",
-      "models": [
-        "opus"
-      ],
-      "prompt": "64e6f52d81cf2208461d55bd52d44f837fc1715558c0430b386bba9de48d2a1c",
-      "run": "49519614429",
-      "slot": 0,
-      "started": 1797330760,
-      "task": {
-        "base": "485985ad64731c48edc9f912c23940b2a119c31a",
-        "end": 30,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "reads": [
-          "Collatz/Shared/SUnitSeparation.md",
-          "Collatz/Taxonomy.md",
-          "Collatz/updates/CeilingTransfer.md",
-          "Collatz/updates/DriftFreeTiles.md",
-          "Collatz/updates/GuardedReturns.md",
-          "Collatz/updates/WeightRelations.md",
-          "Collatz/updates/linear-directed-cover.md",
-          "Collatz/updates/local-factors.md",
-          "Collatz/updates/one-band.md",
-          "Collatz/updates/one-comparison.md",
-          "Collatz/updates/simultaneous-descents.md",
-          "obstructions/LITERATURE.md",
-          "obstructions/README.md"
-        ],
-        "role": "integrate",
-        "sources": {
-          "162": {
-            "author": "GigaChadMK",
-            "commits": [
-              "b9070470196d26e6a6c444e224b9827741707f93",
-              "e521da4352609f7916cf2638417e07eb280d9a0d"
-            ],
-            "complete": true,
-            "final": false,
-            "focus": {
-              "category": "Collatz / Diophantine approximation (Subspace Theorem) input",
-              "claims": [],
-              "depends": [],
-              "id": 3,
-              "paths": [
-                "Collatz/updates/local-factors.md"
-              ],
-              "summary": "Goal: for fixed J and B1 ≥ 2 there is W = Ch such that any positive y in [2^h,2^(B1 h)) staying ≥ 2^h through W has at least Jh length-2h factors starting before W. B1=2 is said to follow directly from Weaver paper 173 with η=1/2. General B1 needs a rescaled rerun of paper 173 §§3–8: θ in [1/2,B1], slope exponent gap 1/2, anchor height bounds. Not verified; constants ineffective; relies on the unchecked external paper."
-            },
-            "fork": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
-            "head": "b9070470196d26e6a6c444e224b9827741707f93",
-            "input": "01f7f6c1ccb6303e249736e95740ed3c465edf1162ae5e32d4912119c394cd67",
-            "key": "6fc5b833e0b5b6a39047378908438d3dddec1a75d172d9fe7dff024dea0c7779",
-            "lean": [
-              "Collatz/LocalFactors.lean"
-            ],
-            "manifest": "aacebf7e268c296bbb2058c8bc22caab5556eb1631f6969f1983d9a4b17f591b",
-            "number": 162,
-            "previous_manifests": [
-              "b316fe054577818f2a1bb99a1e607c26255b7af5deafaaf2d8a838df69de9442",
-              "d423b0ea7fd70df0a81c09b7b0824c8b12ef0e711c60e86ed2f081c541260617"
-            ],
-            "stage": 3
-          }
-        }
-      }
-    },
-    {
-      "key": "ea921faf71359b411c13ec9b7ab0f910ec006c1e1b2cdc35f3b1d92060b7d395",
-      "models": [
-        "opus"
-      ],
-      "prompt": "4872aa6d130cc8b595944d36cb839a491a2fea79bf6074a4b4cf6dacd0ca95cc",
-      "run": "49519614429",
-      "slot": 1,
-      "started": 1797330760,
-      "task": {
-        "base": "485985ad64731c48edc9f912c23940b2a119c31a",
-        "end": 30,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "reads": [
-          "Collatz/Taxonomy.md",
-          "Collatz/updates/CeilingTransfer.md",
-          "Collatz/updates/linear-directed-cover.md",
-          "Collatz/updates/one-band.md",
-          "Collatz/updates/one-comparison.md",
-          "Collatz/updates/resonant-landings.md",
-          "Collatz/updates/simultaneous-descents.md",
-          "obstructions/LITERATURE.md",
-          "obstructions/README.md"
-        ],
-        "role": "integrate",
-        "sources": {
-          "184": {
-            "author": "GigaChadMK",
-            "commits": [
-              "6bb8b5815ccad7e6e574c43434f6e35748c2cb51",
-              "126273506471db56efcc31cabd28d260e97bf222"
-            ],
-            "complete": true,
-            "final": false,
-            "focus": {
-              "category": "Elementary number theory: divisibility from cross-multiplied equal errors",
-              "claims": [
-                {
-                  "bridge": "",
-                  "canonical": "Collatz.ValleyPredictors.rough_transfer",
-                  "original": "Collatz.ValleyPredictors.rough_transfer"
-                },
-                {
-                  "bridge": "",
-                  "canonical": "Collatz.ValleyPredictors.binary_charge",
-                  "original": "Collatz.ValleyPredictors.binary_charge"
-                },
-                {
-                  "bridge": "",
-                  "canonical": "Collatz.ValleyPredictors.odd_charge",
-                  "original": "Collatz.ValleyPredictors.odd_charge"
-                }
-              ],
-              "depends": [],
-              "id": 1,
-              "paths": [
-                "Collatz/ValleyPredictors.lean"
-              ],
-              "summary": "Defines SameError t a w d z e := 2^t*(d*z)=3^a*(e*w). Proves: rough_transfer (R coprime to 2,3; w⊥d, z⊥e ⇒ R∣w ↔ R∣z); binary_charge (2^k∣z, R∣z, R⊥6 ⇒ R*2^k*3^a ∣ d*z); odd_charge (p^k∣w, R∣w, R⊥2, R⊥p, p⊥2 ⇒ R*p^k*2^t ∣ e*w). Obligations: build and axiom check; confirm hypotheses match paper use for p=3 and for the Collatz normalization."
-            },
-            "fork": "23e23ecbf2ff504a96b90bfdf502198cc7943a5a",
-            "head": "6bb8b5815ccad7e6e574c43434f6e35748c2cb51",
-            "input": "085f35f9026f285917739e4934215de26380533e98299791f81c97fd0102f34c",
-            "key": "b63922dce7b01cb14c79290abffce418450abddc924758c5ec3674e41fbd6da8",
-            "lean": [
-              "Collatz/ValleyPredictors.lean"
-            ],
-            "manifest": "94ceb367646e19757ef2025633216cb6724c3cbb9bf139c7c425581b7962473e",
-            "number": 184,
-            "previous_manifests": [],
-            "stage": 1
-          }
-        }
-      }
-    },
-    {
-      "key": "05b7f2232533eafb45b702bed34d919a6ef9d4da9626fb42db96c11afafcd62b",
-      "models": [
-        "opus"
-      ],
-      "prompt": "2c23b4ac579099cdabeacefbd6e62ce3ff22c5513739cb36901af87e8d46bb43",
-      "run": "49519614429",
-      "slot": 2,
-      "started": 1797330760,
-      "task": {
-        "base": "485985ad64731c48edc9f912c23940b2a119c31a",
-        "end": 30,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "reads": [
-          "Collatz/Taxonomy.md",
-          "Collatz/updates/CeilingTransfer.md",
-          "Collatz/updates/linear-directed-cover.md",
-          "Collatz/updates/one-band.md",
-          "Collatz/updates/one-comparison.md",
-          "Collatz/updates/resonant-landings.md",
-          "Collatz/updates/simultaneous-descents.md",
-          "obstructions/LITERATURE.md",
-          "obstructions/README.md"
-        ],
-        "role": "integrate",
-        "sources": {
-          "161": {
-            "author": "GigaChadMK",
-            "commits": [
-              "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11"
-            ],
-            "complete": true,
-            "final": false,
-            "focus": {
-              "category": "Collatz dynamics / entropy of empirical parity processes",
-              "claims": [],
-              "depends": [],
-              "id": 1,
-              "paths": [
-                "Collatz/updates/entropy-windows.md"
-              ],
-              "summary": "Objective: if N consecutive distinct shortcut-trajectory states have empirical parity processes converging on cylinders to ν (stationary by telescoping), and at least δN of them are ≤ N^D, then h(ν) ≥ δ/D bits. Route: L-word entropy ≥ δlog2(δN) with L=ceil(D log2 N)+1; split into n-blocks; shift TV ≤ L/N; subadditivity and continuity. Obligations: stationarity of limit, the uniform shift estimate, passage to the limit."
-            },
-            "fork": "1ae98ba2c03a1242546f3451827d6a44e340c465",
-            "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
-            "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
-            "key": "ff1e82b5031e2aa66dd51ef00fd09ad3a7eb1b23afb9322f10e966e91caad79a",
-            "lean": [],
-            "manifest": "ff48cab054cc2e373e1136ed81dc8eed4f6eed1d5b10d67899183703e3060004",
-            "number": 161,
-            "previous_manifests": [],
-            "stage": 1
-          }
-        }
-      }
-    }
-  ]
+  "workers": []
 }
