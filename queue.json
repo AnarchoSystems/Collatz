@@ -854,7 +854,7 @@
       "successor": "83ba9e1547625e8ceb84e7d15a87749a99f1a5b0e6113a4324bdeb7abf01dffc"
     },
     "e6b84e7280242027079966b2e5d2f5eaa7620977838b07923bea30910fcb767f": {
-      "after": 1797308746,
+      "after": 0,
       "at": 1797306933,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -866,6 +866,309 @@
       "notified": "fa93ac8f1da15e1de0644bbdb42ceb968bcd8f2d7c1372a8430614ee465313e9",
       "number": 161,
       "package": {
+        "plan": [
+          {
+            "category": "Collatz shortcut map: 2-adic parity coding foundations",
+            "claims": [
+              {
+                "bridge": "identify residues mod 2^n with 2-adic cylinders",
+                "canonical": "parityVector_bijective_mod_pow_two (n) : Function.Bijective (parityWord n : ZMod (2^n) → Fin n → Bool)",
+                "original": "A length-n parity word is equivalent to x mod 2^n"
+              },
+              {
+                "bridge": "",
+                "canonical": "two_pow_mul_iterate_eq (w) : 2^L * T^[L] x = 3^(ones w) * x + C w when parityWord L x = w",
+                "original": "2^L T^L x = 3^a x + C(w)"
+              },
+              {
+                "bridge": "conditional bijection between parity block Q and bits a..a+n−1 given prefix P",
+                "canonical": "digitBlock_perm_of_prefix",
+                "original": "Given P, the digit block is a permutation of the possibilities for Q by triangularity"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "T(x)=x/2 (even), (3x+1)/2 (odd) on Z and Z_2. Claims: length-n parity word ↔ x mod 2^n is a bijection (lifting by 2^j keeps j parities and flips the next); triangularity, so given the first a parities the next n parities permute the digit block; affine identity 2^L T^L x = 3^a x + C(w) for a block w of weight a. Shared base for everything else. Unproved here: that exchange differences C(w')−C(w) are nonzero."
+          },
+          {
+            "category": "Entropy of empirical parity processes along trajectories",
+            "claims": [
+              {
+                "bridge": "ν as cylinder limit of empirical measures; entropy in bits",
+                "canonical": "entropy_ge_of_small_visits (hδ hD) : δ / D ≤ ksEntropy ν",
+                "original": "h(ν) ≥ δ/D"
+              },
+              {
+                "bridge": "conditioning on small states where the word identifies the state",
+                "canonical": "empiricalWordEntropy_ge",
+                "original": "empirical L-word entropy is at least δ log₂(δN)"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "For N consecutive distinct states in a shortcut trajectory whose empirical parity processes converge on cylinders to ν (stationary by telescoping): if ≥δN states are ≤N^D then h(ν) ≥ δ/D bits. Proof: L=ceil(D log2 N)+1 word entropy ≥ δ log2(δN), shifted-offset TV ≤ L/N, subadditivity and continuity on a fixed alphabet. Still to check: the δ log2(δN) bound and how the limit is passed through block splitting."
+          },
+          {
+            "category": "Ergodic theory: digit blocks of parity-coded ergodic sources",
+            "claims": [
+              {
+                "bridge": "pullback of ν by parity coding to Z_2",
+                "canonical": "tendsto_sup_prob_digitBlock_mem_small_set",
+                "original": "probability that bits a through a+n−1 of x lie in the set tends to zero"
+              },
+              {
+                "bridge": "",
+                "canonical": "mutualInfo_prefix_block_le",
+                "original": "I(P;Q) ≤ H(n) − nh = o(n) uniformly in a"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "For ergodic ν with entropy h>0 and 0<b<h: uniformly in offset a≥0 and over sets of ≤2^(bn) length-n strings, P(bits a..a+n−1 in set) → 0, and likewise under fixed positive-probability conditioning and reversed order. Proof uses SMB, I(P;Q)=H(n)−(H(a+n)−H(a)) ≤ H(n)−nh = o(n), and the binary event divergence bound. Still to check: that the o(n) is uniform in a and that the divergence inequality is applied correctly."
+          },
+          {
+            "category": "Height-averaged digit laws: ×2 and ×3 invariance",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "window_T_eq",
+                "original": "w_d(Tx) = 3^v w_(d+1)(x) + v/2^(d+1) (mod 1)"
+              },
+              {
+                "bridge": "weak-* limits on AddCircle 1",
+                "canonical": "heightAvgLimit_invariant_mul2_mul3",
+                "original": "weak limit ... is invariant under both doubling and tripling"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Let ν_o be ν conditioned on odd x and w_d(x)=(x mod 2^d)/2^d. Any weak limit of averages of (w_d)_*ν_o over height intervals of length → ∞ (with a moving lower endpoint) is invariant under doubling and tripling. Uses 2w_{d+1}=w_d mod 1, w_d(Tx)=3^v w_{d+1}(x)+v/2^{d+1}, stationarity, Lipschitz tests and telescoping. Extends paper 170 Thm 1. Still to check: the boundary and geometric error terms."
+          },
+          {
+            "category": "Rudolph ×2×3 rigidity applied to Collatz digit windows",
+            "claims": [
+              {
+                "bridge": "Rudolph ×2×3 theorem taken as an axiom/hypothesis",
+                "canonical": "heightAvg_window_tendsto_lebesgue_of_ergodic_posEntropy",
+                "original": "averaging over any long interval of digit heights gives the full Lebesgue law, uniformly in the initial height"
+              }
+            ],
+            "depends": [
+              3,
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "For ergodic positive-entropy ν, height averages of (w_d)_*ν_o converge to Lebesgue uniformly in the starting height. The Rudolph decomposition splits the limit into Lebesgue plus η with zero doubling entropy. Covering η-mass by ≤2^(bn) dyadic arcs contradicts the small-set lemma via the open-set portmanteau inequality. Relies on an external theorem (Rudolph, as used in paper 170 Thm 2). Still to check: the arc enlargement count and the compactness argument for uniformity."
+          },
+          {
+            "category": "Extension to unconditioned and conditioned parity laws",
+            "claims": [
+              {
+                "bridge": "absolute continuity + doubling-ergodicity of Lebesgue",
+                "canonical": "heightAvg_window_tendsto_lebesgue_cond",
+                "original": "This also gives the conclusion under ν without odd conditioning"
+              }
+            ],
+            "depends": [
+              5
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Extends row 5 from ν_o to ν and to any fixed positive-probability conditioning. Partition by the first odd time j (finite a.s. by ergodicity), use x=2^j T^j x and domination by a constant times ν_o. The limits are doubling-invariant and ≪ Lebesgue, so Lebesgue by ergodicity of doubling. Still to check: the j-tail truncation and the domination constants."
+          },
+          {
+            "category": "Consequences for a single integer orbit",
+            "claims": [
+              {
+                "bridge": "contrapositive of rows 2 and 6 along a subsequence",
+                "canonical": "small_visits_little_o_of_nonuniform_windows",
+                "original": "the number of visits below N^D is o(N) for every fixed D"
+              }
+            ],
+            "depends": [
+              2,
+              6
+            ],
+            "id": 7,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "For an ergodic empirical limit with positive visit density below N^D: time statistics on odd states give uniform binary windows after long height averaging, taking the time limit first at fixed height. Conversely, failure of uniformity forces o(N) visits below N^D for every D (along a subsequence). Heights moving with N are not controlled. Hypothesis: the empirical limit is ergodic. Escape and cycles are not excluded."
+          },
+          {
+            "category": "Finite-state sources: equal-count path exchanges",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "exists_equalCount_alternatives",
+                "original": "common length L such that at each state we can choose two paths ... same end state and same number of ones"
+              },
+              {
+                "bridge": "2-adic affine identity from row 1",
+                "canonical": "exchange_difference_eq",
+                "original": "difference propagates to the original input as 2^j 3^(−A_j) B_q"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 8,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Setting: a strongly connected finite labeled digraph with a stationary ergodic positive-entropy edge process. Claim: a common length L and, at every state, two paths with the same end state and number of ones but different words. Exchanging them changes the input by a nonzero rational B_q, which propagates as 2^j 3^(−A_j) B_q in Z_2 and leaves later prefix counts unchanged. Still to check: the pigeonhole/padding construction and that B_q ≠ 0."
+          },
+          {
+            "category": "S-unit / S-part bounds controlling quiet phase runs",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "quiet_adjacent_eq",
+                "original": "Two adjacent quiet tests give the exact equality R_j = 3^(A_(j+L)−A_j) R_(j+L)"
+              },
+              {
+                "bridge": "external theorem stated as hypothesis",
+                "canonical": "BEG_Spart_bound",
+                "original": "supported part is O_{K,ε}(|Z|^(1+ε))"
+              },
+              {
+                "bridge": "",
+                "canonical": "tendsto_card_nonquiet_tests",
+                "original": "number of nonquiet tests tends to infinity almost surely"
+              }
+            ],
+            "depends": [
+              1,
+              8
+            ],
+            "id": 9,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Tests at multiples of L in [d/3,2d/3]. Quiet if |R_j|/2^(d−j) < 1/(1+2^L+3^L). On a quiet run Z=3^(A_j)R_j is constant. Bugeaud–Evertse–Győry Thm 2.1(i) bounds the S-part of Z(Z−K) by O(|Z|^(1+ε)), so quiet runs have length o(d) and the number of nonquiet tests → ∞ a.s. Uses A_j=ρj+o(d) and ρ>0. Still to check: the exact equality on adjacent quiet tests and Z∉{0,K}."
+          },
+          {
+            "category": "Fourier cancellation at individual heights (Markov and summable memory)",
+            "claims": [
+              {
+                "bridge": "Weyl/Fourier criterion on AddCircle",
+                "canonical": "tendsto_fourier_window_zero_of_finiteState",
+                "original": "the mean of exp(2πi k w_d) tends to zero"
+              },
+              {
+                "bridge": "",
+                "canonical": "fourier_modulus_le_product_plus_memory",
+                "original": "actual modulus is at most this plus exp(2m ∑_{l≥R} v_l)−1"
+              }
+            ],
+            "depends": [
+              8,
+              9
+            ],
+            "id": 10,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Assumes allowed-edge conditional probabilities ≥ p>0 and log-variations v_l with Σv_l<∞ (Markov case v_l=0); no aperiodicity needed. Claim: for each k≠0, E exp(2πik w_d) → 0, also given the initial odd bit, so w_d → Lebesgue. Proof: greedy spaced attempts, m successes, binary cubes, product law with modulus ≤ (1−κ)^m, likelihood ratio within exp(±2mΣ_{l≥R}v_l). Still to check: that the cube decomposition preserves later test decisions and the piece-wise weight bound."
+          },
+          {
+            "category": "Single-height orbit consequence for finite-state limits",
+            "claims": [
+              {
+                "bridge": "time limit taken first at each fixed height",
+                "canonical": "orbit_window_tendsto_lebesgue_of_markov_limit",
+                "original": "For a positive-entropy finite-state Markov output as in part 2 the subsequent height limit requires no averaging"
+              }
+            ],
+            "depends": [
+              2,
+              10
+            ],
+            "id": 11,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "When the ergodic orbit limit is a positive-entropy finite-state Markov (or summable-memory) output, the height limit after the time limit needs no averaging. Combines rows 2 and 10. This does not settle individual heights for general ergodic sources."
+          },
+          {
+            "category": "Generalized maps (3x+b)/2 with odd b: controls",
+            "claims": [
+              {
+                "bridge": "parametrize T by odd b",
+                "canonical": "heightAvg_and_singleHeight_lebesgue_translate_b",
+                "original": "The same arguments apply to fixed odd translations b in place of +1"
+              }
+            ],
+            "depends": [
+              6,
+              10
+            ],
+            "id": 12,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Claims that rows 3–10 carry over to fixed odd translations b (including −1 and 5): the stationarity error scales by |b| and exchange differences by b. So digit conclusions cannot distinguish the Collatz map from these controls. Needs checking: that the parity-coding bijection and B_q≠0 hold for each b."
+          },
+          {
+            "category": "Scope remarks and examples",
+            "claims": [
+              {
+                "bridge": "realize as a finite-state graph output",
+                "canonical": "blockSource_satisfies_finiteState_hyp",
+                "original": "independent equiprobable 01 or 10 blocks with stationary random offset"
+              }
+            ],
+            "depends": [
+              10
+            ],
+            "id": 13,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Independent biased parities give uniform high digits (paper 170 Prop 5). Block sources with fixed counts, e.g. 01/10 blocks with random offset, are covered. General ergodic sources may lack the exchanges. No drift is forced and zero-entropy escape is not excluded. A periodic orbit has zero entropy, and families of cycles may have positive limiting entropy. These are non-claims and should be recorded only."
+          },
+          {
+            "category": "Finite computational checks of affine identities",
+            "claims": [
+              {
+                "bridge": "decidable finite computation",
+                "canonical": "parityWord_inverse_check_14",
+                "original": "Finite checks inverted all length-14 words for b = 1,−1,5,7"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 14,
+            "paths": [
+              "Collatz/updates/entropy-windows.md"
+            ],
+            "summary": "Reported checks: inversion of all length-14 parity words for b=1,−1,5,7; aligned 01/10 exchanges mod 2^14; additivity of block contributions over five blocks of length 2, 3, 4 (32/243/1024 words). These check the affine identities only. No script or certificate is included in the PR, so they cannot be reproduced. Possible target: decide-based Lean checks."
+          }
+        ],
         "results": [],
         "units": [
           "09c2709ff542aca78dff1bfff0c6c61500f990d554f9009e081864c9651e4ac9",
@@ -907,7 +1210,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797308446
+      "turn": 1797308535
     },
     "f399aaaa97b1a5a4dc7156ed68db5aa86ee0b0e7eebca3546e5f7e310f227581": {
       "after": 0,
@@ -1007,37 +1310,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "bc6295afe09d774b0f532876213f4c1be0774623d0df57c2661e621b51390d79",
-    "models": [
-      "opus"
-    ],
-    "prompt": "717518dc31ea485b1e171d5a22876e6c79f5bf77de0debd70d888c14c9c6935b",
-    "run": "49462275705",
-    "task": {
-      "base": "5e9acff74c7daad1e345641d2177316a09783d81",
-      "end": 4,
-      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "role": "inventory",
-      "sources": {
-        "161": {
-          "author": "GigaChadMK",
-          "commits": [
-            "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11"
-          ],
-          "fork": "1ae98ba2c03a1242546f3451827d6a44e340c465",
-          "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
-          "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
-          "key": "e6b84e7280242027079966b2e5d2f5eaa7620977838b07923bea30910fcb767f",
-          "lean": [],
-          "number": 161,
-          "sizes": {
-            "Collatz/updates/entropy-windows.md": 14020
-          }
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -1074,10 +1347,6 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
-    },
-    "bc6295afe09d774b0f532876213f4c1be0774623d0df57c2661e621b51390d79": {
-      "after": 1797308746,
-      "n": 1
     }
   },
   "schema": 2,
