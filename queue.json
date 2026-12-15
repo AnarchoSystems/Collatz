@@ -6523,14 +6523,18 @@
       "turn": 1797324287
     },
     "9c0463409864f286ee54e69d4c706000d45fe0a557078be82fe4e0b9e609f5f4": {
+      "after": 1797331014,
       "at": 1797330714,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "485985ad64731c48edc9f912c23940b2a119c31a",
       "head": "79b39eab9d4c11e040f742a2cbbc7070ed39f1f6",
+      "input": "a15376154d9967764ea4ff0ca7a6440747a9f3dac56a890c00d6935052e2f6c4",
       "metadata": "0b203a92db32d0448723ddf743f65e55dcefe46ae69c155d446487a94daeda64",
       "number": 205,
       "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-      "status": "new"
+      "status": "new",
+      "turn": 1797330714
     },
     "9c8a63f262e3f39c6953ef7ac136043ccc4ce8344c31b6069a5bc286e9475bd2": {
       "after": 1797330837,
@@ -10462,6 +10466,10 @@
       "after": 1797330837,
       "n": 1
     },
+    "8dd85f4456d13ca004c7bc8745ea03d737d9cb85438b38f6a44482dddf8b0277": {
+      "after": 1797331014,
+      "n": 1
+    },
     "983ac8f315a16c880377c1950eeb7ee10a855ef255349ed4ac374a0be0b46da5": {
       "after": 1797330882,
       "n": 1
@@ -12648,6 +12656,12 @@
       [
         368770366
       ]
+    ],
+    [
+      1797330714,
+      [
+        368770366
+      ]
     ]
   ],
   "verify": {
@@ -13035,5 +13049,31 @@
       "verify": 1797323758
     }
   },
-  "workers": []
+  "workers": [
+    {
+      "key": "8dd85f4456d13ca004c7bc8745ea03d737d9cb85438b38f6a44482dddf8b0277",
+      "models": [
+        "haiku",
+        "sonnet"
+      ],
+      "prompt": "54fa3d688f95f0d0485fe3e8b2d0482524d587ee4eecf5190df82ad560b9cac9",
+      "run": "49519483583",
+      "slot": 0,
+      "started": 1797330714,
+      "task": {
+        "base": "485985ad64731c48edc9f912c23940b2a119c31a",
+        "end": 30,
+        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
+        "role": "admit",
+        "sources": {
+          "205": {
+            "author": "GigaChadMK",
+            "head": "79b39eab9d4c11e040f742a2cbbc7070ed39f1f6",
+            "input": "a15376154d9967764ea4ff0ca7a6440747a9f3dac56a890c00d6935052e2f6c4",
+            "key": "9c0463409864f286ee54e69d4c706000d45fe0a557078be82fe4e0b9e609f5f4"
+          }
+        }
+      }
+    }
+  ]
 }
