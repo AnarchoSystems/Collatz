@@ -557,6 +557,16 @@
   "early": false,
   "intent": null,
   "items": {
+    "0269bf5fb4c8e77bd3a8f37a80c5c3f84f9dca459b62802029a5be521f714f40": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "64eb9cb8761cb5af74e1fa3f2c6c554f84a40dc2",
+      "metadata": "5c5232cafc70dbc303e9e9b0b206de270dfa8446f41a40d056d9124e9556615a",
+      "number": 190,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
+    },
     "078e3ff3d8b5a319f10f65bf0af18ea129a19e44a61f82bd0cf9517b152acedd": {
       "after": 0,
       "at": 1797310169,
@@ -593,6 +603,16 @@
       "status": "superseded",
       "successor": "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419",
       "turn": 1797311214
+    },
+    "0ff378a2acb71eeef97460d82b682896006801be65b4d4501b1c685930dd4e82": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "6bb8b5815ccad7e6e574c43434f6e35748c2cb51",
+      "metadata": "1467ecee0ce39820d12e80be008ff6857aaa2bc0aded16aed4cbd8ea4b0f5ed9",
+      "number": 184,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
     },
     "10904ee5296a93a882390be070359f72eaa19a011576d6a1825173cebc4d07f0": {
       "after": 0,
@@ -636,6 +656,17 @@
       "metadata": "055a3280b35e4bbd700f05b48ab5e557475ce88bb69dd31b5bead370a8e4ebe8",
       "number": 200,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "superseded",
+      "successor": "c83c00f364c8e17a188e50e2d6782ef97e742e9b0d1374ad871135f0414a4727"
+    },
+    "18d3c57088d41f3dd29668439e213db72fa3e91cc9540dc0a447730125fe6155": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "dba4360ae90e0abf56165811da5930622d5c1f9a",
+      "metadata": "498d56a5655d6255d6a7d04cb73ab18ad741c04d383cc91033361e926545a662",
+      "number": 188,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
       "status": "new"
     },
     "1994806c54fb05f2d02425498c5f590ad0c0bd1de138ba8780d321d2354e2438": {
@@ -662,6 +693,16 @@
       "successor": "e4137817f4591c15122640eef4e9d57e94f4f79bb2df8004097744e3b5afe475",
       "turn": 1797306440
     },
+    "19f2b5e9445b1d4c06d4fe27758da197608fbf4d467682703cc73196814a8455": {
+      "at": 1797327716,
+      "author": "AnarchoSystems",
+      "author_id": 60389666,
+      "head": "7ed181ce4433223383cd8b33f5844bddd051f587",
+      "metadata": "5a2d4590a2c249f8408f14e3f4d02d918853264ddf9ee79f25cd4a1796d449c1",
+      "number": 198,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
+    },
     "1ae5fe5f0edc1ef474d01f91a48aed25587d375f1845a3db93e54169e0a00d61": {
       "at": 1797306352,
       "author": "GigaChadMK",
@@ -673,6 +714,153 @@
       "status": "superseded",
       "successor": "2f7ae49cb02ad5084d6a8187acfccc51eb0dc5fee42b0eecb43975e19f8e4fd5"
     },
+    "1c832c070bafbb58ab334a65db5c1575f0c9f93e37e8b9af1cedbf2d3efd84fb": {
+      "amended": true,
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
+      "head": "b4683ebd0540a592419dd0a149bacb4f61acb016",
+      "metadata": "3d60bb4e66c1ff5b31bc3d4b73ed07932bf2b19b1db770bf3ad12bfb17717324",
+      "number": 158,
+      "package": {
+        "plan": [
+          {
+            "category": "Collatz dynamics / symbolic coding of odd-state heights",
+            "claims": [],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Coding foundations: heights e_i=floor(log2(y_i/m)), phases θ_i with θ_{i+1}=θ_i+β+δ_i−b_i, e_{i+1}=e_i+1+b_i−v_i, so next height ranges over 0..h+b_i. Windows of w=1+ceil(log3 m) states, trimmed to retained steps between zeros. Fixed retained valuation word gives ≤1+3^s starts via 2^V y_end=3^L y_start+B and oddness. Rotation discrepancy for β=log2(3/2) gives exp(o(w)) bins/wrap records and o(w) cost error. Obligations: uniform discrepancy over arbitrary phases, m→∞ reduction."
+          },
+          {
+            "category": "Collatz cycles / linear forms in logarithms",
+            "claims": [],
+            "depends": [],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "For a shortcut segment with T halvings, n odd steps, distinct odd departures, endpoint ≥ start and Δ=T ln2−n ln3>0: 0<Δ≤∑ln(1+1/(3y_i))<nW/(3m), hence T=O(n). An irrationality exponent bound D for log2 3 applied to T/n (with reduction) yields m≤n^(D+o(1)). D=5.116201 from Bondareva–Luchin–Salikhov via paper 210; D=3 relies on unreplayed external Chudnovsky preprint Thm 11.1. Obligation: verify the reduction step and external inputs."
+          },
+          {
+            "category": "Collatz dynamics / counting via geometric height sums",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Identity ∑_{d=0}^{h+b} q^[d>0]A^d=A^(h+b), A=1/(1−q), q∈(0,1/3). Iterating with telescoped phases bounds windows with ≤pw high dates by exp(w[−β ln(1−q)−p ln q]+o(w)); below ln3/D this is o(n). With q=1/10,p=0.0664 (bracket<0.21453, D=5.116201) and q=1/5,p=0.1464 (bracket<0.36616, D=3): liminf H/n ≥ these p, assuming m≤n^(D+o(1)). Obligations: numeric bracket checks, sliding-window averaging."
+          },
+          {
+            "category": "Collatz dynamics / weighted transfer bounds on reciprocal mass",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "For D=3, limsup W ≤ 1/(2 ln2)−0.05715. Uses c_i=(1−2^(−e_i))2^(−θ_i), mean folded weight →1/(2 ln2); pairing by incoming wrap; run-loss ≥(5/16−o(1))s−O(1); group weights F_s=1+A e^(−2u), F_p=1+e^(−2u)(1+A e^(−4u/3)), A=5/4, with row induction for all heights (R_k≤2A^(k−2)). P<0.0922+0.0451=0.1373 via convexity (variance argument) and trapezoids with Taylor bounds; 0.3659<ln3/3. Obligations: row check, convexity, rigorous quadrature."
+          },
+          {
+            "category": "Collatz cycles / conditional defect budget",
+            "claims": [],
+            "depends": [
+              2,
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Combining the defect inequality with the D=3 reciprocal bound: limsup 6(ln2) mΔ/n ≤ 1−0.1143 ln2 < 0.921 for primitive cycles/segments. Conditional on Chudnovsky's unreplayed preprint result giving D=3. Gives no n-independent lower bound on defect; excludes neither cycles nor escape. Open-path/sliding-window interpretation for escaping orbits is remarked but nontrivial only for moving segments with growing floor."
+          },
+          {
+            "category": "Collatz variants / robustness controls",
+            "claims": [],
+            "depends": [
+              1,
+              3,
+              4
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "Scope remarks: height sum needs only the one-sided transition constraint; for translations −1, +5, +7 the large-floor rotation and counting estimates survive (affine correction 1+O(w/m)); mirror reverses defect sign, +5 scales first-order correction by five. Controls admit small cycles, consistent with asymptotics. Open question: can residue restrictions per word reduce the budget beyond spacing? Unverified: the claimed local numerical checks."
+          }
+        ],
+        "results": [
+          {
+            "base": "ce6846a42bf3f63c4da05d36546cbe9721fe69f9",
+            "commit": "23e23ecbf2ff504a96b90bfdf502198cc7943a5a",
+            "decision": {
+              "category": "symbolic coding of odd-state heights",
+              "claims": [],
+              "number": 158,
+              "omitted": "",
+              "outcome": "accepted",
+              "paths": [
+                "Collatz/updates/odd-octave-pressure.md"
+              ],
+              "status": "paper",
+              "summary": "Only the scheduled result (coding foundations) is integrated, as a new note. Odd states y_i ≥ m are coded by octave heights e_i = floor(log₂(y_i/m)) and phases θ_i. They satisfy θ_{i+1} = θ_i+β+δ_i−b_i and e_{i+1} = e_i+1+b_i−v_i with b_i ∈ {0,1}, so the next height lies in 0..h+b_i. Windows have w = 1+ceil(log₃ m) states and are trimmed to the retained steps between level zeros. A fixed retained valuation word allows at most 1+3^s starts, by the affine identity, oddness of the endpoint and 2^(V+1) > 3^L. Rotation discrepancy for β = log₂(3/2) reduces phase data to exp(o(w)) bin and wrap records, with o(w) error for bounded costs. The note records the steps as checked here, the open obligations, and the controls (mirror, +5 and +7 pass). Nothing is excluded."
+            },
+            "screen": "2fbda3f40be68ccbc2e4689712bbc83c853787b26c5c77b9e62539f7173acc0a"
+          },
+          {
+            "base": "188cd82cf1fec236bd1367d96446e8c3e1a46b2e",
+            "commit": "07930746e11407ab9d712ef32bc4575a9a4402a0",
+            "decision": {
+              "category": "cycle minimum via linear forms in logarithms",
+              "claims": [],
+              "number": 158,
+              "omitted": "",
+              "outcome": "accepted",
+              "paths": [
+                "Collatz/updates/odd-octave-pressure.md"
+              ],
+              "status": "paper",
+              "summary": "Only scheduled result 2 is integrated, into the existing octave-coding note. Take a shortcut segment with T halvings, n odd departures y_i ≥ m, endpoint ≥ start and Δ = T ln2 − n ln3 > 0. Then 0 < Δ ≤ Σ ln(1+1/(3y_i)) < nW/(3m) ≤ n/(3m), so T = O(n). Since n cancels, |T/n − log₂3| < 1/(3m ln2). Bounded reduced denominators force bounded m. Otherwise an irrationality exponent D for log₂3 gives m ≤ q^(D+o(1)) ≤ n^(D+o(1)). Both steps were checked here. D = 5.116201 (Bondareva–Luchin–Salikhov via rStation 210) and D = 3 (Chudnovsky's unreplayed preprint) are recorded as external inputs. This is the Crandall–Eliahou mechanism already used in Frequency.tall_min. Only the input exponent and the segment form differ, and no novelty is claimed. The mirror (where Δ < 0) and +5 keep the exponent. Nothing is excluded."
+            },
+            "screen": "577771c5d611250689e152d610d607d22a5c0d934ed360edcb6986c521455e43"
+          },
+          {
+            "base": "37e871b000a46427b216f3f6f0378385343dc5e4",
+            "commit": "1777cfc39d8d4824839b79c1cbe15873d9c0082b",
+            "decision": {
+              "category": "counting odd heights via geometric height sums",
+              "claims": [],
+              "number": 158,
+              "omitted": "",
+              "outcome": "accepted",
+              "paths": [
+                "Collatz/updates/odd-octave-pressure.md"
+              ],
+              "status": "paper",
+              "summary": "Only scheduled result 3 is integrated, into the existing octave-coding note as a new section. Identity (6): Σ_{d=0}^{h+b} q^[d>0] A^d = A^(h+b), with A = 1/(1−q) and 0<q<1/3. Combined with phase telescoping, Σb_i = βL + o(w), the weighted retained height paths for a fixed wrap record total ≤ A^(βL+o(w)). Since 1+3^s ≤ 2q^(−s), windows with ≤ pw high dates (y ≥ 2m) number ≤ exp(w[−β ln(1−q) − p ln q] + o(w)) (7). This is o(n) when the bracket is below ln3/D. Sliding gives liminf H/n ≥ 0.0664 for D = 5.116201 and ≥ 0.1464 for D = 3, assuming m ≤ n^(D+o(1)). I checked the identity, the counting and both numerical brackets here; the margins are small. Bounded or small m is trivial because H ≥ n − m/2. Cycle laps inherit the bound through (5), subject to the external inputs for D. Mirror, +5 and +7 pass. Nothing is excluded."
+            },
+            "screen": "9dbf72b27cb16bc18b6b8fab1d96c5d0e981de690bd5f6404e7435550d221ab1"
+          }
+        ],
+        "units": [
+          "df42795f46ef4203ba5a19130232cc7601f47523e520f61a8e9da6b925702679",
+          "bbbe72fc0fba101c186f90036de2d37560ee11fd1ab03b93c661665041fa3df1"
+        ],
+        "votes": []
+      },
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "resume_input": "ccdd1ebd5fab3387c6ca42747f40393ded96fc72d3773eb094eb65b8b24befbb",
+      "status": "new",
+      "turn": 1797324969
+    },
     "1d12b15083ab9cf7168f6aca817e021baa92d3ec9cbffb1f14c2919987e5599b": {
       "at": 1797326980,
       "author": "AnarchoSystems",
@@ -681,7 +869,8 @@
       "metadata": "a728bb96fb96477c82604dee822b171f31e0356729459683d0d795f9c5632c36",
       "number": 199,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new"
+      "status": "superseded",
+      "successor": "f35d138a0f983a173348367b161fa745cb5be8d4d8f61e404c98b9f7d7ad0371"
     },
     "1d2bbf3a48c51ffe2dfe014cd903f6f7e5153d7cb881add4ce55e9efef8ced72": {
       "at": 1797317476,
@@ -693,6 +882,197 @@
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "status": "superseded",
       "successor": "edab32b5fc1f1177fc0bff8b82b5178e053c587eaa8690394303577a5786d8d3"
+    },
+    "1e2c29958b8ed7c3a672726b62901704dfdf505a7538bfa27391dd5246304c9c": {
+      "amended": true,
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+      "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+      "metadata": "2054f7352b6118a0e9775c6661cc303cff9667f2eb7cb6e7e2be89a21bf9d560",
+      "number": 168,
+      "package": {
+        "plan": [
+          {
+            "category": "Collatz inverse dynamics / Lean path realization",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.TerminalPower.realize",
+                "original": "Collatz.TerminalPower.realize"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/TerminalPower.lean",
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "Defines clock and offset for inverse words in gaps one (false) and two (true). Claims that if y is odd and 2^(clock w)*y = offset w + 3^|w|*q, then q is odd and run q (clock w) = y. Uses private helpers cancel (2-adic cancellation) and edge (single odd step). Depends on run, step and run_add from Collatz.Core, which is not in this diff. Obligation: confirm the file builds and the imported Core definitions match."
+          },
+          {
+            "category": "Collatz trajectories / first power of two",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.TerminalPower.first_power",
+                "original": "Collatz.TerminalPower.first_power"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/TerminalPower.lean",
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "Assumes 1<y, 3y+1=2^E and the cleared inverse identity. Claims q is odd, run q (clock w)=y, and no run q i with i ≤ clock w is a power of two. Uses the private lemma preserve (powers of two map to powers of two under run). Obligation: build check, plus checking that the statement matches the paper's 'first power' notion, i.e. ordinary map including the unhalved odd outputs."
+          },
+          {
+            "category": "Collatz / concrete verified instance",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.TerminalPower.example82",
+                "original": "Collatz.TerminalPower.example82"
+              }
+            ],
+            "depends": [
+              2
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/TerminalPower.lean"
+            ],
+            "summary": "Concrete instance attributed to Wren's paper 105 §3.4 at E=82: run 188681609401825983066471 8 = 1611901092819505566274901, with no power of two along the first 8 steps. Proved by applying first_power to the word [f,f,f,f,t,f,f] with decide. Obligations: decide must terminate on these large numerals, and the attribution to paper 105 is unverified."
+          },
+          {
+            "category": "Collatz inverse words / integrality criterion",
+            "claims": [],
+            "depends": [],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "Sets y=(2^E−1)/3 with E=1+3^b and undoes b gaps one, then a+1 positions with gap two at j0=0 and j_i=a+1−r_i. In the coordinate X=z+1, final integrality is claimed to be equivalent to 2X_b ≡ 1+D mod 3^(a+1), with D=Σ3^(j_i)/2^(j_i+i). Also claims that final integrality suffices and that predecessors stay odd and ≥3. Obligation: verify the unrolled closed form 2^(a+k+2)/3^(a+1)·(X_b−(1+D)/2)."
+          },
+          {
+            "category": "3-adic linearization / discrete logarithm base 4",
+            "claims": [],
+            "depends": [
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "Defines l_h=((−2)^(3^h)−1)/3^(h+1), gives the cubing recursion and stabilization, and claims X_b=−2^(b+1)l_b. Claims B exists uniquely because 4 has order 3^a mod 3^(a+1), and that 4^(3^(a−R)s) ≡ 1+2·3^(a−R+1)ls needs a ≥ 2R. Choosing b as in (3) is claimed to solve (2). Reported checks: 18414 exact tests and 31 inverse-iteration cases. Obligations: verify the exponent bookkeeping and the factor 2 in b."
+          },
+          {
+            "category": "Equidistribution / Fourier discrepancy on Z/3^R",
+            "claims": [],
+            "depends": [
+              5
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "For the M=binom(R,k) distinct values V, claims some unit A mod 3^R makes the points AV/Q have arc discrepancy O(R/√M). The argument uses averaging |S_h|² with ternary multiplicity bounds of 2^t, interval Fourier coefficients, and Cauchy–Schwarz. Also claims that a between Q and 2Q realizes every unit A because 2 is a primitive root mod 3^R. Obligations: the distinctness and multiplicity claims, the factor 3/2 for restricting to units, and the log-sum bound."
+          },
+          {
+            "category": "Collatz / excess at first power of two",
+            "claims": [],
+            "depends": [
+              2,
+              4,
+              5,
+              6
+            ],
+            "id": 7,
+            "paths": [
+              "Collatz/updates/terminal-excess.md",
+              "Collatz/TerminalPower.lean"
+            ],
+            "summary": "Main claim (1): for infinitely many q, E − log₂(3q) ≥ βL₁ + βL₂ + 0.006L₃. Uses k=⌊R/44⌋ and d=⌊0.0493R⌋, with the entropy inequality H₂(1/44)/(2log₂3) > 0.04936 and 0.0493β − 1/44 > 0.0061. Obligations: Stirling margin, translation by B independent of its distribution, b≥a, the inverse-step size bounds, L₁=b+o(1), L₂=a−d+O(1), L₃=R+O(1), and the first-power argument (Lean row 2 covers part of it)."
+          },
+          {
+            "category": "Collatz / J₁ and inverse-law consequences",
+            "claims": [],
+            "depends": [
+              7
+            ],
+            "id": 8,
+            "paths": [
+              "Collatz/updates/terminal-excess.md"
+            ],
+            "summary": "Corollary claims: (a) the same bound holds for J₁(M) of paper 105 along M=q, by monotonicity; (b) a conditional consequence assuming paper 105's F1 density floor, canonical-law comparison and per-parent formulas from papers 102 and 12: yP_h(1,y) ≫ 2^(βL₁+βL₂+0.006L₃). Also covers the controls (mirror and +5 fail integrality) and the remark that these orbits terminate. Obligations: the external hypotheses are unverified, and the unit ≤5q basin argument needs checking."
+          }
+        ],
+        "results": [
+          {
+            "base": "23e23ecbf2ff504a96b90bfdf502198cc7943a5a",
+            "commit": "f51c3c62154e29eebbf43b3f245b849f8174dc5d",
+            "decision": {
+              "category": "inverse words and path realization",
+              "claims": [
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.TerminalPower.realize",
+                  "original": "Collatz.TerminalPower.realize"
+                }
+              ],
+              "number": 168,
+              "omitted": "",
+              "outcome": "accepted",
+              "paths": [
+                "Collatz/TerminalPower.lean",
+                "Collatz/updates/terminal-excess.md"
+              ],
+              "status": "formal-pending",
+              "summary": "Only scheduled result 1 is integrated. TerminalPower.realize: for a word w of inverse gaps one (false) and two (true), read with the terminal step first, clock w is the total number of shortcut steps and offset w the cleared correction, where offset(g::w) = 2^(clock w) + 3·offset w. If y is odd and 2^(clock w)·y = offset w + 3^|w|·q, then q is odd and run q (clock w) = y. Proof: 2-adic cancellation (cancel) peels off the terminal edge, and edge checks one odd step. The Lean module is added with only the definitions and lemmas this theorem needs. A note records the identity, its closed form and the controls. The PR reports no compile, so nothing is verified here. It concerns paths that reach 1, so it has no cycle or escape content. It is close in spirit to the affine return identity (Family.realize). No novelty is asserted."
+            },
+            "obligation": "b4ed5713d36c2cb6a149ecd79a1e37fa69328d0def31bc70a4330031a6c72bf3",
+            "screen": "352b4cf3168da638cbc6c1fe35e58f87d2ca8ab5f8363b628f24c27985406467"
+          },
+          {
+            "base": "5588ac7a272f3cc8c8071314a6ddedad9289f68a",
+            "commit": "c41896c2c460d8be89ffad877334a032bc2f3b42",
+            "decision": {
+              "category": "inverse words and first power of two",
+              "claims": [
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.TerminalPower.first_power",
+                  "original": "Collatz.TerminalPower.first_power"
+                }
+              ],
+              "number": 168,
+              "omitted": "",
+              "outcome": "accepted",
+              "paths": [
+                "Collatz/TerminalPower.lean",
+                "Collatz/updates/terminal-excess.md"
+              ],
+              "status": "formal-pending",
+              "summary": "Only scheduled result 2 is integrated. TerminalPower.first_power: suppose 1 < y, 3y+1 = 2^E and the cleared inverse identity 2^(clock w)·y = offset w + 3^|w|·q holds. Then q is odd, run q (clock w) = y, and no run q i with i ≤ clock w is a power of two. Proof: apply realize (result 1), then use a private lemma preserve, which says powers of two stay powers of two under run. A power at an earlier time would therefore make y a power of two, which is impossible for odd y > 1. The theorem and lemma are appended to the existing module unchanged. The note explains why this matches the ordinary-map notion of a first power: an unhalved output 3x+1 equals twice the shortcut value. It has not been compiled here. The orbits reach 1, so there is no cycle or escape content."
+            },
+            "obligation": "991d4e90533c677ae9babaeade7fd5ce9625c724172af638389cfb48e7d932af",
+            "screen": "f627bf4a8a187d45cd80db2e43c0a51b729ccc8f8532b902bf39520331050ffa"
+          }
+        ],
+        "units": [
+          "3d64bab247c90b50974c2d663b76b850a56855079beb7ba5e38c375aeff5dad5",
+          "9c33d99349cfb62edabc550d678ac84433d4d749feb13c71648e66830e3d5fce"
+        ],
+        "votes": []
+      },
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "resume_input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
+      "status": "new",
+      "turn": 1797326090
     },
     "1f6634f9dcc7b4217777a432962acd009024e1d5616aca1925d591f3578307fe": {
       "after": 0,
@@ -748,7 +1128,8 @@
           "verdict": "SAFE"
         }
       },
-      "status": "held",
+      "status": "superseded",
+      "successor": "5d073ebf0d8531ba45efebe713a5e6b55adc57e2f4be29a3fd19d8ad2bd57bb7",
       "turn": 1797323839
     },
     "1f7da11180da65e81af1d6977f1d08bd0a55ac90e5ec78b322d875efe2722c5b": {
@@ -871,6 +1252,157 @@
       "status": "accepted",
       "turn": 1797316647
     },
+    "2f65161129bff9194aaa405b2455cc4ff4deafbfbf8dfcc343bd03b140c2a1b6": {
+      "amended": true,
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "fork": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
+      "head": "b9070470196d26e6a6c444e224b9827741707f93",
+      "metadata": "89288373555f887f6fbd71a9b93e70d8fc7ed5d76f2a392ff692d25dd8728071",
+      "number": 162,
+      "package": {
+        "plan": [
+          {
+            "category": "Collatz dynamics / combinatorics on parity words (Lean helpers)",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.shift_before",
+                "original": "Collatz.Factors.shift_before"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.low_dates",
+                "original": "Collatz.Factors.low_dates"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/LocalFactors.lean"
+            ],
+            "summary": "Lemma group. shift_before: a ManyBefore count for run x s inside window W carries over to x when s+W ≤ N. low_dates: if every date s with s+W ≤ N and run x s < 2^(2h) returns below 2^h within W steps, then j rounds give j*h increasing dates before some endTime ≤ j(W+h), all with states < 2^(2h). Depends on block, run, run_add and ahead from Collatz.Factors, which are not in this diff."
+          },
+          {
+            "category": "Collatz dynamics / local factor complexity transfer (Lean)",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Factors.local_of_high",
+                "original": "Collatz.Factors.local_of_high"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/LocalFactors.lean"
+            ],
+            "summary": "local_of_high: assume h+h ≤ B, x < 2^B, and an explicit high hypothesis (every y in [2^h,2^B) that stays ≥ 2^h through W gives J*h distinct 2h-words before W). If the states before W+J(W+h) are pairwise distinct, then ManyBefore x (2h) (Jh) (W+J(W+h)). Uses the parity congruence lemma 'distinct' from Collatz.Factors, which is outside this diff. The arithmetic high input stays a hypothesis. The PR claims it uses standard axioms only; this needs checking."
+          },
+          {
+            "category": "Collatz / Diophantine approximation (Subspace Theorem) input",
+            "claims": [],
+            "depends": [],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Goal: for fixed J and B1 ≥ 2 there is W = Ch such that any positive y in [2^h,2^(B1 h)) staying ≥ 2^h through W has at least Jh length-2h factors starting before W. B1=2 is said to follow directly from Weaver paper 173 with η=1/2. General B1 needs a rescaled rerun of paper 173 §§3–8: θ in [1/2,B1], slope exponent gap 1/2, anchor height bounds. Not verified; constants ineffective; relies on the unchecked external paper."
+          },
+          {
+            "category": "Collatz / finite-window superlinear factor complexity",
+            "claims": [],
+            "depends": [
+              2,
+              3
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Main statement: fix A,B > 0. For large n there is K(A,B) such that from any positive x < 2^(Bn), either two of the first Kn states coincide, or more than An distinct length-n factors lie within the first Kn parity bits of the shortcut map. Choose h=floor(n/2), J>3A, B1>3B+2, B0=B1 h, and apply local_of_high with the high input. Open obligations: extending factors to length n, the choice of K, and ineffectivity."
+          },
+          {
+            "category": "Collatz / bounded tile dictionaries",
+            "claims": [],
+            "depends": [
+              4
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Fix r and C ≥ 1. Concatenating at most r tiles with lengths in [n,Cn] from a start x < 2^(Bn) allows only boundedly many tiles before a state repeats. A length-n factor meets at most two tiles, giving at most (r+r²)ceil(Cn) factors, then apply the main statement. Claimed to remove the restrictions in EqualTiles/WeightRelations for equal lengths. Ineffective. The counting bound and handling of the final tile need checking."
+          },
+          {
+            "category": "Collatz / S-unit and Subspace Theorem, Laurent rows",
+            "claims": [],
+            "depends": [],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Boundary collision: with r tiles of comparable lengths and signed rational starts with odd denominator and height ≤ 2^(Bn), two tile-boundary states coincide within a bounded number of tiles. Steps: diagonal extraction to an eventual-equality domain; free group Γ of slopes; S-unit independence of monomials; vanishing of every coefficient of the shifted rows (2) via the Subspace Theorem; reconstructing a boundary state from a bounded past; pigeonhole. Many delicate unverified steps."
+          },
+          {
+            "category": "Collatz / scope remarks: escapes, cycles, variant maps",
+            "claims": [],
+            "depends": [
+              4
+            ],
+            "id": 7,
+            "paths": [
+              "Collatz/updates/local-factors.md"
+            ],
+            "summary": "Remarks: (a) a fixed escaping orbit has superlinear n-factor counts in windows N with N/n → ∞. (b) Hypothetical primitive cycles of period t, cut at their minimum and using paper 210 eq. (2), give superlinear counts inside one lap when c log t ≤ n = o(t). (c) The transfer adapts to the mirror and +5 maps, which have small cycles at 5 and 19; the arithmetic input is invoked only for the ordinary map. High-complexity escapes and cycles are not excluded."
+          }
+        ],
+        "results": [
+          {
+            "base": "2f9d234b8baef6decc5e776250eaa22291097696",
+            "commit": "37e871b000a46427b216f3f6f0378385343dc5e4",
+            "decision": {
+              "category": "parity-word factor counts (Lean helpers)",
+              "claims": [
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.Factors.shift_before",
+                  "original": "Collatz.Factors.shift_before"
+                },
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.Factors.low_dates",
+                  "original": "Collatz.Factors.low_dates"
+                }
+              ],
+              "number": 162,
+              "omitted": "",
+              "outcome": "accepted",
+              "paths": [
+                "Collatz/LocalFactors.lean",
+                "Collatz/updates/local-factors.md"
+              ],
+              "status": "formal-pending",
+              "summary": "Only scheduled result 1 is integrated. Collatz/LocalFactors.lean adds the definition ManyBefore x k m N (m pairwise different length-k blocks with starting dates below N) and two helper lemmas in namespace Collatz.Factors. shift_before: a ManyBefore count for run x s inside a window W carries over to x when s+W ≤ N. low_dates: if every date s with s+W ≤ N and run x s < 2^(2h) returns below 2^h within W steps, then j rounds give j·h strictly increasing dates before some endTime ≤ j(W+h), all with states < 2^(2h). The proofs are kept as submitted. They use run, run_add, block and ahead from Collatz.Factors and have not been compiled here. A short note records the statements and their intended use. They have no cycle or escape content by themselves."
+            },
+            "obligation": "b316fe054577818f2a1bb99a1e607c26255b7af5deafaaf2d8a838df69de9442",
+            "screen": "e40d16d62032ae2910c208a8b9593167f051e97d35649b5869876be385206700"
+          }
+        ],
+        "units": [
+          "6b2a65849369fc40b9b140284026ac948156510bcfb74ffa2246638fa6132804",
+          "b1d5a88e628799b0ab2fee88caabc20c650e14ead77a1a1ac7a536762d02dd9c"
+        ],
+        "votes": []
+      },
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "resume_input": "01f7f6c1ccb6303e249736e95740ed3c465edf1162ae5e32d4912119c394cd67",
+      "status": "new",
+      "turn": 1797324703
+    },
     "2f7ae49cb02ad5084d6a8187acfccc51eb0dc5fee42b0eecb43975e19f8e4fd5": {
       "after": 1797307965,
       "at": 1797306933,
@@ -911,6 +1443,36 @@
       },
       "status": "accepted",
       "turn": 1797307665
+    },
+    "30ad7ab75031508720c5bdcc6e5c48f3ecf333e263ce384d8b51511579487767": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "60c636860c15280b29cb911d3c399af4d7921916",
+      "metadata": "714250921122a2a93de84776c19b3f8ad684f58efa431c8ef83a0fc5dffcf192",
+      "number": 171,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
+    },
+    "35722aac0a9c508c4cbb91f803bcebd9196d7ddf1eaa0c7603963231ced70ace": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "a6c6386b3aea895a695091b4e2d40ff720132b4a",
+      "metadata": "d1c53a963018ff0dd13e95ad9b0f54453604d9429477ebc3cac0c90c23c7f3f7",
+      "number": 177,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
+    },
+    "358350c8f5bfac62e0fa5c9c9243cd628f11a2dba8fa2b6ac5676de3a4e7945b": {
+      "at": 1797327716,
+      "author": "AnarchoSystems",
+      "author_id": 60389666,
+      "head": "825b108c7eaddbb52730946caf0247cf347bb2d3",
+      "metadata": "892ef528c68feed14e826756ebfc17fd2429e0a5ed19cf797dc764bde2d91acd",
+      "number": 197,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
     },
     "38c1c550f66ccec7eca95bdd0699b0eb5e1b57938aca87550a7cd61f45e1ed6f": {
       "after": 0,
@@ -1255,8 +1817,19 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "930a3de3921e08b690ef6acf1db29fdbad1283e5d87449db270250cdba03cfee",
       "turn": 1797325141
+    },
+    "3b5d8cd68eedf11eeeae1ecd44fa00ec69a113643d92e82faa5c600dd06a7502": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "43a6a22741f0e40f8c369097a5dbae2c8a0e220b",
+      "metadata": "2e51dcf52f529576813f2b6f044c2b5906e8e40aa2665cb01dafa196c66c3499",
+      "number": 189,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
     },
     "3e28a2edd8ac47230c1225bc69d2b0c22f47fb9849f57963ec57f5321cb8933d": {
       "after": 1797307965,
@@ -1348,6 +1921,17 @@
       "metadata": "5ba0117d027528290b3e61e2b0c46a9b1ae710e3657a43751b80582be3919e43",
       "number": 195,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "superseded",
+      "successor": "a15cb4bef35e89bfcdf92fb9c58aef6bf1cc48f4c926b6d5422de0e20d16c214"
+    },
+    "45bac61b3bc4ec9465400e676468f0b01141a7c3bf0d24d75ca048d4cfa2672c": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "fd5b82cad73335023de423fbf3c90c7b0ddc5a17",
+      "metadata": "4d18e88bc994d77906338cb607ecd67599cd5057c658e73ccdf117a896c8865c",
+      "number": 187,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
       "status": "new"
     },
     "49145a804d3879a6e6ff3de9fb076f80aedb4f8dce317f4f40a6a372bba643c3": {
@@ -1383,7 +1967,8 @@
         ]
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new",
+      "status": "superseded",
+      "successor": "0269bf5fb4c8e77bd3a8f37a80c5c3f84f9dca459b62802029a5be521f714f40",
       "turn": 1797326230
     },
     "49202d895a31162f89b39578a7dc6c785120e249faad1b5314815159d8917f4a": {
@@ -1417,7 +2002,8 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "81188994b34407dc4062e84a2ea6384046d8db6ec5c3e32c8070e19acf788f7d",
       "turn": 1797324424
     },
     "4c986660bb14ed2e0a2f574e147698c8fe63d99d799bbb75727dec8df6b64f95": {
@@ -1428,7 +2014,8 @@
       "metadata": "892ef528c68feed14e826756ebfc17fd2429e0a5ed19cf797dc764bde2d91acd",
       "number": 197,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new"
+      "status": "superseded",
+      "successor": "358350c8f5bfac62e0fa5c9c9243cd628f11a2dba8fa2b6ac5676de3a4e7945b"
     },
     "4e11effb64cbf1b8b621277ac95911cac856e0dc5c8c71275bca8c99c087f563": {
       "at": 1797306352,
@@ -1482,6 +2069,26 @@
       },
       "status": "accepted",
       "turn": 1797314665
+    },
+    "51418ff9ac6895f3a30b5e9a0b68718105c54e6e9efda75c25cfcdb8006cc960": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "fb94b925682ae93dd0e8dca50715587040e798e1",
+      "metadata": "117297965bb1331217e5fd9b43810645a2c8137fa7b21590003258cfaa69468d",
+      "number": 173,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
+    },
+    "579242140b85b3e01ee805e44a88d54e9835978d36e15c5f26a3f5a27c5a05d9": {
+      "at": 1797327716,
+      "author": "AnarchoSystems",
+      "author_id": 60389666,
+      "head": "51afd63b4efb14250c9ce667ae4d4a79471e2a79",
+      "metadata": "f99397536624357cce24f294c107468f5118c989f3c8abcf87c103ec45169eef",
+      "number": 196,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
     },
     "57adf954950f8ddcebf9b2eb9ad1e9f8cf053b95998c24cfc8e952663adfd758": {
       "after": 1797311894,
@@ -1699,7 +2306,9 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "1c832c070bafbb58ab334a65db5c1575f0c9f93e37e8b9af1cedbf2d3efd84fb",
+      "transferred": "1c832c070bafbb58ab334a65db5c1575f0c9f93e37e8b9af1cedbf2d3efd84fb",
       "turn": 1797324969
     },
     "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1": {
@@ -2134,6 +2743,16 @@
       "status": "accepted",
       "turn": 1797307665
     },
+    "5d073ebf0d8531ba45efebe713a5e6b55adc57e2f4be29a3fd19d8ad2bd57bb7": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "db0c9a3a66ebaf8b385df0c45a728a00733956ab",
+      "metadata": "afda4f1691b80f3d796da9b2f1599f2d25f18f5c57d193b05274b4608f014f82",
+      "number": 175,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
+    },
     "6270f788cdb23986263535c2b2e72426ef503cbdf4817287a0f46e3d18e334b9": {
       "after": 1797324587,
       "at": 1797318931,
@@ -2218,7 +2837,8 @@
           "verdict": "SAFE"
         }
       },
-      "status": "held",
+      "status": "superseded",
+      "successor": "51418ff9ac6895f3a30b5e9a0b68718105c54e6e9efda75c25cfcdb8006cc960",
       "turn": 1797316394
     },
     "6627809f4688362abc95a562cdc788e028e0a675b050943f5942d6c2e959a439": {
@@ -2229,7 +2849,8 @@
       "metadata": "5a2d4590a2c249f8408f14e3f4d02d918853264ddf9ee79f25cd4a1796d449c1",
       "number": 198,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new"
+      "status": "superseded",
+      "successor": "19f2b5e9445b1d4c06d4fe27758da197608fbf4d467682703cc73196814a8455"
     },
     "6b00ece4d1254bdfec1981563565f710195f7c28cf0839dc1af42efaf319730e": {
       "after": 0,
@@ -2363,8 +2984,19 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "3b5d8cd68eedf11eeeae1ecd44fa00ec69a113643d92e82faa5c600dd06a7502",
       "turn": 1797325605
+    },
+    "81188994b34407dc4062e84a2ea6384046d8db6ec5c3e32c8070e19acf788f7d": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "72494f4749ab45198e930e027a63c7d51f07bba9",
+      "metadata": "234e636e03c9277cb1c48604baecd9b5afc0bc92653f9fce28a5ed0cf0834bb8",
+      "number": 186,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
     },
     "831298206ce08dd2b162623828c65d94046bb9da21a00be4fbfb0b2f57e3e92f": {
       "after": 1797298049,
@@ -2463,8 +3095,179 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "45bac61b3bc4ec9465400e676468f0b01141a7c3bf0d24d75ca048d4cfa2672c",
       "turn": 1797324747
+    },
+    "87530513dec75973c137c7049a5e0c179ed1ca846d82da53b1bac74c828c83df": {
+      "amended": true,
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+      "head": "f74d9db00124b490c27f62084400a299c2083ec5",
+      "metadata": "1e7a7da06a9823c67715ae15929b4e2ab36aed738b9c8611fff0d4710383afdd",
+      "number": 166,
+      "package": {
+        "plan": [
+          {
+            "category": "Collatz dynamics / combinatorial counting of small states",
+            "claims": [],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/updates/logarithmic-digits.md"
+            ],
+            "summary": "On any segment of distinct positive shortcut inputs for 2^v y'=3y+b (b fixed odd), count F(Y) of inputs ≤Y is O_b(Y^θ), θ=H₂(1/log₂3), uniformly in length; transfers to odd clock via distinctness of shortcut strings; dyadic summation gives Σ_{y>Y}1/y=O_b(Y^(θ−1)). Obligations: affine iteration bound, binomial tail count, uniqueness of start per residue class mod 2^k, terminal-date handling."
+          },
+          {
+            "category": "Collatz dynamics / Diophantine approximation, Benford law",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/logarithmic-digits.md"
+            ],
+            "summary": "For D ≥ irrationality exponent of λ=log₂3, c=1/(D−1+θ), any 0<s<c: first floor(s log₂N) binary digits of N distinct successive odd states are o(1)-close in TV to Benford; ternary analogue with floor(s log₃N) digits on shortcut inputs. Proof compares phases with Q-point convergent grid, Q≤N^(a(D−1)+o(1)), using small-state tail. Obligations: phase error O_b(1/y), block dropping cost, boundary-crossing count; numeric D values depend on cited external exponents."
+          },
+          {
+            "category": "Collatz dynamics / digit weights (runs, NAF, balanced ternary)",
+            "claims": [],
+            "depends": [
+              2
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/logarithmic-digits.md"
+            ],
+            "summary": "From the Benford window: for all but o(N) odd states r_i/log₂N ≥ c/2, binary NAF weight/log₂N ≥ c/3, balanced ternary weight/log₃N ≥ 2c/3 (ternary needs O(N) shortcuts first to last). Obligations: prefix mass O(r^−l), signed truncation gives prefix or prefix+1, NAF count 2^j·C(m−j+1,j) tail below (1/3−ε)m, ternary binomial tail, clock transfer via telescoping heights or cycle closure."
+          },
+          {
+            "category": "Collatz dynamics / binary run deficit",
+            "claims": [],
+            "depends": [
+              2,
+              3
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/logarithmic-digits.md"
+            ],
+            "summary": "For b=±1 with B_0=O(N) or on a primitive lap: 2A/3 − R ≥ (c/6−o(1)) N log₂N. Uses low-part inequality 2L_i+L_(i+1) ≤ 2d_i+O(1) via surrogate odd integer and paper 284 Thm 1 (imported, unverified here), plus leading-window runs (1/2+o(1))l. Obligations: surrogate run-count difference ≤1, d_(i+1) ≤ max(0,d_i+2−v_i), endpoint and joining costs."
+          },
+          {
+            "category": "Ergodic theory on the circle / measure rigidity for ×2,×3",
+            "claims": [],
+            "depends": [],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/digit-rigidity.md"
+            ],
+            "summary": "For distinct successive odd states with O(N) shortcuts, the normalized array of atoms at w_d(y_i)=(y_i mod 2^d)/2^d (common width ceil(D log N)+1, or actual widths under A ≤ D N log N) has weak limits invariant under doubling and tripling; by Rudolph's theorem (as decomposed in paper 170) each limit is a·Leb+(1−a)ζ with ζ jointly invariant of zero doubling entropy. Obligations: boundary/row-matching costs O_b(N), end-row length control under the mean bound."
+          },
+          {
+            "category": "Ergodic theory / entropy transfer to sub-arrays",
+            "claims": [],
+            "depends": [
+              5
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/digit-rigidity.md"
+            ],
+            "summary": "For any ≥δN rows fitting the common width (or whole actual-width array), any weak limit ν is doubling invariant, dominated by ambient limit/δ, and has h₂(ν) ≥ 1/D via block entropy argument (H(l)=O(log log N), q-block subadditivity, merged dyadic cell with null boundary). Hence Lebesgue mass of ν ≥ 1/D, using singular part dominated by Cζ having zero entropy. Obligations: domination-entropy concavity, invariance of decomposition parts."
+          },
+          {
+            "category": "Collatz dynamics / fixed binary pattern frequencies",
+            "claims": [],
+            "depends": [
+              6
+            ],
+            "id": 7,
+            "paths": [
+              "Collatz/updates/digit-rigidity.md"
+            ],
+            "summary": "Fix D≥1 and binary word w of length k. For every ε>0 all but o(N) indices with y_i ≤ N^D have ≥(2^−k−ε)log N (overlapping) copies of w; in particular ≥(1/2−ε)log N runs; finitely many patterns simultaneously. Proof by contradiction from Lebesgue mass on violating rows. Obligations: padding handling, all-zero word via truncated intervals (2^−j,2^−k), open-set inequality."
+          },
+          {
+            "category": "Collatz dynamics / run ratio bounds under mean-length bound",
+            "claims": [],
+            "depends": [
+              5,
+              6
+            ],
+            "id": 8,
+            "paths": [
+              "Collatz/updates/digit-rigidity.md"
+            ],
+            "summary": "If A ≤ D N log N then 1/(2D)−o(1) ≤ R/A ≤ 2/3−1/(6D)+o(1). Observable f=1_[1/4,3/4) integrates to R/A; Lebesgue mean 1/2; ζ-mean ≤2/3 via f(x)=f(3x)=1 ⇒ 5/12≤x<7/12 ⇒ f(2x)=0 and tripling invariance. Mixed with ≥1/D Lebesgue mass. Obligations: null boundary of f, convention check (finite, not a proof), mirror/+5/sign of b remarks informal."
+          }
+        ],
+        "results": [
+          {
+            "base": "f51c3c62154e29eebbf43b3f245b849f8174dc5d",
+            "commit": "43b4e1557eb8153c8900e7bf17af1ea031fa6f03",
+            "decision": {
+              "category": "small-state counts on distinct segments",
+              "claims": [],
+              "number": 166,
+              "omitted": "",
+              "outcome": "accepted",
+              "paths": [
+                "Collatz/updates/logarithmic-digits.md"
+              ],
+              "status": "paper",
+              "summary": "Only scheduled result 1 is integrated, as a new note. Fix an odd b and take any segment of distinct positive shortcut inputs for 3y+b. The number F(Y) of inputs ≤ Y is O_b(Y^θ) with θ = H₂(1/log₂3) = 0.94995…, uniformly in segment length. Proof: advance each small input by k = ceil(log₂Y) steps. Landings ≤ Y/2 are counted by F(Y/2). Every other start needs at least k/λ − O_b(1) odd steps, so the binomial tail bounds the words, and each word fixes one class mod 2^k. The bound transfers to distinct odd samples, because their shortcut strings are distinct. Dyadic summation gives Σ_{y>Y} 1/y = O_b(Y^(θ−1)). I checked the steps here. The bound holds for the mirror, +5 and any odd b, and excludes no cycle or escape. It is weaker than the interval-compression estimate of rStation paper 28, so no novelty is claimed."
+            },
+            "screen": "c119b516023d89af8f2ad5e35ef99f615400f07e903a5431a319aa41876b78fe"
+          },
+          {
+            "base": "c41896c2c460d8be89ffad877334a032bc2f3b42",
+            "commit": "fd1379461d63f3e784ee11d8b03df4958f83a64c",
+            "decision": {
+              "category": "Benford windows on distinct segments",
+              "claims": [],
+              "number": 166,
+              "omitted": "",
+              "outcome": "accepted",
+              "paths": [
+                "Collatz/updates/logarithmic-digits.md"
+              ],
+              "status": "paper",
+              "summary": "Only scheduled result 2 is integrated, as a new section of the existing logarithmic-digits note. It builds on result 1, the small-state count. Let D bound the irrationality exponent of log₂3, θ = H₂(1/log₂3) and c = 1/(D−1+θ). For any 0 < s < c, the first floor(s log₂N) binary digits of N distinct successive positive odd states are o(1)-close in total variation to Benford, uniformly in the start. The ternary analogue holds with floor(s log₃N) digits on shortcut inputs. Proof: compare the phase of log y with the Q-point convergent grid, where Q ≤ N^(a(D−1)+o(1)) = o(N). Drop the Q-blocks that meet inputs ≤ N^s, which costs Q·Y^θ/N. Count boundary crossings using the harmonic tail. The steps were checked here. D = 5.116201 gives c > 0.19738 (published linear-form input). D = 3 gives c > 0.33898 (Chudnovsky preprint, not replayed). The mirror, +5 and any odd b pass. Cycles and escape are not excluded. The finite checks were not reproduced."
+            },
+            "screen": "3aa5bb6f6efd4c4163c3f03f5942ede75195fb615e5d15fb585aa0bcb124630e"
+          },
+          {
+            "base": "d707d9c5c0b718e4d43df842d1183fdf5fa42b9c",
+            "commit": "ed8f8989f3ed93653f53216947e10794dc4aa54c",
+            "decision": {
+              "category": "digit weights on distinct segments (runs, NAF, ternary)",
+              "claims": [],
+              "number": 166,
+              "omitted": "",
+              "outcome": "accepted",
+              "paths": [
+                "Collatz/updates/logarithmic-digits.md"
+              ],
+              "status": "paper",
+              "summary": "Only scheduled result 3 is integrated, as a new section of logarithmic-digits.md. It builds on result 2, the Benford window. Excluding o(N) of N distinct successive odd states, the binary run count is ≥ (c/2 − ε) log₂N, the NAF weight is ≥ (c/3 − ε) log₂N and the balanced-ternary weight is ≥ (2c/3 − ε) log₃N, where c = 1/(D−1+θ). Proof steps: each Benford prefix has mass O(r^−l). A signed high part equals the ordinary prefix P or P+1, because the signed tail is smaller than the cut power, and it is the signed expansion of that integer. Run, NAF and balanced-ternary counts below their means are exponentially rare. The ternary clock is transferred to odd inputs through O(N) shortcuts, by telescoping when B_0 = O(N) or by closure on laps. The steps were checked here. The weight floors hold for the mirror, +5 and every odd b. No cycle or escape is excluded."
+            },
+            "screen": "4b08038a621790aba2eca9b2217d769d394ace9299af34708f8087f7222d33ce"
+          }
+        ],
+        "units": [
+          "5b7583f11b9163abbb44814f18ade2c4b80b03d15a881b5465511ef691da87ec",
+          "1c11711884eda8b754bee3b5b5275a35500d1b5f32c3912b3c981e4144361f25"
+        ],
+        "votes": []
+      },
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "resume_input": "46ce3bac0f81a9e7e10e2f48a236592740be1508f70adf80025aa32d32fd568e",
+      "status": "new",
+      "turn": 1797326693
     },
     "88875b524f4b0935bab149b9532a37a9c9f5b8644124ab114242e2c838e9eda3": {
       "at": 1797326888,
@@ -2474,7 +3277,8 @@
       "metadata": "f99397536624357cce24f294c107468f5118c989f3c8abcf87c103ec45169eef",
       "number": 196,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new"
+      "status": "superseded",
+      "successor": "579242140b85b3e01ee805e44a88d54e9835978d36e15c5f26a3f5a27c5a05d9"
     },
     "8b351f9c1735cec48ac87b35229ed5c758c2533ab8aa310aeff16148baf90734": {
       "after": 0,
@@ -2506,8 +3310,19 @@
           "verdict": "SAFE"
         }
       },
-      "status": "held",
+      "status": "superseded",
+      "successor": "f496867c007561b24d6e87473d528c5a5ba78230e48e2f0ce3eca02f7ebe734f",
       "turn": 1797326980
+    },
+    "8c0e41683de89caf0a5000a038d98bb2a007a5833b923338cc77264e13e8ecba": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "96dddc47c7f09b16c1bf1d8ba7f6e2c07838d53c",
+      "metadata": "827c6874c67f1d358e2cce16d2f34d5afca69de854c94772d36b1645d727bbc1",
+      "number": 193,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
     },
     "8ca7f5d534ee7fa660505f0a917c76d6c923dcdc1bff9a3eb7eda7ae94840bd5": {
       "at": 1797325003,
@@ -2517,7 +3332,8 @@
       "metadata": "827c6874c67f1d358e2cce16d2f34d5afca69de854c94772d36b1645d727bbc1",
       "number": 193,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new"
+      "status": "superseded",
+      "successor": "8c0e41683de89caf0a5000a038d98bb2a007a5833b923338cc77264e13e8ecba"
     },
     "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab": {
       "after": 0,
@@ -2672,8 +3488,148 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "edf14677383181373ce77f80c304c600a91c4086e85593b86dbdb08563268642",
+      "transferred": "edf14677383181373ce77f80c304c600a91c4086e85593b86dbdb08563268642",
       "turn": 1797325349
+    },
+    "915c4f063cf6acdc2dbdf28245ff9b571474718fd946547a209b47118edc8172": {
+      "amended": true,
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+      "head": "54fd02929a876774131136bb456163db34cef342",
+      "metadata": "2134350a6bc7d4ee8e7ce60408fd5f6d97a04f63310d195342204bf870ba05d1",
+      "number": 167,
+      "package": {
+        "plan": [
+          {
+            "category": "Collatz dynamics / finite coding of orbits",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.LateTargets.encode",
+                "original": "Collatz.LateTargets.encode"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.LateTargets.unique",
+                "original": "Collatz.LateTargets.unique"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/LateTargets.lean"
+            ],
+            "summary": "Late-target coding: for Image Y J (J-step images of starts ≤Y) and Late Y J a (a≤Y reached at time ≥J from some x≤Y), encode gives a code (p,r) with p an image point, r≤J, recording last image point and time to next image return; unique shows a common code forces equal targets. Uses run/run_add from Collatz.Core (not in PR). Obligation: check Lean compiles and definitions match the paper's use (r=0 convention)."
+          },
+          {
+            "category": "Collatz dynamics / counting late targets",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/typical-last-jumps.md",
+              "Collatz/LateTargets.lean"
+            ],
+            "summary": "With L=floor(log2 N), Y=ceil(4N^(1.012·1.001)), the number of targets in [N,2N] reachable after ≥L shortcut steps from [1,Y] is O(N^0.985); includes all periodic targets. Needs: cardinality consequence of the code ((L+1)|I|), parity-word residue lifting, entropy bound H2(0.6)<0.971, affine endpoint bound giving |I|≪N^0.9841. Cardinality step and entropy bound are paper-only."
+          },
+          {
+            "category": "Collatz dynamics / random-walk early visit counts",
+            "claims": [],
+            "depends": [],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/typical-last-jumps.md"
+            ],
+            "summary": "For any start law on odd z≤Z (N≤Z≤Y) with atoms ≤C/Z, over shortcut dates <L: expected visits to [N,2N] is O_C(1), and expected odd-to-odd arrivals with incoming exponent ≥k is O_C(2^-k). Proof via fair-bit domination, dyadic shells, negative-drift walk S_i, bottom bin one-sided bound. Also claimed for mirror and +5 controls (affine error |b|(3/2)^L), with finite checks (non-proof). Obligations: domination constants, renewal summability."
+          },
+          {
+            "category": "Collatz dynamics / typical maximal last valuation",
+            "claims": [],
+            "depends": [
+              2,
+              3
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/typical-last-jumps.md"
+            ],
+            "summary": "For a uniform odd unit a in [N,2N] and N≤M≤N^1.01: J_a(M) ≥ log(M/N)−O(1) (direct parent construction), and Pr(J_a(M)>log(M/N)+u) ≪ 2^-u + N^-0.015; simultaneous version over M costs O(log log N) via dyadic grid. Depends on the late count and early edge estimate with uniform starts through M. Obligation: monotonicity/grid argument and witness-at-early-time step."
+          },
+          {
+            "category": "Collatz dynamics / inverse parent laws, upper tail",
+            "claims": [],
+            "depends": [
+              2,
+              3
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/physical-parents.md",
+              "Collatz/updates/typical-last-jumps.md"
+            ],
+            "summary": "For uniform nonperiodic unit a in [N,2N] and parent under Q_a or P_h: Pr(e≥k) ≪ 2^-k exp(C√k) for k≤0.01 log2 N, and O(2^-k) for k≤c(ln ln N)^2. Uses reduction (2) via first-landing law μ_H, external inputs from papers 102/105 (F1,F2,F4, TV bound, bound (3)), late exceptional set and early counts. Obligations: external analytic inputs unverified; density existence; absorption of logs into exp(O(√k))."
+          },
+          {
+            "category": "Collatz dynamics / inverse parent laws, lower tail and moments",
+            "claims": [],
+            "depends": [
+              5
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/physical-parents.md"
+            ],
+            "summary": "Matching lower bound Pr(e≥k) ≫ 2^-k via a unit parent with k≤e≤k+5 (4x+1 trick), d_x ≫ 2^-k/N, and Cauchy–Schwarz with Σd_a≪1; corollaries E[2^(s min(e,E_N))]=O_s(1) for 0<s<1 and E[2^min(e,E_N)] ≫ log N by tail summation. No fixed-root claim. Obligations: reciprocal floor input, Σ_{a∈G} d_a ≪1 from row 5 reduction."
+          }
+        ],
+        "results": [
+          {
+            "base": "43b4e1557eb8153c8900e7bf17af1ea031fa6f03",
+            "commit": "188cd82cf1fec236bd1367d96446e8c3e1a46b2e",
+            "decision": {
+              "category": "finite coding of late visits to a bounded interval",
+              "claims": [
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.LateTargets.encode",
+                  "original": "Collatz.LateTargets.encode"
+                },
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.LateTargets.unique",
+                  "original": "Collatz.LateTargets.unique"
+                }
+              ],
+              "number": 167,
+              "omitted": "",
+              "outcome": "accepted",
+              "paths": [
+                "Collatz/LateTargets.lean",
+                "Collatz/updates/late-targets.md"
+              ],
+              "status": "formal-pending",
+              "summary": "Only scheduled result 1 is integrated. Image Y J a means a = run x J for some x ≤ Y. Late Y J a means a ≤ Y and a = run x t for some x ≤ Y and t ≥ J. encode: every late target has a code (p,r). Here p is the last J-step image point on the path to a, d is the time from p to a, and r ≤ J is the time from a to the next image point, with no image point strictly between p and that return. unique: one code determines the target. The Lean module is added unchanged in Collatz.LateTargets and depends only on run and run_add from Core. It has not been compiled here. A new note records the argument. It points out that the lemma holds for any deterministic map, so mirror and +5 pass, and it says nothing about cycles or escape. It is related to the last-return count in odd-climb-bypass. No novelty is asserted."
+            },
+            "obligation": "57e545dae498be6f85039d90c9b1bf4a705edaa2ba5a946f7d58a2937c161e16",
+            "screen": "19830f396a38258082dd6b0384cef4abf57016d640e0785193b719f6e8ed7e57"
+          }
+        ],
+        "units": [
+          "520e22072f097ac1548ecbfa7bf476522c1580c171c0cd69afc11e963f3dd534",
+          "be49807d87fbaf90fc3738841e0af6eef3eb988a91c1a9eed6db540023fdaab0"
+        ],
+        "votes": []
+      },
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "resume_input": "4134f6ea27571405235d2792e338c42e6b92342e13852a379493369a090a76f9",
+      "status": "new",
+      "turn": 1797326888
     },
     "92f1e53f66a12cfa583402282c883a3f2a758c4e2f8acfad48d9b08e79f41fbd": {
       "after": 0,
@@ -2963,6 +3919,16 @@
       "successor": "b4a205be318ce159c855d4b35b9b42d9b7c5d1c83a4b01205b6265121e6632b0",
       "turn": 1797311008
     },
+    "930a3de3921e08b690ef6acf1db29fdbad1283e5d87449db270250cdba03cfee": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "bdc6b36c237a6ad00f8afbd193efaf2b7549e1ba",
+      "metadata": "6d9f911efd375335bdad65c6f609f86c200978ecaf443539fbd098400562cef7",
+      "number": 179,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
+    },
     "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b": {
       "after": 1797326390,
       "at": 1797311840,
@@ -3196,7 +4162,9 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "1e2c29958b8ed7c3a672726b62901704dfdf505a7538bfa27391dd5246304c9c",
+      "transferred": "1e2c29958b8ed7c3a672726b62901704dfdf505a7538bfa27391dd5246304c9c",
       "turn": 1797326090
     },
     "971fc6f89a79c9ca60e643712248ae9407aa0389c6f89157825845e5e1d98757": {
@@ -3229,7 +4197,8 @@
           "verdict": "SAFE"
         }
       },
-      "status": "held",
+      "status": "superseded",
+      "successor": "30ad7ab75031508720c5bdcc6e5c48f3ecf333e263ce384d8b51511579487767",
       "turn": 1797311840
     },
     "97e7c693eb5b81d8afa2cfcc4f6571bbb45f3e9b2a08289c04716843e9887cd6": {
@@ -3298,6 +4267,26 @@
       },
       "status": "superseded",
       "successor": "1994806c54fb05f2d02425498c5f590ad0c0bd1de138ba8780d321d2354e2438"
+    },
+    "a0eb984a1860ce189a31988f49dd2f5d8547b95f282368e2016a8b129287bd69": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "d5df4c3d917cb6c5c54e9349adcba1869b35c1f0",
+      "metadata": "399fb6d436707aaabbd41983060184b85738dcf45f08a6fabe15f88028721a8a",
+      "number": 194,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
+    },
+    "a15cb4bef35e89bfcdf92fb9c58aef6bf1cc48f4c926b6d5422de0e20d16c214": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "7d82d1e5806b3502809dca291ccef2642eb06e60",
+      "metadata": "5ba0117d027528290b3e61e2b0c46a9b1ae710e3657a43751b80582be3919e43",
+      "number": 195,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
     },
     "a2d14206a3919bcd76b84423898402ed602dfa133ee57b213abfb6766a5b35cb": {
       "after": 1797326754,
@@ -3552,8 +4541,20 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "87530513dec75973c137c7049a5e0c179ed1ca846d82da53b1bac74c828c83df",
+      "transferred": "87530513dec75973c137c7049a5e0c179ed1ca846d82da53b1bac74c828c83df",
       "turn": 1797326693
+    },
+    "a6e94bce96fac2115847eda6a7f15d802af99b9380197a9ad6f7bcec32aa7249": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "f4199ebeee954a944510a2ae268a9e9c58fe4c2d",
+      "metadata": "518b58d0af2b3215065016781bcf20aace5ac7ab7406af1c8568cc2f57662a2e",
+      "number": 176,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
     },
     "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419": {
       "after": 1797327488,
@@ -3736,7 +4737,9 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "915c4f063cf6acdc2dbdf28245ff9b571474718fd946547a209b47118edc8172",
+      "transferred": "915c4f063cf6acdc2dbdf28245ff9b571474718fd946547a209b47118edc8172",
       "turn": 1797326888
     },
     "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03": {
@@ -3893,7 +4896,8 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "da336f11f95c655874f1a32dc0da155075682123ca7cb76b8bf7da7373b9920f",
       "turn": 1797324040
     },
     "b216410778e81e690c225ec9eaa01e136189d43013680025ab5c9bb9120112f5": {
@@ -4133,7 +5137,9 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "2f65161129bff9194aaa405b2455cc4ff4deafbfbf8dfcc343bd03b140c2a1b6",
+      "transferred": "2f65161129bff9194aaa405b2455cc4ff4deafbfbf8dfcc343bd03b140c2a1b6",
       "turn": 1797324703
     },
     "bb5d60a6872b77f3c377dc187008b747cdd5c4fba2cd1df194d7db20cac88e48": {
@@ -4180,7 +5186,8 @@
         ]
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new",
+      "status": "superseded",
+      "successor": "0ff378a2acb71eeef97460d82b682896006801be65b4d4501b1c685930dd4e82",
       "turn": 1797325050
     },
     "c130e5507431c144a30ba76671e0e0080f3095579d550022c4b70f1775fed365": {
@@ -4282,6 +5289,16 @@
         }
       },
       "status": "accepted"
+    },
+    "c83c00f364c8e17a188e50e2d6782ef97e742e9b0d1374ad871135f0414a4727": {
+      "at": 1797327716,
+      "author": "AnarchoSystems",
+      "author_id": 60389666,
+      "head": "58aa9357f21b0d6430c8de0238f07041d3276067",
+      "metadata": "055a3280b35e4bbd700f05b48ab5e557475ce88bb69dd31b5bead370a8e4ebe8",
+      "number": 200,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
     },
     "ce819fb144fefe8972fe940e5a7b70cf1cbd4d0bf5714f3a9f50a01949743c0f": {
       "after": 0,
@@ -4483,7 +5500,8 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "a6e94bce96fac2115847eda6a7f15d802af99b9380197a9ad6f7bcec32aa7249",
       "turn": 1797324117
     },
     "cff91d31f375ac522d61014f85defb481ad21259d8781e9d507a7e1c5d7f0e6e": {
@@ -4517,7 +5535,8 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
+      "status": "superseded",
+      "successor": "18d3c57088d41f3dd29668439e213db72fa3e91cc9540dc0a447730125fe6155",
       "turn": 1797325158
     },
     "d63d2d7e822433378bd3c21d82ce538814e1bfbbdfd8011ca564eef3ad29bab2": {
@@ -4565,6 +5584,16 @@
       "status": "superseded",
       "successor": "cff91d31f375ac522d61014f85defb481ad21259d8781e9d507a7e1c5d7f0e6e"
     },
+    "da336f11f95c655874f1a32dc0da155075682123ca7cb76b8bf7da7373b9920f": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
+      "metadata": "952c315e53cba8e9b938f3833617a06bfe00f2cb55eb849c3ea36f824ff467be",
+      "number": 161,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
+    },
     "dd84efc30feca32712cc03453f349f19cac2e6bd1432a807926db20324d62294": {
       "after": 1797322855,
       "at": 1797318341,
@@ -4606,6 +5635,16 @@
       },
       "status": "accepted",
       "turn": 1797322555
+    },
+    "dddef653b5dcf2ad207fcdd38ccbb9c9857708da94dbbdfb363782bd19fc5978": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "f1ca3ecd55707083fac4c9c4ecfc9a90786f5bd5",
+      "metadata": "b36695fa008506b81b06db9062fa5e592d05b67adfb9137f052ab7df3c305bc3",
+      "number": 192,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
     },
     "e4137817f4591c15122640eef4e9d57e94f4f79bb2df8004097744e3b5afe475": {
       "after": 1797308353,
@@ -5075,6 +6114,116 @@
       "status": "accepted",
       "turn": 1797322555
     },
+    "edf14677383181373ce77f80c304c600a91c4086e85593b86dbdb08563268642": {
+      "amended": true,
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
+      "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
+      "metadata": "c62ad4393cd4eb534dbf423aed3cc0dfab182ae58d10779a667948dff8df28d1",
+      "number": 156,
+      "package": {
+        "plan": [
+          {
+            "category": "Combinatorics / order theory: pigeonhole for cofinal sets",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Shared.cofinal_three",
+                "original": "Collatz.Shared.cofinal_three"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/Shared/CofinalCover.lean"
+            ],
+            "summary": "Objective: if predicates A,B,C on Nat cover every n, at least one holds cofinally (for every m some n ≥ m satisfies it). No assumptions beyond the cover; no monotonicity. Proof: classical case split, then witness m+i+j past both failure cutoffs. Unresolved: the Lean source has not been compiled; need to check the omega goals and the Classical.not_forall destructuring (form of hi/hj after push)."
+          },
+          {
+            "category": "Collatz dynamics: prime-return deadlines for escaping orbits",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.TurnHits.escape_fixed_prime_deadlines",
+                "original": "Collatz.TurnHits.escape_fixed_prime_deadlines"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/CofinalReturns.lean",
+              "Collatz/Shared/CofinalCover.lean"
+            ],
+            "summary": "Objective: for Escapes x there is a fixed p in {5,7,11} such that for every m some k ≥ m has k < primeVisits x p (7^k*(5*log2 x+74)). Assumes Escapes x, plus the prime-return lemma Collatz.TurnHits.escape_prime_returns from Collatz/PrimeReturns.lean, which is not in this diff. Unresolved: compilation; that the external lemma's signature matches (implicit k, t, hypothesis t ≤ D(k)); the rcases rfl substitution; and the decide proofs of the disjunctions."
+          },
+          {
+            "category": "Collatz dynamics: infinitude of divisible shifted observations",
+            "claims": [],
+            "depends": [
+              2
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/cofinal-deadlines.md",
+              "Collatz/CofinalReturns.lean"
+            ],
+            "summary": "Claim: the fixed prime from row 2 gives infinitely many shifted observations divisible by p, because a finite set would bound V_p while the wins need V_p(D(k)) > k for unboundedly large k. No bound on the gaps between wins is claimed. Unresolved: the exact definition of V_p/primeVisits as a count of distinct observations (so that finiteness bounds it uniformly in the deadline), and the step from 'shifted observations' back to the orbit."
+          },
+          {
+            "category": "Combinatorics: counterexample to upgrading cofinality to eventual dominance",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/cofinal-deadlines.md"
+            ],
+            "summary": "Claim: nondecreasing, unit-increment counts meeting the deadline cover (3(k+1) marks by D(k), so some color exceeds k) do not force one color to win at all large k. Construction: three marks ending at each D(k)-1, colored in alternating blocks of 4^j triples. At each block end the inactive color has ≤ 4^j-1 marks while k ≥ 4^j-1. Unresolved: check D(k)-D(k-1) ≥ 3 and the count bounds; this does not model Collatz arithmetic."
+          }
+        ],
+        "results": [
+          {
+            "base": "1777cfc39d8d4824839b79c1cbe15873d9c0082b",
+            "commit": "a11c472ed6c97c15a7c71cfb266aee581b91ba4d",
+            "decision": {
+              "category": "pigeonhole for cofinal sets (finite covers)",
+              "claims": [
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.Shared.cofinal_three",
+                  "original": "Collatz.Shared.cofinal_three"
+                }
+              ],
+              "number": 156,
+              "omitted": "",
+              "outcome": "accepted",
+              "paths": [
+                "Collatz/Shared/CofinalCover.lean",
+                "Collatz/Shared/README.md"
+              ],
+              "status": "formal-pending",
+              "summary": "Only scheduled result 1 is integrated. Collatz.Shared.cofinal_three: if three predicates A, B, C on Nat cover every n, then at least one of them holds cofinally, meaning for every m some n ≥ m satisfies it. No monotonicity is needed. Proof: a classical case split takes failure cutoffs i and j for A and B, and then the index m+i+j must satisfy C. The module is added unchanged under Collatz/Shared/. The Shared README now indexes it as an orbit-independent foundation, and records that it has not been compiled here. The lemma is pure order combinatorics. It has no cycle or escape content by itself, so the mirror and +5 controls do not apply. Its use for a fixed prime at cofinal escape deadlines belongs to other scheduled results and is not integrated here. No novelty is asserted, since this is an elementary pigeonhole fact."
+            },
+            "obligation": "9731f2f8aaa993f2b5f0fd08c70ee943a9888618efbca5a1ce2e56126d8e99d9",
+            "screen": "de3f7419e260e109699cc93b8f65d102278fdfd1b16f51f64defb87cb0ecbb28"
+          }
+        ],
+        "units": [
+          "dc3292325336cd56a28fe87f64c11f963a095f4a4a739e63a663b43dc8e10ca9",
+          "dd019a50ae9a673a1246845f4cb1ac0aaf0fc60e00eb9b339c975e998a33f678"
+        ],
+        "votes": []
+      },
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "resume_input": "5f6425c5418df17da6d31a93b33979a44e93bf06ba25d300b2359905cb1d5314",
+      "status": "new",
+      "turn": 1797325349
+    },
     "ef3296a349b4ba3c93fb69840c913407a2a103945020e167f576a73ad7fbcd84": {
       "at": 1797324563,
       "author": "GigaChadMK",
@@ -5083,6 +6232,17 @@
       "metadata": "b36695fa008506b81b06db9062fa5e592d05b67adfb9137f052ab7df3c305bc3",
       "number": 192,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "status": "superseded",
+      "successor": "dddef653b5dcf2ad207fcdd38ccbb9c9857708da94dbbdfb363782bd19fc5978"
+    },
+    "f35d138a0f983a173348367b161fa745cb5be8d4d8f61e404c98b9f7d7ad0371": {
+      "at": 1797327716,
+      "author": "AnarchoSystems",
+      "author_id": 60389666,
+      "head": "ebf20586ec34842338c7d55226e7985f1b464823",
+      "metadata": "a728bb96fb96477c82604dee822b171f31e0356729459683d0d795f9c5632c36",
+      "number": 199,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
       "status": "new"
     },
     "f399aaaa97b1a5a4dc7156ed68db5aa86ee0b0e7eebca3546e5f7e310f227581": {
@@ -5220,6 +6380,16 @@
       "successor": "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab",
       "turn": 1797311573
     },
+    "f496867c007561b24d6e87473d528c5a5ba78230e48e2f0ce3eca02f7ebe734f": {
+      "at": 1797327716,
+      "author": "GigaChadMK",
+      "author_id": 368770366,
+      "head": "5b8a2a0c981ca839976557618d8c2cd4e3582380",
+      "metadata": "bc28e70df3345da9cbae1c7e1e3832abb9d8d5e78bb044ab564ba80c43ab2a39",
+      "number": 191,
+      "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
+      "status": "new"
+    },
     "f5143246010b362482b67e80315004d6bbd51afe0e3735620cd28244d4079933": {
       "after": 1797313460,
       "at": 1797311840,
@@ -5328,7 +6498,8 @@
           "verdict": "SAFE"
         }
       },
-      "status": "held",
+      "status": "superseded",
+      "successor": "35722aac0a9c508c4cbb91f803bcebd9196d7ddf1eaa0c7603963231ced70ace",
       "turn": 1797326306
     },
     "f7e061360b3d97ccd26c4eac1b2aceb087fdb836458569598a9ab14388b37b88": {
@@ -5339,7 +6510,8 @@
       "metadata": "399fb6d436707aaabbd41983060184b85738dcf45f08a6fabe15f88028721a8a",
       "number": 194,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new"
+      "status": "superseded",
+      "successor": "a0eb984a1860ce189a31988f49dd2f5d8547b95f282368e2016a8b129287bd69"
     },
     "f9617af87db5321d5ad49d72f2493ee77538b971b376feec4c7b54ac19865208": {
       "after": 1797306087,
