@@ -960,14 +960,26 @@
       "turn": 1797307665
     },
     "6b00ece4d1254bdfec1981563565f710195f7c28cf0839dc1af42efaf319730e": {
+      "after": 1797311740,
       "at": 1797310686,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
       "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+      "input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
       "metadata": "2054f7352b6118a0e9775c6661cc303cff9667f2eb7cb6e7e2be89a21bf9d560",
       "number": 168,
+      "package": {
+        "results": [],
+        "units": [
+          "3d64bab247c90b50974c2d663b76b850a56855079beb7ba5e38c375aeff5dad5",
+          "9c33d99349cfb62edabc550d678ac84433d4d749feb13c71648e66830e3d5fce"
+        ],
+        "votes": []
+      },
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "status": "new"
+      "status": "new",
+      "turn": 1797311440
     },
     "70c33028d4625077b01a526c3a2e33e227c9e4d0158fd8950a49812e575befe1": {
       "after": 0,
@@ -2134,60 +2146,25 @@
     }
   },
   "job": {
-    "key": "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea",
+    "key": "d1a3565b67fa0d862c54b7ab2ecee35a6ed00ae9d87818ee38a82570df82d544",
     "models": [
-      "opus"
+      "haiku",
+      "sonnet"
     ],
-    "prompt": "2fe6f03233b79fea98ffbf9e58b33e328894aee5659f50aa07ac3fd24050ce0b",
-    "run": "49468378762",
+    "prompt": "bb3f4dc431bda5f5ec9ad10511b784bbc4cd960d36f737f813079f22302efdef",
+    "run": "49468841579",
     "task": {
       "base": "433a9d354df7493740f571c388fcf37c550c34fe",
       "end": 6,
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "role": "integrate",
+      "role": "admit",
       "sources": {
-        "161": {
+        "168": {
           "author": "GigaChadMK",
-          "commits": [
-            "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11"
-          ],
-          "complete": true,
-          "final": false,
-          "focus": {
-            "category": "Collatz shortcut map: 2-adic parity coding foundations",
-            "claims": [
-              {
-                "bridge": "identify residues mod 2^n with 2-adic cylinders",
-                "canonical": "parityVector_bijective_mod_pow_two (n) : Function.Bijective (parityWord n : ZMod (2^n) → Fin n → Bool)",
-                "original": "A length-n parity word is equivalent to x mod 2^n"
-              },
-              {
-                "bridge": "",
-                "canonical": "two_pow_mul_iterate_eq (w) : 2^L * T^[L] x = 3^(ones w) * x + C w when parityWord L x = w",
-                "original": "2^L T^L x = 3^a x + C(w)"
-              },
-              {
-                "bridge": "conditional bijection between parity block Q and bits a..a+n−1 given prefix P",
-                "canonical": "digitBlock_perm_of_prefix",
-                "original": "Given P, the digit block is a permutation of the possibilities for Q by triangularity"
-              }
-            ],
-            "depends": [],
-            "id": 1,
-            "paths": [
-              "Collatz/updates/entropy-windows.md"
-            ],
-            "summary": "T(x)=x/2 (even), (3x+1)/2 (odd) on Z and Z_2. Claims: length-n parity word ↔ x mod 2^n is a bijection (lifting by 2^j keeps j parities and flips the next); triangularity, so given the first a parities the next n parities permute the digit block; affine identity 2^L T^L x = 3^a x + C(w) for a block w of weight a. Shared base for everything else. Unproved here: that exchange differences C(w')−C(w) are nonzero."
-          },
-          "fork": "1ae98ba2c03a1242546f3451827d6a44e340c465",
-          "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
-          "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
-          "key": "e6b84e7280242027079966b2e5d2f5eaa7620977838b07923bea30910fcb767f",
-          "lean": [],
-          "manifest": "0e99f03195f1abd5d6016b44c06fdd649fa72bd938e1841b051c51146da79dbe",
-          "number": 161,
-          "previous_manifests": [],
-          "stage": 1
+          "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+          "input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
+          "key": "6b00ece4d1254bdfec1981563565f710195f7c28cf0839dc1af42efaf319730e",
+          "part": 0
         }
       }
     }
@@ -2232,6 +2209,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "d1a3565b67fa0d862c54b7ab2ecee35a6ed00ae9d87818ee38a82570df82d544": {
+      "after": 1797311740,
+      "n": 1
     }
   },
   "schema": 2,
@@ -2576,6 +2557,12 @@
     ],
     [
       1797311239,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797311440,
       [
         368770366
       ]
