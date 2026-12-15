@@ -220,9 +220,18 @@
         "obstructions/README.md"
       ],
       "sha": "433a9d354df7493740f571c388fcf37c550c34fe"
+    },
+    "df5e9582780baed2df1f325fe11213445e349a62f667c23bcd2c361d8113cf27": {
+      "ordinal": 8,
+      "paths": [
+        "Collatz/updates/local-repeats.md",
+        "Collatz/updates/two-place-echoes.md",
+        "obstructions/README.md"
+      ],
+      "sha": "73bd3a196c7e3017fffce2f0932a151dc35918d3"
     }
   },
-  "cursor": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
+  "cursor": "73bd3a196c7e3017fffce2f0932a151dc35918d3",
   "daily": 1797384935,
   "draft": null,
   "early": false,
