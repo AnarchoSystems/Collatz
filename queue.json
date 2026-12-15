@@ -2715,7 +2715,7 @@
       "status": "accepted"
     },
     "ce819fb144fefe8972fe940e5a7b70cf1cbd4d0bf5714f3a9f50a01949743c0f": {
-      "after": 0,
+      "after": 1797317776,
       "at": 1797314406,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2748,7 +2748,7 @@
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "status": "new",
-      "turn": 1797316297
+      "turn": 1797317476
     },
     "cff91d31f375ac522d61014f85defb481ad21259d8781e9d507a7e1c5d7f0e6e": {
       "at": 1797306352,
@@ -3533,32 +3533,25 @@
     }
   },
   "job": {
-    "key": "04bc90380bdbb8d2882b52aeb4443c54408e3fe78d86602efe9811a5dc2a2db0",
+    "key": "63c304088719fe1ac5efad99e55fd3d9b2232631c1e8a45bacbb700d890ab358",
     "models": [
-      "opus"
+      "haiku",
+      "sonnet"
     ],
-    "prompt": "9009ee5996ac337186a6c86232b9676da3659af5994ea0c4ba8f0e27f779ab05",
-    "run": "49482475502",
+    "prompt": "65d11c5c828921df08554b0092eaa461608508d5d1ffed2f3028ad1093955b21",
+    "run": "49482770072",
     "task": {
       "base": "73bd3a196c7e3017fffce2f0932a151dc35918d3",
       "end": 9,
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "inventory",
+      "role": "admit",
       "sources": {
-        "161": {
+        "176": {
           "author": "GigaChadMK",
-          "commits": [
-            "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11"
-          ],
-          "fork": "1ae98ba2c03a1242546f3451827d6a44e340c465",
-          "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
-          "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
-          "key": "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03",
-          "lean": [],
-          "number": 161,
-          "sizes": {
-            "Collatz/updates/entropy-windows.md": 14020
-          }
+          "head": "f4199ebeee954a944510a2ae268a9e9c58fe4c2d",
+          "input": "e887349b768dfebe48739654b8367461c21fec63b7b085ba30cbcd2fb30c7ea0",
+          "key": "ce819fb144fefe8972fe940e5a7b70cf1cbd4d0bf5714f3a9f50a01949743c0f",
+          "part": 1
         }
       }
     }
@@ -3602,6 +3595,10 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
+      "n": 1
+    },
+    "63c304088719fe1ac5efad99e55fd3d9b2232631c1e8a45bacbb700d890ab358": {
+      "after": 1797317776,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
@@ -4253,6 +4250,12 @@
     ],
     [
       1797317364,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797317476,
       [
         368770366
       ]
