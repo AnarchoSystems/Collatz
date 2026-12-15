@@ -1483,14 +1483,26 @@
       "status": "new"
     },
     "971fc6f89a79c9ca60e643712248ae9407aa0389c6f89157825845e5e1d98757": {
+      "after": 1797312140,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
       "head": "60c636860c15280b29cb911d3c399af4d7921916",
+      "input": "4a989a8c49f97637b9c5012942192c1c290958c3202a920637b22243486941d8",
       "metadata": "714250921122a2a93de84776c19b3f8ad684f58efa431c8ef83a0fc5dffcf192",
       "number": 171,
+      "package": {
+        "results": [],
+        "units": [
+          "b5921afd4b8cf53abf7509f08ec23aff0f116424e5c30d93fdc5d062814a7cf4",
+          "272939df459403a87f55ecc2ccca284b82701358c23379c31bd8073b5a40548e"
+        ],
+        "votes": []
+      },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new"
+      "status": "new",
+      "turn": 1797311840
     },
     "9f25de90442b4abc6d8121e7c5be3ee48688364096587bd6420496d93f6511f9": {
       "after": 1797306087,
@@ -2359,28 +2371,25 @@
     }
   },
   "job": {
-    "key": "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30",
+    "key": "b45b09034209e2fedb7a98f0f5d10b52a0d2132b97ae386b91d6ffd9e862f2a5",
     "models": [
-      "opus"
+      "haiku",
+      "sonnet"
     ],
-    "prompt": "3a80c6b51c2cf93d2e271d3777d106c709d2206003893800002115b95084da7d",
-    "run": "49469182644",
+    "prompt": "1c13c4491d9214d453775740db787e5825c263725b2ffcab2cf9b2b74f029429",
+    "run": "49469766126",
     "task": {
-      "base": "433a9d354df7493740f571c388fcf37c550c34fe",
+      "base": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
       "end": 6,
-      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "role": "integrate",
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "admit",
       "sources": {
-        "165": {
+        "171": {
           "author": "GigaChadMK",
-          "commits": [
-            "290e4d435cc6ae143c8b1e92d15dd8895dbd84df"
-          ],
-          "fork": "5e9acff74c7daad1e345641d2177316a09783d81",
-          "head": "290e4d435cc6ae143c8b1e92d15dd8895dbd84df",
-          "input": "8305541016fe705cd2cbb9e2d82296f6cbe0f4a26d2c3635fba02b3ed5af4a33",
-          "key": "57adf954950f8ddcebf9b2eb9ad1e9f8cf053b95998c24cfc8e952663adfd758",
-          "lean": []
+          "head": "60c636860c15280b29cb911d3c399af4d7921916",
+          "input": "4a989a8c49f97637b9c5012942192c1c290958c3202a920637b22243486941d8",
+          "key": "971fc6f89a79c9ca60e643712248ae9407aa0389c6f89157825845e5e1d98757",
+          "part": 0
         }
       }
     }
@@ -2420,6 +2429,10 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
+      "n": 1
+    },
+    "b45b09034209e2fedb7a98f0f5d10b52a0d2132b97ae386b91d6ffd9e862f2a5": {
+      "after": 1797312140,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
@@ -2791,6 +2804,12 @@
     ],
     [
       1797311594,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797311840,
       [
         368770366
       ]
