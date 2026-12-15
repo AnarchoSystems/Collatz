@@ -447,12 +447,9 @@
   },
   "cursor": "2f9d234b8baef6decc5e776250eaa22291097696",
   "daily": 1797384935,
-  "draft": "eyJkZWNpc2lvbnMiOlt7ImNhdGVnb3J5IjoicGFyaXR5LXdvcmQgZmFjdG9yIGNvdW50cyAoTGVhbiBoZWxwZXJzKSIsImNsYWltcyI6W3siYnJpZGdlIjoiIiwiY2Fub25pY2FsIjoiQ29sbGF0ei5GYWN0b3JzLnNoaWZ0X2JlZm9yZSIsIm9yaWdpbmFsIjoiQ29sbGF0ei5GYWN0b3JzLnNoaWZ0X2JlZm9yZSJ9LHsiYnJpZGdlIjoiIiwiY2Fub25pY2FsIjoiQ29sbGF0ei5GYWN0b3JzLmxvd19kYXRlcyIsIm9yaWdpbmFsIjoiQ29sbGF0ei5GYWN0b3JzLmxvd19kYXRlcyJ9XSwibnVtYmVyIjoxNjIsIm9taXR0ZWQiOiIiLCJvdXRjb21lIjoiYWNjZXB0ZWQiLCJwYXRocyI6WyJDb2xsYXR6L0xvY2FsRmFjdG9ycy5sZWFuIiwiQ29sbGF0ei91cGRhdGVzL2xvY2FsLWZhY3RvcnMubWQiXSwic3RhdHVzIjoiZm9ybWFsLXBlbmRpbmciLCJzdW1tYXJ5IjoiT25seSBzY2hlZHVsZWQgcmVzdWx0IDEgaXMgaW50ZWdyYXRlZC4gQ29sbGF0ei9Mb2NhbEZhY3RvcnMubGVhbiBhZGRzIHRoZSBkZWZpbml0aW9uIE1hbnlCZWZvcmUgeCBrIG0gTiAobSBwYWlyd2lzZSBkaWZmZXJlbnQgbGVuZ3RoLWsgYmxvY2tzIHdpdGggc3RhcnRpbmcgZGF0ZXMgYmVsb3cgTikgYW5kIHR3byBoZWxwZXIgbGVtbWFzIGluIG5hbWVzcGFjZSBDb2xsYXR6LkZhY3RvcnMuIHNoaWZ0X2JlZm9yZTogYSBNYW55QmVmb3JlIGNvdW50IGZvciBydW4geCBzIGluc2lkZSBhIHdpbmRvdyBXIGNhcnJpZXMgb3ZlciB0byB4IHdoZW4gcytXIOKJpCBOLiBsb3dfZGF0ZXM6IGlmIGV2ZXJ5IGRhdGUgcyB3aXRoIHMrVyDiiaQgTiBhbmQgcnVuIHggcyA8IDJeKDJoKSByZXR1cm5zIGJlbG93IDJeaCB3aXRoaW4gVyBzdGVwcywgdGhlbiBqIHJvdW5kcyBnaXZlIGrCt2ggc3RyaWN0bHkgaW5jcmVhc2luZyBkYXRlcyBiZWZvcmUgc29tZSBlbmRUaW1lIOKJpCBqKFcraCksIGFsbCB3aXRoIHN0YXRlcyA8IDJeKDJoKS4gVGhlIHByb29mcyBhcmUga2VwdCBhcyBzdWJtaXR0ZWQuIFRoZXkgdXNlIHJ1biwgcnVuX2FkZCwgYmxvY2sgYW5kIGFoZWFkIGZyb20gQ29sbGF0ei5GYWN0b3JzIGFuZCBoYXZlIG5vdCBiZWVuIGNvbXBpbGVkIGhlcmUuIEEgc2hvcnQgbm90ZSByZWNvcmRzIHRoZSBzdGF0ZW1lbnRzIGFuZCB0aGVpciBpbnRlbmRlZCB1c2UuIFRoZXkgaGF2ZSBubyBjeWNsZSBvciBlc2NhcGUgY29udGVudCBieSB0aGVtc2VsdmVzLiJ9XSwiZWFybHkiOmZhbHNlLCJmaWxlcyI6eyJDb2xsYXR6L0xvY2FsRmFjdG9ycy5sZWFuIjoiaW1wb3J0IENvbGxhdHouRmFjdG9yc1xuXG5uYW1lc3BhY2UgQ29sbGF0ei5GYWN0b3JzXG5cbi8tLSBBdCBsZWFzdCBtIGRpZmZlcmVudCBsZW5ndGgtayB3b3JkcyB3aXRoIHN0YXJ0aW5nIGRhdGVzIHN0cmljdGx5IGJlbG93IE4uIC0vXG5kZWYgTWFueUJlZm9yZSAoeCBrIG0gTiA6IE5hdCkgOiBQcm9wIDo9XG4gIOKIgyBmIDogTmF0IOKGkiBOYXQsICjiiIAgaSwgaSA8IG0g4oaSIGYgaSA8IE4pIOKIp1xuICAgIOKIgCBpIGosIGkgPCBqIOKGkiBqIDwgbSDihpIgYmxvY2sgKHJ1biB4IChmIGkpKSBrIOKJoCBibG9jayAocnVuIHggKGYgaikpIGtcblxudGhlb3JlbSBzaGlmdF9iZWZvcmUge3ggayBtIE4gcyBXIDogTmF0fSAodGltZSA6IHMgKyBXIOKJpCBOKVxuICAgIChtYW55IDogTWFueUJlZm9yZSAocnVuIHggcykgayBtIFcpIDogTWFueUJlZm9yZSB4IGsgbSBOIDo9IGJ5XG4gIG9idGFpbiDin6hmLCBib3VuZCwgZGlmZuKfqSA6PSBtYW55XG4gIHJlZmluZSDin6hmdW4gaSA9PiBzICsgZiBpLCBmdW4gaSBoaSA9PiA/XywgZnVuIGkgaiBoIGwgPT4gP1/in6lcbiAgwrcgaGF2ZSA6PSBib3VuZCBpIGhpXG4gICAgZHNpbXBcbiAgICBvbWVnYVxuICDCtyBzaW1wIG9ubHkgW3J1bl9hZGRdXG4gICAgZXhhY3QgZGlmZiBpIGogaCBsXG5cbi8tLSBFYWNoIHJldHVybiBiZWxvdyAyXmggYnV5cyBoIGNvbnNlY3V0aXZlIGRhdGVzIGJlbG93IDJeKGgraCkuIC0vXG50aGVvcmVtIGxvd19kYXRlcyB7eCBoIFcgTiA6IE5hdH1cbiAgICAocmV0dXJucyA6IOKIgCBzLCBzICsgVyDiiaQgTiDihpIgcnVuIHggcyA8IDJeKGgraCkg4oaSXG4gICAgICDiiIMgdCwgcyDiiaQgdCDiiKcgdCDiiaQgcyArIFcg4oinIHJ1biB4IHQgPCAyXmgpXG4gICAgKGogOiBOYXQpICh0aW1lIDogaiAqIChXK2gpIOKJpCBOKSAoc3RhcnQgOiB4IDwgMl4oaCtoKSkgOlxuICAgIOKIgyBlbmRUaW1lLCBlbmRUaW1lIOKJpCBqICogKFcraCkg4oinIHJ1biB4IGVuZFRpbWUgPCAyXihoK2gpIOKIp1xuICAgICAg4oiDIGYgOiBOYXQg4oaSIE5hdCwgKOKIgCBpLCBpIDwgaipoIOKGkiBmIGkgPCBlbmRUaW1lIOKIpyBydW4geCAoZiBpKSA8IDJeKGgraCkpIOKIp1xuICAgICAgICDiiIAgaSBsLCBpIDwgbCDihpIgbCA8IGoqaCDihpIgZiBpIDwgZiBsIDo9IGJ5XG4gIGluZHVjdGlvbiBqIHdpdGhcbiAgfCB6ZXJvID0+XG4gICAgZXhhY3Qg4p+oMCwgTmF0Lnplcm9fbGUgXywgc3RhcnQsIGZ1biBfID0+IDAsIGJ5IHNpbXAsIGJ5IHNpbXDin6lcbiAgfCBzdWNjIGogaWggPT5cbiAgICBydyBbTmF0LnN1Y2NfbXVsXSBhdCB0aW1lXG4gICAgb2J0YWluIOKfqHMsIGhzLCBzbWFsbCwgZiwgYm91bmQsIGluY+KfqSA6PSBpaCAoYnkgb21lZ2EpXG4gICAgb2J0YWluIOKfqHQsIHN0LCB0cywgaHTin6kgOj0gcmV0dXJucyBzIChieSBvbWVnYSkgc21hbGxcbiAgICBoYXZlIGdyb3cgKGkgOiBOYXQpIChsZSA6IGkg4omkIGgpIDogcnVuIHggKHQraSkgPCAyXihoK2gpIDo9IGJ5XG4gICAgICBydyBbcnVuX2FkZF1cbiAgICAgIGFwcGx5IGFoZWFkIGh0IF8gbGVcbiAgICAgIHJ3IFtOYXQucG93X2FkZCwg4oaQIE5hdC5tdWxfcG93XVxuICAgICAgZXhhY3QgTmF0LnBvd19sZV9wb3dfbGVmdCAoYnkgZGVjaWRlIDogMyDiiaQgMioyKSBoXG4gICAgcncgW05hdC5zdWNjX211bCwgTmF0LnN1Y2NfbXVsXVxuICAgIHJlZmluZSDin6h0K2gsIGJ5IG9tZWdhLCBncm93IGggKE5hdC5sZV9yZWZsIF8pLFxuICAgICAgZnVuIGkgPT4gaWYgaSA8IGoqaCB0aGVuIGYgaSBlbHNlIHQgKyAoaS1qKmgpLCA/XywgP1/in6lcbiAgICDCtyBpbnRybyBpIGhpXG4gICAgICBkc2ltcFxuICAgICAgc3BsaXRcbiAgICAgIMK3IG5leHQgbCA9PlxuICAgICAgICAgIG9idGFpbiDin6hhLGLin6kgOj0gYm91bmQgaSBsXG4gICAgICAgICAgZXhhY3Qg4p+oYnkgb21lZ2EsYuKfqVxuICAgICAgwrcgZXhhY3Qg4p+oYnkgb21lZ2EsIGdyb3cgXyAoYnkgb21lZ2Ep4p+pXG4gICAgwrcgaW50cm8gaSBsIGlsIGhsXG4gICAgICBkc2ltcFxuICAgICAgc3BsaXRcbiAgICAgIMK3IG5leHQgYSA9PlxuICAgICAgICAgIGhhdmUgOj0gKGJvdW5kIGkgYSkuMVxuICAgICAgICAgIHNwbGl0XG4gICAgICAgICAgwrcgbmV4dCBiID0+IGV4YWN0IGluYyBpIGwgaWwgYlxuICAgICAgICAgIMK3IG9tZWdhXG4gICAgICDCtyBzcGxpdCA8Oz4gb21lZ2FcblxuZW5kIENvbGxhdHouRmFjdG9yc1xuIiwiQ29sbGF0ei9jYXRhbG9nL3ByLTE2Mi02MWRhYTA1NjUzN2QubWQiOiIjIEluY29ycG9yYXRlZCByZXNlYXJjaFxuXG4qICMxNjIgwrcgR2lnYUNoYWRNSyDCtyBbYjkwNzA0NzAxOTZkXShodHRwczovL2dpdGh1Yi5jb20vQW5hcmNob1N5c3RlbXMvQ29sbGF0ei9wdWxsLzE2Mi9jb21taXRzL2I5MDcwNDcwMTk2ZDI2ZTZhNmM0NDRlMjI0Yjk4Mjc3NDE3MDdmOTMpIMK3IGFjY2VwdGVkIMK3IHBhcml0eS13b3JkIGZhY3RvciBjb3VudHMgKExlYW4gaGVscGVycykgwrcgZm9ybWFsLXBlbmRpbmcgwrcgW0NvbGxhdHovTG9jYWxGYWN0b3JzLmxlYW5dKC4uLy4uL0NvbGxhdHovTG9jYWxGYWN0b3JzLmxlYW4pLCBbQ29sbGF0ei91cGRhdGVzL2xvY2FsLWZhY3RvcnMubWRdKC4uLy4uL0NvbGxhdHovdXBkYXRlcy9sb2NhbC1mYWN0b3JzLm1kKVxuICBPbmx5IHNjaGVkdWxlZCByZXN1bHQgMSBpcyBpbnRlZ3JhdGVkLiBDb2xsYXR6L0xvY2FsRmFjdG9ycy5sZWFuIGFkZHMgdGhlIGRlZmluaXRpb24gTWFueUJlZm9yZSB4IGsgbSBOIChtIHBhaXJ3aXNlIGRpZmZlcmVudCBsZW5ndGgtayBibG9ja3Mgd2l0aCBzdGFydGluZyBkYXRlcyBiZWxvdyBOKSBhbmQgdHdvIGhlbHBlciBsZW1tYXMgaW4gbmFtZXNwYWNlIENvbGxhdHouRmFjdG9ycy4gc2hpZnRfYmVmb3JlOiBhIE1hbnlCZWZvcmUgY291bnQgZm9yIHJ1biB4IHMgaW5zaWRlIGEgd2luZG93IFcgY2FycmllcyBvdmVyIHRvIHggd2hlbiBzK1cg4omkIE4uIGxvd19kYXRlczogaWYgZXZlcnkgZGF0ZSBzIHdpdGggcytXIOKJpCBOIGFuZCBydW4geCBzIDwgMl4oMmgpIHJldHVybnMgYmVsb3cgMl5oIHdpdGhpbiBXIHN0ZXBzLCB0aGVuIGogcm91bmRzIGdpdmUgasK3aCBzdHJpY3RseSBpbmNyZWFzaW5nIGRhdGVzIGJlZm9yZSBzb21lIGVuZFRpbWUg4omkIGooVytoKSwgYWxsIHdpdGggc3RhdGVzIDwgMl4oMmgpLiBUaGUgcHJvb2ZzIGFyZSBrZXB0IGFzIHN1Ym1pdHRlZC4gVGhleSB1c2UgcnVuLCBydW5fYWRkLCBibG9jayBhbmQgYWhlYWQgZnJvbSBDb2xsYXR6LkZhY3RvcnMgYW5kIGhhdmUgbm90IGJlZW4gY29tcGlsZWQgaGVyZS4gQSBzaG9ydCBub3RlIHJlY29yZHMgdGhlIHN0YXRlbWVudHMgYW5kIHRoZWlyIGludGVuZGVkIHVzZS4gVGhleSBoYXZlIG5vIGN5Y2xlIG9yIGVzY2FwZSBjb250ZW50IGJ5IHRoZW1zZWx2ZXMuXG4iLCJDb2xsYXR6L3VwZGF0ZXMvbG9jYWwtZmFjdG9ycy5tZCI6IiMgTG93IHJldHVybnMgYW5kIGZhY3RvciBjb3VudHMgb24gcHJlZml4ZXNcblxuKipMZWFuIGhlbHBlcnMgKFBSICMxNjIsIHNjaGVkdWxlZCByZXN1bHQgMSksIGZvcm1hbC1wZW5kaW5nLioqIE1vZHVsZVxuW0xvY2FsRmFjdG9ycy5sZWFuXSguLi9Mb2NhbEZhY3RvcnMubGVhbiksIG5hbWVzcGFjZSBgQ29sbGF0ei5GYWN0b3JzYC5cbk5vdCBjb21waWxlZCBoZXJlLiBUaGUgbW9kdWxlIGRlcGVuZHMgb24gYHJ1bmAsIGBydW5fYWRkYCwgYGJsb2NrYCBhbmRcbmBhaGVhZGAgZnJvbSBgQ29sbGF0ei5GYWN0b3JzYC5cblxuYE1hbnlCZWZvcmUgeCBrIG0gTmAgbWVhbnMgdGhlcmUgYXJlIG0gZGF0ZXMgYmVsb3cgTiB3aG9zZSBsZW5ndGgtayBwYXJpdHlcbmJsb2NrcyBgYmxvY2sgKHJ1biB4IMK3KSBrYCBhcmUgcGFpcndpc2UgZGlmZmVyZW50LlxuXG4qIGBzaGlmdF9iZWZvcmVgOiBpZiBzICsgVyDiiaQgTiBhbmQgYE1hbnlCZWZvcmUgKHJ1biB4IHMpIGsgbSBXYCwgdGhlblxuICBgTWFueUJlZm9yZSB4IGsgbSBOYC4gQSBjb3VudCBmb3VuZCBpbiBhIGxhdGVyIHdpbmRvdyB0cmFuc2ZlcnMgdG8gdGhlXG4gIHdob2xlIHByZWZpeC5cbiogYGxvd19kYXRlc2A6IHN1cHBvc2UgZXZlcnkgZGF0ZSBzIHdpdGggcyArIFcg4omkIE4gYW5kIHJ1biB4IHMgPCAyXigyaClcbiAgcmV0dXJucyBiZWxvdyAyXmggd2l0aGluIFcgc3RlcHMuIFN1cHBvc2UgYWxzbyB4IDwgMl4oMmgpIGFuZFxuICBqKFcraCkg4omkIE4uIFRoZW4gdGhlcmUgaXMgYW4gZW5kVGltZSDiiaQgaihXK2gpIHdpdGggcnVuIHggZW5kVGltZSA8IDJeKDJoKVxuICBhbmQgasK3aCBzdHJpY3RseSBpbmNyZWFzaW5nIGRhdGVzIGJlZm9yZSBlbmRUaW1lLCBhbGwgYXQgc3RhdGVzXG4gIDwgMl4oMmgpLiBFYWNoIHJvdW5kIHdhaXRzIGZvciBhIGxvdyByZXR1cm4gdCBhbmQgdGhlbiB1c2VzIHRoZSBoIGRhdGVzXG4gIHQsIOKApiwgdCto4oiSMS4gVGhlc2Ugc3RheSBiZWxvdyAyXigyaCkgYmVjYXVzZSBvbmUgc3RlcCBtdWx0aXBsaWVzIGJ5IGF0XG4gIG1vc3QgYSBmYWN0b3IgYm91bmRlZCB2aWEgYGFoZWFkYCBhbmQgM15oIOKJpCA0XmguXG5cbiMjIFJvbGUgYW5kIG9wZW4gb2JsaWdhdGlvbnNcblxuVGhlc2UgbGVtbWFzIGFyZSBib29ra2VlcGluZyBmb3IgYSB0cmFuc2ZlciBhcmd1bWVudC4gU3VwcG9zZSBzdGF0ZXMgdGhhdFxuc3RheSBoaWdoIHByb2R1Y2UgbWFueSBkaXN0aW5jdCBmYWN0b3JzLiBUaGVuIGRpc3RpbmN0IHByZWZpeGVzIGVpdGhlclxucHJvZHVjZSBtYW55IGZhY3RvcnMgZGlyZWN0bHkgb3IgcmV0dXJuIGxvdyByZXBlYXRlZGx5LCBhbmQgcmVwZWF0ZWQgbG93XG52aXNpdHMgc3VwcGx5IG1hbnkgZGlzdGluY3QgbG93IHN0YXRlcy4gVGhlIGFyaXRobWV0aWMgZXN0aW1hdGUgZm9yIGhpZ2hcbmludGVydmFscyBpcyBub3QgcGFydCBvZiB0aGlzIHJlc3VsdC4gVGhlIGxlbW1hcyBob2xkIGZvciBhbnkgbWFwIHdpdGggdGhlXG5zYW1lIG9uZS1zdGVwIGdyb3d0aCBib3VuZCwgc28gdGhlIG1pcnJvciBhbmQgKzUgYW5hbG9ndWVzIHBhc3MuIEJ5XG50aGVtc2VsdmVzIHRoZXkgc2F5IG5vdGhpbmcgYWJvdXQgY3ljbGVzIG9yIGVzY2FwZS5cbiIsImNvb3JkaW5hdGlvbi9wcm9vZnMvMTYyLTVkMDA3NDcxN2M5MGRmZjRjMGUzNmRmZmRhNTE4ZTg4NDcwNDQ3Y2VhNzBkYzQ5YWY3ZDlkODJjYmJmMTllNDkuanNvbiI6IntcImNsYWltc1wiOlt7XCJicmlkZ2VcIjpcIlwiLFwiY2Fub25pY2FsXCI6XCJDb2xsYXR6LkZhY3RvcnMuc2hpZnRfYmVmb3JlXCIsXCJvcmlnaW5hbFwiOlwiQ29sbGF0ei5GYWN0b3JzLnNoaWZ0X2JlZm9yZVwifSx7XCJicmlkZ2VcIjpcIlwiLFwiY2Fub25pY2FsXCI6XCJDb2xsYXR6LkZhY3RvcnMubG93X2RhdGVzXCIsXCJvcmlnaW5hbFwiOlwiQ29sbGF0ei5GYWN0b3JzLmxvd19kYXRlc1wifV0sXCJmb3JrXCI6XCJlNTQ0YTE1NGFhYjA0YzI0YmU1ZmZkNjk3MmU0NGI3ZmVmMmVkYzRlXCIsXCJoZWFkXCI6XCJiOTA3MDQ3MDE5NmQyNmU2YTZjNDQ0ZTIyNGI5ODI3NzQxNzA3ZjkzXCIsXCJpbnB1dFwiOlwiMDFmN2Y2YzFjY2I2MzAzZTI0OTczNmU5NTc0MGVkM2M0NjVlZGYxMTYyYWU1ZTMyZDQ5MTIxMTljMzk0Y2Q2N1wiLFwibGVhblwiOltcIkNvbGxhdHovTG9jYWxGYWN0b3JzLmxlYW5cIl0sXCJudW1iZXJcIjoxNjIsXCJwYXJ0aWFsXCI6dHJ1ZX1cbiJ9LCJ0YXNrIjp7ImJhc2UiOiIyZjlkMjM0YjhiYWVmNmRlY2M1ZTc3NjI1MGVhYTIyMjkxMDk3Njk2IiwiZW5kIjoxOSwicG9saWN5IjoiMThlMzI0ODAxZDcxMjY4MmNiMjc3NGYwNDljZjA5MzE0MGUwMjkwNTgyMDY5ODUwZDU5N2Y3MTVjODYyYTFmZiIsInJvbGUiOiJpbnRlZ3JhdGUiLCJzb3VyY2VzIjp7IjE2MiI6eyJhdXRob3IiOiJHaWdhQ2hhZE1LIiwiY29tbWl0cyI6WyJiOTA3MDQ3MDE5NmQyNmU2YTZjNDQ0ZTIyNGI5ODI3NzQxNzA3ZjkzIiwiZTUyMWRhNDM1MjYwOWY3OTE2Y2YyNjM4NDE3ZTA3ZWIyODBkOWEwZCJdLCJjb21wbGV0ZSI6dHJ1ZSwiY3JlZGl0IjpbeyJlbWFpbCI6IjM2ODc3MDM2NitHaWdhQ2hhZE1LQHVzZXJzLm5vcmVwbHkuZ2l0aHViLmNvbSIsIm5hbWUiOiJHaWdhQ2hhZE1LIn1dLCJmaW5hbCI6ZmFsc2UsImZvY3VzIjp7ImNhdGVnb3J5IjoiQ29sbGF0eiBkeW5hbWljcyAvIGNvbWJpbmF0b3JpY3Mgb24gcGFyaXR5IHdvcmRzIChMZWFuIGhlbHBlcnMpIiwiY2xhaW1zIjpbeyJicmlkZ2UiOiIiLCJjYW5vbmljYWwiOiJDb2xsYXR6LkZhY3RvcnMuc2hpZnRfYmVmb3JlIiwib3JpZ2luYWwiOiJDb2xsYXR6LkZhY3RvcnMuc2hpZnRfYmVmb3JlIn0seyJicmlkZ2UiOiIiLCJjYW5vbmljYWwiOiJDb2xsYXR6LkZhY3RvcnMubG93X2RhdGVzIiwib3JpZ2luYWwiOiJDb2xsYXR6LkZhY3RvcnMubG93X2RhdGVzIn1dLCJkZXBlbmRzIjpbXSwiaWQiOjEsInBhdGhzIjpbIkNvbGxhdHovTG9jYWxGYWN0b3JzLmxlYW4iXSwic3VtbWFyeSI6IkxlbW1hIGdyb3VwLiBzaGlmdF9iZWZvcmU6IGEgTWFueUJlZm9yZSBjb3VudCBmb3IgcnVuIHggcyBpbnNpZGUgd2luZG93IFcgY2FycmllcyBvdmVyIHRvIHggd2hlbiBzK1cg4omkIE4uIGxvd19kYXRlczogaWYgZXZlcnkgZGF0ZSBzIHdpdGggcytXIOKJpCBOIGFuZCBydW4geCBzIDwgMl4oMmgpIHJldHVybnMgYmVsb3cgMl5oIHdpdGhpbiBXIHN0ZXBzLCB0aGVuIGogcm91bmRzIGdpdmUgaipoIGluY3JlYXNpbmcgZGF0ZXMgYmVmb3JlIHNvbWUgZW5kVGltZSDiiaQgaihXK2gpLCBhbGwgd2l0aCBzdGF0ZXMgPCAyXigyaCkuIERlcGVuZHMgb24gYmxvY2ssIHJ1biwgcnVuX2FkZCBhbmQgYWhlYWQgZnJvbSBDb2xsYXR6LkZhY3RvcnMsIHdoaWNoIGFyZSBub3QgaW4gdGhpcyBkaWZmLiJ9LCJmb3JrIjoiZTU0NGExNTRhYWIwNGMyNGJlNWZmZDY5NzJlNDRiN2ZlZjJlZGM0ZSIsImhlYWQiOiJiOTA3MDQ3MDE5NmQyNmU2YTZjNDQ0ZTIyNGI5ODI3NzQxNzA3ZjkzIiwiaW5wdXQiOiIwMWY3ZjZjMWNjYjYzMDNlMjQ5NzM2ZTk1NzQwZWQzYzQ2NWVkZjExNjJhZTVlMzJkNDkxMjExOWMzOTRjZDY3Iiwia2V5IjoiYjRhMjA1YmUzMThjZTE1OWM4NTVkNGIzNWI5YjQyZDliN2M1ZDFjODNhNGIwMTIwNWI2MjY1MTIxZTY2MzJiMCIsImxlYW4iOlsiQ29sbGF0ei9Mb2NhbEZhY3RvcnMubGVhbiJdLCJtYW5pZmVzdCI6IjVkMDA3NDcxN2M5MGRmZjRjMGUzNmRmZmRhNTE4ZTg4NDcwNDQ3Y2VhNzBkYzQ5YWY3ZDlkODJjYmJmMTllNDkiLCJudW1iZXIiOjE2MiwicHJldmlvdXNfbWFuaWZlc3RzIjpbXSwic3RhZ2UiOjF9fX19",
+  "draft": null,
   "early": false,
-  "intent": {
-    "screen": "e40d16d62032ae2910c208a8b9593167f051e97d35649b5869876be385206700",
-    "sha": "37e871b000a46427b216f3f6f0378385343dc5e4"
-  },
+  "intent": null,
   "items": {
     "078e3ff3d8b5a319f10f65bf0af18ea129a19e44a61f82bd0cf9517b152acedd": {
       "after": 0,
@@ -3372,7 +3369,7 @@
       "turn": 1797313160
     },
     "b4a205be318ce159c855d4b35b9b42d9b7c5d1c83a4b01205b6265121e6632b0": {
-      "after": 1797324952,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3494,7 +3491,38 @@
             "summary": "Remarks: (a) a fixed escaping orbit has superlinear n-factor counts in windows N with N/n → ∞. (b) Hypothetical primitive cycles of period t, cut at their minimum and using paper 210 eq. (2), give superlinear counts inside one lap when c log t ≤ n = o(t). (c) The transfer adapts to the mirror and +5 maps, which have small cycles at 5 and 19; the arithmetic input is invoked only for the ordinary map. High-complexity escapes and cycles are not excluded."
           }
         ],
-        "results": [],
+        "results": [
+          {
+            "base": "2f9d234b8baef6decc5e776250eaa22291097696",
+            "commit": "37e871b000a46427b216f3f6f0378385343dc5e4",
+            "decision": {
+              "category": "parity-word factor counts (Lean helpers)",
+              "claims": [
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.Factors.shift_before",
+                  "original": "Collatz.Factors.shift_before"
+                },
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.Factors.low_dates",
+                  "original": "Collatz.Factors.low_dates"
+                }
+              ],
+              "number": 162,
+              "omitted": "",
+              "outcome": "accepted",
+              "paths": [
+                "Collatz/LocalFactors.lean",
+                "Collatz/updates/local-factors.md"
+              ],
+              "status": "formal-pending",
+              "summary": "Only scheduled result 1 is integrated. Collatz/LocalFactors.lean adds the definition ManyBefore x k m N (m pairwise different length-k blocks with starting dates below N) and two helper lemmas in namespace Collatz.Factors. shift_before: a ManyBefore count for run x s inside a window W carries over to x when s+W ≤ N. low_dates: if every date s with s+W ≤ N and run x s < 2^(2h) returns below 2^h within W steps, then j rounds give j·h strictly increasing dates before some endTime ≤ j(W+h), all with states < 2^(2h). The proofs are kept as submitted. They use run, run_add, block and ahead from Collatz.Factors and have not been compiled here. A short note records the statements and their intended use. They have no cycle or escape content by themselves."
+            },
+            "obligation": "b316fe054577818f2a1bb99a1e607c26255b7af5deafaaf2d8a838df69de9442",
+            "screen": "e40d16d62032ae2910c208a8b9593167f051e97d35649b5869876be385206700"
+          }
+        ],
         "units": [
           "6b2a65849369fc40b9b140284026ac948156510bcfb74ffa2246638fa6132804",
           "b1d5a88e628799b0ab2fee88caabc20c650e14ead77a1a1ac7a536762d02dd9c"
@@ -3535,7 +3563,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797324652
+      "turn": 1797324703
     },
     "bb5d60a6872b77f3c377dc187008b747cdd5c4fba2cd1df194d7db20cac88e48": {
       "after": 0,
@@ -4903,70 +4931,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "c2bd4ea65d5d137b65da2840be599180546e136d2ce46358eb3f018c0e7e3f72",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "b993c23e15fca52a164402086b8286661088b1bb72f474200c76ec28423a6b9d",
-    "run": "49501417165",
-    "task": {
-      "base": "2f9d234b8baef6decc5e776250eaa22291097696",
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "publish",
-      "screen": "e40d16d62032ae2910c208a8b9593167f051e97d35649b5869876be385206700",
-      "sources": {
-        "162": {
-          "author": "GigaChadMK",
-          "commits": [
-            "b9070470196d26e6a6c444e224b9827741707f93",
-            "e521da4352609f7916cf2638417e07eb280d9a0d"
-          ],
-          "complete": true,
-          "credit": [
-            {
-              "email": "368770366+GigaChadMK@users.noreply.github.com",
-              "name": "GigaChadMK"
-            }
-          ],
-          "final": false,
-          "focus": {
-            "category": "Collatz dynamics / combinatorics on parity words (Lean helpers)",
-            "claims": [
-              {
-                "bridge": "",
-                "canonical": "Collatz.Factors.shift_before",
-                "original": "Collatz.Factors.shift_before"
-              },
-              {
-                "bridge": "",
-                "canonical": "Collatz.Factors.low_dates",
-                "original": "Collatz.Factors.low_dates"
-              }
-            ],
-            "depends": [],
-            "id": 1,
-            "paths": [
-              "Collatz/LocalFactors.lean"
-            ],
-            "summary": "Lemma group. shift_before: a ManyBefore count for run x s inside window W carries over to x when s+W ≤ N. low_dates: if every date s with s+W ≤ N and run x s < 2^(2h) returns below 2^h within W steps, then j rounds give j*h increasing dates before some endTime ≤ j(W+h), all with states < 2^(2h). Depends on block, run, run_add and ahead from Collatz.Factors, which are not in this diff."
-          },
-          "fork": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
-          "head": "b9070470196d26e6a6c444e224b9827741707f93",
-          "input": "01f7f6c1ccb6303e249736e95740ed3c465edf1162ae5e32d4912119c394cd67",
-          "key": "b4a205be318ce159c855d4b35b9b42d9b7c5d1c83a4b01205b6265121e6632b0",
-          "lean": [
-            "Collatz/LocalFactors.lean"
-          ],
-          "manifest": "5d0074717c90dff4c0e36dffda518e88470447cea70dc49af7d9d82cbbf19e49",
-          "number": 162,
-          "previous_manifests": [],
-          "stage": 1
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
