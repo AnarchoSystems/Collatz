@@ -487,12 +487,9 @@
   },
   "cursor": "1777cfc39d8d4824839b79c1cbe15873d9c0082b",
   "daily": 1797384935,
-  "draft": "eyJkZWNpc2lvbnMiOlt7ImNhdGVnb3J5IjoicGlnZW9uaG9sZSBmb3IgY29maW5hbCBzZXRzIChmaW5pdGUgY292ZXJzKSIsImNsYWltcyI6W3siYnJpZGdlIjoiIiwiY2Fub25pY2FsIjoiQ29sbGF0ei5TaGFyZWQuY29maW5hbF90aHJlZSIsIm9yaWdpbmFsIjoiQ29sbGF0ei5TaGFyZWQuY29maW5hbF90aHJlZSJ9XSwibnVtYmVyIjoxNTYsIm9taXR0ZWQiOiIiLCJvdXRjb21lIjoiYWNjZXB0ZWQiLCJwYXRocyI6WyJDb2xsYXR6L1NoYXJlZC9Db2ZpbmFsQ292ZXIubGVhbiIsIkNvbGxhdHovU2hhcmVkL1JFQURNRS5tZCJdLCJzdGF0dXMiOiJmb3JtYWwtcGVuZGluZyIsInN1bW1hcnkiOiJPbmx5IHNjaGVkdWxlZCByZXN1bHQgMSBpcyBpbnRlZ3JhdGVkLiBDb2xsYXR6LlNoYXJlZC5jb2ZpbmFsX3RocmVlOiBpZiB0aHJlZSBwcmVkaWNhdGVzIEEsIEIsIEMgb24gTmF0IGNvdmVyIGV2ZXJ5IG4sIHRoZW4gYXQgbGVhc3Qgb25lIG9mIHRoZW0gaG9sZHMgY29maW5hbGx5LCBtZWFuaW5nIGZvciBldmVyeSBtIHNvbWUgbiDiiaUgbSBzYXRpc2ZpZXMgaXQuIE5vIG1vbm90b25pY2l0eSBpcyBuZWVkZWQuIFByb29mOiBhIGNsYXNzaWNhbCBjYXNlIHNwbGl0IHRha2VzIGZhaWx1cmUgY3V0b2ZmcyBpIGFuZCBqIGZvciBBIGFuZCBCLCBhbmQgdGhlbiB0aGUgaW5kZXggbStpK2ogbXVzdCBzYXRpc2Z5IEMuIFRoZSBtb2R1bGUgaXMgYWRkZWQgdW5jaGFuZ2VkIHVuZGVyIENvbGxhdHovU2hhcmVkLy4gVGhlIFNoYXJlZCBSRUFETUUgbm93IGluZGV4ZXMgaXQgYXMgYW4gb3JiaXQtaW5kZXBlbmRlbnQgZm91bmRhdGlvbiwgYW5kIHJlY29yZHMgdGhhdCBpdCBoYXMgbm90IGJlZW4gY29tcGlsZWQgaGVyZS4gVGhlIGxlbW1hIGlzIHB1cmUgb3JkZXIgY29tYmluYXRvcmljcy4gSXQgaGFzIG5vIGN5Y2xlIG9yIGVzY2FwZSBjb250ZW50IGJ5IGl0c2VsZiwgc28gdGhlIG1pcnJvciBhbmQgKzUgY29udHJvbHMgZG8gbm90IGFwcGx5LiBJdHMgdXNlIGZvciBhIGZpeGVkIHByaW1lIGF0IGNvZmluYWwgZXNjYXBlIGRlYWRsaW5lcyBiZWxvbmdzIHRvIG90aGVyIHNjaGVkdWxlZCByZXN1bHRzIGFuZCBpcyBub3QgaW50ZWdyYXRlZCBoZXJlLiBObyBub3ZlbHR5IGlzIGFzc2VydGVkLCBzaW5jZSB0aGlzIGlzIGFuIGVsZW1lbnRhcnkgcGlnZW9uaG9sZSBmYWN0LiJ9XSwiZWFybHkiOmZhbHNlLCJmaWxlcyI6eyJDb2xsYXR6L1NoYXJlZC9Db2ZpbmFsQ292ZXIubGVhbiI6ImltcG9ydCBTdGRcblxubmFtZXNwYWNlIENvbGxhdHouU2hhcmVkXG5cbi8tLSBBIGZpbml0ZSBjb3ZlciBieSB0aHJlZSBwcmVkaWNhdGVzIGhhcyBhIGNvZmluYWwgbWVtYmVyLlxuTm8gbW9ub3RvbmljaXR5IG9mIHRoZSBwcmVkaWNhdGVzIGlzIHJlcXVpcmVkLiAtL1xudGhlb3JlbSBjb2ZpbmFsX3RocmVlIChBIEIgQyA6IE5hdCDihpIgUHJvcClcbiAgICAoY292ZXIgOiDiiIAgbiwgQSBuIOKIqCBCIG4g4oioIEMgbikgOlxuICAgICjiiIAgbSwg4oiDIG4sIG0g4omkIG4g4oinIEEgbikg4oioXG4gICAgKOKIgCBtLCDiiIMgbiwgbSDiiaQgbiDiiKcgQiBuKSDiiKhcbiAgICAo4oiAIG0sIOKIgyBuLCBtIOKJpCBuIOKIpyBDIG4pIDo9IGJ5XG4gIGNsYXNzaWNhbFxuICBieV9jYXNlcyBhIDog4oiAIG0sIOKIgyBuLCBtIOKJpCBuIOKIpyBBIG5cbiAgwrcgZXhhY3QgT3IuaW5sIGFcbiAgYnlfY2FzZXMgYiA6IOKIgCBtLCDiiIMgbiwgbSDiiaQgbiDiiKcgQiBuXG4gIMK3IGV4YWN0IE9yLmluciAoT3IuaW5sIGIpXG4gIG9idGFpbiDin6hpLCBoaeKfqSA6PSBDbGFzc2ljYWwubm90X2ZvcmFsbC5tcCBhXG4gIG9idGFpbiDin6hqLCBoauKfqSA6PSBDbGFzc2ljYWwubm90X2ZvcmFsbC5tcCBiXG4gIHJpZ2h0XG4gIHJpZ2h0XG4gIGludHJvIG1cbiAgcmVmaW5lIOKfqG0gKyBpICsgaiwgYnkgb21lZ2EsID9f4p+pXG4gIHJjYXNlcyBjb3ZlciAobSArIGkgKyBqKSB3aXRoIGhhIHwgaGIgfCBoY1xuICDCtyBleGFjdCBGYWxzZS5lbGltIChoaSDin6htICsgaSArIGosIGJ5IG9tZWdhLCBoYeKfqSlcbiAgwrcgZXhhY3QgRmFsc2UuZWxpbSAoaGog4p+obSArIGkgKyBqLCBieSBvbWVnYSwgaGLin6kpXG4gIMK3IGV4YWN0IGhjXG5cbmVuZCBDb2xsYXR6LlNoYXJlZFxuIiwiQ29sbGF0ei9TaGFyZWQvUkVBRE1FLm1kIjoiIyBTaGFyZWQgbWF0aGVtYXRpY3NcblxuS2VlcCBkZWZpbml0aW9ucyBhbmQgbGVtbWFzIHVzZWQgYWNyb3NzIHJlc2VhcmNoIGRpcmVjdGlvbnMgaGVyZSwgZ3JvdXBlZFxuYnkgbWF0aGVtYXRpY2FsIHN1YmplY3QuIERvY3VtZW50IHRoZSBhc3N1bXB0aW9ucyBhbmQgbGluayB0aGUgYXBwbGljYXRpb25zLlxuS2VlcCBzcGVjaWFsaXplZCBhcmd1bWVudHMgbmVhciB0aGVpciByZXN1bHRzLiBQcmVzZXJ2ZSBoaXN0b3JpY2FsIHRoZW9yZW1cbm5hbWVzIGFuZCBkZWZpbml0aW9ucyB3aGVuIGV4dHJhY3Rpbmcgc2hhcmVkIG1hY2hpbmVyeS5cblxuIyMgT3JkZXIgY29tYmluYXRvcmljc1xuXG4qIFtDb2ZpbmFsQ292ZXIubGVhbl0oQ29maW5hbENvdmVyLmxlYW4pIChQUiAjMTU2LCBmb3JtYWwtcGVuZGluZywgbm90XG4gIGNvbXBpbGVkIGhlcmUpOiBgQ29sbGF0ei5TaGFyZWQuY29maW5hbF90aHJlZWAuIElmIHRocmVlIHByZWRpY2F0ZXNcbiAgY292ZXIg4oSVLCBvbmUgb2YgdGhlbSBob2xkcyBjb2ZpbmFsbHkuIFByb29mOiBwYXN0IHRoZSBmYWlsdXJlIGN1dG9mZnNcbiAgaSBhbmQgaiBvZiB0aGUgZmlyc3QgdHdvIHByZWRpY2F0ZXMsIGV2ZXJ5IGluZGV4IG0raStqIHNhdGlzZmllcyB0aGVcbiAgdGhpcmQuIFRoaXMgaXMgb3JiaXQtaW5kZXBlbmRlbnQgYW5kIG5lZWRzIG5vIG1vbm90b25pY2l0eS4gSXQgaXMgbWVhbnRcbiAgdG8gdXBncmFkZSBcImZvciBlYWNoIGsgc29tZSBwIOKIiCB7NSw3LDExfVwiIHN0YXRlbWVudHMgc3VjaCBhc1xuICBgQ29sbGF0ei5UdXJuSGl0cy5lc2NhcGVfcHJpbWVfcmV0dXJuc2AgKENvbGxhdHovUHJpbWVSZXR1cm5zLmxlYW4pXG4gIHRvIG9uZSBmaXhlZCBwIGFsb25nIGEgY29maW5hbCBzZXQgb2Ygay4gVGhhdCBhcHBsaWNhdGlvbiBpcyBub3RcbiAgcmVjb3JkZWQgaGVyZS4gT3BlbiBvYmxpZ2F0aW9uOiBjb21waWxlIHRoZSBtb2R1bGUuXG4iLCJDb2xsYXR6L2NhdGFsb2cvcHItMTU2LWI3YjkzNGQwYzI2OS5tZCI6IiMgSW5jb3Jwb3JhdGVkIHJlc2VhcmNoXG5cbiogIzE1NiDCtyBHaWdhQ2hhZE1LIMK3IFsxODAyZDlkNDUzNTBdKGh0dHBzOi8vZ2l0aHViLmNvbS9BbmFyY2hvU3lzdGVtcy9Db2xsYXR6L3B1bGwvMTU2L2NvbW1pdHMvMTgwMmQ5ZDQ1MzUwYmE3MjVhNTBkMjBlN2EwZjQ1YzRiMTY3YjQ3YikgwrcgYWNjZXB0ZWQgwrcgcGlnZW9uaG9sZSBmb3IgY29maW5hbCBzZXRzIChmaW5pdGUgY292ZXJzKSDCtyBmb3JtYWwtcGVuZGluZyDCtyBbQ29sbGF0ei9TaGFyZWQvQ29maW5hbENvdmVyLmxlYW5dKC4uLy4uL0NvbGxhdHovU2hhcmVkL0NvZmluYWxDb3Zlci5sZWFuKSwgW0NvbGxhdHovU2hhcmVkL1JFQURNRS5tZF0oLi4vLi4vQ29sbGF0ei9TaGFyZWQvUkVBRE1FLm1kKVxuICBPbmx5IHNjaGVkdWxlZCByZXN1bHQgMSBpcyBpbnRlZ3JhdGVkLiBDb2xsYXR6LlNoYXJlZC5jb2ZpbmFsX3RocmVlOiBpZiB0aHJlZSBwcmVkaWNhdGVzIEEsIEIsIEMgb24gTmF0IGNvdmVyIGV2ZXJ5IG4sIHRoZW4gYXQgbGVhc3Qgb25lIG9mIHRoZW0gaG9sZHMgY29maW5hbGx5LCBtZWFuaW5nIGZvciBldmVyeSBtIHNvbWUgbiDiiaUgbSBzYXRpc2ZpZXMgaXQuIE5vIG1vbm90b25pY2l0eSBpcyBuZWVkZWQuIFByb29mOiBhIGNsYXNzaWNhbCBjYXNlIHNwbGl0IHRha2VzIGZhaWx1cmUgY3V0b2ZmcyBpIGFuZCBqIGZvciBBIGFuZCBCLCBhbmQgdGhlbiB0aGUgaW5kZXggbStpK2ogbXVzdCBzYXRpc2Z5IEMuIFRoZSBtb2R1bGUgaXMgYWRkZWQgdW5jaGFuZ2VkIHVuZGVyIENvbGxhdHovU2hhcmVkLy4gVGhlIFNoYXJlZCBSRUFETUUgbm93IGluZGV4ZXMgaXQgYXMgYW4gb3JiaXQtaW5kZXBlbmRlbnQgZm91bmRhdGlvbiwgYW5kIHJlY29yZHMgdGhhdCBpdCBoYXMgbm90IGJlZW4gY29tcGlsZWQgaGVyZS4gVGhlIGxlbW1hIGlzIHB1cmUgb3JkZXIgY29tYmluYXRvcmljcy4gSXQgaGFzIG5vIGN5Y2xlIG9yIGVzY2FwZSBjb250ZW50IGJ5IGl0c2VsZiwgc28gdGhlIG1pcnJvciBhbmQgKzUgY29udHJvbHMgZG8gbm90IGFwcGx5LiBJdHMgdXNlIGZvciBhIGZpeGVkIHByaW1lIGF0IGNvZmluYWwgZXNjYXBlIGRlYWRsaW5lcyBiZWxvbmdzIHRvIG90aGVyIHNjaGVkdWxlZCByZXN1bHRzIGFuZCBpcyBub3QgaW50ZWdyYXRlZCBoZXJlLiBObyBub3ZlbHR5IGlzIGFzc2VydGVkLCBzaW5jZSB0aGlzIGlzIGFuIGVsZW1lbnRhcnkgcGlnZW9uaG9sZSBmYWN0LlxuIiwiY29vcmRpbmF0aW9uL3Byb29mcy8xNTYtMDQwNTFkMTgwMDU1YjZiYjA3MmNjNjEyNTAxZjE0MzllOTQwNTQ0MTEwM2E0M2I4MmYwM2NiNTI4MDhmOGQ0NC5qc29uIjoie1wiY2xhaW1zXCI6W3tcImJyaWRnZVwiOlwiXCIsXCJjYW5vbmljYWxcIjpcIkNvbGxhdHouU2hhcmVkLmNvZmluYWxfdGhyZWVcIixcIm9yaWdpbmFsXCI6XCJDb2xsYXR6LlNoYXJlZC5jb2ZpbmFsX3RocmVlXCJ9XSxcImZvcmtcIjpcIjBhZGM5MDI1MjM4YmNiOTU0Y2MxYjM3MzI2OWRmOTEzNmM0MTQ1N2FcIixcImhlYWRcIjpcIjE4MDJkOWQ0NTM1MGJhNzI1YTUwZDIwZTdhMGY0NWM0YjE2N2I0N2JcIixcImlucHV0XCI6XCI1ZjY0MjVjNTQxOGRmMTdkYTZkMzFhOTNiMzM5NzlhNDRlOTNiZjA2YmEyNWQzMDBiMjM1OTkwNWNiMWQ1MzE0XCIsXCJsZWFuXCI6W1wiQ29sbGF0ei9Db2ZpbmFsUmV0dXJucy5sZWFuXCIsXCJDb2xsYXR6L1NoYXJlZC9Db2ZpbmFsQ292ZXIubGVhblwiXSxcIm51bWJlclwiOjE1NixcInBhcnRpYWxcIjp0cnVlfVxuIn0sInRhc2siOnsiYmFzZSI6IjE3NzdjZmMzOWQ4ZDQ4MjQ4MzliNzljMWNiZTE1ODczZDljMDA4MmIiLCJlbmQiOjIxLCJwb2xpY3kiOiIxOGUzMjQ4MDFkNzEyNjgyY2IyNzc0ZjA0OWNmMDkzMTQwZTAyOTA1ODIwNjk4NTBkNTk3ZjcxNWM4NjJhMWZmIiwicm9sZSI6ImludGVncmF0ZSIsInNvdXJjZXMiOnsiMTU2Ijp7ImF1dGhvciI6IkdpZ2FDaGFkTUsiLCJjb21taXRzIjpbIjE4MDJkOWQ0NTM1MGJhNzI1YTUwZDIwZTdhMGY0NWM0YjE2N2I0N2IiXSwiY29tcGxldGUiOnRydWUsImNyZWRpdCI6W3siZW1haWwiOiIzNjg3NzAzNjYrR2lnYUNoYWRNS0B1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20iLCJuYW1lIjoiR2lnYUNoYWRNSyJ9XSwiZmluYWwiOmZhbHNlLCJmb2N1cyI6eyJjYXRlZ29yeSI6IkNvbWJpbmF0b3JpY3MgLyBvcmRlciB0aGVvcnk6IHBpZ2VvbmhvbGUgZm9yIGNvZmluYWwgc2V0cyIsImNsYWltcyI6W3siYnJpZGdlIjoiIiwiY2Fub25pY2FsIjoiQ29sbGF0ei5TaGFyZWQuY29maW5hbF90aHJlZSIsIm9yaWdpbmFsIjoiQ29sbGF0ei5TaGFyZWQuY29maW5hbF90aHJlZSJ9XSwiZGVwZW5kcyI6W10sImlkIjoxLCJwYXRocyI6WyJDb2xsYXR6L1NoYXJlZC9Db2ZpbmFsQ292ZXIubGVhbiJdLCJzdW1tYXJ5IjoiT2JqZWN0aXZlOiBpZiBwcmVkaWNhdGVzIEEsQixDIG9uIE5hdCBjb3ZlciBldmVyeSBuLCBhdCBsZWFzdCBvbmUgaG9sZHMgY29maW5hbGx5IChmb3IgZXZlcnkgbSBzb21lIG4g4omlIG0gc2F0aXNmaWVzIGl0KS4gTm8gYXNzdW1wdGlvbnMgYmV5b25kIHRoZSBjb3Zlcjsgbm8gbW9ub3RvbmljaXR5LiBQcm9vZjogY2xhc3NpY2FsIGNhc2Ugc3BsaXQsIHRoZW4gd2l0bmVzcyBtK2kraiBwYXN0IGJvdGggZmFpbHVyZSBjdXRvZmZzLiBVbnJlc29sdmVkOiB0aGUgTGVhbiBzb3VyY2UgaGFzIG5vdCBiZWVuIGNvbXBpbGVkOyBuZWVkIHRvIGNoZWNrIHRoZSBvbWVnYSBnb2FscyBhbmQgdGhlIENsYXNzaWNhbC5ub3RfZm9yYWxsIGRlc3RydWN0dXJpbmcgKGZvcm0gb2YgaGkvaGogYWZ0ZXIgcHVzaCkuIn0sImZvcmsiOiIwYWRjOTAyNTIzOGJjYjk1NGNjMWIzNzMyNjlkZjkxMzZjNDE0NTdhIiwiaGVhZCI6IjE4MDJkOWQ0NTM1MGJhNzI1YTUwZDIwZTdhMGY0NWM0YjE2N2I0N2IiLCJpbnB1dCI6IjVmNjQyNWM1NDE4ZGYxN2RhNmQzMWE5M2IzMzk3OWE0NGU5M2JmMDZiYTI1ZDMwMGIyMzU5OTA1Y2IxZDUzMTQiLCJrZXkiOiI4ZmEzYjJmOTBkOTBlYWM5MDA2MjA1MTJhOGMwZjNlZTcwNjhiNTJkMTljYTFjOTBlYWZmMjY1NGU3YmM1OWFiIiwibGVhbiI6WyJDb2xsYXR6L0NvZmluYWxSZXR1cm5zLmxlYW4iLCJDb2xsYXR6L1NoYXJlZC9Db2ZpbmFsQ292ZXIubGVhbiJdLCJtYW5pZmVzdCI6IjA0MDUxZDE4MDA1NWI2YmIwNzJjYzYxMjUwMWYxNDM5ZTk0MDU0NDExMDNhNDNiODJmMDNjYjUyODA4ZjhkNDQiLCJudW1iZXIiOjE1NiwicHJldmlvdXNfbWFuaWZlc3RzIjpbXSwic3RhZ2UiOjF9fX19",
+  "draft": null,
   "early": false,
-  "intent": {
-    "screen": "de3f7419e260e109699cc93b8f65d102278fdfd1b16f51f64defb87cb0ecbb28",
-    "sha": "a11c472ed6c97c15a7c71cfb266aee581b91ba4d"
-  },
+  "intent": null,
   "items": {
     "078e3ff3d8b5a319f10f65bf0af18ea129a19e44a61f82bd0cf9517b152acedd": {
       "after": 0,
@@ -2335,7 +2332,7 @@
       "status": "new"
     },
     "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab": {
-      "after": 1797325601,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2421,7 +2418,33 @@
             "summary": "Claim: nondecreasing, unit-increment counts meeting the deadline cover (3(k+1) marks by D(k), so some color exceeds k) do not force one color to win at all large k. Construction: three marks ending at each D(k)-1, colored in alternating blocks of 4^j triples. At each block end the inactive color has ≤ 4^j-1 marks while k ≥ 4^j-1. Unresolved: check D(k)-D(k-1) ≥ 3 and the count bounds; this does not model Collatz arithmetic."
           }
         ],
-        "results": [],
+        "results": [
+          {
+            "base": "1777cfc39d8d4824839b79c1cbe15873d9c0082b",
+            "commit": "a11c472ed6c97c15a7c71cfb266aee581b91ba4d",
+            "decision": {
+              "category": "pigeonhole for cofinal sets (finite covers)",
+              "claims": [
+                {
+                  "bridge": "",
+                  "canonical": "Collatz.Shared.cofinal_three",
+                  "original": "Collatz.Shared.cofinal_three"
+                }
+              ],
+              "number": 156,
+              "omitted": "",
+              "outcome": "accepted",
+              "paths": [
+                "Collatz/Shared/CofinalCover.lean",
+                "Collatz/Shared/README.md"
+              ],
+              "status": "formal-pending",
+              "summary": "Only scheduled result 1 is integrated. Collatz.Shared.cofinal_three: if three predicates A, B, C on Nat cover every n, then at least one of them holds cofinally, meaning for every m some n ≥ m satisfies it. No monotonicity is needed. Proof: a classical case split takes failure cutoffs i and j for A and B, and then the index m+i+j must satisfy C. The module is added unchanged under Collatz/Shared/. The Shared README now indexes it as an orbit-independent foundation, and records that it has not been compiled here. The lemma is pure order combinatorics. It has no cycle or escape content by itself, so the mirror and +5 controls do not apply. Its use for a fixed prime at cofinal escape deadlines belongs to other scheduled results and is not integrated here. No novelty is asserted, since this is an elementary pigeonhole fact."
+            },
+            "obligation": "9731f2f8aaa993f2b5f0fd08c70ee943a9888618efbca5a1ce2e56126d8e99d9",
+            "screen": "de3f7419e260e109699cc93b8f65d102278fdfd1b16f51f64defb87cb0ecbb28"
+          }
+        ],
         "units": [
           "dc3292325336cd56a28fe87f64c11f963a095f4a4a739e63a663b43dc8e10ca9",
           "dd019a50ae9a673a1246845f4cb1ac0aaf0fc60e00eb9b339c975e998a33f678"
@@ -2462,7 +2485,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797325301
+      "turn": 1797325349
     },
     "92f1e53f66a12cfa583402282c883a3f2a758c4e2f8acfad48d9b08e79f41fbd": {
       "after": 0,
@@ -5280,65 +5303,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "cb1e925c9df54bdce29b12a4604e98119453af91f2f07a0eb60f1c8dd8153948",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "c44b5d653f2541d17d74fae72a34fb79db5a75f3590a0768cd904501a017704e",
-    "run": "49503259075",
-    "task": {
-      "base": "1777cfc39d8d4824839b79c1cbe15873d9c0082b",
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "publish",
-      "screen": "de3f7419e260e109699cc93b8f65d102278fdfd1b16f51f64defb87cb0ecbb28",
-      "sources": {
-        "156": {
-          "author": "GigaChadMK",
-          "commits": [
-            "1802d9d45350ba725a50d20e7a0f45c4b167b47b"
-          ],
-          "complete": true,
-          "credit": [
-            {
-              "email": "368770366+GigaChadMK@users.noreply.github.com",
-              "name": "GigaChadMK"
-            }
-          ],
-          "final": false,
-          "focus": {
-            "category": "Combinatorics / order theory: pigeonhole for cofinal sets",
-            "claims": [
-              {
-                "bridge": "",
-                "canonical": "Collatz.Shared.cofinal_three",
-                "original": "Collatz.Shared.cofinal_three"
-              }
-            ],
-            "depends": [],
-            "id": 1,
-            "paths": [
-              "Collatz/Shared/CofinalCover.lean"
-            ],
-            "summary": "Objective: if predicates A,B,C on Nat cover every n, at least one holds cofinally (for every m some n ≥ m satisfies it). No assumptions beyond the cover; no monotonicity. Proof: classical case split, then witness m+i+j past both failure cutoffs. Unresolved: the Lean source has not been compiled; need to check the omega goals and the Classical.not_forall destructuring (form of hi/hj after push)."
-          },
-          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
-          "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
-          "input": "5f6425c5418df17da6d31a93b33979a44e93bf06ba25d300b2359905cb1d5314",
-          "key": "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab",
-          "lean": [
-            "Collatz/CofinalReturns.lean",
-            "Collatz/Shared/CofinalCover.lean"
-          ],
-          "manifest": "04051d180055b6bb072cc612501f1439e9405441103a43b82f03cb52808f8d44",
-          "number": 156,
-          "previous_manifests": [],
-          "stage": 1
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
