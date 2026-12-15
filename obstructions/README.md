@@ -6,6 +6,10 @@ estimate or an equivalent reformulation, which could still be useful if
 someone supplies a genuinely new estimate. [Details](DETAILS.md) covers
 the first seven rows. The later rows have separate notes.
 
+[Which finite witnesses survive at all depths?](CONSOLIDATION.md) compares
+steering, translated visits and small-support cycles, and derives an
+unbounded time penalty for steering from 1 modulo 4^k to 5 (paper proof).
+
 | Folder | Attempt and useful result | Where it stops |
 | --- | --- | --- |
 | [Every progression](HORIZON.md#every-progression) | Swapping affine maps, filling missing cosets and adjusting the prefix give a checked time ≤ 48d² + floor(log₂ x). | Ancestors can differ by multiples of d. No forced integer collision. The mirror shares the prefix mechanism. |
