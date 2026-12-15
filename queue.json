@@ -261,6 +261,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+      "comment": 7724088484,
       "commit": "433a9d354df7493740f571c388fcf37c550c34fe",
       "decision": {
         "category": "inverse-branch prediction from ternary residues",
@@ -279,6 +280,7 @@
       "head": "29ead7d9696b69baa48c723d4a35fcc526c67c98",
       "input": "c6b19ce53af4c33fbad33117cf345eb48ed5ddc55f21bdc00ddeb2ea7f684928",
       "metadata": "f63170ee8985c56605c24b818b62812f20609b2aba459e58a7e3912bee7df11e",
+      "notified": "9cb0243a34053f5425cd6f04c44df7dcf6c4fb1ba9483a6438d099d0e3d5ffa9",
       "number": 164,
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
       "run": "49462504177",
