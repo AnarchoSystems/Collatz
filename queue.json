@@ -6069,7 +6069,7 @@
       "successor": "cff91d31f375ac522d61014f85defb481ad21259d8781e9d507a7e1c5d7f0e6e"
     },
     "da336f11f95c655874f1a32dc0da155075682123ca7cb76b8bf7da7373b9920f": {
-      "after": 1797328593,
+      "after": 0,
       "at": 1797327716,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -6086,11 +6086,23 @@
           "09c2709ff542aca78dff1bfff0c6c61500f990d554f9009e081864c9651e4ac9",
           "c6f6b63b7c5e1761e524bd36341acf62ec3a88f1d70aca097d026acb8a553a15"
         ],
-        "votes": []
+        "votes": [
+          {
+            "run": "49512144920",
+            "votes": {
+              "haiku": {
+                "verdict": "SAFE"
+              },
+              "sonnet": {
+                "verdict": "SAFE"
+              }
+            }
+          }
+        ]
       },
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
       "status": "new",
-      "turn": 1797328293
+      "turn": 1797328351
     },
     "dd84efc30feca32712cc03453f349f19cac2e6bd1432a807926db20324d62294": {
       "after": 1797322855,
@@ -7201,10 +7213,6 @@
     "dd8580d3038369a022c7211a8926dd846ad75545d8d1207f68e73ae552791a64": {
       "after": 1797327488,
       "n": 2
-    },
-    "e054e70d2b03ffe3a45329898d64f44f68eb5e17dabef985df11738525149b2e": {
-      "after": 1797328593,
-      "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
       "after": 1797311894,
@@ -8804,31 +8812,6 @@
     }
   },
   "wave": [
-    {
-      "key": "e054e70d2b03ffe3a45329898d64f44f68eb5e17dabef985df11738525149b2e",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "af286145beb58daa75701b5961d1db860b6590b8f1647430b00d0f2e37188c71",
-      "run": "49512144920",
-      "slot": 1,
-      "task": {
-        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
-        "end": 25,
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "admit",
-        "sources": {
-          "161": {
-            "author": "GigaChadMK",
-            "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
-            "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
-            "key": "da336f11f95c655874f1a32dc0da155075682123ca7cb76b8bf7da7373b9920f",
-            "part": 0
-          }
-        }
-      }
-    },
     {
       "key": "d4a917a0dc6b8546306782dbd5ca5816f16d144aa32b0845308c942b2728d76f",
       "models": [
