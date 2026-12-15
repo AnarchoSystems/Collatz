@@ -491,7 +491,7 @@
       "turn": 1797310877
     },
     "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1": {
-      "after": 1797311397,
+      "after": 0,
       "at": 1797306933,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -503,6 +503,17 @@
       "notified": "0428cdde6867cac74a6bdd2b8fdf04bc43874ac6db7cfe2e9d9e9fa110d7059c",
       "number": 158,
       "package": {
+        "clearance": {
+          "run": "49468076235",
+          "votes": {
+            "haiku": {
+              "verdict": "SAFE"
+            },
+            "sonnet": {
+              "verdict": "SAFE"
+            }
+          }
+        },
         "plan": [
           {
             "category": "Collatz dynamics: odd-state height/phase coding",
@@ -868,7 +879,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797311097
+      "turn": 1797311137
     },
     "5cd8c9ff4ae65bfaa0d2caf31800a3322f4db276a241b71d72e96e6e3d937dea": {
       "after": 1797307965,
@@ -2073,36 +2084,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "b4815663b02f44151eb0648fd025a0d3a392523edeea7d49edbaadd6bc89ce18",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "ee2d43f2ada9299af11e57c272875ad893943dd7f2f4e3b61e862f34d9271b6a",
-    "run": "49468076235",
-    "task": {
-      "base": "433a9d354df7493740f571c388fcf37c550c34fe",
-      "end": 6,
-      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "role": "plancheck",
-      "sources": {
-        "158": {
-          "author": "GigaChadMK",
-          "commits": [
-            "b4683ebd0540a592419dd0a149bacb4f61acb016"
-          ],
-          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
-          "head": "b4683ebd0540a592419dd0a149bacb4f61acb016",
-          "input": "ccdd1ebd5fab3387c6ca42747f40393ded96fc72d3773eb094eb65b8b24befbb",
-          "key": "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1",
-          "lean": [],
-          "number": 158,
-          "plan": "a9da0b4416ada8bb228ad6970d55322495ef4501e9d03b76a6a56d8d0d5a6f41"
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -2134,10 +2116,6 @@
   "retries": {
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
-      "n": 1
-    },
-    "b4815663b02f44151eb0648fd025a0d3a392523edeea7d49edbaadd6bc89ce18": {
-      "after": 1797311397,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
