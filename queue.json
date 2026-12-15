@@ -1037,7 +1037,7 @@
       "turn": 1797308053
     },
     "92f1e53f66a12cfa583402282c883a3f2a758c4e2f8acfad48d9b08e79f41fbd": {
-      "after": 0,
+      "after": 1797311236,
       "at": 1797307108,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1090,7 +1090,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797309385
+      "turn": 1797310936
     },
     "9f25de90442b4abc6d8121e7c5be3ee48688364096587bd6420496d93f6511f9": {
       "after": 1797306087,
@@ -1817,7 +1817,41 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "f20cf6c9863881f7cf2bf3155e3515b4bf1ee523ca5dc87776327eb40d9816d9",
+    "models": [
+      "opus"
+    ],
+    "prompt": "6852d733596bd87c3d8a840a3b0c476ba44efbc42858db54d4a1fe8736851147",
+    "run": "49467719514",
+    "task": {
+      "base": "433a9d354df7493740f571c388fcf37c550c34fe",
+      "end": 6,
+      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
+      "role": "inventory",
+      "sources": {
+        "162": {
+          "author": "GigaChadMK",
+          "commits": [
+            "b9070470196d26e6a6c444e224b9827741707f93",
+            "e521da4352609f7916cf2638417e07eb280d9a0d"
+          ],
+          "fork": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
+          "head": "b9070470196d26e6a6c444e224b9827741707f93",
+          "input": "01f7f6c1ccb6303e249736e95740ed3c465edf1162ae5e32d4912119c394cd67",
+          "key": "92f1e53f66a12cfa583402282c883a3f2a758c4e2f8acfad48d9b08e79f41fbd",
+          "lean": [
+            "Collatz/LocalFactors.lean"
+          ],
+          "number": 162,
+          "sizes": {
+            "Collatz/LocalFactors.lean": 4247,
+            "Collatz/updates/local-factors.md": 13203
+          }
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -1854,6 +1888,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "f20cf6c9863881f7cf2bf3155e3515b4bf1ee523ca5dc87776327eb40d9816d9": {
+      "after": 1797311236,
+      "n": 1
     }
   },
   "schema": 2,
@@ -2168,6 +2206,12 @@
     ],
     [
       1797310877,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797310936,
       [
         368770366
       ]
