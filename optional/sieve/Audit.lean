@@ -270,3 +270,7 @@ import Sieve
 #print axioms Collatz.FiveBlocks.cycle
 #print axioms Collatz.FiveBlocks.scale
 #print axioms Collatz.FiveBlocks.unbounded
+#print axioms Collatz.SteeringCost.endpoint
+#print axioms Collatz.SteeringCost.after_prefix
+#print axioms Collatz.SteeringCost.suffix
+#print axioms Collatz.SteeringCost.bounded_slack
