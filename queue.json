@@ -95,6 +95,7 @@
       "author": "GigaChadMK",
       "author_id": 368770366,
       "base": "b50c17fb9718854f1812e30a405fe3664f4ccfa8",
+      "comment": 7721113211,
       "commit": "72e7d90ba4223e12ee500b382d9bd171d76b75e7",
       "decision": {
         "category": "small-prime turn hits on escape",
@@ -124,6 +125,7 @@
       "head": "ce1c267c69e2bca0ef183f74b26fb1a5b59fad96",
       "input": "c230cf09647ad614a98ef06f86fff2a9d848bae60c6f4032d0f8fedf42fbf712",
       "metadata": "20db982fcd9edec952c52f6f1acac98a05f9e9afa4c670502c653fc7f19ff10a",
+      "notified": "42c9f69b306557db803bb385091c031f15da2a544a3dce07faa3897686708d6a",
       "number": 153,
       "obligation": "838cf9258a26d048214441f11f3b3d6eae9cbf2390fbd631b9f3b1b2cf07ec01",
       "policy": "4bfed8f9179cfb9cd8d3b2468cc4c8adab34c893366170a995ba1dabe99285e4",
