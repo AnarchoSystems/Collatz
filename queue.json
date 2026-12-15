@@ -4678,7 +4678,7 @@
       "successor": "1994806c54fb05f2d02425498c5f590ad0c0bd1de138ba8780d321d2354e2438"
     },
     "a0eb984a1860ce189a31988f49dd2f5d8547b95f282368e2016a8b129287bd69": {
-      "after": 1797328498,
+      "after": 0,
       "at": 1797327716,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -4688,7 +4688,16 @@
       "metadata": "399fb6d436707aaabbd41983060184b85738dcf45f08a6fabe15f88028721a8a",
       "number": 194,
       "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-      "status": "new",
+      "run": "49511859724",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready",
       "turn": 1797328198
     },
     "a15cb4bef35e89bfcdf92fb9c58aef6bf1cc48f4c926b6d5422de0e20d16c214": {
@@ -7103,10 +7112,6 @@
       "after": 1797327488,
       "n": 2
     },
-    "e2e3a7766ba9fbedc4285b4c68a526dfcf8322267a3f8f22d924e34a3841a674": {
-      "after": 1797328498,
-      "n": 1
-    },
     "e2f4e0f924a26dea2a78dbdc8570817a74fee38b863c9184a080faa9094652da": {
       "after": 1797328498,
       "n": 1
@@ -8685,30 +8690,6 @@
     }
   },
   "wave": [
-    {
-      "key": "e2e3a7766ba9fbedc4285b4c68a526dfcf8322267a3f8f22d924e34a3841a674",
-      "models": [
-        "haiku",
-        "sonnet"
-      ],
-      "prompt": "d39df5575667a60508ef6217c516990fc6408d5324b294aa0c3146483fe44b46",
-      "run": "49511859724",
-      "slot": 1,
-      "task": {
-        "base": "cb4b1668b63d732ccfa2aaa41fbab5a0cb9dc2fa",
-        "end": 25,
-        "policy": "aa9d9400b802bc0c857b2d8ca4ed07c4d329670854c5ab0a8ca64c2b3923e500",
-        "role": "admit",
-        "sources": {
-          "194": {
-            "author": "GigaChadMK",
-            "head": "d5df4c3d917cb6c5c54e9349adcba1869b35c1f0",
-            "input": "637a9fa4fe5f11a69e6f731d74c2d8f50c99700113babaca66f932614efd5c80",
-            "key": "a0eb984a1860ce189a31988f49dd2f5d8547b95f282368e2016a8b129287bd69"
-          }
-        }
-      }
-    },
     {
       "key": "e2f4e0f924a26dea2a78dbdc8570817a74fee38b863c9184a080faa9094652da",
       "models": [
