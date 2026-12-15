@@ -1657,7 +1657,7 @@
       "turn": 1797307665
     },
     "6270f788cdb23986263535c2b2e72426ef503cbdf4817287a0f46e3d18e334b9": {
-      "after": 0,
+      "after": 1797324440,
       "at": 1797318931,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1677,7 +1677,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797321540
+      "turn": 1797324140
     },
     "65d99e5c9d0363cb30a848fc8c38500738d8095250eb74da08fbb37a266f5ada": {
       "after": 0,
@@ -2631,7 +2631,7 @@
       "turn": 1797311840
     },
     "97e7c693eb5b81d8afa2cfcc4f6571bbb45f3e9b2a08289c04716843e9887cd6": {
-      "after": 0,
+      "after": 1797324440,
       "at": 1797319396,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2651,7 +2651,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797321605
+      "turn": 1797324140
     },
     "9f25de90442b4abc6d8121e7c5be3ee48688364096587bd6420496d93f6511f9": {
       "after": 1797306087,
@@ -4806,7 +4806,44 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "e255f2c9df417a092726a7425bb10b624305061e1da13c2f51a19c90eb33b081",
+    "models": [
+      "opus"
+    ],
+    "prompt": "9176dff3db9131c673ed57489211f6fdddd3b4b44a187c9a247a61456e932e36",
+    "run": "49499974165",
+    "task": {
+      "base": "fd1379461d63f3e784ee11d8b03df4958f83a64c",
+      "end": 18,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "integrate",
+      "sources": {
+        "182": {
+          "author": "GigaChadMK",
+          "commits": [
+            "e5e0206c8884985df796e806b7ca50499efb41c3"
+          ],
+          "fork": "ce6846a42bf3f63c4da05d36546cbe9721fe69f9",
+          "head": "e5e0206c8884985df796e806b7ca50499efb41c3",
+          "input": "dc9fb9daf1e2aea083d526840a2d10474357baa29fb705f0351e9566a17b71c0",
+          "key": "6270f788cdb23986263535c2b2e72426ef503cbdf4817287a0f46e3d18e334b9",
+          "lean": []
+        },
+        "183": {
+          "author": "GigaChadMK",
+          "commits": [
+            "15d001f58e33c3ccdeae09242aa8bfe711b93842"
+          ],
+          "fork": "ce6846a42bf3f63c4da05d36546cbe9721fe69f9",
+          "head": "15d001f58e33c3ccdeae09242aa8bfe711b93842",
+          "input": "7591d411665c6a29047830ef3c5be1fa732a02a6c2a26d9e19628fdf30fe2c0e",
+          "key": "97e7c693eb5b81d8afa2cfcc4f6571bbb45f3e9b2a08289c04716843e9887cd6",
+          "lean": []
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4850,6 +4887,10 @@
     },
     "dd8580d3038369a022c7211a8926dd846ad75545d8d1207f68e73ae552791a64": {
       "after": 1797324165,
+      "n": 1
+    },
+    "e255f2c9df417a092726a7425bb10b624305061e1da13c2f51a19c90eb33b081": {
+      "after": 1797324440,
       "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
@@ -5799,6 +5840,12 @@
     ],
     [
       1797324062,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797324140,
       [
         368770366
       ]
