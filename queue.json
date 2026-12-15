@@ -2320,7 +2320,7 @@
       "status": "new"
     },
     "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab": {
-      "after": 1797325520,
+      "after": 1797325601,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2447,7 +2447,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797325220
+      "turn": 1797325301
     },
     "92f1e53f66a12cfa583402282c883a3f2a758c4e2f8acfad48d9b08e79f41fbd": {
       "after": 0,
@@ -5265,7 +5265,65 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "cb1e925c9df54bdce29b12a4604e98119453af91f2f07a0eb60f1c8dd8153948",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "c44b5d653f2541d17d74fae72a34fb79db5a75f3590a0768cd904501a017704e",
+    "run": "49503259075",
+    "task": {
+      "base": "1777cfc39d8d4824839b79c1cbe15873d9c0082b",
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "publish",
+      "screen": "de3f7419e260e109699cc93b8f65d102278fdfd1b16f51f64defb87cb0ecbb28",
+      "sources": {
+        "156": {
+          "author": "GigaChadMK",
+          "commits": [
+            "1802d9d45350ba725a50d20e7a0f45c4b167b47b"
+          ],
+          "complete": true,
+          "credit": [
+            {
+              "email": "368770366+GigaChadMK@users.noreply.github.com",
+              "name": "GigaChadMK"
+            }
+          ],
+          "final": false,
+          "focus": {
+            "category": "Combinatorics / order theory: pigeonhole for cofinal sets",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Shared.cofinal_three",
+                "original": "Collatz.Shared.cofinal_three"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/Shared/CofinalCover.lean"
+            ],
+            "summary": "Objective: if predicates A,B,C on Nat cover every n, at least one holds cofinally (for every m some n ≥ m satisfies it). No assumptions beyond the cover; no monotonicity. Proof: classical case split, then witness m+i+j past both failure cutoffs. Unresolved: the Lean source has not been compiled; need to check the omega goals and the Classical.not_forall destructuring (form of hi/hj after push)."
+          },
+          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
+          "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
+          "input": "5f6425c5418df17da6d31a93b33979a44e93bf06ba25d300b2359905cb1d5314",
+          "key": "8fa3b2f90d90eac900620512a8c0f3ee7068b52d19ca1c90eaff2654e7bc59ab",
+          "lean": [
+            "Collatz/CofinalReturns.lean",
+            "Collatz/Shared/CofinalCover.lean"
+          ],
+          "manifest": "04051d180055b6bb072cc612501f1439e9405441103a43b82f03cb52808f8d44",
+          "number": 156,
+          "previous_manifests": [],
+          "stage": 1
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -5306,6 +5364,10 @@
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
       "after": 1797306087,
       "n": 2
+    },
+    "cb1e925c9df54bdce29b12a4604e98119453af91f2f07a0eb60f1c8dd8153948": {
+      "after": 1797325601,
+      "n": 1
     },
     "dd8580d3038369a022c7211a8926dd846ad75545d8d1207f68e73ae552791a64": {
       "after": 1797324165,
@@ -6330,6 +6392,12 @@
     ],
     [
       1797325220,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797325301,
       [
         368770366
       ]
