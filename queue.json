@@ -1688,7 +1688,7 @@
       "turn": 1797310218
     },
     "f399aaaa97b1a5a4dc7156ed68db5aa86ee0b0e7eebca3546e5f7e310f227581": {
-      "after": 1797311075,
+      "after": 0,
       "at": 1797307474,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1731,7 +1731,16 @@
         ]
       },
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "status": "new",
+      "run": "49467361571",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready",
       "turn": 1797310775
     },
     "f62de18db7119b185cebefcab1b919da36b526a60d381b205b79bdebf2e121fb": {
@@ -1796,30 +1805,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "999908fd0b8fc046b7c7e41ec8ac35feac690fea5f5eeae401ba7f6302171a28",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "3ea065c7d4d99273440cc7a220360c5a42a3988068f626a808eb406b5fe8b743",
-    "run": "49467361571",
-    "task": {
-      "base": "433a9d354df7493740f571c388fcf37c550c34fe",
-      "end": 6,
-      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "role": "admit",
-      "sources": {
-        "156": {
-          "author": "GigaChadMK",
-          "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
-          "input": "5f6425c5418df17da6d31a93b33979a44e93bf06ba25d300b2359905cb1d5314",
-          "key": "f399aaaa97b1a5a4dc7156ed68db5aa86ee0b0e7eebca3546e5f7e310f227581",
-          "part": 2
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -1851,10 +1837,6 @@
   "retries": {
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
-      "n": 1
-    },
-    "999908fd0b8fc046b7c7e41ec8ac35feac690fea5f5eeae401ba7f6302171a28": {
-      "after": 1797311075,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
