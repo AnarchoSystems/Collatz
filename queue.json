@@ -2449,7 +2449,7 @@
       "turn": 1797317342
     },
     "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03": {
-      "after": 0,
+      "after": 1797317664,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2502,7 +2502,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797315900
+      "turn": 1797317364
     },
     "b216410778e81e690c225ec9eaa01e136189d43013680025ab5c9bb9120112f5": {
       "after": 1797313460,
@@ -3521,7 +3521,37 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "04bc90380bdbb8d2882b52aeb4443c54408e3fe78d86602efe9811a5dc2a2db0",
+    "models": [
+      "opus"
+    ],
+    "prompt": "9009ee5996ac337186a6c86232b9676da3659af5994ea0c4ba8f0e27f779ab05",
+    "run": "49482475502",
+    "task": {
+      "base": "73bd3a196c7e3017fffce2f0932a151dc35918d3",
+      "end": 9,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "inventory",
+      "sources": {
+        "161": {
+          "author": "GigaChadMK",
+          "commits": [
+            "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11"
+          ],
+          "fork": "1ae98ba2c03a1242546f3451827d6a44e340c465",
+          "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
+          "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
+          "key": "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03",
+          "lean": [],
+          "number": 161,
+          "sizes": {
+            "Collatz/updates/entropy-windows.md": 14020
+          }
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -3551,6 +3581,10 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
+    "04bc90380bdbb8d2882b52aeb4443c54408e3fe78d86602efe9811a5dc2a2db0": {
+      "after": 1797317664,
+      "n": 1
+    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
@@ -4202,6 +4236,12 @@
     ],
     [
       1797317283,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797317364,
       [
         368770366
       ]
