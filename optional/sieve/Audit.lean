@@ -243,3 +243,9 @@ import Sieve
 #print axioms Collatz.LocalSurplus.growth
 #print axioms Collatz.LocalSurplus.dichotomy
 #print axioms Collatz.LocalSurplus.witness
+#print axioms Collatz.Polymaps.BinaryReader.unit_mod
+#print axioms Collatz.Polymaps.BinaryReader.preserve
+#print axioms Collatz.Polymaps.BinaryReader.fuel
+#print axioms Collatz.Polymaps.BinaryReader.difference
+#print axioms Collatz.Polymaps.BinaryReader.split
+#print axioms Collatz.Polymaps.BinaryReader.example_read

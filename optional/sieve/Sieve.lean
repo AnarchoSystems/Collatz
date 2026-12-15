@@ -49,3 +49,4 @@ import Sieve.ShellMergers
 import Sieve.ShiftedGap
 import Sieve.FiniteWindow
 import Sieve.LocalSurplus
+import Sieve.BinaryReader
