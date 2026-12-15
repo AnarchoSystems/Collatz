@@ -415,17 +415,43 @@
       "successor": "1ae5fe5f0edc1ef474d01f91a48aed25587d375f1845a3db93e54169e0a00d61"
     },
     "ff25bacd352db7dc5871e284527fc541155daa71efc66b3e7afc4e6dd660fd22": {
+      "after": 1797306652,
       "at": 1797306352,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
       "head": "5833dfaddd94ae1d6bb2833d3c7287e5271d01c1",
+      "input": "8fc1d11bb0fd3eaa8c6f3418a485ab84f3782504e7770456df57b3c837ac77a2",
       "metadata": "05c3c36efedc26bbd76550f13bfb6d7e9076ae0cc6f4c3502c63ea26390417ba",
       "number": 160,
       "policy": "e7744c6db18f38b800411e69d40c5ccbbe5ac998fde1845de5b27c9bd460251a",
-      "status": "new"
+      "status": "new",
+      "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "2ae03e80cb5810a848c5f4a244e6bf2471c7dc765d0a874832570c37f7069812",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "19b6523baec75be94f60e740c88315eacd5ac629b8d87896304325b29ae398f9",
+    "run": "49457598199",
+    "task": {
+      "base": "1ae98ba2c03a1242546f3451827d6a44e340c465",
+      "end": 2,
+      "policy": "e7744c6db18f38b800411e69d40c5ccbbe5ac998fde1845de5b27c9bd460251a",
+      "role": "admit",
+      "sources": {
+        "160": {
+          "author": "GigaChadMK",
+          "head": "5833dfaddd94ae1d6bb2833d3c7287e5271d01c1",
+          "input": "8fc1d11bb0fd3eaa8c6f3418a485ab84f3782504e7770456df57b3c837ac77a2",
+          "key": "ff25bacd352db7dc5871e284527fc541155daa71efc66b3e7afc4e6dd660fd22"
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -455,6 +481,10 @@
   "reconcile": 1797323981,
   "repair": null,
   "retries": {
+    "2ae03e80cb5810a848c5f4a244e6bf2471c7dc765d0a874832570c37f7069812": {
+      "after": 1797306652,
+      "n": 1
+    },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
       "n": 1
@@ -572,6 +602,12 @@
     ],
     [
       1797305908,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797306352,
       [
         368770366
       ]
