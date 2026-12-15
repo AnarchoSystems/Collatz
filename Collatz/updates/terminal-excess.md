@@ -63,6 +63,61 @@ to and including y.
 construction of PR #168 is a separate scheduled result and is not
 recorded here.
 
+## Integrality criterion for a sparse gap-two word (PR #168, result 4)
+
+**Paper lemma, checked here.** This is the first step of the PR's
+asymptotic multi-break construction. The other steps (the choice
+E = 1 + 3^b, the ternary linearization, the Fourier covering and the
+excess bound) are separate scheduled results and are not recorded here.
+
+An inverse gap g takes an odd z to (2^g z − 1)/3. In the coordinate
+X = z + 1 the two updates are
+
+    gap 1: X ↦ 2X/3,          gap 2: X ↦ (4X − 2)/3.
+
+Let X_b be the coordinate after some prefix of inverse steps. For the
+PR's endpoint y = (2^E − 1)/3 the prefix consists of b gaps one, so
+X_b = 2^b (2^E + 2)/3^(b+1). Apply a+1 further positions, numbered
+0,…,a, with gap two exactly at j_0 = 0 and at 1 ≤ j_1 < … < j_k ≤ a.
+In the PR, j_i = a + 1 − r_i with R ≥ r_1 > … > r_k ≥ 1. Then
+
+    X_final = 2^(a+k+2)/3^(a+1) · (X_b − (1+D)/2),
+    D = Σ_{i=1}^k 3^(j_i) / 2^(j_i+i).                               (4)
+
+*Proof.* Write each update as X ↦ c X − e, with c = 2/3, e = 0 for gap
+one and c = 4/3, e = 2/3 for gap two. The total multiplier is
+P = 2^(a+k+2)/3^(a+1). Dividing the correction of a gap two at j by P
+gives (2/3) divided by the product of the multipliers at positions
+≤ j. That product is 4/3 at j_0 and 2^(j_i+i+2)/3^(j_i+1) at j_i, so
+the contributions are 1/2 and 3^(j_i)/2^(j_i+i+1).
+
+**Criterion.** If X_b is an integer, the endpoint is an integer iff
+
+    2 X_b ≡ 1 + D   (mod 3^(a+1)),                                    (5)
+
+with powers of 2 inverted modulo 3^(a+1). The integrality of X_b for
+the PR's endpoint is part of its linearization step and is not claimed
+here.
+
+**Final integrality suffices.** All intermediate values lie in ℤ[1/3].
+If v₃(X) < 0, then v₃(2X/3) = v₃(X) − 1 and v₃(4X − 2) = v₃(X). So a
+ternary denominator never cancels, and an integral endpoint forces
+every intermediate state to be integral. If z is odd and
+z' = (2^g z − 1)/3 is an integer, then 3z' + 1 = 2^g z is even, so z' is
+odd and the forward shortcut path from z' reaches z in g steps. If
+z ≥ 3, then z' ≥ 5/3, so z' ≥ 3. Starting from an odd y ≥ 3, the whole
+word is therefore realized by odd predecessors ≥ 3. In the encoding
+above this is the word w with the b prefix gaps first, followed by
+positions 0,…,a. A solution q of the cleared identity (1) gives the
+forward path through `realize`.
+
+**Controls (checked here).** For the mirror, the inverse step is
+(2^g z + 1)/3. With X = z − 1 the updates become 2X/3 and (4X + 2)/3, so
+(5) reads 2X_b ≡ −(1+D). For +5, X = z + 5 gives 2X/3 and (4X − 10)/3,
+and (5) reads 2X_b ≡ 5(1+D). The criterion therefore separates no map.
+The +1 structure enters only through the endpoint 2^E − 1. The paths
+reach 1, so there is no cycle or escape content.
+
 ## Scope
 
 * This is the converse direction of the affine trace identity

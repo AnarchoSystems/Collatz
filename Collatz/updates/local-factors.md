@@ -28,3 +28,65 @@ visits supply many distinct low states. The arithmetic estimate for high
 intervals is not part of this result. The lemmas hold for any map with the
 same one-step growth bound, so the mirror and +5 analogues pass. By
 themselves they say nothing about cycles or escape.
+
+## The high-interval input (PR #162, scheduled result 3)
+
+**Conditional paper argument.** It depends on Weaver, rStation paper 173
+§§2–8 (manuscript), which has not been checked here. The constants are
+ineffective. There is no Lean.
+
+**Input H(J, B₁).** Fix J ≥ 1 and an integer B₁ ≥ 2. There is C = C(J, B₁)
+such that for all large h and W = Ch the following holds. If a positive y
+with 2^h ≤ y < 2^(B₁h) satisfies run y i ≥ 2^h for all i ≤ W, then
+`ManyBefore y (2h) (Jh) W`. With B₀ = B₁h this is exactly the hypothesis
+`high` of `local_of_high`.
+
+**Case B₁ = 2.** This follows directly from the finite theorem of paper 173
+with η = 1/2. The scale l = floor(log₂ y) lies in [h, 2h), and the window
+stays ≥ 2^h ≥ 2^(l/2). Apply the theorem with complexity coefficient J.
+Then extend each distinct length-l word on the right along the actual
+orbit to 2h bits. Distinct prefixes give distinct 2h-words, and the
+starting dates do not change.
+
+**General B₁ (sketch, unverified).** Paper 173 ties the factor length to
+the bit scale of the start, so this case needs the scale decoupled. Here
+is the modification. Suppose there are counterexamples with W/h → ∞ and
+fewer than Jh distinct 2h-factors. Run §3 of paper 173 at graph scale 2h.
+Averaging gives a graph order k in [h, 2h] with O_J(1) marked vertices
+and O_J(k) vertices. The path decomposition and the periodic phases do
+not use y. Keep the denominator d = 1.
+
+* After extraction, θ = lim (log₂ y)/k lies in [1/2, B₁]. Every state is
+  ≥ 2^(k/2), and at times t ≤ C'k it is 2^O(k). So the short-period
+  anchors, which have height 2^o(k), cannot equal states. The binary
+  congruence at each periodic entry still bounds the matched length by
+  O(k), as in (4) there. Cumulative lengths over k grow with the group
+  count, as in (5).
+* For t ≤ C'k the inverse slope is y/(current state) times
+  Π(1 + 1/(3z)) over the earlier odd states z. This product is
+  ≤ exp(C'k/(3·2^(k/2))), so the slope exponents in (6)–(8) are
+  ≤ θ − 1/2 + o(1). The inverse translations are polynomially many
+  prefix slopes times −1/3, so the same bound holds after scaling by
+  the entry slope. The y term keeps exponent θ.
+* In (8) the distinguished coordinate therefore has exponent Δ + θ, and
+  every competitor has exponent ≤ Δ + θ − 1/2. The common denominator and
+  the unshifted coordinates have log height O(k), uniformly in the group
+  cutoff. §§5–7 need only a strict gap (here 1/2) to keep the greatest
+  monomial. In §8 the final state is 2-integral, the binary exponent is
+  unbounded in the cutoff, and fixed slope products have height O(k).
+  So the Subspace Theorem gives the same contradiction.
+
+**Obstruction recorded.** Applying paper 173 verbatim when B₁ > 2 fails.
+The supplied scale log₂ y then exceeds the factor length 2h, and the
+length comparison in its finite theorem runs in the wrong direction.
+The rescaling above is meant to repair exactly this step.
+
+**Open obligations.** (i) Verification of paper 173. (ii) A check of the
+rescaled §§3–8, in particular the anchor-height and slope-gap claims.
+(iii) Effective constants. (iv) Compilation of `local_of_high`.
+
+**Controls and scope.** For large h the small cycles of the mirror (at 5)
+and of +5 (at 19) lie below 2^h, so they do not test H. The sketch has no
+visible sign-dependent step, and a transfer to other translations is not
+claimed. H constrains only windows that stay high. By itself it excludes
+no cycle or escape.

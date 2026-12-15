@@ -3,9 +3,9 @@
 **Paper foundations (PR #158), no Lean.** This note records the coding
 layer of the submission and the defect inequality with its floor bound
 (see [Defect and floor](#defect-and-floor)), together with the height-sum
-frequency bounds (see [Height sum and high dates](#height-sum-and-high-dates)).
-The reciprocal-loss estimate and its combination with the defect are
-not stated here. The setup develops
+frequency bounds (see [Height sum and high dates](#height-sum-and-high-dates))
+and the reciprocal-loss bound (see [Reciprocal loss](#reciprocal-loss)).
+The combination of that bound with the defect (4) is not stated here. The setup develops
 the folded levels and trimmed windows of rStation paper 210, §§2–5
 (manuscript, not replayed). Compare the rotation coding in
 [rotation-strip](rotation-strip.md) (#157).
@@ -186,6 +186,102 @@ length. The count uses only the one-sided constraint d ≤ h + b, so the
 mirror, +5 and +7 pass at large floor. Their small cycles have bounded m
 and are consistent with the statement. Nothing is excluded.
 
+## Reciprocal loss
+
+**Statement (paper proof).** Let n → ∞ with m ≤ n^(3+o(1)), and put
+W = (1/n) Σ m/y_i. Then
+
+    limsup W ≤ 1/(2 ln 2) − 0.05715.                               (8)
+
+The growth hypothesis alone suffices for (8). Applying it to cycle laps
+through (5) with D = 3 inherits Chudnovsky's preprint input.
+
+**Reduction.** m/y_i = 2^(−e_i−θ_i) = 2^(−θ_i) − c_i with loss
+c_i = (1 − 2^(−e_i)) 2^(−θ_i) ≥ 0. Level-zero dates lose nothing, and a
+high date loses at least half its folded factor. Apply the rotation
+estimate on consecutive w-blocks and discard a short remainder. The
+mean of 2^(−θ_i) then tends to ∫₀¹ 2^(−θ) dθ = 1/(2 ln 2). So it
+suffices to show that the mean loss has liminf ≥ 0.05715.
+
+**Grouping by wraps.** Group destinations by their incoming wrap b. A
+wrap one is paired with the following wrap zero when there is one, and
+otherwise stands alone. Two zeros cannot be consecutive since β > 1/2.
+An initial unpaired zero is harmless. For a one, the arriving phase x
+lies in [0, β + o(1)]. A pair occurs when x < 1 − β, up to o(1) at the
+boundary, and the second phase is x + β + o(1). Put u = 2^(−x).
+
+* In a pair, u ≥ 3/4 − o(1) and the second factor is (2/3)u. The pair
+  loses at least (u + 2u/3)/2 ≥ 5/8, which is 5/16 per date.
+* A single has u ≥ 2^(−β) = 2/3 and loses at least 1/3 > 5/16.
+
+Only boundary dates are left over. So a run of s high dates loses at
+least (5/16 − o(1))s − O(1). Weight each date by exp(−4c_i). Since
+4·5/16 = 1.25 > ln 3, the two trimmed runs absorb the factor 1 + 3^s
+of (3). Windows with small total loss therefore contain a level zero.
+
+**Group weights.** Give the retained path terminal potential A^h with
+A = 5/4, and give each transition weight exp(−4c) at its destination.
+Fix a group starting at height h. Its total weight times the final
+potential, divided by A^h, is at most, up to phase errors exp(o(1)) per
+group,
+
+    single   F_s(u) = 1 + A exp(−2u),
+    pair     F_p(u) = 1 + exp(−2u)(1 + A exp(−4u/3)).
+
+*Row check for all heights.* Put k = h + 1. At k = 1 the formulas are
+exact for ideal phases. For a single, the new term at k ≥ 2 is at most
+exp(−2)A^k ≤ (A−1)A^(k−2), since u ≥ 2/3 and
+exp(−2)A² ≈ 0.2115 ≤ 0.25. Induction gives the bound A^(k−1) F_s. For a
+pair, u ≥ 3/4 and the second height is at most the first, so the new
+term is at most exp(−9/4) R_k, where
+
+    R_k = 1 + Σ_{j=1}^k exp(−2(1 − 2^(−j))) A^j.
+
+First, R_2 ≈ 1.8085 < 2. Second, R_k ≤ 2A^(k−2) by induction, because
+2/A + A² exp(−7/4) ≈ 1.8715 < 2. Since exp(−9/4)·2 ≈ 0.2108 ≤ A − 1,
+the increment is again at most (A−1)A^(k−2). An isolated initial zero
+starts and stays at height zero.
+
+**Integral.** Iterating over groups and applying the rotation estimate
+gives a total weight of at most exp(wP + o(w)) per wrap record. The
+dates with incoming wrap one are those whose arriving phase lies below
+β, so
+
+    P = ∫₀^(1−β) ln F_p(2^(−x)) dx + ∫_(1−β)^β ln F_s(2^(−x)) dx
+      < 0.0922 + 0.0451 = 0.1373.
+
+*Convexity in x.* Weight the terms of F in proportion to their size, and
+put Z = a·2^(−x) for a term ∝ exp(−a 2^(−x)), with Z = 0 for the
+constant. Then (ln F)''/(ln 2)² = Var Z − E Z. This is ≥ 0 when every
+positive Z is ≥ F, because E Z² ≥ F·E Z and (E Z)² ≤ (1 − 1/F) E Z².
+This holds since F_s < 4/3 and F_p < 1.5 on the ranges. Hence two
+equal trapezoids per interval give upper bounds. The nodes are
+u = (1, 0.86602, 3/4) on [0, 0.41504] and u = (3/4, 0.70710, 2/3) on
+[0.41504, 0.58496]. The submission certifies the values with reciprocal
+Taylor sums for exp through degree 24 and alternating sums for
+ln(1+t) through degree 17.
+
+Checked here in floating point: the trapezoids are ≈ 0.09216 and
+≈ 0.04510. The 0.0451 bound has a margin of only about 10^(−6), so
+the certified evaluation matters.
+
+**Count.** A window with loss ≤ 0.05715w has weight
+≥ exp(−4·0.05715w). So there are at most
+
+    exp(w(0.1373 + 0.2286) + o(w)) = exp(0.3659w + o(w))
+
+such windows. This is o(n), because 0.3659 < ln 3/3 = 0.36620 and
+w ≤ (3/ln 3 + o(1)) ln n. Sliding as in
+[Height sum and high dates](#height-sum-and-high-dates) proves (8).
+
+**Scope.** On escape, W → 0 for any prefix above a fixed floor, by
+distinctness. So (8) has content only on moving segments whose floor
+grows like a power of their length, and on cycle laps. It limits the
+reciprocal mass available to the defect budget (4). It gives no lower
+bound on Δ that is independent of n. The grouping uses only the phase
+rotation and nonnegative heights, so the mirror, +5 and +7 pass at
+large floor. Nothing is excluded.
+
 ## Controls and scope
 
 * For a fixed odd translation (mirror −1, +5, +7) at large floor, (1)
@@ -210,5 +306,8 @@ and are consistent with the statement. Nothing is excluded.
 * Certify the two brackets in (7) with interval arithmetic, since the
   margins are small. Make the o(w) terms explicit: the wrap records,
   trim pairs and phase drift.
-* The reciprocal-loss weights and their combination with (4) are not
-  recorded here.
+* Reciprocal loss (8): certify the quadrature P < 0.1373 with interval
+  arithmetic. The single-interval margin is about 10^(−6), and the final
+  margin 0.36620 − 0.3659 is small. Write out the o(1) phase
+  perturbations per group and the boundary dates of the pairing.
+* The combination of (8) with the defect (4) is not recorded here.

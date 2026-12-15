@@ -14,5 +14,8 @@ names and definitions when extracting shared machinery.
   third. This is orbit-independent and needs no monotonicity. It is meant
   to upgrade "for each k some p ∈ {5,7,11}" statements such as
   `Collatz.TurnHits.escape_prime_returns` (Collatz/PrimeReturns.lean)
-  to one fixed p along a cofinal set of k. That application is not
-  recorded here. Open obligation: compile the module.
+  to one fixed p along a cofinal set of k. Application:
+  `Collatz.TurnHits.escape_fixed_prime_deadlines`
+  ([CofinalReturns.lean](../CofinalReturns.lean), note
+  [cofinal-returns](../updates/cofinal-returns.md), formal-pending).
+  Open obligation: compile both modules.

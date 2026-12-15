@@ -218,6 +218,64 @@ constants are about 0.0987, 0.0658 and 0.1316.
   only the published exponent D = 5.116201. Compare also the
   balanced-ternary bound for small values in
   [mixed-numerals](mixed-numerals.md).
-* **Open.** The run-deficit inequality 2A/3 − R ≥ (c/6 − o(1)) N log₂ N
-  and the polynomial-height rigidity results of the same PR are separate
-  scheduled results. They are not covered here.
+* **Open.** The polynomial-height rigidity results of the same PR are
+  separate scheduled results and are not covered here. The run deficit
+  is the next section.
+
+## Run deficit against the length cap (PR #166, result 4)
+
+**Conditional paper proof.** It depends on results 2 and 3 and on the
+one-step run inequality of rStation paper 284, Thm 1 (manuscript, not
+replayed here). That inequality is recorded as an open input. The
+bookkeeping below was checked here. The submission's finite low-part
+checks were not reproduced.
+
+**Statement.** Let b = ±1. Take N distinct successive positive odd
+states y_i, with 2^(v_i) y_(i+1) = 3y_i + b. Write B_i for the binary
+length of y_i, r_i for its number of binary runs, A = Σ B_i and R = Σ r_i.
+Assume B_0 = O(N), or that the y_i form a primitive cycle lap. Then
+
+    2A/3 − R ≥ (c/6 − o(1)) N log₂ N,     c = 1/(D−1+θ).          (3)
+
+### Proof
+
+1. **Low parts.** Fix l = floor(s log₂ N) with s < c. Put
+   d_i = (B_i − l)_+ and let L_i be the number of runs in the low d_i
+   bits. Zeros at the top of the low part count as padding. Then
+   r_i ≤ (runs in the leading l bits) + L_i + 1.
+2. **Length step.** Since 3y_i + b < 4·2^(B_i) and is not a power of 2
+   of that size, B_(i+1) ≤ B_i + 2 − v_i. Hence
+   d_(i+1) ≤ max(0, d_i + 2 − v_i). In particular B_(i+1) ≤ B_i + 1.
+3. **Transition inequality (uses input 284).**
+
+       2L_i + L_(i+1) ≤ 2d_i + O(1).                              (4)
+
+   If d_i > 0, put a leading one above the low d_i bits to get an odd
+   surrogate z whose run count is within one of L_i. The low d_i bits of
+   3z + b agree with those of 3y_i + b. Removing trailing zeros changes
+   runs by at most one, and by step 2 the successor's low part needs at
+   most two more bits. Then apply the one-step inequality of paper 284
+   to z. If d_i = 0, step 2 gives d_(i+1) ≤ 1, so (4) is trivial.
+4. **Summation.** Summing (4) over i < N−1 gives
+   3 Σ L_i ≤ 2 Σ d_i + O(N) + L_0 + 2L_(N−1). On an open segment the
+   last two terms are ≤ B_0 + 2(B_0 + N) = O(N) by step 2. On a lap the
+   sum closes cyclically. Also Σ d_i ≤ A − Nl + o(N)·l, since states
+   shorter than l number o(N) (result 2).
+5. **Leading windows.** By the Benford window (result 2) and the binomial
+   count of adjacent changes (result 3, step 2, applied in both tails),
+   the leading l bits carry at most (1/2 + ε)l runs outside o(N) states.
+   The exceptions contribute ≤ o(N)·l.
+6. **Conclusion.** R ≤ (1/2)Nl + (2/3)(A − Nl) + O(N) + o(Nl)
+   = 2A/3 − Nl/6 + o(Nl). Letting s ↑ c gives (3).
+
+### Scope and controls
+
+* **Controls.** The mirror (b = −1) satisfies the hypothesis and passes.
+  The estimate is stated only for b = ±1, so +5 is outside it, and it
+  does not separate the ordinary map.
+* **Cycles and escape.** Primitive laps and escape prefixes with
+  B_0 = O(N) qualify. The deficit is of order N log N, while A can be
+  much larger, so neither cycles nor escape are excluded.
+* **Open.** Paper 284 Thm 1 (input to (4)). The surrogate run-count
+  comparison and the trailing-zero step are short but were checked only
+  on paper. The finite low-part tests were not replayed.
