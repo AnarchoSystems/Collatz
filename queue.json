@@ -319,6 +319,13 @@
       ],
       "sha": "ce6846a42bf3f63c4da05d36546cbe9721fe69f9"
     },
+    "8072909176a6875508d7471e63b4b02a313037dbe81f5981450fc2db238c2baf": {
+      "ordinal": 17,
+      "paths": [
+        "Collatz/updates/logarithmic-digits.md"
+      ],
+      "sha": "fd1379461d63f3e784ee11d8b03df4958f83a64c"
+    },
     "88167538799931948d61436b6509cfbbf314641db256ac2dca517da544536b62": {
       "ordinal": 4,
       "paths": [
@@ -405,7 +412,7 @@
       "sha": "f51c3c62154e29eebbf43b3f245b849f8174dc5d"
     }
   },
-  "cursor": "c41896c2c460d8be89ffad877334a032bc2f3b42",
+  "cursor": "fd1379461d63f3e784ee11d8b03df4958f83a64c",
   "daily": 1797384935,
   "draft": null,
   "early": false,
