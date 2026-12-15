@@ -1057,7 +1057,7 @@
       "turn": 1797311594
     },
     "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82": {
-      "after": 0,
+      "after": 1797322330,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1212,7 +1212,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797319612
+      "turn": 1797322030
     },
     "5bcd552aebf6c77a816731871ec7d90c3df11809820b2235dfb81ea1df016ca1": {
       "after": 0,
@@ -4510,7 +4510,49 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "8ee2a55397be41f563af1289eb1039014e1fbe2f684b29de927b4cdf0402f738",
+    "models": [
+      "opus"
+    ],
+    "prompt": "896972f7c1f3651cf8883bfcb480f65e33d6e3f424c5d860121ccbb77dd1a29b",
+    "run": "49494211333",
+    "task": {
+      "base": "188cd82cf1fec236bd1367d96446e8c3e1a46b2e",
+      "end": 14,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "integrate",
+      "sources": {
+        "158": {
+          "author": "GigaChadMK",
+          "commits": [
+            "b4683ebd0540a592419dd0a149bacb4f61acb016"
+          ],
+          "complete": true,
+          "final": false,
+          "focus": {
+            "category": "Collatz cycles / linear forms in logarithms",
+            "claims": [],
+            "depends": [],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/odd-octave-pressure.md"
+            ],
+            "summary": "For a shortcut segment with T halvings, n odd steps, distinct odd departures, endpoint ≥ start and Δ=T ln2−n ln3>0: 0<Δ≤∑ln(1+1/(3y_i))<nW/(3m), hence T=O(n). An irrationality exponent bound D for log2 3 applied to T/n (with reduction) yields m≤n^(D+o(1)). D=5.116201 from Bondareva–Luchin–Salikhov via paper 210; D=3 relies on unreplayed external Chudnovsky preprint Thm 11.1. Obligation: verify the reduction step and external inputs."
+          },
+          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
+          "head": "b4683ebd0540a592419dd0a149bacb4f61acb016",
+          "input": "ccdd1ebd5fab3387c6ca42747f40393ded96fc72d3773eb094eb65b8b24befbb",
+          "key": "595bc114ba60025bdcf33249446694ee6f497e78078745fece0142f396f06e82",
+          "lean": [],
+          "manifest": "1ffa9d845ff3a5fb3fff456f8721b5ea569f1e010caf2ef5fcd9b2d018718e45",
+          "number": 158,
+          "previous_manifests": [],
+          "stage": 2
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -4546,6 +4588,10 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
+      "n": 1
+    },
+    "8ee2a55397be41f563af1289eb1039014e1fbe2f684b29de927b4cdf0402f738": {
+      "after": 1797322330,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
@@ -5397,6 +5443,12 @@
     ],
     [
       1797321693,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797322030,
       [
         368770366
       ]
