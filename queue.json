@@ -3085,7 +3085,7 @@
       "turn": 1797323865
     },
     "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03": {
-      "after": 1797324289,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3098,6 +3098,17 @@
       "notified": "b680204fb4b0eb7fce12341fa007ae6d3b863c1ce7541a25fff2c79b9bf57226",
       "number": 161,
       "package": {
+        "clearance": {
+          "run": "49499553752",
+          "votes": {
+            "haiku": {
+              "verdict": "SAFE"
+            },
+            "sonnet": {
+              "verdict": "SAFE"
+            }
+          }
+        },
         "plan": [
           {
             "category": "Collatz 2-adic dynamics: parity coding and affine identities",
@@ -3228,7 +3239,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797323989
+      "turn": 1797324040
     },
     "b216410778e81e690c225ec9eaa01e136189d43013680025ab5c9bb9120112f5": {
       "after": 1797313460,
@@ -4784,36 +4795,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "0cd3ae9d22ab321291ddbe2551bb74d1aebbea724e69a577de5a90a5eeae49e8",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "d6392a2bf7ca04ab46c4036cc1b62fe639bdec4918ef863384972b3bb571a224",
-    "run": "49499553752",
-    "task": {
-      "base": "fd1379461d63f3e784ee11d8b03df4958f83a64c",
-      "end": 18,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "plancheck",
-      "sources": {
-        "161": {
-          "author": "GigaChadMK",
-          "commits": [
-            "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11"
-          ],
-          "fork": "1ae98ba2c03a1242546f3451827d6a44e340c465",
-          "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
-          "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
-          "key": "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03",
-          "lean": [],
-          "number": 161,
-          "plan": "851e8cdcd1bb4a41c3de9207e82c54506d981d9834aca389ee7e16d699a5be3e"
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -4843,10 +4825,6 @@
   "reconcile": 1797338506,
   "repair": null,
   "retries": {
-    "0cd3ae9d22ab321291ddbe2551bb74d1aebbea724e69a577de5a90a5eeae49e8": {
-      "after": 1797324289,
-      "n": 1
-    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
