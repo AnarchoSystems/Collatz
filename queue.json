@@ -1272,7 +1272,7 @@
       "successor": "83ba9e1547625e8ceb84e7d15a87749a99f1a5b0e6113a4324bdeb7abf01dffc"
     },
     "e6b84e7280242027079966b2e5d2f5eaa7620977838b07923bea30910fcb767f": {
-      "after": 0,
+      "after": 1797310469,
       "at": 1797306933,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1628,7 +1628,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797308535
+      "turn": 1797310169
     },
     "f399aaaa97b1a5a4dc7156ed68db5aa86ee0b0e7eebca3546e5f7e310f227581": {
       "after": 0,
@@ -1739,7 +1739,36 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "04df40b580e8773b004a55c9d280eb35dad784afee0dfc13a2288bfa1827bc32",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "07a539cda10124318eb1175da16caa11844bfeda56649906289748eb918dd209",
+    "run": "49466055908",
+    "task": {
+      "base": "9ce9c766b081696406e2cae5e5964f99bc738cba",
+      "end": 5,
+      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
+      "role": "plancheck",
+      "sources": {
+        "161": {
+          "author": "GigaChadMK",
+          "commits": [
+            "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11"
+          ],
+          "fork": "1ae98ba2c03a1242546f3451827d6a44e340c465",
+          "head": "b65df8f9c359093fe4eadf17bdbfa43ad4cfaf11",
+          "input": "805a6039d5321721000d997e74aaeffc339de63d7bb5152a2bfdb4af81e48727",
+          "key": "e6b84e7280242027079966b2e5d2f5eaa7620977838b07923bea30910fcb767f",
+          "lean": [],
+          "number": 161,
+          "plan": "c43cc240f172b97c77065ab6f61f7baaceacf495c1f538945f118dc3b8ef4470"
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -1769,6 +1798,10 @@
   "reconcile": 1797323981,
   "repair": null,
   "retries": {
+    "04df40b580e8773b004a55c9d280eb35dad784afee0dfc13a2288bfa1827bc32": {
+      "after": 1797310469,
+      "n": 1
+    },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
       "n": 1
@@ -2060,6 +2093,12 @@
     ],
     [
       1797309672,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797310169,
       [
         368770366
       ]
