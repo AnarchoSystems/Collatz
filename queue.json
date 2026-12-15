@@ -3504,7 +3504,7 @@
       "successor": "ff25bacd352db7dc5871e284527fc541155daa71efc66b3e7afc4e6dd660fd22"
     },
     "f721715e6fb1b7acace551190396a513c7cb540866e662d243c0f8c156a6d3ea": {
-      "after": 0,
+      "after": 1797318711,
       "at": 1797314936,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -3537,7 +3537,7 @@
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "status": "new",
-      "turn": 1797317039
+      "turn": 1797318411
     },
     "f9617af87db5321d5ad49d72f2493ee77538b971b376feec4c7b54ac19865208": {
       "after": 1797306087,
@@ -3613,7 +3613,30 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "793d9449129081aa364a43c84ecbe0ff44d6e9b0219f6f13d2ce518588f90946",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "76d16d6b7069d310996ef9085919eb5dfd76db79ebc566645f763def81694933",
+    "run": "49485058327",
+    "task": {
+      "base": "73bd3a196c7e3017fffce2f0932a151dc35918d3",
+      "end": 9,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "admit",
+      "sources": {
+        "177": {
+          "author": "GigaChadMK",
+          "head": "a6c6386b3aea895a695091b4e2d40ff720132b4a",
+          "input": "b11908e95cb98761fbc4ee111d1853f0207dea4be63ac330041ff684d93164db",
+          "key": "f721715e6fb1b7acace551190396a513c7cb540866e662d243c0f8c156a6d3ea",
+          "part": 1
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -3657,6 +3680,10 @@
     },
     "54c95f4c05cc2f4228b2dadd7b7774ff99632bf9110caeca93da015b9ecede2a": {
       "after": 1797317847,
+      "n": 1
+    },
+    "793d9449129081aa364a43c84ecbe0ff44d6e9b0219f6f13d2ce518588f90946": {
+      "after": 1797318711,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
@@ -4344,6 +4371,12 @@
     ],
     [
       1797318341,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797318411,
       [
         368770366
       ]
