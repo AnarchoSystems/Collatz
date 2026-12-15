@@ -1,5 +1,7 @@
 # Incorporated research
 
+[Owner integration of 35 submissions after the desk closed](catalog/owner-merge-156-220.md) lists the original PRs, contributors, papers and Lean modules.
+
 * #152 · AnarchoSystems · [adc555deeba8](https://github.com/AnarchoSystems/Collatz/pull/152/commits/adc555deeba89b4bd0a860b70b7661d909457ab9) · accepted · small-prime turn hits on escape · paper · [Collatz/updates/turn-reuse.md](../Collatz/updates/turn-reuse.md)
   Paper corollary of the TurnDeadline estimate t ≤ (11/6)^F (5h+74): since (11/6)^3 < 7, any escape with t ≥ 7^k(5h+74) has more than 3k hits. By pigeonhole one of 5, 7, 11 then appears at least k+1 times, and each appearance is followed by disappearance (Reuse.disappears). This extends the existing k=1 repetition within 7(5h+74) observations. Merged into the turn-reuse note rather than added as a separate file. The note cites the module rather than the unconfirmed theorem name given in the PR, and states the result for escape using the deadline's floor of 32. It gives no cycle content, does not force divisibility of unshifted orbit values (even inputs are observed as y+1) and does not exclude escape.
 
