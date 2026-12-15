@@ -1,5 +1,5 @@
 {
-  "building": "5cb1ddef6650da60265a34d0b44833f0f146487a",
+  "building": "485985ad64731c48edc9f912c23940b2a119c31a",
   "capacity": {
     "opus": {
       "failures": 0,
@@ -10386,7 +10386,6 @@
     }
   ],
   "maintenance_after": 1797298792,
-  "next_build": "485985ad64731c48edc9f912c23940b2a119c31a",
   "parked": {},
   "probe": {
     "policy": "4292f433d08ac6fe6a551425a1245880cc160dc56e84f7a3940bbec01b0432c3",
@@ -12728,6 +12727,19 @@
       "report": "reports/43b4e1557eb8153c8900e7bf17af1ea031fa6f03/49491655878-1.json",
       "verify": 1797321018
     },
+    "485985ad64731c48edc9f912c23940b2a119c31a": {
+      "ci": 1797330582,
+      "covers": [
+        "485985ad64731c48edc9f912c23940b2a119c31a"
+      ],
+      "expected": [
+        11,
+        "3e8d3cf989039bcb6b64537d3db34d46238addbc7f64de4c516c5022c5e1d8e2"
+      ],
+      "poll": 1797330882,
+      "started": 1797330582,
+      "verify": 1797330582
+    },
     "4a044afff3e4cd835f5337a5721dfc75d5508a6c": {
       "ci": 1797298535,
       "passed": {
@@ -12768,7 +12780,12 @@
         10,
         "987a5263b59b702beca39ece185f098951fca65b6601478472cd63937e1ff65c"
       ],
-      "poll": 1797330568,
+      "passed": {
+        "ci": 49516208169,
+        "verify": 49516208144
+      },
+      "poll": 1797330882,
+      "report": "reports/5cb1ddef6650da60265a34d0b44833f0f146487a/49516208144-1.json",
       "started": 1797329631
     },
     "5e9acff74c7daad1e345641d2177316a09783d81": {
@@ -12865,7 +12882,12 @@
     },
     "beacf9a8566f56f368bd9fe63514f97f358d93e2": {
       "ci": 1797329338,
-      "poll": 1797330299,
+      "passed": {
+        "ci": 49515504965,
+        "verify": 49515511348
+      },
+      "poll": 1797330882,
+      "report": "reports/beacf9a8566f56f368bd9fe63514f97f358d93e2/49515511348-1.json",
       "verify": 1797329338
     },
     "c41896c2c460d8be89ffad877334a032bc2f3b42": {
