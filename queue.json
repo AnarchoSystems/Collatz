@@ -427,6 +427,13 @@
       ],
       "sha": "ce6846a42bf3f63c4da05d36546cbe9721fe69f9"
     },
+    "72e1e021401467567d9bde4aaac5d00368c821d2e406d001f88e7335dedacfac": {
+      "ordinal": 24,
+      "paths": [
+        "Collatz/updates/logarithmic-digits.md"
+      ],
+      "sha": "ed8f8989f3ed93653f53216947e10794dc4aa54c"
+    },
     "8072909176a6875508d7471e63b4b02a313037dbe81f5981450fc2db238c2baf": {
       "ordinal": 17,
       "paths": [
@@ -544,7 +551,7 @@
       "sha": "37e871b000a46427b216f3f6f0378385343dc5e4"
     }
   },
-  "cursor": "d707d9c5c0b718e4d43df842d1183fdf5fa42b9c",
+  "cursor": "ed8f8989f3ed93653f53216947e10794dc4aa54c",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -6562,7 +6569,7 @@
     },
     "3a2dd33bdb6c60f8b9a451ea32a27800d06d80e3": {
       "ci": 1797326134,
-      "poll": 1797326754,
+      "poll": 1797327188,
       "verify": 1797326134
     },
     "433a9d354df7493740f571c388fcf37c550c34fe": {
@@ -6743,7 +6750,7 @@
     },
     "d707d9c5c0b718e4d43df842d1183fdf5fa42b9c": {
       "ci": 1797326504,
-      "poll": 1797326804,
+      "poll": 1797327188,
       "verify": 1797326504
     },
     "e544a154aab04c24be5ffd6972e44b7fef2edc4e": {
