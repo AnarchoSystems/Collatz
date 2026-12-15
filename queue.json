@@ -5114,7 +5114,7 @@
       "successor": "ff25bacd352db7dc5871e284527fc541155daa71efc66b3e7afc4e6dd660fd22"
     },
     "f721715e6fb1b7acace551190396a513c7cb540866e662d243c0f8c156a6d3ea": {
-      "after": 1797326555,
+      "after": 0,
       "at": 1797314936,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -5126,110 +5126,6 @@
       "notified": "f9028b2a363121621b646e32fe8dfc0ae459801f2128f70131f070cf970024b2",
       "number": 177,
       "package": {
-        "plan": [
-          {
-            "category": "Collatz odd map: affine comparison of paired backward paths",
-            "claims": [
-              {
-                "bridge": "",
-                "canonical": "Collatz.Seven.compare",
-                "original": "Collatz.Seven.compare"
-              }
-            ],
-            "depends": [],
-            "id": 1,
-            "paths": [
-              "Collatz/Seven.lean",
-              "Collatz/updates/suffix-seven.md"
-            ],
-            "summary": "Lemma group (Pair, splitPow, scale, compare): for paired odd paths to a common endpoint, original divisors in {2,4}, alternative divisors 2^(k+1), suffix potential numerator u over common denominator v with 3u=v+A·U and u<7v, show K=pL, z=px+c, p a power of two, parity of c, p=1⇒c=0, (p,c)≠(2,3), (c+1)v≤pu. Open: check Pair faithfully encodes U with exact valuations; the A∈{2,4} restriction matches exponents {1,2}."
-          },
-          {
-            "category": "Collatz odd map: minimum odd ancestor gap at equal depth",
-            "claims": [
-              {
-                "bridge": "",
-                "canonical": "Collatz.Seven.minimum",
-                "original": "Collatz.Seven.minimum"
-              }
-            ],
-            "depends": [
-              1
-            ],
-            "id": 2,
-            "paths": [
-              "Collatz/Seven.lean",
-              "Collatz/updates/suffix-seven.md"
-            ],
-            "summary": "Corollary minimum: from Pair, L≤K, x≤z, and z=x or z≥2x+1. Unresolved: a bridge from the note's statement (U^r(z)=U^r(x), all R_i<7, exponents in {1,2}) to Pair with v=3^r is not formalized. Also unproved: strict division-count increase when z≠x, and the claim for every contiguous subword (heredity)."
-          },
-          {
-            "category": "Collatz odd map: suffix potential combinatorics",
-            "claims": [],
-            "depends": [],
-            "id": 3,
-            "paths": [
-              "Collatz/updates/suffix-seven.md"
-            ],
-            "summary": "Paper claims about R_i=(1+2^{a_i}R_{i+1})/3: words with no consecutive twos pass (values <5 after 1, <7 after 2); the periodic word 11122 passes with max 493/115; monotonicity gives heredity under truncation; no finite suffix value equals 7 (odd reduced denominator, odd numerators). Must check the recurrences and the monotonicity argument."
-          },
-          {
-            "category": "Collatz odd map: near-boundary counterexample at cap 7.001",
-            "claims": [
-              {
-                "bridge": "",
-                "canonical": "Collatz.Seven.witness",
-                "original": "Collatz.Seven.witness"
-              }
-            ],
-            "depends": [],
-            "id": 4,
-            "paths": [
-              "Collatz/Seven.lean",
-              "Collatz/updates/suffix-seven.md"
-            ],
-            "summary": "Kernel-checked witness: two 69-step exponent lists (sums 94 and 93). The first list passes the 7.001 cap with exponents in {1,2}, and both traces check exact odd divisions and strict prefix expansion from x=3096721702275849946646183931 and z=(x+3)/2 to the same endpoint. Open: confirm that trace's 0 sentinel cannot hide a failure, that bound matches R_i, and that z<2x+1 shows the gap fails."
-          },
-          {
-            "category": "Collatz odd map: lifting family of the failure pair",
-            "claims": [],
-            "depends": [
-              4
-            ],
-            "id": 5,
-            "paths": [
-              "Collatz/updates/suffix-seven.md"
-            ],
-            "summary": "Claim: adding 2^95 t and 2^94 t to the two starts keeps both exponent paths, with the endpoint shifted by 2·3^69 t. Also informal: the search method (backward from (1,0), ratios up to 2^11, prepending exponents 121 vs 111) and the stated maximal potential rational. Not formalized; verify the valuation preservation."
-          },
-          {
-            "category": "Collatz odd map: extra odd depths via divisibility by 3",
-            "claims": [],
-            "depends": [
-              1,
-              2
-            ],
-            "id": 6,
-            "paths": [
-              "Collatz/updates/suffix-seven.md"
-            ],
-            "summary": "Claim: if 3^k | x, no smaller odd seed reaches U^r(x) at depths r..r+k. The argument uses comparison, w=z−Bp·x/3^j with U^j(w)=c, valuation persistence, w>0, Bp<3^j, and w∈{1,3,5}. With prefixes above the start, smaller sources need ≥r+k+1 steps. Open: rigor of the even-integer subtraction step, the case analysis, and the claim about depths s<r."
-          },
-          {
-            "category": "Collatz variants: mirror/+5 controls and exponential escape bound",
-            "claims": [],
-            "depends": [
-              1,
-              3,
-              4
-            ],
-            "id": 7,
-            "paths": [
-              "Collatz/updates/suffix-seven.md"
-            ],
-            "summary": "Claims: for translations b=−1,5 the comparison becomes Z=pX+bc and integrality carries over, but the positive gap does not transfer to the mirror. Scaling the failure pair by 5 transfers it to the +5 map. A passing infinite path grows by at least (21/20)^r/7, so a cycle cannot pass for arbitrarily many laps. Open problem: whether any integer realizes an infinite passing word."
-          }
-        ],
         "results": [],
         "units": [
           "ac3a4ef05dcede69d4dbc54c7fcd86ba7c46cf38bd3c6e8fb0a72f868644e829",
@@ -5261,6 +5157,7 @@
         ]
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "reason": "plan screening",
       "run": "49490087567",
       "security": {
         "haiku": {
@@ -5270,8 +5167,8 @@
           "verdict": "SAFE"
         }
       },
-      "status": "ready",
-      "turn": 1797326255
+      "status": "held",
+      "turn": 1797326306
     },
     "f7e061360b3d97ccd26c4eac1b2aceb087fdb836458569598a9ab14388b37b88": {
       "at": 1797325605,
@@ -5375,39 +5272,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "85c0ba86d11681a179654046756d51db33571833201a0108b5d7d8f095873102",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "bafbc2cbe53de2b53083b8b5e8d6897bc055876c427fb563b6c9b09981784683",
-    "run": "49506050575",
-    "task": {
-      "base": "3a2dd33bdb6c60f8b9a451ea32a27800d06d80e3",
-      "end": 23,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "plancheck",
-      "sources": {
-        "177": {
-          "author": "GigaChadMK",
-          "commits": [
-            "a6c6386b3aea895a695091b4e2d40ff720132b4a",
-            "42a420bb1ef009795b7352d4dba944ebe425bea4"
-          ],
-          "fork": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
-          "head": "a6c6386b3aea895a695091b4e2d40ff720132b4a",
-          "input": "b11908e95cb98761fbc4ee111d1853f0207dea4be63ac330041ff684d93164db",
-          "key": "f721715e6fb1b7acace551190396a513c7cb540866e662d243c0f8c156a6d3ea",
-          "lean": [
-            "Collatz/Seven.lean"
-          ],
-          "number": 177,
-          "plan": "c733c6685f99919464a24253682dec216029eda1fdba693ebda241147bab5b3d"
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -5443,10 +5308,6 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
-      "n": 1
-    },
-    "85c0ba86d11681a179654046756d51db33571833201a0108b5d7d8f095873102": {
-      "after": 1797326555,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
