@@ -18,7 +18,9 @@ between the two occurrences are allowed. No limiting odd frequency is
 assumed. The submission compares this with an unrestricted ratio
 5.419… from PR #175, which is not in the reviewed context. Compare
 [local-repeats](local-repeats.md) (#170) for repeats among clock
-neighbours.
+neighbours, and [unequal-islands](unequal-islands.md) (#187) for
+approximate copies of uniformly low windows, which needs no small-sum
+input.
 
 **Mechanism.** One count of repeated positions is kept across returns.
 The arithmetic estimate is applied only **inside** one excursion at a

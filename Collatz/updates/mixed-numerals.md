@@ -114,6 +114,9 @@ bounds match.
 * **Related.** [Signed density](signed-density.md) (#182) gives density-one
   NAF and balanced-ternary weights ≥ L^(1−δ) at all heights, conditional on
   an external reciprocal estimate.
+* **Strict threshold.** [Entropy gap](entropy-gap.md) (#188): for an
+  ergodic limit of mean α and entropy h > 0, only o(N) inputs are
+  ≤ N^(1/h+κ(ν)), so D = 1/h in statement 2 is not attained.
 * **Open.** Combine the high-digit constraints with low-digit parity drift
   to rule out the critical population. Escape at super-polynomial heights
   is untouched.
