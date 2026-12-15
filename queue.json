@@ -278,7 +278,7 @@
       "turn": 1797307155
     },
     "5cd8c9ff4ae65bfaa0d2caf31800a3322f4db276a241b71d72e96e6e3d937dea": {
-      "after": 1797307479,
+      "after": 0,
       "at": 1797306933,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -288,7 +288,16 @@
       "metadata": "05c3c36efedc26bbd76550f13bfb6d7e9076ae0cc6f4c3502c63ea26390417ba",
       "number": 160,
       "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "status": "new",
+      "run": "49459396708",
+      "security": {
+        "haiku": {
+          "verdict": "SAFE"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "ready",
       "turn": 1797307179
     },
     "70c33028d4625077b01a526c3a2e33e227c9e4d0158fd8950a49812e575befe1": {
@@ -647,29 +656,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "277bda0b10714847a2c2e6737489c7e9128a3f7aab167dda03687ee77d2e826d",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "19b6523baec75be94f60e740c88315eacd5ac629b8d87896304325b29ae398f9",
-    "run": "49459396708",
-    "task": {
-      "base": "e544a154aab04c24be5ffd6972e44b7fef2edc4e",
-      "end": 2,
-      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "role": "admit",
-      "sources": {
-        "160": {
-          "author": "GigaChadMK",
-          "head": "5833dfaddd94ae1d6bb2833d3c7287e5271d01c1",
-          "input": "8fc1d11bb0fd3eaa8c6f3418a485ab84f3782504e7770456df57b3c837ac77a2",
-          "key": "5cd8c9ff4ae65bfaa0d2caf31800a3322f4db276a241b71d72e96e6e3d937dea"
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -699,10 +686,6 @@
   "reconcile": 1797323981,
   "repair": null,
   "retries": {
-    "277bda0b10714847a2c2e6737489c7e9128a3f7aab167dda03687ee77d2e826d": {
-      "after": 1797307479,
-      "n": 1
-    },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
       "n": 1
