@@ -1756,7 +1756,7 @@
       "turn": 1797311008
     },
     "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b": {
-      "after": 0,
+      "after": 1797315236,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1800,7 +1800,7 @@
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
       "status": "new",
-      "turn": 1797313479
+      "turn": 1797314936
     },
     "971fc6f89a79c9ca60e643712248ae9407aa0389c6f89157825845e5e1d98757": {
       "after": 0,
@@ -2935,7 +2935,30 @@
       "turn": 1797306352
     }
   },
-  "job": null,
+  "job": {
+    "key": "0e142c491338a84463135b599483f43a08cd59b56a818d9d9c3616afa4cdaadd",
+    "models": [
+      "haiku",
+      "sonnet"
+    ],
+    "prompt": "48b2f652f14018e3f1e79b0bb66a3f7f11fc1e89e6cfd1ee70957d28e89f4a04",
+    "run": "49476763326",
+    "task": {
+      "base": "97e8b3df1759d65ac8e31e98e1d92b1f2769694b",
+      "end": 8,
+      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
+      "role": "admit",
+      "sources": {
+        "168": {
+          "author": "GigaChadMK",
+          "head": "7117568d9225266a1d681b8dd1dd0a178a647cc2",
+          "input": "232e6c7d3b9678f2d99802987563a32fae7dad7d03eb4f946dfb1b70e072b48a",
+          "key": "95ecff69334e2bca66e3599f6bcce3e5b1ae5cded82c0adf210390cfd1fbb05b",
+          "part": 2
+        }
+      }
+    }
+  },
   "maintenance": [
     {
       "at": 1797298535,
@@ -2965,6 +2988,10 @@
   "reconcile": 1797323981,
   "repair": null,
   "retries": {
+    "0e142c491338a84463135b599483f43a08cd59b56a818d9d9c3616afa4cdaadd": {
+      "after": 1797315236,
+      "n": 1
+    },
     "3cb9566ddcd044c43d02bf2423cf7368aa19397557b277871c4230db386475ea": {
       "after": 1797311539,
       "n": 1
@@ -3504,6 +3531,12 @@
     ],
     [
       1797314870,
+      [
+        368770366
+      ]
+    ],
+    [
+      1797314936,
       [
         368770366
       ]
