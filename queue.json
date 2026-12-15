@@ -2,9 +2,9 @@
   "building": "3ce9973e408913620ef47758bbacf08400d8fea9",
   "capacity": {
     "opus": {
-      "failures": 1,
-      "size": 4,
-      "until": 1797334742
+      "failures": 2,
+      "size": 2,
+      "until": 1797335203
     },
     "publication": {
       "failures": 1,
@@ -14324,76 +14324,5 @@
       "verify": 1797323758
     }
   },
-  "workers": [
-    {
-      "key": "0407e11f1540bf16137ea38ae9ace3e40ba0ac14d1bc08b6d7d4a5e99722503d",
-      "models": [
-        "opus"
-      ],
-      "prompt": "7d9df429dc70dfa552d47342005ce4c31b7d44cdedc1202c8875af708e0d516a",
-      "run": "49531059895",
-      "slot": 0,
-      "started": 1797334649,
-      "task": {
-        "base": "68ebf968ad176ad96a44e27b08e8e1d9c5d213eb",
-        "end": 35,
-        "policy": "e9786d10d11219bb122232a2dbda09b3a9bb61577ab7bb86e75ad34ece9d3b0d",
-        "reads": [
-          "Collatz/CofinalReturns.lean",
-          "Collatz/PrimeReturns.lean",
-          "Collatz/Shared/CofinalCover.lean",
-          "Collatz/Taxonomy.md",
-          "Collatz/updates/CeilingTransfer.md",
-          "Collatz/updates/DriftFreeTiles.md",
-          "Collatz/updates/GuardedReturns.md",
-          "Collatz/updates/cofinal-returns.md",
-          "Collatz/updates/distinct-multipliers.md",
-          "Collatz/updates/late-first-exits.md",
-          "Collatz/updates/packed-return.md",
-          "Collatz/updates/simultaneous-descents.md",
-          "obstructions/LITERATURE.md",
-          "obstructions/README.md"
-        ],
-        "role": "integrate",
-        "sources": {
-          "156": {
-            "author": "GigaChadMK",
-            "commits": [
-              "1802d9d45350ba725a50d20e7a0f45c4b167b47b"
-            ],
-            "complete": true,
-            "final": false,
-            "focus": {
-              "category": "Collatz dynamics: infinitude of divisible shifted observations",
-              "claims": [],
-              "depends": [
-                2
-              ],
-              "id": 3,
-              "paths": [
-                "Collatz/updates/cofinal-deadlines.md",
-                "Collatz/CofinalReturns.lean"
-              ],
-              "summary": "Claim: the fixed prime from row 2 gives infinitely many shifted observations divisible by p, because a finite set would bound V_p while the wins need V_p(D(k)) > k for unboundedly large k. No bound on the gaps between wins is claimed. Unresolved: the exact definition of V_p/primeVisits as a count of distinct observations (so that finiteness bounds it uniformly in the deadline), and the step from 'shifted observations' back to the orbit."
-            },
-            "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
-            "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
-            "input": "5f6425c5418df17da6d31a93b33979a44e93bf06ba25d300b2359905cb1d5314",
-            "key": "0e6b2b21a198f03c5284c974e950f10a250bdca814f6e4b1b822edb6e74dd23e",
-            "lean": [
-              "Collatz/CofinalReturns.lean",
-              "Collatz/Shared/CofinalCover.lean"
-            ],
-            "manifest": "1883d1401f321bf452fc6ea384dc6cc70a79788ba4b77537b88f21282997db94",
-            "number": 156,
-            "previous_manifests": [
-              "9731f2f8aaa993f2b5f0fd08c70ee943a9888618efbca5a1ce2e56126d8e99d9",
-              "b44ef2f2360f436c431d1fc769a29354ef77c3ee41502328178983743c90281d"
-            ],
-            "stage": 3
-          }
-        }
-      }
-    }
-  ]
+  "workers": []
 }
