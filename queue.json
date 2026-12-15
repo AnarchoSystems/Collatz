@@ -144,7 +144,12 @@
   "verify": {
     "4a044afff3e4cd835f5337a5721dfc75d5508a6c": {
       "ci": 1797298535,
-      "poll": 1797299500,
+      "passed": {
+        "ci": 49439616053,
+        "verify": 49439620056
+      },
+      "poll": 1797300066,
+      "report": "reports/4a044afff3e4cd835f5337a5721dfc75d5508a6c/49439620056-1.json",
       "verify": 1797298535
     },
     "4dcfcb9c5ee9beee3bba8666f542a13343ea9cb6": {
