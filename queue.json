@@ -2307,7 +2307,7 @@
       "turn": 1797317122
     },
     "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419": {
-      "after": 1797317583,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2319,6 +2319,91 @@
       "notified": "c92ed8aeab0b2de475c8ea67fefab533d22448f4c5dbb5b9e64dd12f73bdbf3a",
       "number": 167,
       "package": {
+        "plan": [
+          {
+            "category": "Collatz dynamics / finite coding of orbits",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.LateTargets.encode",
+                "original": "Collatz.LateTargets.encode"
+              },
+              {
+                "bridge": "",
+                "canonical": "Collatz.LateTargets.unique",
+                "original": "Collatz.LateTargets.unique"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/LateTargets.lean"
+            ],
+            "summary": "Late-target coding: for Image Y J (J-step images of starts ≤Y) and Late Y J a (a≤Y reached at time ≥J from some x≤Y), encode gives a code (p,r) with p an image point, r≤J, recording last image point and time to next image return; unique shows a common code forces equal targets. Uses run/run_add from Collatz.Core (not in PR). Obligation: check Lean compiles and definitions match the paper's use (r=0 convention)."
+          },
+          {
+            "category": "Collatz dynamics / counting late targets",
+            "claims": [],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/updates/typical-last-jumps.md",
+              "Collatz/LateTargets.lean"
+            ],
+            "summary": "With L=floor(log2 N), Y=ceil(4N^(1.012·1.001)), the number of targets in [N,2N] reachable after ≥L shortcut steps from [1,Y] is O(N^0.985); includes all periodic targets. Needs: cardinality consequence of the code ((L+1)|I|), parity-word residue lifting, entropy bound H2(0.6)<0.971, affine endpoint bound giving |I|≪N^0.9841. Cardinality step and entropy bound are paper-only."
+          },
+          {
+            "category": "Collatz dynamics / random-walk early visit counts",
+            "claims": [],
+            "depends": [],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/typical-last-jumps.md"
+            ],
+            "summary": "For any start law on odd z≤Z (N≤Z≤Y) with atoms ≤C/Z, over shortcut dates <L: expected visits to [N,2N] is O_C(1), and expected odd-to-odd arrivals with incoming exponent ≥k is O_C(2^-k). Proof via fair-bit domination, dyadic shells, negative-drift walk S_i, bottom bin one-sided bound. Also claimed for mirror and +5 controls (affine error |b|(3/2)^L), with finite checks (non-proof). Obligations: domination constants, renewal summability."
+          },
+          {
+            "category": "Collatz dynamics / typical maximal last valuation",
+            "claims": [],
+            "depends": [
+              2,
+              3
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/typical-last-jumps.md"
+            ],
+            "summary": "For a uniform odd unit a in [N,2N] and N≤M≤N^1.01: J_a(M) ≥ log(M/N)−O(1) (direct parent construction), and Pr(J_a(M)>log(M/N)+u) ≪ 2^-u + N^-0.015; simultaneous version over M costs O(log log N) via dyadic grid. Depends on the late count and early edge estimate with uniform starts through M. Obligation: monotonicity/grid argument and witness-at-early-time step."
+          },
+          {
+            "category": "Collatz dynamics / inverse parent laws, upper tail",
+            "claims": [],
+            "depends": [
+              2,
+              3
+            ],
+            "id": 5,
+            "paths": [
+              "Collatz/updates/physical-parents.md",
+              "Collatz/updates/typical-last-jumps.md"
+            ],
+            "summary": "For uniform nonperiodic unit a in [N,2N] and parent under Q_a or P_h: Pr(e≥k) ≪ 2^-k exp(C√k) for k≤0.01 log2 N, and O(2^-k) for k≤c(ln ln N)^2. Uses reduction (2) via first-landing law μ_H, external inputs from papers 102/105 (F1,F2,F4, TV bound, bound (3)), late exceptional set and early counts. Obligations: external analytic inputs unverified; density existence; absorption of logs into exp(O(√k))."
+          },
+          {
+            "category": "Collatz dynamics / inverse parent laws, lower tail and moments",
+            "claims": [],
+            "depends": [
+              5
+            ],
+            "id": 6,
+            "paths": [
+              "Collatz/updates/physical-parents.md"
+            ],
+            "summary": "Matching lower bound Pr(e≥k) ≫ 2^-k via a unit parent with k≤e≤k+5 (4x+1 trick), d_x ≫ 2^-k/N, and Cauchy–Schwarz with Σd_a≪1; corollaries E[2^(s min(e,E_N))]=O_s(1) for 0<s<1 and E[2^min(e,E_N)] ≫ log N by tail summation. No fixed-root claim. Obligations: reciprocal floor input, Σ_{a∈G} d_a ≪1 from row 5 reduction."
+          }
+        ],
         "results": [],
         "units": [
           "520e22072f097ac1548ecbfa7bf476522c1580c171c0cd69afc11e963f3dd534",
@@ -2360,7 +2445,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797317283
+      "turn": 1797317342
     },
     "aebf917f9ea7d9553b5704affd74f99643ef70da87e7c8bc9bf415994af9eb03": {
       "after": 0,
@@ -3435,43 +3520,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "d6e596658ac0de082a4c6fa1ee58c0d8a6b4aa93807f4eaf10d3a594c0bfacf2",
-    "models": [
-      "opus"
-    ],
-    "prompt": "ee0fe90441d4b1d3a2c654fe7c4a56463c4ad45dd7b05a54799b096df488eeea",
-    "run": "49482294464",
-    "task": {
-      "base": "73bd3a196c7e3017fffce2f0932a151dc35918d3",
-      "end": 9,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "inventory",
-      "sources": {
-        "167": {
-          "author": "GigaChadMK",
-          "commits": [
-            "54fd02929a876774131136bb456163db34cef342",
-            "9f215556fd7dbcec5bbc4f15d0c30a7d5b6b9088",
-            "35b9882d79849f5474f835617a077f95ed515f00"
-          ],
-          "fork": "9ce9c766b081696406e2cae5e5964f99bc738cba",
-          "head": "54fd02929a876774131136bb456163db34cef342",
-          "input": "4134f6ea27571405235d2792e338c42e6b92342e13852a379493369a090a76f9",
-          "key": "aeb6c2ac465c52e6d6e2905aa63e5a6f51fcbb5f713804eb99ece312e907a419",
-          "lean": [
-            "Collatz/LateTargets.lean"
-          ],
-          "number": 167,
-          "sizes": {
-            "Collatz/LateTargets.lean": 3264,
-            "Collatz/updates/physical-parents.md": 6996,
-            "Collatz/updates/typical-last-jumps.md": 6817
-          }
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -3515,10 +3564,6 @@
     },
     "c4a964d5552a5f45740396fddbc30aef62c3c093c24f47df6d1f1f493a0c4c4e": {
       "after": 1797317027,
-      "n": 1
-    },
-    "d6e596658ac0de082a4c6fa1ee58c0d8a6b4aa93807f4eaf10d3a594c0bfacf2": {
-      "after": 1797317583,
       "n": 1
     },
     "ea7907df65945b373aa003bf395fea6dcc6c918e002985faf1fd685c64835b30": {
