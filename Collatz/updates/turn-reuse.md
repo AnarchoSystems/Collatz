@@ -18,6 +18,17 @@ inputs at least 32, with endpoint y, satisfy
 Thus the guaranteed count grows at least logarithmically in time for
 fixed x. This estimate uses no bound on the maximum.
 
+**Repeated losses (paper corollary).** If F ≤ 3k for some k ≥ 1, the
+deadline gives t ≤ (11/6)^(3k)(5h+74) < 7^k(5h+74), because
+(11/6)^3 = 1331/216 < 7. Hence on any escape from x, under the same
+floor of 32 used by the deadline, the first t ≥ 7^k(5h+74) observations
+contain more than 3k hits. Assign one witnessing prime in {5,7,11} to
+each hit. Some prime occurs at least k+1 times, and each occurrence is
+followed by its disappearance from the next state and from that state
+plus one. The case k = 1 is the repetition above. Even inputs are
+observed as y+1, so this does not force recurrent divisibility of
+unshifted orbit values. It has no cycle content and excludes no escape.
+
 ## Accounting for long odd runs
 
 The [earlier budget](../TurnHits.lean) now charges a streak of odd
