@@ -1128,10 +1128,12 @@
       "at": 1797312942,
       "author": "GigaChadMK",
       "author_id": 368770366,
+      "comment": 7725301907,
       "fork": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
       "head": "fb94b925682ae93dd0e8dca50715587040e798e1",
       "input": "a37dcefa5e72ac5e2a0654505b140225755eb6304c4d0f7b72b976e85dd1c086",
       "metadata": "117297965bb1331217e5fd9b43810645a2c8137fa7b21590003258cfaa69468d",
+      "notified": "18d3a5aa33df67904731fa1b38ee0be3461e8d706762d6566afcc43e1c469e6f",
       "number": 173,
       "package": {
         "results": [],
