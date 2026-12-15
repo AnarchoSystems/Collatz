@@ -2039,7 +2039,7 @@
       "turn": 1797311239
     },
     "f399aaaa97b1a5a4dc7156ed68db5aa86ee0b0e7eebca3546e5f7e310f227581": {
-      "after": 1797311806,
+      "after": 0,
       "at": 1797307474,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -2051,6 +2051,84 @@
       "notified": "1841282df07365eb36e304fa4ce30a4bf3ea57827e9b37b7863adcfb6c728d4a",
       "number": 156,
       "package": {
+        "plan": [
+          {
+            "category": "Combinatorics / order theory on Nat (orbit-independent)",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.Shared.cofinal_three",
+                "original": "Collatz.Shared.cofinal_three (A B C : Nat → Prop) (cover : ∀ n, A n ∨ B n ∨ C n) : (∀ m, ∃ n, m ≤ n ∧ A n) ∨ (∀ m, ∃ n, m ≤ n ∧ B n) ∨ (∀ m, ∃ n, m ≤ n ∧ C n)"
+              }
+            ],
+            "depends": [],
+            "id": 1,
+            "paths": [
+              "Collatz/Shared/CofinalCover.lean"
+            ],
+            "summary": "Objective: if predicates A,B,C on Nat cover every n, then at least one holds cofinally (∀m ∃n≥m). No monotonicity is assumed. Proof: take cutoffs i, j witnessing that A and B are not cofinal, and evaluate at m+i+j. Open obligations: the file has not been compiled. Check the Classical.not_forall/push-negation step and the omega goals, and confirm that `import Std` is enough."
+          },
+          {
+            "category": "Collatz escape dynamics: prime-return counts at deadlines",
+            "claims": [
+              {
+                "bridge": "",
+                "canonical": "Collatz.TurnHits.escape_fixed_prime_deadlines",
+                "original": "Collatz.TurnHits.escape_fixed_prime_deadlines {x : Nat} (esc : Escapes x) : ∃ p, (p = 5 ∨ p = 7 ∨ p = 11) ∧ ∀ m, ∃ k, m ≤ k ∧ k < primeVisits x p (7^k * (5*x.log2 + 74))"
+              },
+              {
+                "bridge": "Specialises t := D(k) with le_refl to get the cover hypothesis needed by cofinal_three",
+                "canonical": "Collatz.TurnHits.escape_prime_returns (external dependency)",
+                "original": "note: the three predicates V_p(D(k)) > k cover all k by the prime-return bound"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 2,
+            "paths": [
+              "Collatz/CofinalReturns.lean",
+              "Collatz/updates/cofinal-deadlines.md"
+            ],
+            "summary": "Objective: for an escaping x, some fixed p∈{5,7,11} has k < primeVisits x p (7^k(5·log2 x+74)) for arbitrarily large k. This strengthens the quantifier order of escape_prime_returns. Assumes escape_prime_returns in Collatz/PrimeReturns.lean, which is outside this PR, with matching signature (k, t, le_refl). Open: compile the file; check that `by decide` proves the disjunction on 5/7/11; check the rcases rfl substitution. Only gives cofinality, with no gap bound."
+          },
+          {
+            "category": "Collatz escape dynamics: infinitude of divisible observations",
+            "claims": [
+              {
+                "bridge": "Unbounded primeVisits values imply infinitely many visits; needs a lemma that primeVisits is bounded by the size of a finite visit set",
+                "canonical": "Collatz.TurnHits.escape_fixed_prime_infinite_visits (proposed)",
+                "original": "This forces genuinely infinitely many divisible observations since a finite set would bound V_p."
+              }
+            ],
+            "depends": [
+              2
+            ],
+            "id": 3,
+            "paths": [
+              "Collatz/updates/cofinal-deadlines.md"
+            ],
+            "summary": "Objective: for an escaping x, the fixed prime p from row 2 divides infinitely many shifted observations. Argument: if the set were finite, primeVisits x p would be bounded, which contradicts k < V_p(D(k)) for unbounded k. Open: no Lean statement exists. This needs primeVisits to count the members of a set of observation indices, and needs the right formal notion (Set.Infinite or unbounded indices)."
+          },
+          {
+            "category": "Abstract counting countermodel (cofinal vs eventual dominance)",
+            "claims": [
+              {
+                "bridge": "Abstract two-colour count functions V_5, V_7 meeting V_5(D k)+V_7(D k)=3(k+1), with ¬∃ colour eventually exceeding k; reduces the escape claim to a counting-only inference",
+                "canonical": "Collatz.Shared.cofinal_not_eventual_countermodel (proposed)",
+                "original": "neither color wins eventually at all deadlines (alternating 4^j blocks of marked triples)"
+              }
+            ],
+            "depends": [
+              1
+            ],
+            "id": 4,
+            "paths": [
+              "Collatz/updates/cofinal-deadlines.md"
+            ],
+            "summary": "Objective: show that deadline counting bounds alone cannot upgrade cofinal winning to eventual winning. Put marks at D(k)-3..D(k)-1, which are disjoint since D(k+1)-D(k)≥3. Colour them in alternating blocks of 4^j triples. At the end of block j, the inactive colour has ≤4^j-1 marks while k≥4^j-1, so neither colour wins at every deadline eventually. Open: formalise the abstract sequence and the claimed monotone unit-increment counts. It is not claimed to satisfy Collatz arithmetic."
+          }
+        ],
         "results": [],
         "units": [
           "dc3292325336cd56a28fe87f64c11f963a095f4a4a739e63a663b43dc8e10ca9",
@@ -2092,7 +2170,7 @@
         }
       },
       "status": "ready",
-      "turn": 1797311506
+      "turn": 1797311573
     },
     "f62de18db7119b185cebefcab1b919da36b526a60d381b205b79bdebf2e121fb": {
       "at": 1797305908,
@@ -2156,42 +2234,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "80648f0cb4c12678913d34e0b99fbbf7b9f2479cde78bb42ecd38d4a727f595f",
-    "models": [
-      "opus"
-    ],
-    "prompt": "9ab379d5bb3dcb621f1740f1a29d9dadf6311703ddd33dc7e7810428b516d31f",
-    "run": "49468999329",
-    "task": {
-      "base": "433a9d354df7493740f571c388fcf37c550c34fe",
-      "end": 6,
-      "policy": "2326033198ad47dbe23c28b089f46659f14f5f73b9189c1ddd6dfa6ab35b9ef3",
-      "role": "inventory",
-      "sources": {
-        "156": {
-          "author": "GigaChadMK",
-          "commits": [
-            "1802d9d45350ba725a50d20e7a0f45c4b167b47b"
-          ],
-          "fork": "0adc9025238bcb954cc1b373269df9136c41457a",
-          "head": "1802d9d45350ba725a50d20e7a0f45c4b167b47b",
-          "input": "5f6425c5418df17da6d31a93b33979a44e93bf06ba25d300b2359905cb1d5314",
-          "key": "f399aaaa97b1a5a4dc7156ed68db5aa86ee0b0e7eebca3546e5f7e310f227581",
-          "lean": [
-            "Collatz/CofinalReturns.lean",
-            "Collatz/Shared/CofinalCover.lean"
-          ],
-          "number": 156,
-          "sizes": {
-            "Collatz/CofinalReturns.lean": 1219,
-            "Collatz/Shared/CofinalCover.lean": 1065,
-            "Collatz/updates/cofinal-deadlines.md": 1346
-          }
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -2227,10 +2270,6 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
-      "n": 1
-    },
-    "80648f0cb4c12678913d34e0b99fbbf7b9f2479cde78bb42ecd38d4a727f595f": {
-      "after": 1797311806,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
