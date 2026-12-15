@@ -35,7 +35,7 @@
       "sha": "52807edeb4aef467db8305262579ea0e80701070"
     }
   },
-  "cursor": "4dcfcb9c5ee9beee3bba8666f542a13343ea9cb6",
+  "cursor": "86a9f37965b9d43c483e8b66db6b0baac1c1c8bd",
   "daily": 1797384935,
   "draft": null,
   "early": false,
@@ -144,16 +144,25 @@
   "verify": {
     "4a044afff3e4cd835f5337a5721dfc75d5508a6c": {
       "ci": 1797298535,
-      "poll": 1797298835,
+      "poll": 1797299500,
       "verify": 1797298535
     },
     "4dcfcb9c5ee9beee3bba8666f542a13343ea9cb6": {
-      "poll": 1797298581
+      "passed": {
+        "ci": 49438889381,
+        "verify": 49438888745
+      },
+      "poll": 1797299500,
+      "report": "reports/4dcfcb9c5ee9beee3bba8666f542a13343ea9cb6/49438888745-1.json"
     },
     "52807edeb4aef467db8305262579ea0e80701070": {
       "ci": 1797297803,
-      "poll": 1797298581,
+      "legacy": true,
+      "poll": 1797299500,
       "verify": 1797297803
+    },
+    "86a9f37965b9d43c483e8b66db6b0baac1c1c8bd": {
+      "poll": 1797299500
     },
     "b947b84786f50d3e44b0cfa8726c3c5fb2786f64": {
       "legacy": true,
