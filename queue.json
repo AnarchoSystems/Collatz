@@ -1483,7 +1483,7 @@
       "status": "new"
     },
     "971fc6f89a79c9ca60e643712248ae9407aa0389c6f89157825845e5e1d98757": {
-      "after": 1797312140,
+      "after": 0,
       "at": 1797311840,
       "author": "GigaChadMK",
       "author_id": 368770366,
@@ -1503,7 +1503,16 @@
         "votes": []
       },
       "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "status": "new",
+      "run": "49469766126",
+      "security": {
+        "haiku": {
+          "verdict": "UNCERTAIN"
+        },
+        "sonnet": {
+          "verdict": "SAFE"
+        }
+      },
+      "status": "held",
       "turn": 1797311840
     },
     "9f25de90442b4abc6d8121e7c5be3ee48688364096587bd6420496d93f6511f9": {
@@ -2372,30 +2381,7 @@
       "turn": 1797306352
     }
   },
-  "job": {
-    "key": "b45b09034209e2fedb7a98f0f5d10b52a0d2132b97ae386b91d6ffd9e862f2a5",
-    "models": [
-      "haiku",
-      "sonnet"
-    ],
-    "prompt": "1c13c4491d9214d453775740db787e5825c263725b2ffcab2cf9b2b74f029429",
-    "run": "49469766126",
-    "task": {
-      "base": "f6d11c02131b098de158112fcf3bdb76ef9b0c74",
-      "end": 6,
-      "policy": "18e324801d712682cb2774f049cf093140e0290582069850d597f715c862a1ff",
-      "role": "admit",
-      "sources": {
-        "171": {
-          "author": "GigaChadMK",
-          "head": "60c636860c15280b29cb911d3c399af4d7921916",
-          "input": "4a989a8c49f97637b9c5012942192c1c290958c3202a920637b22243486941d8",
-          "key": "971fc6f89a79c9ca60e643712248ae9407aa0389c6f89157825845e5e1d98757",
-          "part": 0
-        }
-      }
-    }
-  },
+  "job": null,
   "maintenance": [
     {
       "at": 1797298535,
@@ -2431,10 +2417,6 @@
     },
     "4cfc48b4181e500fc17dabad1beb71ebec2ab5cc9deb8fc11f50ffc196d93512": {
       "after": 1797303671,
-      "n": 1
-    },
-    "b45b09034209e2fedb7a98f0f5d10b52a0d2132b97ae386b91d6ffd9e862f2a5": {
-      "after": 1797312140,
       "n": 1
     },
     "b6fe42745e04e546ccd5084adece7ea5648b3350ac8e7e3bbfca9b906b49ca88": {
