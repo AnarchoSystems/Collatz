@@ -90,3 +90,10 @@ It also lists eleven dead ends from the literature.
 * For exact hypotheses read the named Lean theorem. Module imports use
   the path, for example `import obstructions.overlap.Ratios`. Declarations
   retain their historical namespaces.
+
+
+## Cross-field methods, 2026-12-16
+
+- [Expanding local swaps](../Collatz/OutsideMethods/expanding-blocks.md): exact two-ended metrics and modular mixing for independent choices of equal-clock blocks; includes expanding 110/101 family. **Gap:** the freedom to choose different starts is not freedom to choose the next block along one fixed integer. Mirror and +5 also pass. No escape or cycle exclusion.
+- [Constant branch cofactors](../Collatz/OutsideMethods/rational-eigenfunction.md): no nonconstant rational function transforms by constants under both affine branches; nonconstant or nonrational potentials remain open.
+- [Tropical clock](../Collatz/OutsideMethods/tropical-clock.md): scalar shortcut logarithmic heights grow at most linearly in time, so the expanding log unit of the new polynomial positivity construction is unavailable as an ordinary orbit coordinate. Not a decidability theorem.

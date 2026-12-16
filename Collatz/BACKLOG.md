@@ -400,3 +400,6 @@ The two literature downloads under Literature remain blocked on human access.
 
 * Single HANDOFF entry point and literature rows for the range and
   moving-form results (Claude, d1f01f3).
+
+
+* 2026-12-16 owner-directed cross-field search: [Outside methods](updates/outside-methods-2026-12-16.md). Checked arXiv abstracts and December 15 listings in mathematics and computer science, and the Hexagon abstracts of Goel's December 13 Vojta-based applications. New paper constructions for local swaps and expanding blocks, with finite mirror/+5 controls. No full originality or external theorem proof audit; Lean unavailable locally. No new proof or disproof established. Revisit source hypotheses and formalize the arithmetic core next session.
