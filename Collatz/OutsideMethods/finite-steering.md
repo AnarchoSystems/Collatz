@@ -1,0 +1,7 @@
+# Bound the integer witness cost of independent-pair steering
+
+Date: 2026-12-16. Status: informal paper argument; not kernel-checked.
+
+**Paper corollary.** Let b odd positive, q coprime to 6b, and fix starting residue a and desired terminal residue r modulo q. Choose m≥q−1. In fact existence alone needs no Fourier bound: start with the one-element set of correction sums, and at each new pair replace S by S∪(S+w) for a unit w mod q. Unless S is the whole group, S+w cannot equal S (w generates the additive group), so its size increases by at least one. After q−1 pairs all residues occur. The identical argument gives full q-support in each feasible ternary fiber after m−s≥q−1 independent earlier pairs. The support argument supplies a paired word with C≡4^m r−3^m a mod q. Its parity cylinder is a unique residue modulo 4^m (standard parity coding). Chinese remainder with a mod q supplies a positive start n≤q4^m satisfying the word. The pair maps are x↦(3x+b)/4 or (3x+2b)/4, so the endpoint obeys y≤(3/4)^m n+2b(1−(3/4)^m)≤q3^m+2b.
+
+For the mirror use a sufficiently large representative to preserve positive intermediate states; the upper bound then changes. +5 works with coprime q. The resulting length is linear in q for this coprime-modulus, arbitrary-start-residue problem; the height witness remains exponential and the existing progression results have different scope; it provides an explicit word type and finite endpoint clock rather than an improvement. The fixed-start gap remains.
