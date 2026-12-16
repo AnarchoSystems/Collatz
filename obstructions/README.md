@@ -12,6 +12,7 @@ unbounded time penalty for steering from 1 modulo 4^k to 5 (paper proof).
 
 | Folder | Attempt and useful result | Where it stops |
 | --- | --- | --- |
+| [Projected pair choices](orbit-residue-entropy/) | Recover many actual residues and free projected bits at a common entry and odd count. | Unobserved bits can cancel every orientation even on one distinct ordinary segment. |
 | [Fourier tests on edits](edit-fibers/) | Detect divisibility by a short sum of characters. | Prime fibers give a quadratic barrier on prime-modulus splices. The exponential bound needs arbitrary edits and a large prime factor. |
 | [Cycle splicing](splice-syndrome/) | Recover the diagonal by divisibility and total weight. | Other translations also give exact diagonals. A low-cost representation specific to translation one is missing. |
 | [Three parity windows](tensor-windows/) | Cancel off-diagonal entries by mixing low-cost modular networks. | Private errors force >14% relative residual on the ordinary sample for the tested 95-network span. Arbitrary local lookup saturates the leading tensor bound. |
