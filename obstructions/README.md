@@ -12,6 +12,7 @@ unbounded time penalty for steering from 1 modulo 4^k to 5 (paper proof).
 
 | Folder | Attempt and useful result | Where it stops |
 | --- | --- | --- |
+| [Triple sum threshold](triple-sums/) | Try to propagate equal sums up to the forced collision. | Tail sums are unique through 16. The forced order-17 relations satisfy the recurrence exactly. |
 | [Every progression](HORIZON.md#every-progression) | Swapping affine maps, filling missing cosets and adjusting the prefix give a checked time ≤ 48d² + floor(log₂ x). | Ancestors can differ by multiples of d. No forced integer collision. The mirror shares the prefix mechanism. |
 | [Height frontier](HORIZON.md#height-frontier) | Measure smallest ancestors per class against depth and seek a forced merger of a good and a bad basin. | Frontier ≈ q·ln q/δ records basin density only (computational, q ≤ 401). Disjoint mirror and +5 basins pass every per-class test. A merger needs lower densities summing above one; only H^0.84 is known. |
 | [Predecessor gain on odd climbs](../Collatz/updates/odd-climb-bypass.md) | For almost every x with 2^(s+1)3^k \| x+1 and k+s ≤ 0.011 log₂ X, the climb to u adds only density ≤ X^(−1+o(1)) to P(x). Uses a last-return count and a signed bypass count (paper proof, conditional on two preprint density inputs). | Absolute densities tend to zero. The discarded low-ancestor set can contain a whole escaping tail. Cycles fall outside the retained family. The congruence uses the +1 translation. |
