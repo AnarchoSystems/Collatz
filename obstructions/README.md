@@ -12,6 +12,7 @@ unbounded time penalty for steering from 1 modulo 4^k to 5 (paper proof).
 
 | Folder | Attempt and useful result | Where it stops |
 | --- | --- | --- |
+| [Three parity windows](tensor-windows/) | Cancel off-diagonal entries by mixing low-cost modular networks. | Private errors force >14% relative residual on the ordinary sample for the tested 95-network span. Arbitrary local lookup saturates the leading tensor bound. |
 | [Triple sum threshold](triple-sums/) | Try to propagate equal sums up to the forced collision. | Tail sums are unique through 16. The forced order-17 relations satisfy the recurrence exactly. |
 | [Every progression](HORIZON.md#every-progression) | Swapping affine maps, filling missing cosets and adjusting the prefix give a checked time ≤ 48d² + floor(log₂ x). | Ancestors can differ by multiples of d. No forced integer collision. The mirror shares the prefix mechanism. |
 | [Height frontier](HORIZON.md#height-frontier) | Measure smallest ancestors per class against depth and seek a forced merger of a good and a bad basin. | Frontier ≈ q·ln q/δ records basin density only (computational, q ≤ 401). Disjoint mirror and +5 basins pass every per-class test. A merger needs lower densities summing above one; only H^0.84 is known. |
