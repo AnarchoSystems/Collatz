@@ -12,6 +12,7 @@ unbounded time penalty for steering from 1 modulo 4^k to 5 (paper proof).
 
 | Folder | Attempt and useful result | Where it stops |
 | --- | --- | --- |
+| [Fourier tests on edits](edit-fibers/) | Detect divisibility by a short sum of characters. | Prime fibers give a quadratic barrier on prime-modulus splices. The exponential bound needs arbitrary edits and a large prime factor. |
 | [Cycle splicing](splice-syndrome/) | Recover the diagonal by divisibility and total weight. | Other translations also give exact diagonals. A low-cost representation specific to translation one is missing. |
 | [Three parity windows](tensor-windows/) | Cancel off-diagonal entries by mixing low-cost modular networks. | Private errors force >14% relative residual on the ordinary sample for the tested 95-network span. Arbitrary local lookup saturates the leading tensor bound. |
 | [Triple sum threshold](triple-sums/) | Try to propagate equal sums up to the forced collision. | Tail sums are unique through 16. The forced order-17 relations satisfy the recurrence exactly. |
